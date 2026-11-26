@@ -3,9 +3,11 @@
 // - Le travail des élèves : pour la MAQUETTE, gardé dans ce navigateur (localStorage).
 //   Plus tard, ce même fichier enverra chaque action à Firebase, puis à l'Atelier. Le reste du site ne changera pas.
 
+// « no-cache » : le navigateur redemande toujours au site si le fichier a changé (sinon, après une mise en ligne,
+// les élèves gardaient les anciens cours jusqu'à 10 minutes, même après Ctrl+F5 — constaté le 26/11).
 const cache = new Map();
 export async function lireJSON(chemin) {
-  if (!cache.has(chemin)) cache.set(chemin, fetch(`contenu/${chemin}`).then(r => {
+  if (!cache.has(chemin)) cache.set(chemin, fetch(`contenu/${chemin}`, { cache: 'no-cache' }).then(r => {
     if (!r.ok) throw new Error(`Fichier introuvable : ${chemin}`);
     return r.json();
   }));
