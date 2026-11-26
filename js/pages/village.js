@@ -19,6 +19,7 @@ import { modeCalme, modeNuit } from '../affichage.js';
 import { badgesDe, nouveauxBadges, medaille, NIVEAUX } from '../jeu/badges.js';
 import { vitrineDe } from './badges.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
+import { ouvrirCommentaire } from '../commentaire.js';
 
 // La visite guidée du village (bulles une par une, lecture à voix haute possible). Phrases courtes, tutoiement.
 const VISITE_VILLAGE = [
@@ -255,7 +256,9 @@ export async function afficher(main) {
       bouton('batiments', '🏡', 'Bâtiments', demandes.length ? '!' : totalATravailler || null),
       h('a', { class: 'bouton-rond', href: '#/progression' }, h('span', { class: 'icone', 'aria-hidden': 'true' }, '📈'), h('span', { class: 'texte' }, 'Ma progression')),
       h('button', { type: 'button', class: 'bouton-rond', onclick: () => { panneau = null; rendre().then(() => lancerVisite('village', code, VISITE_VILLAGE, { toutLire: () => ouvrir('regles') })); } },
-        h('span', { class: 'icone', 'aria-hidden': 'true' }, '❓'), h('span', { class: 'texte' }, 'Aide')));
+        h('span', { class: 'icone', 'aria-hidden': 'true' }, '❓'), h('span', { class: 'texte' }, 'Aide')),
+      h('button', { type: 'button', class: 'bouton-rond', onclick: () => ouvrirCommentaire() },
+        h('span', { class: 'icone', 'aria-hidden': 'true' }, '💬'), h('span', { class: 'texte' }, 'Commentaire')));
 
     // ——— Bandeau pendant une construction ———
     let bandeau = null;

@@ -1,0 +1,5 @@
+Bibliothèques copiées ici (jamais chargées depuis Internet) :
+- html2canvas.min.js — version 1.4.1, licence MIT (Copyright (c) 2022 Niklas von Hertzen).
+  Source : https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js (téléchargée le 26/11/2026,
+  accord d'Anthony). SHA-256 : e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb
+  Sert à la capture d'écran jointe aux commentaires des élèves (js/commentaire.js).

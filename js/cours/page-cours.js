@@ -19,6 +19,7 @@ import { boutonEcouter, arreterLecture } from './voix.js';
 import { proposer } from '../exercices/propositions.js';
 import { activerLearningApps } from './learningapps.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
+import { ouvrirCommentaire } from '../commentaire.js';
 
 const VISITE_COURS = [
   { icone: '📖', titre: 'Un cours', texte: 'Tu lis le cours partie par partie. À la fin de chaque partie, quelques questions débloquent la suite.' },
@@ -247,6 +248,7 @@ export async function afficher(main, c, rerendre) {
   vider(main,
     h('a', { class: 'retour', href: c.mp ? `#/batiment/${c.mp}` : '#/' }, c.mp ? `← ${c.mp}` : '← Mon village'),
     h('article', { class: ['cours-anthony', `niveau-${niveau}`] },
+      h('button', { type: 'button', class: 'bouton-aide-cours', onclick: () => ouvrirCommentaire() }, '💬 Commentaire'),
       h('button', { type: 'button', class: 'bouton-aide-cours', onclick: () => lancerVisite('cours', code, VISITE_COURS) }, '❓ Aide'),
       h('div', { class: 'g-entete-web' }, h('span', { class: 'g-titre-cours' }, `${c.mp ? `${c.mp} – ` : ''}${c.titreCourt ?? c.titre}`), h('span', {}, c.diplome ?? '')),
       selecteurNiveau(niveau, nv => { choisirNiveau(code, nv); rerendre(); }),

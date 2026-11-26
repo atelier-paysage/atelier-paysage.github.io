@@ -250,3 +250,19 @@ textarea { width: 100%; font: 15px/1.5 ui-monospace, Consolas, monospace; resize
 .ligne-mdp { display: flex; gap: 6px; align-items: stretch; }
 .ligne-mdp input { flex: 1; min-width: 0; font-family: ui-monospace, Consolas, monospace; letter-spacing: .12em; }
 .oeil-mdp { border: 1.5px solid var(--trait); border-radius: 8px; background: var(--surface); padding: 0 12px; font-size: 1.1rem; cursor: pointer; }
+
+/* Le bouton « 💬 Commentaire » et sa fenêtre (26/11/2026) */
+.dialogue-commentaire { width: min(520px, calc(100vw - 32px)); border: 2px solid #4f8a3a; border-radius: 16px; padding: 18px; background: #fffdf6; color: #1f2a1f; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+.dialogue-commentaire::backdrop { background: rgba(20,30,20,.45); }
+.dialogue-commentaire h2 { margin: 0 0 4px; }
+.dialogue-commentaire textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border-radius: 10px; border: 1.5px solid #b9c9ad; margin: 10px 0; }
+.choix-genre { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.choix-commentaire { border: 1.5px solid #b9c9ad; background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; cursor: pointer; }
+.choix-commentaire.actif { background: #4f8a3a; color: #fff; border-color: #4f8a3a; font-weight: 700; }
+.ligne-micro { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dialogue-commentaire audio { width: 100%; margin-top: 8px; }
+.image-commentaire { display: grid; grid-template-columns: auto 1fr; gap: 6px; align-items: center; margin-top: 10px; font-size: .92rem; }
+.image-commentaire img { grid-column: 1 / -1; max-width: 100%; max-height: 160px; object-fit: contain; border: 1px solid #ccd; border-radius: 8px; }
+.etat-commentaire { min-height: 1.3em; font-weight: 600; color: #2f5228; }
+.boutons-commentaire { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.dialogue-commentaire [hidden] { display: none !important; }
