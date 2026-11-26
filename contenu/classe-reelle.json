@@ -2,32 +2,36 @@
  "_lisez_moi": "Classe préparée par l'Atelier Paysage : codes et empreintes des mots de passe seulement (aucun nom, aucun mot de passe lisible). Fichier gardé hors de git.",
  "id": "classe-1",
  "nom": "C1JP",
- "sel": "6385cb19b5539821",
+ "sel": "467a1847577d9786",
  "prepare_le": "2026-11-26",
  "eleves": [
   {
+   "code": "URLR",
+   "empreinte": "55fd0b46ea9ed1cde8c8be1d8a9ad38abb0e9a5eca3afbec284417d911de70d9"
+  },
+  {
    "code": "K2FR",
-   "empreinte": "4c1b29ac3fd25b088f3c22ab1d4db99800f87ba8dd0ec4fba08f4f555b66f54d"
+   "empreinte": "9e6bfe3281d0caae20cb9b82181bebbb8c447daac9ec8cba8f24d4215c5a2c70"
   },
   {
    "code": "XTV4",
-   "empreinte": "ec13bbd2878e55eb55c558d022aac8835ef0ddb031954051e13fdcc10c66ad0b"
+   "empreinte": "50672545b70057a829504e6fe4241e699cbd7409f1a6192909988a50aefad70c"
   },
   {
    "code": "GVJY",
-   "empreinte": "6b04e3e139e137cca60da320b67bac5021957265029bfa5eb8e5b5e4984ccee2"
+   "empreinte": "928e64017834116a2d377ef56c86e6f167aef1d68ff9bcfcccf385aa33abe179"
   },
   {
    "code": "TS2C",
-   "empreinte": "f49cf732cffc11011534ddd87ca96c590822ad539686e0564c1556d64c27572e"
+   "empreinte": "01f4396afa69fac6d884a8370cdfca41c5563d69fd7d2af0fb34652e14cc7883"
   },
   {
    "code": "CEDV",
-   "empreinte": "bf8d963331965f0d1afcc871330f8bd9819517bfeb2c088bf2933bd81d3b7488"
+   "empreinte": "39870620b0f28bf97448035c364326a0bfb54f9475077ed976b387ce55375c21"
   },
   {
    "code": "PE8C",
-   "empreinte": "a63dc3e7cb6ad4b4d4f05f986cda8340b22afc34c08b99c1b8e7e72e3a87bcc6",
+   "empreinte": "1b9efdded06912a9a87d0ecdb39087203f1093ba710076fe37c167d3a2144f6e",
    "invite": "Coordinatrice ULIS"
   }
  ]
