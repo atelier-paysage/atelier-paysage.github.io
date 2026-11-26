@@ -42,7 +42,8 @@ export async function envoyerEnAttente() {
     try {
       const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(r.projet)}/databases/(default)/documents/classes/${encodeURIComponent(classe)}/actions?documentId=${encodeURIComponent(id)}&key=${encodeURIComponent(r.cle)}`;
       const rep = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: versFirestore(a).mapValue.fields }) });
-      if (rep.ok || rep.status === 409) envoyees++; else reste.push(id);      // 409 : déjà reçue (jamais deux fois)
+      if (rep.ok || rep.status === 409) envoyees++;                          // 409 : déjà reçue (jamais deux fois)
+      else if (rep.status !== 400 && rep.status !== 403) reste.push(id);     // 400 / 403 : refusée par les règles, inutile de réessayer
     } catch { reste.push(id); }
   }
   ecrire(CLE_FILE, reste);

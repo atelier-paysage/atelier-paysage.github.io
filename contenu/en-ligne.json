@@ -1,6 +1,6 @@
 {
-  "_lisez_moi": "Envoi automatique des résultats vers Firebase. « actif » reste à false tant qu'Anthony n'a pas créé son projet Firebase et confirmé la mise en ligne (voir docs/METTRE EN LIGNE.md). À false : rien ne part sur Internet.",
-  "actif": false,
-  "projet": "",
-  "cle": ""
+  "_lisez_moi": "Envoi automatique des résultats vers Firebase (projet atelier-paysage), activé le 26/11/2026 avec l'accord d'Anthony. Seuls le code de l'élève, l'exercice et le score partent ; jamais de nom. Mettre « actif » à false pour tout arrêter.",
+  "actif": true,
+  "projet": "atelier-paysage",
+  "cle": "AIzaSyDKeswROZgeyLjWO4pRcs0N07fQ3PjT3GY"
 }
