@@ -58,7 +58,7 @@ export function activerVue(scene, cadre) {
     });
   }
 
-  scene.addEventListener('wheel', e => { if (e.target.closest('.panneau')) return; e.preventDefault(); zoomer(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
+  scene.addEventListener('wheel', e => { if (e.target.closest('.panneau, .panneau-musique')) return; e.preventDefault(); zoomer(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
   scene.addEventListener('pointerdown', e => {
     if (e.target.closest('.commandes-vue, .panneau, .hud')) return;
     pinces.set(e.pointerId, [e.clientX, e.clientY]);

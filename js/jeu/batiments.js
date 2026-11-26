@@ -2,6 +2,7 @@
 // Chaque fonction rend { svg, hauteur } : hauteur sert à placer l'étiquette au-dessus du toit.
 import { boite, toit, surFaceGauche as G, surFaceDroite as Dr, point, poly, teinte } from './iso.js';
 import { dessinArbre } from './arbres.js';
+import { STYLES_ENTRETIEN } from './batiments-entretien.js';
 
 const VITRE = '#8fc1de', CADRE = '#ffffff';
 const fenetresGauche = (Y, xs, z1, z2) => xs.map(([a, b]) => G(Y, a, b, z1, z2, VITRE, `stroke="${CADRE}" stroke-width="1.5"`)).join('');
@@ -63,7 +64,7 @@ function chantier(bx, by) {
   return { svg: s, hauteur: h + 12 };
 }
 
-// MP4 — La serre : verre transparent, armature blanche, plantes à l'intérieur.
+// Reconnaissance des végétaux — La serre (MP4 jusqu'au 26/11) : verre transparent, armature blanche, plantes à l'intérieur.
 function serre(bx, by) {
   const x = bx + 0.3, y = by + 0.3, w = 2.4, d = 2.0, h = 34, Y = y + d, X = x + w;
   let s = poly([point(x, y), point(x + w, y), point(x + w, y + d), point(x, y + d)], '#7a5a3a');
@@ -124,5 +125,5 @@ function petanque(bx, by) {
   return { svg: s, hauteur: 54 };
 }
 
-export const STYLES = { entreprise, atelier, chantier, serre, secretariat, petanque };
+export const STYLES = { entreprise, atelier, chantier, serre, secretariat, petanque, ...STYLES_ENTRETIEN };
 export function dessinerBatiment(style, bx, by) { return (STYLES[style] ?? entreprise)(bx, by); }

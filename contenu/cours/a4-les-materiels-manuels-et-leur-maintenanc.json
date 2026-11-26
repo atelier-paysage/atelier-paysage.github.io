@@ -1,160 +1,160 @@
 {
- "_lisez_moi": "Exporté de l'Atelier Paysage le 26/11/2026 (cours COURS-002). Ne pas modifier ici : modifier dans l'éditeur, puis exporter à nouveau.",
- "id": "a4-les-materiels-manuels-et-leur-maintenanc",
- "titre": "LES MATERIELS MANUELS ET LEUR MAINTENANCE",
- "titreCourt": "LES MATERIELS MANUELS ET LEUR MAINTENANCE",
- "code": "COURS-002",
- "diplome": "CAPa Jardinier Paysagiste",
- "module": "",
- "mp": "",
- "duree": "",
- "objectif": "",
- "capacites": [],
- "blocs": [
-  {
-   "type": "grand_titre",
-   "texte": "LES MATERIELS MANUELS ET LEUR MAINTENANCE"
-  },
-  {
-   "type": "encadre_modele",
-   "genre": "objectifs",
-   "titre": "Objectifs du chapitre :",
-   "html": "<ul class=\"fleches\"><li>1.1.1- Identifier les différents matériels relatifs au domaine des aménagements paysagers en y associant leur(s) caractéristique(s), rôle(s), préconisations d’emploi en sécurité et les points de maintenance. </li><li>3.1.2- S’approprier l’espace en repérant la place de chaque outil, outillage participant à la maintenance en identifiant leur(s) rôle(s) et leur(s) préconisation(s) d’usage</li></ul>",
-   "lien": ""
-  },
-  {
-   "type": "texte",
-   "html": "<p>En entreprise ou en services publics, les paysagistes utilisent souvent du matériel thermique ou électroportatif pour la création et l’entretien des espaces verts, cependant, l’outillage manuel reste indispensable pour la majorité des activités.</p><p>Voici une liste non exhaustive du matériel manuel utilisés par les paysagistes.</p><p><u>Nommer ce que vous connaissez et donner des exemples d’utilisation </u></p><p>Activité pratique</p>"
-  },
-  {
-   "type": "encadre_modele",
-   "genre": "activite_pratique",
-   "titre": "Activité Pratique :",
-   "html": "<p><b> </b>Découverte des outils dans les boxs</p><p>Sortir tous les outils pour les nommer   </p>",
-   "lien": ""
-  },
-  {
-   "type": "texte",
-   "html": "<p>Activité pratique</p>"
-  },
-  {
-   "type": "texte",
-   "html": "<p style=\"text-align: center\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/313.jpeg\" alt=\"\" style=\"width: 283px\"></p>"
-  },
-  {
-   "type": "titre",
-   "niveau": "1",
-   "texte": "Outils entretien et d’aération du sol"
-  },
-  {
-   "type": "texte",
-   "html": "<table><tbody><tr><td></td><td colspan=\"2\"></td><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1622.png\" alt=\"\" style=\"width: 127px\"></td></tr><tr><td><span style=\"color: #3E7718\"><b>Binette</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Sarcloir</b></span></td><td><span style=\"color: #3E7718\"><b>Grelinette</b></span></td></tr><tr><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1623.png\" alt=\"\" style=\"width: 120px\"></td><td colspan=\"2\"></td><td></td></tr><tr><td><span style=\"color: #3E7718\"><b>Houe</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Croc/Griffe</b></span></td><td><span style=\"color: #3E7718\"><b>Triandine</b></span></td></tr><tr><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/316.png\" alt=\"\" style=\"width: 233px\"></td><td colspan=\"2\"></td></tr><tr><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Griffe Rotative</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Serfouette</b></span></td></tr></tbody></table><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance conditionnelle pour ces outils ? </b></span></p><p>Nettoyage, Retordre les dents, refixer la tête si elle se détache </p><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance corrective pour ces outils ?</b></span></p><p>Changer la tête de l’outil (casse), Changer le manche</p>"
-  },
-  {
-   "type": "encadre_modele",
-   "genre": "exercice",
-   "titre": "Exercice en ligne !",
-   "html": "",
-   "lien": "https://learningapps.org/view36810187"
-  },
-  {
-   "type": "titre",
-   "niveau": "1",
-   "texte": "Outil pour creuser"
-  },
-  {
-   "type": "texte",
-   "html": "<table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/317.png\" alt=\"\" style=\"width: 121px\"></td><td></td><td></td></tr><tr><td><span style=\"color: #3E7718\"><b>Louchet</b></span></td><td><span style=\"color: #3E7718\"><b>Pelle ronde</b></span></td><td><span style=\"color: #3E7718\"><b>Pelle de terrassier</b></span><br><span style=\"color: #3E7718\"><b>/</b></span><span style=\"color: #3E7718\"><b> </b></span><span style=\"color: #3E7718\"><b>Pelle plate</b></span></td></tr><tr><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1625.png\" alt=\"\" style=\"width: 188px\"></td><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1626.png\" alt=\"\" style=\"width: 251px\"></td><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1627.png\" alt=\"\" style=\"width: 148px\"></td></tr><tr><td><span style=\"color: #3E7718\"><b>Bêche</b></span></td><td><span style=\"color: #3E7718\"><b>Pioche</b></span></td><td><span style=\"color: #3E7718\"><b>Piochon</b></span></td></tr></tbody></table><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance conditionnelle pour ces outils ?</b></span></p><p>Nettoyer l’outil, retordre la pelle, refixer la tête de l’outil au manche  </p><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance corrective pour ces outils ?</b></span></p><p>Ressouder l’outil, Changer l’outil (casse), Changer le manche</p>"
-  },
-  {
-   "type": "encadre_modele",
-   "genre": "exercice",
-   "titre": "Exercice en ligne !",
-   "html": "",
-   "lien": "https://learningapps.org/view36810406"
-  },
-  {
-   "type": "titre",
-   "niveau": "1",
-   "texte": "Outil de manipulation"
-  },
-  {
-   "type": "texte",
-   "html": "<table><tbody><tr><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1629.png\" alt=\"\" style=\"width: 153px\"></td><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1630.png\" alt=\"\" style=\"width: 180px\"></td><td></td></tr><tr><td><span style=\"color: #3E7718\"><b>Fourche bêche</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Fourche</b></span></td><td><span style=\"color: #3E7718\"><b>Fourche à cailloux</b></span></td></tr><tr><td></td><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1631.png\" alt=\"\" style=\"width: 194px\"></td><td></td></tr><tr><td><span style=\"color: #3E7718\"><b>Râteau</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Râteau Scarificateur</b></span></td><td><span style=\"color: #3E7718\"><b>Râteau à gravier</b></span><br><span style=\"color: #3E7718\"><b>/Râteau à Gazon</b></span></td></tr><tr><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/324.jpeg\" alt=\"\" style=\"width: 151px\"></td><td colspan=\"2\"></td></tr><tr><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Pelle à neige</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Râteau à feuille</b></span></td></tr></tbody></table><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance conditionnelle pour ces outils ? </b></span></p><p>Nettoyage, Retordre les dents, refixer la tête si elle se détache </p><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance corrective pour ces outils ?</b></span></p><p>Changer la tête de l’outil (casse), Changer le manche</p>"
-  },
-  {
-   "type": "encadre_modele",
-   "genre": "exercice",
-   "titre": "Exercice en ligne !",
-   "html": "",
-   "lien": "https://learningapps.org/view36810517"
-  },
-  {
-   "type": "titre",
-   "niveau": "1",
-   "texte": "Outil de Manutention"
-  },
-  {
-   "type": "texte",
-   "html": "<table><tbody><tr><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1633.png\" alt=\"\" style=\"width: 260px\"></td><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1634.png\" alt=\"\" style=\"width: 221px\"></td></tr><tr><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Brouette</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Viviane</b></span></td></tr><tr><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1635.png\" alt=\"\" style=\"width: 167px\"></td><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1636.png\" alt=\"\" style=\"width: 132px\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/328.jpeg\" alt=\"\" style=\"width: 151px\"></td><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/329.png\" alt=\"\" style=\"width: 145px\"></td></tr><tr><td><span style=\"color: #3E7718\"><b>Sceau</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Big bag</b></span></td><td><span style=\"color: #3E7718\"><b>Poubelle / Conteneur</b></span></td></tr></tbody></table><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance conditionnelle pour ces outils ? </b></span></p><p>Nettoyage, regonfler les roues (brouette et viviane)</p><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance corrective pour ces outils ?</b></span></p><p>Changer les roues, changer les poignées</p>"
-  },
-  {
-   "type": "encadre_modele",
-   "genre": "exercice",
-   "titre": "Exercice en ligne !",
-   "html": "",
-   "lien": "https://learningapps.org/view41586745"
-  },
-  {
-   "type": "titre",
-   "niveau": "1",
-   "texte": "Entraine-toi à tous les reconnaître !"
-  },
-  {
-   "type": "titre",
-   "texte": "Jeux de paires",
-   "niveau": "2",
-   "auto": true
-  },
-  {
-   "type": "encadre_modele",
-   "genre": "exercice",
-   "titre": "Exercice en ligne !",
-   "html": "<p><span style=\"color: #007282\"><u><b></b></u></span><span style=\"color: #007282\"><u><b> Niveau 1</b></u></span></p>",
-   "lien": "https://learningapps.org/view26547106"
-  },
-  {
-   "type": "titre",
-   "texte": "Retrouve les noms",
-   "niveau": "2",
-   "auto": true
-  },
-  {
-   "type": "encadre_modele",
-   "genre": "exercice",
-   "titre": "Exercice en ligne !",
-   "html": "<p><span style=\"color: #007282\"><u><b></b></u></span><span style=\"color: #007282\"><u><b> Niveau 2</b></u></span></p>",
-   "lien": "https://learningapps.org/view26546966"
-  },
-  {
-   "type": "texte",
-   "html": "<p>Activité pratique</p>"
-  },
-  {
-   "type": "encadre_modele",
-   "genre": "activite_pratique",
-   "titre": "Activité Pratique :",
-   "html": "<p>Inventaire outillage (Doc inventaire suite du cours prof)</p>",
-   "lien": ""
-  },
-  {
-   "type": "texte",
-   "html": "<p>Activité pratique</p>"
-  },
-  {
-   "type": "texte",
-   "html": "<p> <b>Inventaire outillage</b>  Date : ____/____/________</p><p>Membres du groupe : _________________________________________________________________________________</p><table><tbody><tr><td>Box N°</td><td>Support N°</td><td>Nom de l’outils</td><td>Nombre</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>"
-  }
- ],
- "exercices": []
+  "_lisez_moi": "Exporté de l'Atelier Paysage le 26/11/2026 (cours COURS-002). Ne pas modifier ici : modifier dans l'éditeur, puis exporter à nouveau.",
+  "id": "a4-les-materiels-manuels-et-leur-maintenanc",
+  "titre": "LES MATERIELS MANUELS ET LEUR MAINTENANCE",
+  "titreCourt": "LES MATERIELS MANUELS ET LEUR MAINTENANCE",
+  "code": "COURS-002",
+  "diplome": "CAPa Jardinier Paysagiste",
+  "module": "Maintenance du matériel",
+  "mp": "MP2",
+  "duree": "",
+  "objectif": "",
+  "capacites": [],
+  "blocs": [
+    {
+      "type": "grand_titre",
+      "texte": "LES MATERIELS MANUELS ET LEUR MAINTENANCE"
+    },
+    {
+      "type": "encadre_modele",
+      "genre": "objectifs",
+      "titre": "Objectifs du chapitre :",
+      "html": "<ul class=\"fleches\"><li>1.1.1- Identifier les différents matériels relatifs au domaine des aménagements paysagers en y associant leur(s) caractéristique(s), rôle(s), préconisations d’emploi en sécurité et les points de maintenance. </li><li>3.1.2- S’approprier l’espace en repérant la place de chaque outil, outillage participant à la maintenance en identifiant leur(s) rôle(s) et leur(s) préconisation(s) d’usage</li></ul>",
+      "lien": ""
+    },
+    {
+      "type": "texte",
+      "html": "<p>En entreprise ou en services publics, les paysagistes utilisent souvent du matériel thermique ou électroportatif pour la création et l’entretien des espaces verts, cependant, l’outillage manuel reste indispensable pour la majorité des activités.</p><p>Voici une liste non exhaustive du matériel manuel utilisés par les paysagistes.</p><p><u>Nommer ce que vous connaissez et donner des exemples d’utilisation </u></p><p>Activité pratique</p>"
+    },
+    {
+      "type": "encadre_modele",
+      "genre": "activite_pratique",
+      "titre": "Activité Pratique :",
+      "html": "<p><b> </b>Découverte des outils dans les boxs</p><p>Sortir tous les outils pour les nommer   </p>",
+      "lien": ""
+    },
+    {
+      "type": "texte",
+      "html": "<p>Activité pratique</p>"
+    },
+    {
+      "type": "texte",
+      "html": "<p style=\"text-align: center\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/313.jpeg\" alt=\"\" style=\"width: 283px\"></p>"
+    },
+    {
+      "type": "titre",
+      "niveau": "1",
+      "texte": "Outils entretien et d’aération du sol"
+    },
+    {
+      "type": "texte",
+      "html": "<table><tbody><tr><td></td><td colspan=\"2\"></td><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1622.png\" alt=\"\" style=\"width: 127px\"></td></tr><tr><td><span style=\"color: #3E7718\"><b>Binette</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Sarcloir</b></span></td><td><span style=\"color: #3E7718\"><b>Grelinette</b></span></td></tr><tr><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1623.png\" alt=\"\" style=\"width: 120px\"></td><td colspan=\"2\"></td><td></td></tr><tr><td><span style=\"color: #3E7718\"><b>Houe</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Croc/Griffe</b></span></td><td><span style=\"color: #3E7718\"><b>Triandine</b></span></td></tr><tr><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/316.png\" alt=\"\" style=\"width: 233px\"></td><td colspan=\"2\"></td></tr><tr><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Griffe Rotative</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Serfouette</b></span></td></tr></tbody></table><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance conditionnelle pour ces outils ? </b></span></p><p>Nettoyage, Retordre les dents, refixer la tête si elle se détache </p><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance corrective pour ces outils ?</b></span></p><p>Changer la tête de l’outil (casse), Changer le manche</p>"
+    },
+    {
+      "type": "encadre_modele",
+      "genre": "exercice",
+      "titre": "Exercice en ligne !",
+      "html": "",
+      "lien": "https://learningapps.org/view36810187"
+    },
+    {
+      "type": "titre",
+      "niveau": "1",
+      "texte": "Outil pour creuser"
+    },
+    {
+      "type": "texte",
+      "html": "<table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/317.png\" alt=\"\" style=\"width: 121px\"></td><td></td><td></td></tr><tr><td><span style=\"color: #3E7718\"><b>Louchet</b></span></td><td><span style=\"color: #3E7718\"><b>Pelle ronde</b></span></td><td><span style=\"color: #3E7718\"><b>Pelle de terrassier</b></span><br><span style=\"color: #3E7718\"><b>/</b></span><span style=\"color: #3E7718\"><b> </b></span><span style=\"color: #3E7718\"><b>Pelle plate</b></span></td></tr><tr><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1625.png\" alt=\"\" style=\"width: 188px\"></td><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1626.png\" alt=\"\" style=\"width: 251px\"></td><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1627.png\" alt=\"\" style=\"width: 148px\"></td></tr><tr><td><span style=\"color: #3E7718\"><b>Bêche</b></span></td><td><span style=\"color: #3E7718\"><b>Pioche</b></span></td><td><span style=\"color: #3E7718\"><b>Piochon</b></span></td></tr></tbody></table><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance conditionnelle pour ces outils ?</b></span></p><p>Nettoyer l’outil, retordre la pelle, refixer la tête de l’outil au manche  </p><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance corrective pour ces outils ?</b></span></p><p>Ressouder l’outil, Changer l’outil (casse), Changer le manche</p>"
+    },
+    {
+      "type": "encadre_modele",
+      "genre": "exercice",
+      "titre": "Exercice en ligne !",
+      "html": "",
+      "lien": "https://learningapps.org/view36810406"
+    },
+    {
+      "type": "titre",
+      "niveau": "1",
+      "texte": "Outil de manipulation"
+    },
+    {
+      "type": "texte",
+      "html": "<table><tbody><tr><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1629.png\" alt=\"\" style=\"width: 153px\"></td><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1630.png\" alt=\"\" style=\"width: 180px\"></td><td></td></tr><tr><td><span style=\"color: #3E7718\"><b>Fourche bêche</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Fourche</b></span></td><td><span style=\"color: #3E7718\"><b>Fourche à cailloux</b></span></td></tr><tr><td></td><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1631.png\" alt=\"\" style=\"width: 194px\"></td><td></td></tr><tr><td><span style=\"color: #3E7718\"><b>Râteau</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Râteau Scarificateur</b></span></td><td><span style=\"color: #3E7718\"><b>Râteau à gravier</b></span><br><span style=\"color: #3E7718\"><b>/Râteau à Gazon</b></span></td></tr><tr><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/324.jpeg\" alt=\"\" style=\"width: 151px\"></td><td colspan=\"2\"></td></tr><tr><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Pelle à neige</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Râteau à feuille</b></span></td></tr></tbody></table><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance conditionnelle pour ces outils ? </b></span></p><p>Nettoyage, Retordre les dents, refixer la tête si elle se détache </p><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance corrective pour ces outils ?</b></span></p><p>Changer la tête de l’outil (casse), Changer le manche</p>"
+    },
+    {
+      "type": "encadre_modele",
+      "genre": "exercice",
+      "titre": "Exercice en ligne !",
+      "html": "",
+      "lien": "https://learningapps.org/view36810517"
+    },
+    {
+      "type": "titre",
+      "niveau": "1",
+      "texte": "Outil de Manutention"
+    },
+    {
+      "type": "texte",
+      "html": "<table><tbody><tr><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1633.png\" alt=\"\" style=\"width: 260px\"></td><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1634.png\" alt=\"\" style=\"width: 221px\"></td></tr><tr><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Brouette</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Viviane</b></span></td></tr><tr><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1635.png\" alt=\"\" style=\"width: 167px\"></td><td colspan=\"2\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/1636.png\" alt=\"\" style=\"width: 132px\"><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/328.jpeg\" alt=\"\" style=\"width: 151px\"></td><td><img src=\"contenu/images/a4-les-materiels-manuels-et-leur-maintenanc/329.png\" alt=\"\" style=\"width: 145px\"></td></tr><tr><td><span style=\"color: #3E7718\"><b>Sceau</b></span></td><td colspan=\"2\"><span style=\"color: #3E7718\"><b>Big bag</b></span></td><td><span style=\"color: #3E7718\"><b>Poubelle / Conteneur</b></span></td></tr></tbody></table><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance conditionnelle pour ces outils ? </b></span></p><p>Nettoyage, regonfler les roues (brouette et viviane)</p><p><span style=\"color: #3E7718\"><b>Quelle est la maintenance corrective pour ces outils ?</b></span></p><p>Changer les roues, changer les poignées</p>"
+    },
+    {
+      "type": "encadre_modele",
+      "genre": "exercice",
+      "titre": "Exercice en ligne !",
+      "html": "",
+      "lien": "https://learningapps.org/view41586745"
+    },
+    {
+      "type": "titre",
+      "niveau": "1",
+      "texte": "Entraine-toi à tous les reconnaître !"
+    },
+    {
+      "type": "titre",
+      "texte": "Jeux de paires",
+      "niveau": "2",
+      "auto": true
+    },
+    {
+      "type": "encadre_modele",
+      "genre": "exercice",
+      "titre": "Exercice en ligne !",
+      "html": "<p><span style=\"color: #007282\"><u><b></b></u></span><span style=\"color: #007282\"><u><b> Niveau 1</b></u></span></p>",
+      "lien": "https://learningapps.org/view26547106"
+    },
+    {
+      "type": "titre",
+      "texte": "Retrouve les noms",
+      "niveau": "2",
+      "auto": true
+    },
+    {
+      "type": "encadre_modele",
+      "genre": "exercice",
+      "titre": "Exercice en ligne !",
+      "html": "<p><span style=\"color: #007282\"><u><b></b></u></span><span style=\"color: #007282\"><u><b> Niveau 2</b></u></span></p>",
+      "lien": "https://learningapps.org/view26546966"
+    },
+    {
+      "type": "texte",
+      "html": "<p>Activité pratique</p>"
+    },
+    {
+      "type": "encadre_modele",
+      "genre": "activite_pratique",
+      "titre": "Activité Pratique :",
+      "html": "<p>Inventaire outillage (Doc inventaire suite du cours prof)</p>",
+      "lien": ""
+    },
+    {
+      "type": "texte",
+      "html": "<p>Activité pratique</p>"
+    },
+    {
+      "type": "texte",
+      "html": "<p> <b>Inventaire outillage</b>  Date : ____/____/________</p><p>Membres du groupe : _________________________________________________________________________________</p><table><tbody><tr><td>Box N°</td><td>Support N°</td><td>Nom de l’outils</td><td>Nombre</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>"
+    }
+  ],
+  "exercices": []
 }

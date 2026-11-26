@@ -34,6 +34,7 @@ const placesBatiments = () => ({
   MP2:   { x: N - 3.8,  y: 0.8,      depart: [N - 2.3, 2.3],     vers: (a, b) => [b + 0.4, a - 0.4] },
   MP3:   { x: N - 3.8,  y: N - 3.8,  depart: [N - 2.3, N - 2.3], vers: (a, b) => [b + 0.4, b + 0.4] },
   MP4:   { x: 0.8,      y: N - 3.8,  depart: [2.3, N - 2.3],     vers: (a, b) => [a - 0.4, b + 0.4] },
+  VEG:   { x: M - 1.5,  y: N - 3.4,  depart: [M, N - 1.9],       vers: (a, b) => [M, b + 0.4] },   // la serre des végétaux (26/11)
   admin: { x: M - 1.5,  y: 0.4,      depart: [M, 1.9],           vers: (a) => [M, a - 0.4] },
   jeux:  { x: 0.4,      y: M - 1.5,  depart: [1.9, M],           vers: (a) => [a - 0.4, M] },
 });

@@ -78,7 +78,7 @@ function preparer() {
   const cr = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate), c = cr.getChannelData(0);
   for (let i = 0; i < c.length; i++) c[i] = (Math.random() * 2 - 1) * 0.012 + (Math.random() < 0.0004 ? (Math.random() - 0.5) * 0.5 : 0);
   crepitement = ctx.createBufferSource(); crepitement.buffer = cr; crepitement.loop = true;
-  const g = ctx.createGain(); g.gain.value = 0.5; crepitement.connect(g); g.connect(filtre); crepitement.start();
+  const g = ctx.createGain(); g.gain.value = 0.2; crepitement.connect(g); g.connect(filtre); crepitement.start();
 }
 
 // Une note : enveloppe (attaque, chute) sur un ou plusieurs oscillateurs.
@@ -150,23 +150,23 @@ function jouerPas(t, n) {
   const r = alea(themeCle.length * 1000 + partie * 97 + mesure * 13 + croche);
   const croche8 = 60 / th.bpm / 2;
   // L'accord (piano électrique) : au premier temps, et un rappel plus doux sur le « et » du 3e temps.
-  if (croche === 0 || croche === 5) for (const k of [0, 2, 4, 6]) INSTRUMENTS.rhodes(t + k * 0.012, mtof(note(degre + k, -1)), croche8 * 4, croche === 0 ? 0.07 : 0.04);
+  if (croche === 0 || croche === 5) for (const k of [0, 2, 4, 6]) INSTRUMENTS.rhodes(t + k * 0.012, mtof(note(degre + k, 0)), croche8 * 4, croche === 0 ? 0.06 : 0.035);
   // La basse : la fondamentale au 1er temps, la quinte au 3e.
-  if (croche === 0 || croche === 4) voix(t, mtof(note(degre + (croche === 4 ? 4 : 0), -2)), croche8 * 3, 0.11, { formes: [['triangle', 1, 1], ['sine', 1, 0.6]], attaque: 0.01, chute: croche8 * 3 });
+  if (croche === 0 || croche === 4) voix(t, mtof(note(degre + (croche === 4 ? 4 : 0), -1)), croche8 * 3, 0.1, { formes: [['triangle', 1, 1], ['sawtooth', 1, 0.25], ['sine', 2, 0.3]], attaque: 0.01, chute: croche8 * 3, coupe: 1400 });
   // La mélodie : pentatonique, plus ou moins dense selon la partie ; on la laisse respirer (silences).
   const densite = [0.38, 0.22, 0.45, 0.3][partie] * (mesure < 2 && partie === 0 ? 0 : 1);
   if (r() < densite) {
     const penta = [0, 1, 2, 4, 5];
     const hauteur = penta[Math.floor(r() * 5)] + (r() < 0.5 ? 7 : 0) + (partie === 2 ? 2 : 0);
-    INSTRUMENTS[th.lead](t + (croche % 2 ? croche8 * 0.12 : 0), mtof(note(hauteur, 0)), croche8 * (r() < 0.3 ? 3 : 1.5), 0.075);
+    INSTRUMENTS[th.lead](t + (croche % 2 ? croche8 * 0.12 : 0), mtof(note(hauteur, 1)), croche8 * (r() < 0.3 ? 3 : 1.5), 0.11);
   }
   // La batterie, douce et un peu « chaloupée » (swing) ; elle se tait au début et pendant la 2e partie à moitié.
   const b = th.batterie * ((partie === 0 && mesure < 4) || (partie === 1 && mesure >= 8 && mesure < 12) ? 0 : 1);
   if (b > 0) {
     const swing = croche % 2 ? croche8 * 0.18 : 0;
     if (croche === 0 || (croche === 3 && r() < 0.5) || croche === 5) percussion(t, 'kick', 0.32 * b);
-    if (croche === 2 || croche === 6) percussion(t, 'snare', 0.1 * b);
-    percussion(t + swing, 'hat', (croche % 2 ? 0.025 : 0.04) * b);
+    if (croche === 2 || croche === 6) percussion(t, 'snare', 0.06 * b);
+    percussion(t + swing, 'hat', (croche % 2 ? 0.012 : 0.02) * b);
     if (th.extra === 'grelots') percussion(t + swing, 'grelot', 0.03 * b);
     if (themeCle === 'ete') percussion(t + swing, 'shaker', 0.02);
   }
@@ -215,6 +215,12 @@ export function installerMusique() {
   actif.checked = pref.active; volume.value = pref.volume;
   actif.addEventListener('change', () => { pref.active = actif.checked; ecrirePref(pref); majBouton(); if (pref.active) demarrer(); else arreter(); });
   volume.addEventListener('input', () => { pref.volume = Number(volume.value); ecrirePref(pref); majBouton(); if (maitre) maitre.gain.setTargetAtTime(pref.volume, ctx.currentTime, 0.1); if (pref.active && pref.volume > 0) demarrer(); });
+  // La molette de la souris sur le curseur : monte ou baisse le volume (demande d'Anthony, 26/11).
+  volume.addEventListener('wheel', e => {
+    e.preventDefault(); e.stopPropagation();
+    volume.value = Math.min(1, Math.max(0, Number(volume.value) + (e.deltaY < 0 ? 0.05 : -0.05))).toFixed(2);
+    volume.dispatchEvent(new Event('input'));
+  }, { passive: false });
   bouton.addEventListener('click', e => { e.stopPropagation(); panneau.hidden = !panneau.hidden; });
   document.addEventListener('click', e => { if (!panneau.hidden && !panneau.contains(e.target)) panneau.hidden = true; });
   majBouton();

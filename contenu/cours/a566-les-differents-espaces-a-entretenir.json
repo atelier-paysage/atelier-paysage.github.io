@@ -1,155 +1,155 @@
 {
- "_lisez_moi": "Exporté de l'Atelier Paysage le 26/11/2026 (cours COURS-527). Ne pas modifier ici : modifier dans l'éditeur, puis exporter à nouveau.",
- "id": "a566-les-differents-espaces-a-entretenir",
- "titre": "les differents espaces a entretenir",
- "titreCourt": "les differents espaces a entretenir",
- "code": "COURS-527",
- "diplome": "CAPa Jardinier Paysagiste",
- "module": "",
- "mp": "",
- "duree": "",
- "objectif": "",
- "capacites": [],
- "blocs": [
-  {
-   "type": "grand_titre",
-   "texte": "les differents espaces a entretenir"
-  },
-  {
-   "type": "encadre_modele",
-   "genre": "objectifs",
-   "titre": "Objectifs du chapitre :",
-   "html": "<ul class=\"fleches\"><li>Identifier les différents les espaces à entretenir. </li><li>Différencier une infrastructure d’une surface végétalisée</li><li>1.2.2- Adapter les interventions au mode de gestion spécifique appliqué à l’espace</li><li>1.1.3- Repérer les zones à risques</li></ul>",
-   "lien": ""
-  },
-  {
-   "type": "texte",
-   "html": "<p>Le métier de Jardinier Paysagiste consiste à <b>concevoir</b> et <b>entretenir</b> des espaces verts de nature divers et dans des contextes extrêmement différents. </p><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1225.jpeg\" alt=\"\" style=\"width: 254px; float: right\"></p><p>Du petit jardin de particulier jusqu’au plus grand parc public (comme celui du <b>Parc de la Tête d’Or</b>), le paysagiste doit avoir la capacité de réaliser des espaces en conjuguant les matériaux de construction et les formes. </p><p>Mais une très bonne conception ne permet pas forcément de créer un espace agréable à vivre. En effet, les espaces verts ont besoin d’un entretien plus ou moins important pour rester qualitatif et pouvoir durer dans le temps. </p><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1226.jpeg\" alt=\"\" style=\"width: 226px; float: right\"></p><p style=\"text-align: center\"><b>Pour cela, </b><b>les jardiniers</b><b> sont des experts dans les techniques d’entretien et savent s’adapter efficacement </b><b>aux contraintes que peuvent représenter un espace.</b></p>"
-  },
-  {
-   "type": "titre",
-   "niveau": "1",
-   "texte": "Les différentes surfaces à entretenir"
-  },
-  {
-   "type": "texte",
-   "html": "<p><b>Il est important de </b><b>connaître</b><b> et de </b><b>reconnaître</b><b> les différents espaces </b><b>que nous </b><b>devons entretenir</b><b>.</b></p><p>On les distingue en 2 catégories différentes pour différencier les types d’entretien :</p><table><tbody><tr><td><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1227.jpeg\" alt=\"\" style=\"width: 322px\"></td><td><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1228.jpeg\" alt=\"\" style=\"width: 276px\"></td></tr><tr><td>L’entretien d’éléments vivants comme : <br>les <span class=\"rep\"><b>massifs</b></span> <br>les <span class=\"rep\"><b>gazons</b></span> <br>les <span class=\"rep\"><b>arbres</b></span></td><td>L’entretien d’éléments non-vivants comme : <br>les <span class=\"rep\"><b>allées</b></span><br>les <span class=\"rep\"><b>terrasses</b></span><br>les <span class=\"rep\"><b>constructions</b></span></td></tr><tr><td>On appelle cela les <span class=\"rep\"><b>surfaces végétalisées</b></span></td><td>On appelle cela<span class=\"rep\"><b> </b></span>les<span class=\"rep\"><b> infrastructures paysagères</b></span></td></tr></tbody></table>"
-  },
-  {
-   "type": "titre",
-   "niveau": "1",
-   "texte": "Les surfaces végétalisées"
-  },
-  {
-   "type": "texte",
-   "html": "<p>Ce sont des surfaces sur dans lesquelles sont plantés <span class=\"rep\"><b>des végétaux</b></span> à l’inverse des infrastructures qui sont le plus souvent <span class=\"rep\"><b>minérales</b></span> (pierre, béton, goudron …)</p><table class=\"sans-bord\"><tbody><tr><td colspan=\"2\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1229.png\" alt=\"\" style=\"width: 220px\"></td><td colspan=\"3\">Les <span class=\"rep\"><b>surfaces enherbée</b><b>s</b></span> : les gazons et pelouses<br>Ils sont composés de mélange de graminées.<br>On les retrouve dans les jardins mais aussi dans les espaces publiques comme les ronds-points, les parcs, les squares…</td></tr><tr><td colspan=\"4\">Les <span class=\"rep\"><b>massifs</b></span> <br>Ils sont composés de plusieurs plantes <b>herbacées</b> et/ou <b>arbustives</b> et/ou <b>arborées</b>. </td><td><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1230.jpeg\" alt=\"\" style=\"width: 228px\"></td></tr><tr><td colspan=\"3\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1231.jpeg\" alt=\"\" style=\"width: 239px\"></td><td colspan=\"2\">Les <span class=\"rep\"><b>arbres</b></span> et <span class=\"rep\"><b>arbustes</b><b> </b></span>isolés</td></tr><tr><td>Les <span class=\"rep\"><b>haies</b><b> </b></span></td><td colspan=\"4\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1232.jpeg\" alt=\"\" style=\"width: 202px\">   <img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1233.jpeg\" alt=\"\" style=\"width: 241px\"></td></tr></tbody></table>"
-  },
-  {
-   "type": "titre",
-   "niveau": "1",
-   "texte": "Les infrastructures PAYSAGERES"
-  },
-  {
-   "type": "texte",
-   "html": "<p>C’est ce qu’on retrouve dans les espaces verts mais qui ne sont pas composés de <span class=\"rep\"><b>végétation</b></span>. </p><p>Ils sont composés de <span class=\"rep\"><b>matières minérales</b></span> (= <span class=\"rep\"><b>pierre</b></span>) ou <span class=\"rep\"><b>synthétiques</b></span> (béton, résines …) ou <span class=\"rep\"><b>bois</b></span>.</p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1234.jpeg\" alt=\"\" style=\"width: 269px\"></td><td colspan=\"3\">Les <span class=\"rep\"><b>circulations</b></span> : que ce soit dans des jardins de particulier ou des espaces publiques, les paysagistes entretiennent et créent des circulations pour les piétons et/ou les voitures</td></tr><tr><td colspan=\"3\">Les <span class=\"rep\"><b>terrasses</b></span></td><td><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1235.jpeg\" alt=\"\" style=\"width: 252px\"></td></tr><tr><td colspan=\"2\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1236.jpeg\" alt=\"\" style=\"width: 151px\">   <img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1237.jpeg\" alt=\"\" style=\"width: 202px\"> </td><td colspan=\"2\">Les <span class=\"rep\"><b>petites constructions</b></span> : les murets, les escaliers, les clôtures, les bassins, abris, …</td></tr></tbody></table>"
-  },
-  {
-   "type": "encadre_modele",
-   "genre": "exercice",
-   "titre": "Exercice en ligne !",
-   "html": "<p>Exerce-toi à classer les différents espaces sur :</p>",
-   "lien": "https://learningapps.org/view28088951"
-  },
-  {
-   "type": "titre",
-   "niveau": "1",
-   "texte": "Les espaces publics et privés"
-  },
-  {
-   "type": "texte",
-   "html": "<p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1238.jpeg\" alt=\"\" style=\"width: 201px; float: right\"></p><p>Les paysagistes interviennent dans différents types d’espaces qui appartiennent à des <span class=\"rep\"><b>particuliers</b></span> ou des <span class=\"rep\"><b>entreprises</b></span>, ils sont dits <b>espaces </b><b>privés.</b><b> </b></p><p>Ex : <b>-</b> <span class=\"rep\"><b>J</b><b>ardin ou parc de particulier, </b></span></p><ul><li><b>-</b><span class=\"rep\"><b> </b><b>Parking </b><b>des magasins </b></span></li><li><b>-</b><span class=\"rep\"><b> </b><b>E</b><b>spaces verts </b><b>autour</b><b> des </b><b>bâtiments</b><b> d’entreprise…</b></span></li></ul><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1239.jpeg\" alt=\"\" style=\"width: 214px; float: right\">Les espaces de la commune appartiennent quant à eux à l’état et sont dits <b>espaces </b><span class=\"rep\"><b>publiques</b></span>.</p><p>Ex :  <b>-</b>    <span class=\"rep\"><b>espaces verts de la CSRP, </b></span></p><ul><li><span class=\"rep\"><b>ronds</b><b>-points, </b></span></li><li><span class=\"rep\"><b>massifs</b><b> le long des routes en </b><b>ville,</b><b> </b></span></li><li><span class=\"rep\"><b>parc</b><b> publiques …</b></span></li></ul><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/5495.png\" alt=\"\" style=\"width: 92px; float: right\"></p><p><span class=\"rep\"><b>Ces derniers espaces comportent notamment de nombreux risques pour le professionnel.</b></span></p>"
-  },
-  {
-   "type": "titre",
-   "niveau": "1",
-   "texte": "Les risques de l’entretien des espaces verts"
-  },
-  {
-   "type": "texte",
-   "html": "<p>Il faut être extrêmement vigilant lors de l’intervention à ce qui nous entoure pour deux raisons : </p>"
-  },
-  {
-   "type": "titre",
-   "texte": "Le danger que l’on représente pour les autres :",
-   "niveau": "2",
-   "auto": true
-  },
-  {
-   "type": "texte",
-   "html": "<p>Les actions d’entretiens peuvent être une source de dangers pour les usagers des espaces. Notre présence, en pleine utilisation de machines, peut créer des accidents qui peuvent être graves. </p><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1240.png\" alt=\"\" style=\"width: 215px; float: right\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/5495.png\" alt=\"\" style=\"width: 92px; float: right\"></p><p><span class=\"rep\"><b>Quelle</b><b> que</b><b> soit </b><b>la situation</b><b> ou les raisons de l’accident, le jardinier est toujours responsable </b><b>de sa </b><b>machine.</b></span></p><p><b>Et les risques sont nombreux : </b></p><ul><li>Risque de <b>blessure</b><b>s</b><b> </b><b>directes</b> (<span class=\"rep\"><b>coup de machine </b></span>ou <span class=\"rep\"><b>d’outils</b></span>,…)</li><li>Risque de <b>blessure</b><b>s</b><b> indirecte</b><b>s</b> (<span class=\"rep\"><b>projection d’objet</b></span> contre les <b>gens</b>, les <b>voitures</b> ou encore les <b>bâtiments</b>,…)</li><li><b>Encombrement de l’espace</b> (outils laissés sur le chemin, camion mal garé,…)</li></ul>"
-  },
-  {
-   "type": "titre",
-   "texte": "Les dangers que représentent les autres",
-   "niveau": "2",
-   "auto": true
-  },
-  {
-   "type": "texte",
-   "html": "<p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1241.png\" alt=\"\" style=\"width: 211px; float: right\">Dans certaines situations, les utilisateurs peuvent aussi être un danger pour nous.</p><p>Étant dans leurs habitudes, inattentifs, ou sur leur téléphone,… les usagers peuvent ne pas faire attention et être source de risque.</p><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1242.jpeg\" alt=\"\" style=\"width: 189px; float: right\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/20.png\" alt=\"\" style=\"width: 116px; float: right\"></p><p><span class=\"rep\"><b>De même, les travaux aux bords des routes sont parmi les plus dangereux en raison de la circulation des voitures qui sont rarement </b><b>attentionnées</b><b> envers les travailleurs.</b></span></p><p>Dans ce cas, il nous appartient de sécuriser la zone en signalant correctement le chantier en mettant en œuvre les <span class=\"rep\"><b>Equipement De Protection Collectifs</b></span> (<span class=\"rep\"><b>EPC</b></span>) nécessaires au chantier. </p><div class=\"cadres\"><div class=\"encadre-simple\"><p>La mise en œuvre des EPC sera détaillée plus tard dans le cours MP3 - Les travaux préliminaires</p></div></div>"
-  },
-  {
-   "type": "texte",
-   "html": "<p style=\"text-align: center\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/846.png\" alt=\"\" style=\"width: 113px; float: right\"><span style=\"color: #486113\"><b>Fiche de révision</b></span> </p><ul><li><span style=\"color: #486113\"><b>Notion </b></span></li></ul><p><b>Différentes surfaces à entretenir : </b></p><div class=\"cadres\"><div class=\"encadre-simple\"><p><b>Surfaces Végétalisées</b></p><p><b>(Espace avec des plantes)</b></p><p>Exemple : massifs, gazons, arbres, arbustes, haies</p></div><div class=\"encadre-simple\"><p><b>Infrastructures Paysagères</b></p><p><b>(Espace minéral)</b></p><p>Exemple : allées, terrasses, constructions</p></div></div><p><b>Différen</b><b>ts espaces d’intervention</b><b> : </b></p><div class=\"cadres\"><div class=\"encadre-simple\"><p><b>Espace privé</b></p><p>Exemple : Jardin de particulier, jardin d’entreprise</p></div><div class=\"encadre-simple\"><p><b>Espace public</b></p><p>Exemple : Ecole, parc public, rond-point, square de ville</p></div></div><p><b>Risques d’un chantier d’entretien</b><b> : </b></p><div class=\"cadres\"><div class=\"encadre-simple\"><p><b>Risque pour </b><b>les autres</b></p><p>Exemple : Risque de blessures directs, Risque de blessures indirectes, Encombrement de l’espaces, …</p></div><div class=\"encadre-simple\"><p><b>Risque pour </b><b>soi</b></p><p>Exemple : Danger des voiture, inattention des piétons, …</p></div></div><ul><li><span style=\"color: #486113\"><b>Mot clé</b></span></li></ul><p>Type de surface à entretenir</p><p>Espace privé, espace public</p><p>Risque d’un chantier</p><p><b>Développement durable</b></p>"
-  }
- ],
- "exercices": [],
- "entrainement_evaluation": {
-  "accroche": "Citer des exemples de chantiers publics et privés :",
-  "questions": [
-   {
-    "contexte": "",
-    "exercice": "a566-les-differents-espaces-a-entretenir-v1",
-    "points": 9,
-    "horsNote": true
-   },
-   {
-    "contexte": "",
-    "exercice": "a566-les-differents-espaces-a-entretenir-v2",
-    "points": 5,
-    "horsNote": true
-   },
-   {
-    "contexte": "",
-    "exercice": "a566-les-differents-espaces-a-entretenir-v3",
-    "points": 4,
-    "horsNote": true
-   },
-   {
-    "contexte": "",
-    "exercice": "a566-les-differents-espaces-a-entretenir-v4",
-    "points": 4,
-    "horsNote": true
-   },
-   {
-    "contexte": "Citer des exemples de chantiers publics et privés :",
-    "exercice": "a566-les-differents-espaces-a-entretenir-v5",
-    "points": 2,
-    "horsNote": true
-   },
-   {
-    "contexte": "",
-    "exercice": "a566-les-differents-espaces-a-entretenir-v6",
-    "points": 2,
-    "horsNote": true
-   },
-   {
-    "contexte": "L’entretien des espaces peut provoquer des risques variés pour le jardinier et les passants.",
-    "exercice": "a566-les-differents-espaces-a-entretenir-v7",
-    "points": 2,
-    "horsNote": true
-   }
+  "_lisez_moi": "Exporté de l'Atelier Paysage le 26/11/2026 (cours COURS-527). Ne pas modifier ici : modifier dans l'éditeur, puis exporter à nouveau.",
+  "id": "a566-les-differents-espaces-a-entretenir",
+  "titre": "les differents espaces a entretenir",
+  "titreCourt": "les differents espaces a entretenir",
+  "code": "COURS-527",
+  "diplome": "CAPa Jardinier Paysagiste",
+  "module": "Entretien",
+  "mp": "MP4",
+  "duree": "",
+  "objectif": "",
+  "capacites": [],
+  "blocs": [
+    {
+      "type": "grand_titre",
+      "texte": "les differents espaces a entretenir"
+    },
+    {
+      "type": "encadre_modele",
+      "genre": "objectifs",
+      "titre": "Objectifs du chapitre :",
+      "html": "<ul class=\"fleches\"><li>Identifier les différents les espaces à entretenir. </li><li>Différencier une infrastructure d’une surface végétalisée</li><li>1.2.2- Adapter les interventions au mode de gestion spécifique appliqué à l’espace</li><li>1.1.3- Repérer les zones à risques</li></ul>",
+      "lien": ""
+    },
+    {
+      "type": "texte",
+      "html": "<p>Le métier de Jardinier Paysagiste consiste à <b>concevoir</b> et <b>entretenir</b> des espaces verts de nature divers et dans des contextes extrêmement différents. </p><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1225.jpeg\" alt=\"\" style=\"width: 254px; float: right\"></p><p>Du petit jardin de particulier jusqu’au plus grand parc public (comme celui du <b>Parc de la Tête d’Or</b>), le paysagiste doit avoir la capacité de réaliser des espaces en conjuguant les matériaux de construction et les formes. </p><p>Mais une très bonne conception ne permet pas forcément de créer un espace agréable à vivre. En effet, les espaces verts ont besoin d’un entretien plus ou moins important pour rester qualitatif et pouvoir durer dans le temps. </p><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1226.jpeg\" alt=\"\" style=\"width: 226px; float: right\"></p><p style=\"text-align: center\"><b>Pour cela, </b><b>les jardiniers</b><b> sont des experts dans les techniques d’entretien et savent s’adapter efficacement </b><b>aux contraintes que peuvent représenter un espace.</b></p>"
+    },
+    {
+      "type": "titre",
+      "niveau": "1",
+      "texte": "Les différentes surfaces à entretenir"
+    },
+    {
+      "type": "texte",
+      "html": "<p><b>Il est important de </b><b>connaître</b><b> et de </b><b>reconnaître</b><b> les différents espaces </b><b>que nous </b><b>devons entretenir</b><b>.</b></p><p>On les distingue en 2 catégories différentes pour différencier les types d’entretien :</p><table><tbody><tr><td><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1227.jpeg\" alt=\"\" style=\"width: 322px\"></td><td><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1228.jpeg\" alt=\"\" style=\"width: 276px\"></td></tr><tr><td>L’entretien d’éléments vivants comme : <br>les <span class=\"rep\"><b>massifs</b></span> <br>les <span class=\"rep\"><b>gazons</b></span> <br>les <span class=\"rep\"><b>arbres</b></span></td><td>L’entretien d’éléments non-vivants comme : <br>les <span class=\"rep\"><b>allées</b></span><br>les <span class=\"rep\"><b>terrasses</b></span><br>les <span class=\"rep\"><b>constructions</b></span></td></tr><tr><td>On appelle cela les <span class=\"rep\"><b>surfaces végétalisées</b></span></td><td>On appelle cela<span class=\"rep\"><b> </b></span>les<span class=\"rep\"><b> infrastructures paysagères</b></span></td></tr></tbody></table>"
+    },
+    {
+      "type": "titre",
+      "niveau": "1",
+      "texte": "Les surfaces végétalisées"
+    },
+    {
+      "type": "texte",
+      "html": "<p>Ce sont des surfaces sur dans lesquelles sont plantés <span class=\"rep\"><b>des végétaux</b></span> à l’inverse des infrastructures qui sont le plus souvent <span class=\"rep\"><b>minérales</b></span> (pierre, béton, goudron …)</p><table class=\"sans-bord\"><tbody><tr><td colspan=\"2\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1229.png\" alt=\"\" style=\"width: 220px\"></td><td colspan=\"3\">Les <span class=\"rep\"><b>surfaces enherbée</b><b>s</b></span> : les gazons et pelouses<br>Ils sont composés de mélange de graminées.<br>On les retrouve dans les jardins mais aussi dans les espaces publiques comme les ronds-points, les parcs, les squares…</td></tr><tr><td colspan=\"4\">Les <span class=\"rep\"><b>massifs</b></span> <br>Ils sont composés de plusieurs plantes <b>herbacées</b> et/ou <b>arbustives</b> et/ou <b>arborées</b>. </td><td><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1230.jpeg\" alt=\"\" style=\"width: 228px\"></td></tr><tr><td colspan=\"3\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1231.jpeg\" alt=\"\" style=\"width: 239px\"></td><td colspan=\"2\">Les <span class=\"rep\"><b>arbres</b></span> et <span class=\"rep\"><b>arbustes</b><b> </b></span>isolés</td></tr><tr><td>Les <span class=\"rep\"><b>haies</b><b> </b></span></td><td colspan=\"4\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1232.jpeg\" alt=\"\" style=\"width: 202px\">   <img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1233.jpeg\" alt=\"\" style=\"width: 241px\"></td></tr></tbody></table>"
+    },
+    {
+      "type": "titre",
+      "niveau": "1",
+      "texte": "Les infrastructures PAYSAGERES"
+    },
+    {
+      "type": "texte",
+      "html": "<p>C’est ce qu’on retrouve dans les espaces verts mais qui ne sont pas composés de <span class=\"rep\"><b>végétation</b></span>. </p><p>Ils sont composés de <span class=\"rep\"><b>matières minérales</b></span> (= <span class=\"rep\"><b>pierre</b></span>) ou <span class=\"rep\"><b>synthétiques</b></span> (béton, résines …) ou <span class=\"rep\"><b>bois</b></span>.</p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1234.jpeg\" alt=\"\" style=\"width: 269px\"></td><td colspan=\"3\">Les <span class=\"rep\"><b>circulations</b></span> : que ce soit dans des jardins de particulier ou des espaces publiques, les paysagistes entretiennent et créent des circulations pour les piétons et/ou les voitures</td></tr><tr><td colspan=\"3\">Les <span class=\"rep\"><b>terrasses</b></span></td><td><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1235.jpeg\" alt=\"\" style=\"width: 252px\"></td></tr><tr><td colspan=\"2\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1236.jpeg\" alt=\"\" style=\"width: 151px\">   <img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1237.jpeg\" alt=\"\" style=\"width: 202px\"> </td><td colspan=\"2\">Les <span class=\"rep\"><b>petites constructions</b></span> : les murets, les escaliers, les clôtures, les bassins, abris, …</td></tr></tbody></table>"
+    },
+    {
+      "type": "encadre_modele",
+      "genre": "exercice",
+      "titre": "Exercice en ligne !",
+      "html": "<p>Exerce-toi à classer les différents espaces sur :</p>",
+      "lien": "https://learningapps.org/view28088951"
+    },
+    {
+      "type": "titre",
+      "niveau": "1",
+      "texte": "Les espaces publics et privés"
+    },
+    {
+      "type": "texte",
+      "html": "<p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1238.jpeg\" alt=\"\" style=\"width: 201px; float: right\"></p><p>Les paysagistes interviennent dans différents types d’espaces qui appartiennent à des <span class=\"rep\"><b>particuliers</b></span> ou des <span class=\"rep\"><b>entreprises</b></span>, ils sont dits <b>espaces </b><b>privés.</b><b> </b></p><p>Ex : <b>-</b> <span class=\"rep\"><b>J</b><b>ardin ou parc de particulier, </b></span></p><ul><li><b>-</b><span class=\"rep\"><b> </b><b>Parking </b><b>des magasins </b></span></li><li><b>-</b><span class=\"rep\"><b> </b><b>E</b><b>spaces verts </b><b>autour</b><b> des </b><b>bâtiments</b><b> d’entreprise…</b></span></li></ul><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1239.jpeg\" alt=\"\" style=\"width: 214px; float: right\">Les espaces de la commune appartiennent quant à eux à l’état et sont dits <b>espaces </b><span class=\"rep\"><b>publiques</b></span>.</p><p>Ex :  <b>-</b>    <span class=\"rep\"><b>espaces verts de la CSRP, </b></span></p><ul><li><span class=\"rep\"><b>ronds</b><b>-points, </b></span></li><li><span class=\"rep\"><b>massifs</b><b> le long des routes en </b><b>ville,</b><b> </b></span></li><li><span class=\"rep\"><b>parc</b><b> publiques …</b></span></li></ul><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/5495.png\" alt=\"\" style=\"width: 92px; float: right\"></p><p><span class=\"rep\"><b>Ces derniers espaces comportent notamment de nombreux risques pour le professionnel.</b></span></p>"
+    },
+    {
+      "type": "titre",
+      "niveau": "1",
+      "texte": "Les risques de l’entretien des espaces verts"
+    },
+    {
+      "type": "texte",
+      "html": "<p>Il faut être extrêmement vigilant lors de l’intervention à ce qui nous entoure pour deux raisons : </p>"
+    },
+    {
+      "type": "titre",
+      "texte": "Le danger que l’on représente pour les autres :",
+      "niveau": "2",
+      "auto": true
+    },
+    {
+      "type": "texte",
+      "html": "<p>Les actions d’entretiens peuvent être une source de dangers pour les usagers des espaces. Notre présence, en pleine utilisation de machines, peut créer des accidents qui peuvent être graves. </p><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1240.png\" alt=\"\" style=\"width: 215px; float: right\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/5495.png\" alt=\"\" style=\"width: 92px; float: right\"></p><p><span class=\"rep\"><b>Quelle</b><b> que</b><b> soit </b><b>la situation</b><b> ou les raisons de l’accident, le jardinier est toujours responsable </b><b>de sa </b><b>machine.</b></span></p><p><b>Et les risques sont nombreux : </b></p><ul><li>Risque de <b>blessure</b><b>s</b><b> </b><b>directes</b> (<span class=\"rep\"><b>coup de machine </b></span>ou <span class=\"rep\"><b>d’outils</b></span>,…)</li><li>Risque de <b>blessure</b><b>s</b><b> indirecte</b><b>s</b> (<span class=\"rep\"><b>projection d’objet</b></span> contre les <b>gens</b>, les <b>voitures</b> ou encore les <b>bâtiments</b>,…)</li><li><b>Encombrement de l’espace</b> (outils laissés sur le chemin, camion mal garé,…)</li></ul>"
+    },
+    {
+      "type": "titre",
+      "texte": "Les dangers que représentent les autres",
+      "niveau": "2",
+      "auto": true
+    },
+    {
+      "type": "texte",
+      "html": "<p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1241.png\" alt=\"\" style=\"width: 211px; float: right\">Dans certaines situations, les utilisateurs peuvent aussi être un danger pour nous.</p><p>Étant dans leurs habitudes, inattentifs, ou sur leur téléphone,… les usagers peuvent ne pas faire attention et être source de risque.</p><p><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/1242.jpeg\" alt=\"\" style=\"width: 189px; float: right\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/20.png\" alt=\"\" style=\"width: 116px; float: right\"></p><p><span class=\"rep\"><b>De même, les travaux aux bords des routes sont parmi les plus dangereux en raison de la circulation des voitures qui sont rarement </b><b>attentionnées</b><b> envers les travailleurs.</b></span></p><p>Dans ce cas, il nous appartient de sécuriser la zone en signalant correctement le chantier en mettant en œuvre les <span class=\"rep\"><b>Equipement De Protection Collectifs</b></span> (<span class=\"rep\"><b>EPC</b></span>) nécessaires au chantier. </p><div class=\"cadres\"><div class=\"encadre-simple\"><p>La mise en œuvre des EPC sera détaillée plus tard dans le cours MP3 - Les travaux préliminaires</p></div></div>"
+    },
+    {
+      "type": "texte",
+      "html": "<p style=\"text-align: center\"><img src=\"contenu/images/a566-les-differents-espaces-a-entretenir/846.png\" alt=\"\" style=\"width: 113px; float: right\"><span style=\"color: #486113\"><b>Fiche de révision</b></span> </p><ul><li><span style=\"color: #486113\"><b>Notion </b></span></li></ul><p><b>Différentes surfaces à entretenir : </b></p><div class=\"cadres\"><div class=\"encadre-simple\"><p><b>Surfaces Végétalisées</b></p><p><b>(Espace avec des plantes)</b></p><p>Exemple : massifs, gazons, arbres, arbustes, haies</p></div><div class=\"encadre-simple\"><p><b>Infrastructures Paysagères</b></p><p><b>(Espace minéral)</b></p><p>Exemple : allées, terrasses, constructions</p></div></div><p><b>Différen</b><b>ts espaces d’intervention</b><b> : </b></p><div class=\"cadres\"><div class=\"encadre-simple\"><p><b>Espace privé</b></p><p>Exemple : Jardin de particulier, jardin d’entreprise</p></div><div class=\"encadre-simple\"><p><b>Espace public</b></p><p>Exemple : Ecole, parc public, rond-point, square de ville</p></div></div><p><b>Risques d’un chantier d’entretien</b><b> : </b></p><div class=\"cadres\"><div class=\"encadre-simple\"><p><b>Risque pour </b><b>les autres</b></p><p>Exemple : Risque de blessures directs, Risque de blessures indirectes, Encombrement de l’espaces, …</p></div><div class=\"encadre-simple\"><p><b>Risque pour </b><b>soi</b></p><p>Exemple : Danger des voiture, inattention des piétons, …</p></div></div><ul><li><span style=\"color: #486113\"><b>Mot clé</b></span></li></ul><p>Type de surface à entretenir</p><p>Espace privé, espace public</p><p>Risque d’un chantier</p><p><b>Développement durable</b></p>"
+    }
   ],
-  "source": "EVAL-032"
- }
+  "exercices": [],
+  "entrainement_evaluation": {
+    "accroche": "Citer des exemples de chantiers publics et privés :",
+    "questions": [
+      {
+        "contexte": "",
+        "exercice": "a566-les-differents-espaces-a-entretenir-v1",
+        "points": 9,
+        "horsNote": true
+      },
+      {
+        "contexte": "",
+        "exercice": "a566-les-differents-espaces-a-entretenir-v2",
+        "points": 5,
+        "horsNote": true
+      },
+      {
+        "contexte": "",
+        "exercice": "a566-les-differents-espaces-a-entretenir-v3",
+        "points": 4,
+        "horsNote": true
+      },
+      {
+        "contexte": "",
+        "exercice": "a566-les-differents-espaces-a-entretenir-v4",
+        "points": 4,
+        "horsNote": true
+      },
+      {
+        "contexte": "Citer des exemples de chantiers publics et privés :",
+        "exercice": "a566-les-differents-espaces-a-entretenir-v5",
+        "points": 2,
+        "horsNote": true
+      },
+      {
+        "contexte": "",
+        "exercice": "a566-les-differents-espaces-a-entretenir-v6",
+        "points": 2,
+        "horsNote": true
+      },
+      {
+        "contexte": "L’entretien des espaces peut provoquer des risques variés pour le jardinier et les passants.",
+        "exercice": "a566-les-differents-espaces-a-entretenir-v7",
+        "points": 2,
+        "horsNote": true
+      }
+    ],
+    "source": "EVAL-032"
+  }
 }

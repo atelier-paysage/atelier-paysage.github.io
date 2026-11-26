@@ -63,6 +63,7 @@ const THEMES = {
   atelier: ['cle_plate', 'cle_molette', 'tournevis', 'pince', 'marteau', 'bougie', 'jerrican', 'lime_ronde', 'burette'],
   chantier: ['pelle', 'beche', 'pioche', 'rateau', 'brouette', 'niveau', 'cordeau', 'cone', 'masse'],
   serre: ['pot', 'plateau_semis', 'arrosoir', 'pulverisateur', 'transplantoir', 'secateur', 'etiquette', 'terreau', 'plant'],
+  hangar: ['secateur', 'rateau', 'brouette', 'arrosoir', 'beche', 'pulverisateur'],   // MP4, le hangar de l'entretien du jardin
   secretariat: ['dossier', 'enveloppe', 'tampon', 'trombone', 'classeur', 'agenda'],
   petanque: ['boules'],
 };
