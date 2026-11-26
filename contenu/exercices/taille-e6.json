@@ -1,0 +1,4 @@
+{ "id": "taille-e6", "type": "ouverte", "titre": "La coupe en biais", "consigne": "Expliquez pourquoi on coupe en biais, au-dessus d'un œil.", "capacite": "C6.1",
+  "donnees": { "question": "On coupe en biais parce que…", "lignes": 3, "motsCles": [["eau", "pluie"], ["coule", "écoule", "ecoule", "s'écoule"], ["pourri", "pourrir", "pourrisse", "maladie", "bourgeon", "oeil", "œil"]] },
+  "niveaux": { "simplifie": { "type": "qcm", "consigne": "Cochez la bonne raison.", "donnees": { "questions": [
+      { "question": "Je coupe en biais pour que…", "choix": ["L'eau de pluie coule et ne fasse pas pourrir l'œil", "Ce soit plus joli", "Ça aille plus vite"], "bonnes": [0] } ] } } } }

@@ -1,0 +1,35 @@
+{
+ "id": "plant-outils",
+ "type": "groupes",
+ "titre": "Range le matériel",
+ "consigne": "Touche un élément, puis touche la bonne boîte.",
+ "capacite": "C5.1",
+ "donnees": {
+  "groupes": [
+   {
+    "nom": "Pour creuser",
+    "elements": [
+     "Bêche",
+     "Pelle",
+     "Fourche-bêche"
+    ]
+   },
+   {
+    "nom": "Pour transporter et arroser",
+    "elements": [
+     "Brouette",
+     "Arrosoir",
+     "Tuyau"
+    ]
+   },
+   {
+    "nom": "Pour me protéger (EPI)",
+    "elements": [
+     "Gants",
+     "Chaussures de sécurité"
+    ]
+   }
+  ]
+ },
+ "partie": 0
+}

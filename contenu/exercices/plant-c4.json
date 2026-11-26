@@ -1,0 +1,13 @@
+{ "id": "plant-c4", "type": "vraifaux", "titre": "Après la plantation", "consigne": "Indiquez si chaque phrase est vraie ou fausse.", "capacite": "C5.2", "partie": 3,
+  "donnees": { "affirmations": [
+    { "texte": "La première année, j'arrose régulièrement, surtout en été.", "vrai": true, "explication": "Les racines sont encore petites : l'arbuste ne trouve pas l'eau tout seul." },
+    { "texte": "Une fois planté, l'arbuste n'a plus besoin de rien.", "vrai": false, "explication": "La première année, il faut l'arroser et désherber au pied." },
+    { "texte": "J'enlève les herbes qui poussent au pied.", "vrai": true, "explication": "Elles prennent l'eau et la nourriture de l'arbuste." } ] },
+  "niveaux": {
+    "simplifie": { "consigne": "Vrai ou faux ?", "donnees": { "affirmations": [
+      { "texte": "J'arrose souvent la 1re année.", "vrai": true, "explication": "Oui : les racines sont petites." },
+      { "texte": "Je n'arrose plus jamais.", "vrai": false, "explication": "Non : surtout pas l'été !" } ] } },
+    "image": { "consigne": "Vrai ✔ ou faux ✘ ?", "donnees": { "affirmations": [
+      { "texte": "💧 J'arrose l'été.", "vrai": true, "explication": "Oui." },
+      { "texte": "🌿 Je laisse les herbes au pied.", "vrai": false, "explication": "Non : je les enlève." } ] } }
+  } }

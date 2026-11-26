@@ -1,0 +1,80 @@
+/* 📖 Aides à la lecture (js/lecture/) : les couleurs sont choisies ici, d'après les réglages posés sur <html>
+   (data-lc, data-arcs, data-muettes, data-bdpq, data-lignes, data-gras). Les tuiles du panneau (.apercu-…) montrent
+   chaque aide, même éteinte. Couleurs foncées et franches (lisibles sur le blanc et une fois le cours « retourné » la nuit). */
+:root { --lc-rouge: #c8102e; --lc-bleu: #1550c4; --lc-vert: #0d7a35; --lc-mot2: #a4470a; --lc-gris: #a3a3a3; }
+:root[data-nuit="oui"] #page:not(.cours-anthony) { --lc-rouge: #ff7a7a; --lc-bleu: #7fb0ff; --lc-vert: #6fd18f; --lc-mot2: #f0a060; --lc-gris: #7c847a; }
+
+/* Syllabes en 2 couleurs (rouge / bleu) ou en 3 couleurs (rouge / bleu / vert) */
+:is(:root[data-lc="syl2"] #page, .apercu-syl2) .lc-s2-0 { color: var(--lc-rouge); }
+:is(:root[data-lc="syl2"] #page, .apercu-syl2) .lc-s2-1 { color: var(--lc-bleu); }
+:is(:root[data-lc="syl3"] #page, .apercu-syl3) .lc-s3-0 { color: var(--lc-rouge); }
+:is(:root[data-lc="syl3"] #page, .apercu-syl3) .lc-s3-1 { color: var(--lc-bleu); }
+:is(:root[data-lc="syl3"] #page, .apercu-syl3) .lc-s3-2 { color: var(--lc-vert); }
+/* Un mot sur deux */
+:is(:root[data-lc="mots"] #page, .apercu-mots) .lc-m0 { color: var(--lc-bleu); }
+:is(:root[data-lc="mots"] #page, .apercu-mots) .lc-m1 { color: var(--lc-mot2); }
+/* Les sons écrits avec plusieurs lettres : une couleur par son, en gras */
+:is(:root[data-lc="sons"] #page, .apercu-sons, .legende-sons) .lc-son { font-weight: 800; }
+:is(:root[data-lc="sons"] #page, .apercu-sons, .legende-sons) :is(.lc-son-ou) { color: #c8102e; }
+:is(:root[data-lc="sons"] #page, .apercu-sons, .legende-sons) :is(.lc-son-on) { color: #d4650a; }
+:is(:root[data-lc="sons"] #page, .apercu-sons, .legende-sons) :is(.lc-son-an) { color: #1550c4; }
+:is(:root[data-lc="sons"] #page, .apercu-sons, .legende-sons) :is(.lc-son-in) { color: #7b2cbf; }
+:is(:root[data-lc="sons"] #page, .apercu-sons, .legende-sons) :is(.lc-son-oi, .lc-son-oin) { color: #0d7a35; }
+:is(:root[data-lc="sons"] #page, .apercu-sons, .legende-sons) :is(.lc-son-o) { color: #b8860b; }
+:is(:root[data-lc="sons"] #page, .apercu-sons, .legende-sons) :is(.lc-son-ai) { color: #d6336c; }
+:is(:root[data-lc="sons"] #page, .apercu-sons, .legende-sons) :is(.lc-son-eu) { color: #0b7285; }
+:is(:root[data-lc="sons"] #page, .apercu-sons, .legende-sons) :is(.lc-son-ill) { color: #5c940d; }
+:is(:root[data-lc="sons"] #page, .apercu-sons, .legende-sons) :is(.lc-son-ch, .lc-son-gn, .lc-son-f, .lc-son-k) { color: #6b4226; text-decoration: underline dotted; }
+.legende-sons .lc-mot { margin-right: .35em; }
+
+/* Souligner chaque syllabe par un arc (comme à l'école) */
+:is(:root[data-arcs="oui"] #page, .apercu-arcs) .lc-syl { border-bottom: 2px solid currentColor; border-radius: 0 0 .7em .7em; padding: 0 .04em 1px; margin: 0 .03em; }
+:is(:root[data-arcs="oui"][data-lc="non"] #page, :root[data-arcs="oui"][data-lc="mots"] #page, .apercu-arcs) .lc-s2-0 { border-bottom-color: var(--lc-rouge); }
+:is(:root[data-arcs="oui"][data-lc="non"] #page, :root[data-arcs="oui"][data-lc="mots"] #page, .apercu-arcs) .lc-s2-1 { border-bottom-color: var(--lc-bleu); }
+:root[data-arcs="oui"] #page :is(p, li, td) { line-height: max(1.7, 1em); }
+
+/* Lettres muettes en gris clair (les plus sûres : e final, s / t / d / p / x / z de fin de mot) */
+:is(:root[data-muettes="oui"] #page, .apercu-muettes) .lc-muette { color: var(--lc-gris) !important; font-weight: 400; }
+/* b d p q : chacune sa couleur, en gras */
+:is(:root[data-bdpq="oui"] #page, .apercu-bdpq) :is(.lc-b, .lc-d, .lc-p, .lc-q) { font-weight: 900; }
+:is(:root[data-bdpq="oui"] #page, .apercu-bdpq) .lc-b { color: #1550c4 !important; }
+:is(:root[data-bdpq="oui"] #page, .apercu-bdpq) .lc-d { color: #c8102e !important; }
+:is(:root[data-bdpq="oui"] #page, .apercu-bdpq) .lc-p { color: #0d7a35 !important; }
+:is(:root[data-bdpq="oui"] #page, .apercu-bdpq) .lc-q { color: #b8860b !important; }
+
+/* Une ligne sur deux surlignée (couleur très claire au choix) : un fond rayé à la hauteur exacte d'une ligne. */
+:root[data-lignes="vert"] { --surligne: rgba(120, 200, 90, .26); }
+:root[data-lignes="jaune"] { --surligne: rgba(245, 220, 60, .34); }
+:root[data-lignes="bleu"] { --surligne: rgba(90, 160, 235, .24); }
+:root[data-lignes="rose"] { --surligne: rgba(240, 120, 165, .22); }
+:root[data-lignes="lavande"] { --surligne: rgba(160, 130, 230, .24); }
+:root:not([data-lignes="non"]) #page :is(p, li, dd, blockquote, td > div, .consigne p):not(:empty) {
+  background-image: repeating-linear-gradient(to bottom, var(--surligne) 0 1lh, transparent 1lh 2lh);
+  background-origin: content-box; background-clip: content-box;
+}
+
+/* Texte en gras (pour tout le texte des pages) */
+:root[data-gras="oui"] #page :is(p, li, td, th, dd, label, span, a, blockquote, div), :root[data-gras="oui"] .panneau-affichage .exemple-texte { font-weight: 700; }
+
+/* ——— Le panneau 📖 : grandes tuiles avec un aperçu ——— */
+.bouton-affichage.lecture { font-size: 1.15rem; }
+.panneau-lecture { position: fixed; z-index: 31; top: 110px; right: 60px; width: min(400px, calc(100vw - 76px)); max-height: calc(100vh - 130px); overflow: auto; display: grid; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #fffdf6; color: #1f2a1f; border: 2px solid #4f8a3a; box-shadow: 0 10px 28px rgba(0,0,0,.25); font: 16px/1.35 Arial, sans-serif; }
+.panneau-lecture[hidden] { display: none; }
+.panneau-lecture .entete-lecture { display: flex; justify-content: space-between; align-items: center; }
+.panneau-lecture .fermer-lecture { border: 0; background: none; font-size: 1.1rem; cursor: pointer; color: #555; }
+.panneau-lecture .titre-groupe { margin: 4px 0 0; font-weight: 800; font-size: .92rem; color: #3f6b35; }
+.tuiles-lecture { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.tuile-lecture { display: grid; gap: 6px; align-content: start; padding: 10px 8px; min-height: 82px; border-radius: 12px; border: 2px solid #d8d3c4; background: #fff; cursor: pointer; text-align: center; color: #1f2a1f; font: inherit; }
+.tuile-lecture .apercu { font: 700 1rem/1.5 Arial, sans-serif; color: #1f2a1f; }
+.tuile-lecture .nom-tuile { font-size: .8rem; color: #5a6253; }
+.tuile-lecture:hover { border-color: #8ab17a; }
+.tuile-lecture[aria-checked="true"], .tuile-lecture[aria-pressed="true"] { border-color: #3f6b35; background: #e3eedb; box-shadow: 0 0 0 2px #b9d29a; }
+.tuile-lecture[aria-checked="true"] .nom-tuile::before, .tuile-lecture[aria-pressed="true"] .nom-tuile::before { content: '✓ '; color: #3f6b35; font-weight: 800; }
+.pastilles-lignes { display: flex; gap: 10px; flex-wrap: wrap; }
+.pastille-ligne { width: 44px; height: 44px; border-radius: 10px; border: 2px solid #c9c5b8; cursor: pointer; font-size: 1.1rem; color: #777;
+  background: repeating-linear-gradient(to bottom, var(--c) 0 9px, #fff 9px 18px); }
+.pastille-ligne[aria-checked="true"] { border-color: #3f6b35; box-shadow: 0 0 0 3px #b9d29a; }
+.panneau-lecture .lien { justify-self: start; background: none; border: 0; padding: 0; color: #3f6b35; text-decoration: underline; cursor: pointer; font: inherit; }
+.legende-sons { padding: 8px; border-radius: 10px; background: #f3f1ea; font-size: 1.05rem; }
+.legende-sons[hidden] { display: none; }
+@media (max-width: 600px) { .panneau-lecture { right: 52px; top: 100px; } }

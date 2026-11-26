@@ -1,0 +1,51 @@
+{
+ "id": "plant-e6",
+ "type": "ouverte",
+ "titre": "Le chignon",
+ "consigne": "Expliquez pourquoi on griffe le chignon avant de planter.",
+ "capacite": "C5.2",
+ "donnees": {
+  "question": "On griffe le chignon pour que…",
+  "lignes": 3,
+  "motsCles": [
+   [
+    "racine",
+    "racines"
+   ],
+   [
+    "extérieur",
+    "exterieur",
+    "sortir",
+    "partir",
+    "étaler",
+    "etaler"
+   ],
+   [
+    "enroul",
+    "tourner",
+    "en rond"
+   ]
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "type": "qcm",
+   "consigne": "Cochez la bonne raison.",
+   "donnees": {
+    "questions": [
+     {
+      "question": "Je griffe le chignon pour que…",
+      "choix": [
+       "Les racines partent dans la terre au lieu de tourner en rond",
+       "L’arbuste soit plus joli",
+       "Je creuse moins"
+      ],
+      "bonnes": [
+       0
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

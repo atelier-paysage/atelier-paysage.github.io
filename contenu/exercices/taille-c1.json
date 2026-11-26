@@ -1,0 +1,101 @@
+{
+ "id": "taille-c1",
+ "type": "qcm",
+ "titre": "Qu'est-ce que la taille ?",
+ "consigne": "Cochez la bonne réponse à chaque question.",
+ "capacite": "C6.1",
+ "partie": 0,
+ "donnees": {
+  "questions": [
+   {
+    "question": "La taille, c'est…",
+    "choix": [
+     "Couper une partie des rameaux d'un végétal",
+     "Arracher les plantes indésirables",
+     "Arroser un végétal au pied"
+    ],
+    "bonnes": [
+     0
+    ]
+   },
+   {
+    "question": "Pourquoi taille-t-on un arbuste ?",
+    "choix": [
+     "Pour sa forme, sa floraison et sa santé",
+     "Pour qu'il perde ses feuilles",
+     "Pour l'empêcher de fleurir"
+    ],
+    "bonnes": [
+     0
+    ]
+   },
+   {
+    "question": "Quel est le terme professionnel ?",
+    "choix": [
+     "La taille d'entretien",
+     "L'élagage de l'arbuste",
+     "La coupe rase"
+    ],
+    "bonnes": [
+     0
+    ]
+   }
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "consigne": "Cochez la bonne réponse.",
+   "donnees": {
+    "questions": [
+     {
+      "question": "Tailler, c'est…",
+      "choix": [
+       "Couper des rameaux",
+       "Arracher des plantes"
+      ],
+      "bonnes": [
+       0
+      ]
+     },
+     {
+      "question": "On taille pour…",
+      "choix": [
+       "Une belle forme et plus de fleurs",
+       "Faire tomber les feuilles"
+      ],
+      "bonnes": [
+       0
+      ]
+     }
+    ]
+   }
+  },
+  "image": {
+   "consigne": "Touchez la bonne image.",
+   "donnees": {
+    "questions": [
+     {
+      "question": "Tailler, c'est…",
+      "choix": [
+       "✂️ Couper des rameaux",
+       "💧 Arroser"
+      ],
+      "bonnes": [
+       0
+      ]
+     },
+     {
+      "question": "Après la taille, l'arbuste a…",
+      "choix": [
+       "🌳 Une belle forme",
+       "🍂 Plus de feuilles mortes"
+      ],
+      "bonnes": [
+       0
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "plant-evaluation",
+  "type": "evaluation",
+  "titre": "Évaluation — Planter un arbuste",
+  "consigne": "Réponds à toutes les questions. Tu n'as qu'un seul essai. Commence par la version normale de chaque partie ; si ton professeur l'a prévu, tu peux demander la version aidée.",
+  "une_seule_tentative": true,
+  "parties": [
+    {
+      "titre": "Je relie",
+      "exercices": {
+        "standard": "plant-eval-relier",
+        "aide": "plant-eval-relier-aide"
+      }
+    },
+    {
+      "titre": "Les définitions",
+      "exercices": {
+        "standard": "plant-eval-trous",
+        "aide": "plant-eval-trous-aide"
+      }
+    },
+    {
+      "titre": "Compétence centrale : l'information technique",
+      "competence": "C5.2",
+      "exercices": {
+        "standard": "plant-eval-ordre",
+        "aide": "plant-eval-ordre-aide"
+      }
+    },
+    {
+      "titre": "Analyse de situation",
+      "competence": "C5.1",
+      "situation": "<p>Chez Mme Martin, ton collègue a planté un photinia hier. Ce matin, l'arbuste penche et ses feuilles sont molles. Le collet est enterré de 10 cm et il n'y a pas de cuvette.</p>",
+      "exercices": {
+        "standard": "plant-eval-situation",
+        "aide": "plant-eval-situation-aide"
+      }
+    }
+  ]
+}

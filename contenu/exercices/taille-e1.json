@@ -1,0 +1,4 @@
+{ "id": "taille-e1", "type": "ouverte", "titre": "Définir la taille", "consigne": "Définissez la taille d'un arbuste.", "capacite": "C6.1",
+  "donnees": { "question": "La taille, c'est…", "lignes": 3, "motsCles": [["couper", "coupe", "supprimer"], ["rameau", "branche", "tige"], ["forme", "fleur", "santé", "sante", "bois mort"]] },
+  "niveaux": { "simplifie": { "type": "qcm", "consigne": "Cochez la bonne définition.", "donnees": { "questions": [
+      { "question": "La taille, c'est…", "choix": ["Couper une partie des rameaux pour la forme, les fleurs et la santé", "Arracher l'arbuste", "Arroser l'arbuste"], "bonnes": [0] } ] } } } }

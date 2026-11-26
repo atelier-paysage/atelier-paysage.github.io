@@ -1,0 +1,3 @@
+{ "id": "taille-e5", "type": "ordre", "titre": "Les étapes de la taille", "consigne": "Classez les étapes dans un ordre logique.", "capacite": "C6.1",
+  "donnees": { "elements": [ "Mettre ses EPI (gants, lunettes)", "Repérer un œil tourné vers l'extérieur", "Couper en biais, 5 mm au-dessus de l'œil", "Ramasser les déchets verts", "Nettoyer et ranger le sécateur" ] },
+  "niveaux": { "simplifie": { "consigne": "Remettez les étapes dans l'ordre.", "donnees": { "elements": [ "Je mets mes gants et mes lunettes", "Je trouve un œil vers l'extérieur", "Je coupe en biais", "Je ramasse les déchets" ] } } } }

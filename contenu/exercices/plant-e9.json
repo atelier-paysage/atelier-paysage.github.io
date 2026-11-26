@@ -1,0 +1,21 @@
+{
+ "id": "plant-e9",
+ "type": "qcm",
+ "titre": "Bonus",
+ "consigne": "Cochez la bonne réponse.",
+ "capacite": "C5.2",
+ "donnees": {
+  "questions": [
+   {
+    "question": "Quelle est la meilleure saison pour planter un arbuste en conteneur ?",
+    "choix": [
+     "L’automne",
+     "Le plein été, en pleine chaleur"
+    ],
+    "bonnes": [
+     0
+    ]
+   }
+  ]
+ }
+}

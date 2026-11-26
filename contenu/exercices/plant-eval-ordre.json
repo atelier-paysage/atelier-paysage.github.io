@@ -1,0 +1,2 @@
+{ "id": "plant-eval-ordre", "type": "ordre", "titre": "L'ordre des étapes", "consigne": "Remets les étapes dans le bon ordre.", "capacite": "C5.2", "points": 3,
+  "donnees": { "elements": ["Creuser la fosse", "Placer la motte", "Reboucher et tasser", "Faire le plombage", "Pailler"] } }

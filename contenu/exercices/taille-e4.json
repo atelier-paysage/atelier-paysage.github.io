@@ -1,0 +1,3 @@
+{ "id": "taille-e4", "type": "paires", "titre": "Le matériel de taille", "consigne": "Reliez chaque outil à son utilisation.", "capacite": "C6.1",
+  "donnees": { "paires": [ ["Le sécateur", "Couper les rameaux fins"], ["La scie d'élagage", "Couper les grosses branches"], ["La cisaille à haie", "Tailler une haie"], ["Les gants", "Protéger ses mains"] ] },
+  "niveaux": { "simplifie": { "donnees": { "paires": [ ["✂️ Le sécateur", "Rameaux fins"], ["🪚 La scie d'élagage", "Grosses branches"], ["🧤 Les gants", "Protéger mes mains"] ] } } } }

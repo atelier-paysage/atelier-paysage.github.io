@@ -1,0 +1,45 @@
+{
+ "id": "taille-qcm",
+ "type": "qcm",
+ "titre": "Bien couper",
+ "consigne": "Choisis la bonne réponse.",
+ "capacite": "C6.1",
+ "donnees": {
+  "questions": [
+   {
+    "question": "Où est-ce que je coupe ?",
+    "choix": [
+     "Au-dessus d'un œil tourné vers l'extérieur",
+     "Au milieu de la branche, n'importe où",
+     "Au ras du sol"
+    ],
+    "bonnes": [
+     0
+    ]
+   },
+   {
+    "question": "Pourquoi je coupe en biais ?",
+    "choix": [
+     "Pour que l'eau de pluie s'écoule",
+     "Pour aller plus vite",
+     "Pour que ce soit plus joli"
+    ],
+    "bonnes": [
+     0
+    ]
+   },
+   {
+    "question": "Quel outil pour une grosse branche ?",
+    "choix": [
+     "La scie d'élagage",
+     "Le sécateur",
+     "La cisaille à gazon"
+    ],
+    "bonnes": [
+     0
+    ]
+   }
+  ]
+ },
+ "partie": 3
+}

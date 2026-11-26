@@ -1,0 +1,26 @@
+{
+ "id": "plant-e8",
+ "type": "vraifaux",
+ "titre": "Sécurité",
+ "consigne": "Indiquez si chaque phrase est vraie ou fausse.",
+ "capacite": "C5.1",
+ "donnees": {
+  "affirmations": [
+   {
+    "texte": "Pour creuser, je plie les jambes et je garde le dos droit.",
+    "vrai": true,
+    "explication": "Ce sont les jambes qui portent l’effort."
+   },
+   {
+    "texte": "Les gants ne servent à rien pour planter.",
+    "vrai": false,
+    "explication": "Ils protègent des coupures, des échardes et de la terre."
+   },
+   {
+    "texte": "Je porte des chaussures de sécurité sur le chantier.",
+    "vrai": true,
+    "explication": "Elles protègent des outils et des chutes d’objets."
+   }
+  ]
+ }
+}

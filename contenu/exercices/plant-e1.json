@@ -1,0 +1,47 @@
+{
+ "id": "plant-e1",
+ "type": "ouverte",
+ "titre": "Les EPI",
+ "consigne": "Définissez ce que sont les EPI.",
+ "capacite": "C5.1",
+ "donnees": {
+  "question": "Les EPI, ce sont…",
+  "lignes": 2,
+  "motsCles": [
+   [
+    "équipement",
+    "equipement"
+   ],
+   [
+    "protection",
+    "protéger",
+    "proteger"
+   ],
+   [
+    "individuel",
+    "individuelle"
+   ]
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "type": "qcm",
+   "consigne": "Cochez la bonne définition.",
+   "donnees": {
+    "questions": [
+     {
+      "question": "EPI veut dire…",
+      "choix": [
+       "Équipements de protection individuelle",
+       "Entretien des plantes d’intérieur",
+       "Engins pour planter"
+      ],
+      "bonnes": [
+       0
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

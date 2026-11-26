@@ -1,0 +1,73 @@
+{
+ "id": "taille-c4",
+ "type": "vraifaux",
+ "titre": "La bonne coupe",
+ "consigne": "Indiquez si chaque phrase est vraie ou fausse.",
+ "capacite": "C6.1",
+ "partie": 3,
+ "donnees": {
+  "affirmations": [
+   {
+    "texte": "Je coupe au-dessus d'un œil tourné vers l'extérieur.",
+    "vrai": true,
+    "explication": "Le nouveau rameau poussera vers l'extérieur : l'arbuste reste aéré."
+   },
+   {
+    "texte": "Je coupe bien à plat, pour que ce soit plus joli.",
+    "vrai": false,
+    "explication": "On coupe en biais, pour que l'eau de pluie s'écoule."
+   },
+   {
+    "texte": "Pour une grosse branche, j'utilise le sécateur.",
+    "vrai": false,
+    "explication": "Pour une grosse branche : la scie d'élagage."
+   }
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "consigne": "Vrai ou faux ?",
+   "donnees": {
+    "affirmations": [
+     {
+      "texte": "Je coupe au-dessus d'un œil.",
+      "vrai": true,
+      "explication": "Oui : l'œil donne la nouvelle pousse."
+     },
+     {
+      "texte": "Je coupe à plat.",
+      "vrai": false,
+      "explication": "Non : en biais, pour que l'eau coule."
+     },
+     {
+      "texte": "Grosse branche : le sécateur.",
+      "vrai": false,
+      "explication": "Non : la scie d'élagage."
+     }
+    ]
+   }
+  },
+  "image": {
+   "consigne": "Vrai ✔ ou faux ✘ ?",
+   "donnees": {
+    "affirmations": [
+     {
+      "texte": "↗️ Je coupe en biais.",
+      "vrai": true,
+      "explication": "Oui : l'eau coule."
+     },
+     {
+      "texte": "➖ Je coupe à plat.",
+      "vrai": false,
+      "explication": "Non : l'eau reste et le bois pourrit."
+     },
+     {
+      "texte": "🪚 Grosse branche : la scie.",
+      "vrai": true,
+      "explication": "Oui : le sécateur casserait."
+     }
+    ]
+   }
+  }
+ }
+}

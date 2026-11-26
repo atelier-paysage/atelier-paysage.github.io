@@ -1,0 +1,28 @@
+{
+  "type": "paires",
+  "titre": "Relie chaque outil à son usage",
+  "consigne": "Touche un outil, puis son usage.",
+  "capacite": "C5.1",
+  "points": 4,
+  "donnees": {
+    "paires": [
+      [
+        "La bêche",
+        "Creuser la fosse"
+      ],
+      [
+        "La fourche-bêche",
+        "Ameublir le fond"
+      ],
+      [
+        "La brouette",
+        "Transporter la terre"
+      ],
+      [
+        "L'arrosoir",
+        "Faire le plombage"
+      ]
+    ]
+  },
+  "id": "plant-eval-relier"
+}

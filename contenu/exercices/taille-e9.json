@@ -1,0 +1,2 @@
+{ "id": "taille-e9", "type": "vraifaux", "titre": "Bonus", "consigne": "Indiquez si la phrase est vraie ou fausse.", "capacite": "C6.1",
+  "donnees": { "affirmations": [ { "texte": "Le bourgeon axillaire s'appelle aussi un « œil ».", "vrai": true, "explication": "Oui : c'est le mot des jardiniers." } ] } }

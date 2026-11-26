@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360">
+  <!-- Un rameau d'arbuste (schéma muet : les numéros sont posés par l'exercice ou la légende du cours). -->
+  <rect width="300" height="360" fill="#ffffff"/>
+  <!-- Bois mort -->
+  <path d="M146 300 C120 292 95 282 70 262 L64 270 L58 258 L66 254" fill="none" stroke="#8d8578" stroke-width="7" stroke-linecap="round"/>
+  <!-- Tige -->
+  <path d="M143 352 C146 280 140 200 147 120 C149 90 150 60 150 44 L155 44 C156 62 155 92 154 122 C150 200 156 280 157 352 Z" fill="#7a5230"/>
+  <!-- Feuille 1 (à droite, en haut) -->
+  <path d="M154 108 L178 98" stroke="#5a7a34" stroke-width="3"/>
+  <path d="M176 98 C196 70 236 70 254 88 C238 110 200 120 176 98 Z" fill="#5f9a40"/>
+  <path d="M178 98 C200 92 228 88 252 88" stroke="#3f6e2a" stroke-width="1.5" fill="none"/>
+  <!-- Feuille 2 (à gauche) -->
+  <path d="M148 176 L124 168" stroke="#5a7a34" stroke-width="3"/>
+  <path d="M126 168 C106 140 66 142 48 160 C64 182 102 190 126 168 Z" fill="#5f9a40"/>
+  <path d="M124 168 C102 162 74 160 50 160" stroke="#3f6e2a" stroke-width="1.5" fill="none"/>
+  <!-- Feuille 3 (à droite, en bas) -->
+  <path d="M155 240 L178 232" stroke="#5a7a34" stroke-width="3"/>
+  <path d="M176 232 C196 206 234 206 250 222 C236 244 200 252 176 232 Z" fill="#5f9a40"/>
+  <!-- Bourgeons axillaires (à l'aisselle des feuilles) -->
+  <ellipse cx="160" cy="100" rx="5" ry="8" transform="rotate(25 160 100)" fill="#9a6a34"/>
+  <ellipse cx="141" cy="168" rx="5" ry="8" transform="rotate(-25 141 168)" fill="#9a6a34"/>
+  <ellipse cx="161" cy="232" rx="5" ry="8" transform="rotate(25 161 232)" fill="#9a6a34"/>
+  <!-- Bourgeon terminal -->
+  <path d="M146 46 C144 30 150 16 152.5 10 C155 16 161 30 159 46 Z" fill="#9a6a34"/>
+  <path d="M152.5 12 C154 20 156 32 156 44" stroke="#6f4a22" stroke-width="1.2" fill="none"/>
+</svg>

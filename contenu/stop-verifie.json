@@ -1,0 +1,29 @@
+{
+ "_lisez_moi": "Questions « Stop, vérifie ! » sur les confusions fréquentes (proposition 17, d'après la formation neurosciences : apprendre à bloquer la réponse réflexe). Proposées par Claude le 23/11/2026 : le professeur les GARDE ou les RETIRE dans l'espace professeur (#/stop-verifie). Seules les questions gardées vont dans les jeux du module indiqué.",
+ "questions": [
+  { "id": "sv-charme-hetre", "categorie": "RV", "question": "Une haie taillée a des feuilles au bord bien denté, avec des nervures très marquées. C’est…", "choix": ["du charme", "du hêtre", "du noisetier"], "bonne": 0,
+    "explication": "Stop, vérifie le bord de la feuille : denté = charme ; ondulé, sans dents, avec de petits poils = hêtre." },
+  { "id": "sv-marcescent", "categorie": "RV", "question": "En hiver, le charme garde ses feuilles sèches et brunes. Il est…", "choix": ["marcescent", "persistant", "caduc comme les autres"], "bonne": 0,
+    "explication": "Stop, vérifie la couleur : feuilles VERTES en hiver = persistant ; feuilles SÈCHES qui restent = marcescent." },
+  { "id": "sv-laurier", "categorie": "RV", "question": "Peut-on mettre des feuilles de laurier-cerise dans la cuisine, comme le laurier-sauce ?", "choix": ["Non, le laurier-cerise est toxique", "Oui, c’est le même laurier", "Oui, mais seulement cuites"], "bonne": 0,
+    "explication": "Stop, vérifie le nom latin : le laurier-sauce (Laurus nobilis) se mange ; le laurier-cerise (Prunus laurocerasus) est toxique." },
+  { "id": "sv-beche-pelle", "categorie": "MP3", "question": "Pour retourner la terre d’un massif, je prends…", "choix": ["la bêche", "la pelle", "le râteau"], "bonne": 0,
+    "explication": "Stop, vérifie l’usage : la bêche coupe et retourne la terre ; la pelle sert à ramasser et à charger." },
+  { "id": "sv-secateur", "categorie": "MP4", "question": "Pour couper une branche de 3 cm de diamètre, je prends…", "choix": ["un sécateur de force ou une scie d’élagage", "un sécateur", "une cisaille à haie"], "bonne": 0,
+    "explication": "Stop, vérifie l’épaisseur : le sécateur, c’est pour les rameaux fins (2 cm au plus)." },
+  { "id": "sv-debroussailleuse", "categorie": "MP2", "question": "Pour couper les herbes hautes le long d’un mur, j’utilise…", "choix": ["la débroussailleuse", "le taille-haie", "la tondeuse"], "bonne": 0,
+    "explication": "Stop, vérifie : le taille-haie est fait pour les haies ; la débroussailleuse passe là où la tondeuse ne passe pas." },
+  { "id": "sv-amendement", "categorie": "MP3", "question": "Ajouter du sable pour alléger une terre lourde, c’est apporter…", "choix": ["un amendement", "un engrais", "un paillage"], "bonne": 0,
+    "explication": "Stop, vérifie : un amendement change la structure du sol ; un engrais nourrit la plante." },
+  { "id": "sv-plombage", "categorie": "MP3", "question": "Arroser abondamment juste après la plantation pour coller la terre aux racines, c’est…", "choix": ["le plombage", "le paillage", "le binage"], "bonne": 0,
+    "explication": "Stop, vérifie : plombage = l’arrosage abondant après plantation ; paillage = la couche qui couvre le sol." },
+  { "id": "sv-collet", "categorie": "MP3", "question": "Le collet d’un arbuste, c’est…", "choix": ["la limite entre les racines et la tige", "le bout des branches", "le bourgeon du sommet"], "bonne": 0,
+    "explication": "Stop, vérifie : le collet est au niveau du sol, entre les racines et la tige. Il ne doit pas être enterré." },
+  { "id": "sv-formation", "categorie": "MP4", "question": "Sur un jeune arbuste qu’on vient de planter, on fait plutôt…", "choix": ["une taille de formation", "une taille de rajeunissement", "un élagage"], "bonne": 0,
+    "explication": "Stop, vérifie l’âge de la plante : jeune = taille de formation ; vieux et dégarni = rajeunissement." },
+  { "id": "sv-desherbage", "categorie": "MP4", "question": "Retirer à la main les herbes indésirables d’un massif, c’est…", "choix": ["désherber", "débroussailler", "scarifier"], "bonne": 0,
+    "explication": "Stop, vérifie : désherber = enlever les herbes indésirables ; débroussailler = couper les broussailles et les herbes hautes." },
+  { "id": "sv-axillaire", "categorie": "MP4", "question": "Le bourgeon situé à l’aisselle d’une feuille s’appelle…", "choix": ["un bourgeon axillaire (un œil)", "un bourgeon terminal", "un drageon"], "bonne": 0,
+    "explication": "Stop, vérifie la place : au bout du rameau = terminal ; à l’aisselle d’une feuille = axillaire." }
+ ]
+}

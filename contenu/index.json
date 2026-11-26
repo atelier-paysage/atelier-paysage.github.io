@@ -1,0 +1,9 @@
+{
+  "_lisez_moi": "Le sommaire du site : la classe, et la liste des cours dans l'ordre où les élèves les voient.",
+  "classe": "classe.json",
+  "cours": [
+    "plant-arbuste",
+    "taille-arbustes"
+  ],
+  "village": "village.json"
+}

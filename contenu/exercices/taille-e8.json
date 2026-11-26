@@ -1,0 +1,3 @@
+{ "id": "taille-e8", "type": "qcm", "titre": "Les EPI", "consigne": "Cochez les EPI à porter pour tailler un arbuste.", "capacite": "C6.1",
+  "donnees": { "questions": [ { "question": "Pour tailler au sécateur, je porte…", "choix": ["Des gants", "Des lunettes de protection", "Des chaussures de sécurité", "Un maillot de bain", "Des tongs"], "bonnes": [0, 1, 2] } ] },
+  "niveaux": { "simplifie": { "donnees": { "questions": [ { "question": "Pour tailler, je porte…", "choix": ["🧤 Des gants", "🥽 Des lunettes", "🩴 Des tongs"], "bonnes": [0, 1] } ] } } } }

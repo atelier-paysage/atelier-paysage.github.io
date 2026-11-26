@@ -1,0 +1,72 @@
+{
+ "id": "taille-c3",
+ "type": "groupes",
+ "titre": "Quand tailler ?",
+ "consigne": "Classez chaque arbuste selon la période où on le taille.",
+ "capacite": "C6.1",
+ "partie": 2,
+ "donnees": {
+  "groupes": [
+   {
+    "nom": "Juste après la floraison (il fleurit au printemps)",
+    "elements": [
+     "Forsythia",
+     "Lilas",
+     "Weigela"
+    ]
+   },
+   {
+    "nom": "À la fin de l'hiver (il fleurit en été)",
+    "elements": [
+     "Buddleia",
+     "Hibiscus",
+     "Caryopteris"
+    ]
+   }
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "consigne": "Rangez chaque arbuste dans la bonne boîte.",
+   "donnees": {
+    "groupes": [
+     {
+      "nom": "Fleurs au printemps → je taille après les fleurs",
+      "elements": [
+       "Forsythia",
+       "Lilas"
+      ]
+     },
+     {
+      "nom": "Fleurs en été → je taille à la fin de l'hiver",
+      "elements": [
+       "Buddleia",
+       "Hibiscus"
+      ]
+     }
+    ]
+   }
+  },
+  "image": {
+   "consigne": "Touchez une étiquette, puis la bonne boîte.",
+   "donnees": {
+    "groupes": [
+     {
+      "nom": "🌸 Printemps → ✂️ après les fleurs",
+      "elements": [
+       "🌼 Forsythia (jaune au printemps)",
+       "💜 Lilas (mauve au printemps)"
+      ]
+     },
+     {
+      "nom": "☀️ Été → ✂️ fin de l'hiver ❄️",
+      "elements": [
+       "🦋 Buddleia (fleurs l'été)",
+       "🌺 Hibiscus (fleurs l'été)"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

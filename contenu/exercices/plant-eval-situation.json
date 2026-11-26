@@ -1,0 +1,30 @@
+{
+  "type": "ouverte",
+  "titre": "Explique ce qui ne va pas et ce qu'il faut faire",
+  "consigne": "Écris 2 ou 3 phrases.",
+  "capacite": "C5.1",
+  "points": 4,
+  "donnees": {
+    "question": "Quelles erreurs ton collègue a-t-il faites ? Que faut-il faire maintenant ?",
+    "motsCles": [
+      [
+        "collet",
+        "niveau du sol"
+      ],
+      [
+        "cuvette"
+      ],
+      [
+        "arros",
+        "plombage"
+      ],
+      [
+        "remonter",
+        "replanter",
+        "refaire"
+      ]
+    ],
+    "lignes": 4
+  },
+  "id": "plant-eval-situation"
+}

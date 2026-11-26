@@ -1,0 +1,5 @@
+{ "id": "plant-eval-qcm", "type": "qcm", "titre": "Le matériel", "consigne": "Choisis la ou les bonnes réponses.", "capacite": "C5.1", "points": 3,
+  "donnees": { "questions": [
+    { "question": "Quel outil sert à ameublir le fond de la fosse ?", "choix": ["La fourche-bêche", "Le râteau", "L'arrosoir"], "bonnes": [0] },
+    { "question": "Que veut dire EPI ?", "choix": ["Équipement de protection individuelle", "Engin de plantation intérieur", "Entretien des plantes d'intérieur"], "bonnes": [0] },
+    { "question": "Pour creuser, je…", "choix": ["plie les jambes", "garde le dos droit", "garde les jambes tendues"], "bonnes": [0, 1] } ] } }

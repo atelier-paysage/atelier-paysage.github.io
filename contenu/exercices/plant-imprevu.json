@@ -1,0 +1,20 @@
+{
+ "id": "plant-imprevu",
+ "type": "qcm",
+ "titre": "Imprévus de chantier",
+ "consigne": "Choisissez la bonne réaction pour chaque imprévu.",
+ "evaluation": true,
+ "donnees": {
+  "questions": [
+   { "question": "En creusant la fosse de plantation, tu tombes sur un tuyau ou un câble. Que fais-tu ?",
+     "choix": ["J’arrête de creuser et je préviens mon responsable", "Je coupe ce qui gêne pour continuer", "Je creuse un peu à côté sans rien dire"], "bonnes": [0],
+     "explication": "Un câble ou un tuyau peut être dangereux (électricité, gaz, eau) : on arrête et on prévient." },
+   { "question": "L’arbuste livré a une motte toute sèche. Que fais-tu avant de le planter ?",
+     "choix": ["Je trempe la motte dans l’eau", "Je le plante tel quel, l’arrosage suffira", "J’enlève toute la terre de la motte"], "bonnes": [0],
+     "explication": "On trempe la motte dans l’eau avant de planter : elle se réhydrate et les racines repartent mieux." },
+   { "question": "Il gèle fort le jour prévu pour la plantation. Que fais-tu ?",
+     "choix": ["Je reporte la plantation à un jour sans gel", "Je plante quand même, l’arbuste est robuste", "Je plante et j’arrose beaucoup pour réchauffer le sol"], "bonnes": [0],
+     "explication": "On ne plante pas dans un sol gelé : on attend un jour hors gel." }
+  ]
+ }
+}

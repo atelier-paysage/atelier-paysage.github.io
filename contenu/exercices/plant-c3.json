@@ -1,0 +1,6 @@
+{ "id": "plant-c3", "type": "paires", "titre": "Les mots du métier", "consigne": "Reliez chaque mot à sa définition.", "capacite": "C5.2", "partie": 2,
+  "donnees": { "paires": [ ["La motte", "La terre et les racines du pot"], ["Le collet", "La limite entre les racines et la tige"], ["Le chignon", "Les racines enroulées au fond du pot"], ["Le plombage", "L'arrosage abondant après la plantation"] ] },
+  "niveaux": {
+    "simplifie": { "donnees": { "paires": [ ["La motte", "La terre et les racines du pot"], ["Le collet", "Entre les racines et la tige"], ["Le plombage", "Arroser beaucoup"] ] } },
+    "image": { "consigne": "Touchez un mot, puis son image.", "donnees": { "paires": [ ["La motte", "🟫 La terre du pot"], ["Le plombage", "💧 Beaucoup d'eau"], ["Le paillage", "🪵 Des écorces sur le sol"] ] } }
+  } }

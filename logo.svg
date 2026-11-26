@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <!-- Logo de l'Atelier Paysage : un arbre qui pousse d'un livre ouvert (paysage + pédagogie), badge rond foncé. -->
+  <circle cx="128" cy="128" r="126" fill="#123b3d"/>
+  <circle cx="128" cy="128" r="112" fill="none" stroke="#9fd3b6" stroke-width="4" opacity=".55"/>
+  <g fill="#a6dbbd">
+    <circle cx="128" cy="86" r="42"/><circle cx="92" cy="110" r="28"/><circle cx="164" cy="110" r="30"/>
+  </g>
+  <path d="M121 182 L124 116 L132 116 L135 182 Z" fill="#f3c98f"/>
+  <path d="M128 176 C 106 164, 76 162, 48 169 L48 197 C 76 190, 106 192, 128 204 Z" fill="#f7f2e6"/>
+  <path d="M128 176 C 150 164, 180 162, 208 169 L208 197 C 180 190, 150 192, 128 204 Z" fill="#e3dbc6"/>
+</svg>

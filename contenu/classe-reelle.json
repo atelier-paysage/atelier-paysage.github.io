@@ -1,0 +1,34 @@
+{
+ "_lisez_moi": "Classe préparée par l'Atelier Paysage : codes et empreintes des mots de passe seulement (aucun nom, aucun mot de passe lisible). Fichier gardé hors de git.",
+ "id": "classe-1",
+ "nom": "C1JP",
+ "sel": "6385cb19b5539821",
+ "prepare_le": "2026-11-26",
+ "eleves": [
+  {
+   "code": "K2FR",
+   "empreinte": "4c1b29ac3fd25b088f3c22ab1d4db99800f87ba8dd0ec4fba08f4f555b66f54d"
+  },
+  {
+   "code": "XTV4",
+   "empreinte": "ec13bbd2878e55eb55c558d022aac8835ef0ddb031954051e13fdcc10c66ad0b"
+  },
+  {
+   "code": "GVJY",
+   "empreinte": "6b04e3e139e137cca60da320b67bac5021957265029bfa5eb8e5b5e4984ccee2"
+  },
+  {
+   "code": "TS2C",
+   "empreinte": "f49cf732cffc11011534ddd87ca96c590822ad539686e0564c1556d64c27572e"
+  },
+  {
+   "code": "CEDV",
+   "empreinte": "bf8d963331965f0d1afcc871330f8bd9819517bfeb2c088bf2933bd81d3b7488"
+  },
+  {
+   "code": "PE8C",
+   "empreinte": "a63dc3e7cb6ad4b4d4f05f986cda8340b22afc34c08b99c1b8e7e72e3a87bcc6",
+   "invite": "Coordinatrice ULIS"
+  }
+ ]
+}

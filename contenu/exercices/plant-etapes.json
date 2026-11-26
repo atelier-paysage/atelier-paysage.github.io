@@ -1,0 +1,20 @@
+{
+ "id": "plant-etapes",
+ "type": "ordre",
+ "titre": "Les étapes de la plantation",
+ "consigne": "Remets les étapes dans le bon ordre avec les flèches.",
+ "capacite": "C5.2",
+ "donnees": {
+  "elements": [
+   "Tremper la motte dans un seau d'eau",
+   "Creuser une fosse deux fois plus grande que la motte",
+   "Ameublir le fond de la fosse",
+   "Sortir l'arbuste et griffer le chignon",
+   "Placer la motte, le collet au niveau du sol",
+   "Reboucher avec terre et terreau, tasser doucement",
+   "Former une cuvette et faire le plombage",
+   "Étaler le paillage"
+  ]
+ },
+ "partie": 1
+}

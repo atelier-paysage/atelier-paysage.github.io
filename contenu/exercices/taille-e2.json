@@ -1,0 +1,6 @@
+{ "id": "taille-e2", "type": "schema", "titre": "Le rameau", "consigne": "Complétez le schéma du rameau.", "capacite": "C6.1",
+  "donnees": { "image": "contenu/images/rameau.svg", "alt": "Schéma muet d'un rameau d'arbuste",
+    "points": [ { "x": 50.8, "y": 6, "reponse": "Bourgeon terminal" }, { "x": 54, "y": 27.5, "reponse": "Bourgeon axillaire (œil)" }, { "x": 72, "y": 23.5, "reponse": "Limbe" }, { "x": 23, "y": 73, "reponse": "Bois mort" }, { "x": 50, "y": 90, "reponse": "Tige" } ],
+    "intrus": ["Racine", "Pétale", "Collet"] },
+  "niveaux": { "simplifie": { "donnees": { "image": "contenu/images/rameau.svg", "alt": "Schéma muet d'un rameau d'arbuste",
+    "points": [ { "x": 50.8, "y": 6, "reponse": "Bourgeon terminal" }, { "x": 54, "y": 27.5, "reponse": "Bourgeon axillaire (œil)" }, { "x": 72, "y": 23.5, "reponse": "Limbe" }, { "x": 23, "y": 73, "reponse": "Bois mort" }, { "x": 50, "y": 90, "reponse": "Tige" } ] } } } }

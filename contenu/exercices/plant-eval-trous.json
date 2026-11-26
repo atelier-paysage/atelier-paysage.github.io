@@ -1,0 +1,3 @@
+{ "id": "plant-eval-trous", "type": "trous", "titre": "Les mots du métier", "consigne": "Écris le mot qui manque.", "capacite": "C5.2", "points": 4,
+  "donnees": { "mode": "saisie",
+    "texte": "La terre et les racines du végétal forment la *motte*. Les racines enroulées au fond du conteneur s'appellent le *chignon*. L'arrosage abondant après la plantation s'appelle le *plombage*. La couche d'écorces au pied de l'arbuste est le *paillage*." } }

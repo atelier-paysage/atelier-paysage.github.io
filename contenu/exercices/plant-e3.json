@@ -1,0 +1,63 @@
+{
+ "id": "plant-e3",
+ "type": "groupes",
+ "titre": "Le matériel",
+ "consigne": "Classez le matériel selon son utilisation.",
+ "capacite": "C5.1",
+ "donnees": {
+  "groupes": [
+   {
+    "nom": "Pour creuser",
+    "elements": [
+     "Bêche",
+     "Pelle",
+     "Fourche-bêche"
+    ]
+   },
+   {
+    "nom": "Pour transporter et finir",
+    "elements": [
+     "Brouette",
+     "Râteau",
+     "Arrosoir"
+    ]
+   },
+   {
+    "nom": "EPI",
+    "elements": [
+     "Gants",
+     "Chaussures de sécurité"
+    ]
+   }
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "donnees": {
+    "groupes": [
+     {
+      "nom": "Je creuse",
+      "elements": [
+       "Bêche",
+       "Pelle"
+      ]
+     },
+     {
+      "nom": "Je transporte, j’arrose",
+      "elements": [
+       "Brouette",
+       "Arrosoir"
+      ]
+     },
+     {
+      "nom": "Je me protège (EPI)",
+      "elements": [
+       "Gants",
+       "Chaussures de sécurité"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

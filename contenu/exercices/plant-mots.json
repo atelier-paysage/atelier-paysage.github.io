@@ -1,0 +1,36 @@
+{
+ "id": "plant-mots",
+ "type": "paires",
+ "titre": "Les mots du métier",
+ "consigne": "Relie chaque mot à sa définition : touche un mot, puis sa définition.",
+ "capacite": "C5.2",
+ "donnees": {
+  "paires": [
+   [
+    "La motte",
+    "La terre et les racines, en forme de conteneur"
+   ],
+   [
+    "Le collet",
+    "La limite entre les racines et la tige"
+   ],
+   [
+    "Le chignon",
+    "Les racines enroulées au fond du conteneur"
+   ],
+   [
+    "Le plombage",
+    "L'arrosage abondant qui colle la terre aux racines"
+   ],
+   [
+    "La cuvette",
+    "Le bourrelet de terre qui garde l'eau au pied"
+   ],
+   [
+    "Le paillage",
+    "La couche qui couvre le sol et garde l'humidité"
+   ]
+  ]
+ },
+ "partie": 2
+}

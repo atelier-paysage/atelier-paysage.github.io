@@ -1,0 +1,833 @@
+{
+  "_lisez_moi": "Les paquets du « Qui est-ce ? » (d'après les jeux papier d'Anthony : machines du paysage, outillage manuel). Chaque carte répond OUI aux questions listées dans « oui », NON aux autres. Ajouter un paquet : { id, nom, icone, questions: { cle: texte }, cartes: [{ nom, icone, oui: [cles] }] }. Deux cartes ne doivent jamais avoir exactement les mêmes réponses.",
+  "paquets": [
+    {
+      "id": "machines",
+      "nom": "Les machines du paysage",
+      "icone": "🚜",
+      "questions": {
+        "thermique": "A-t-elle un moteur thermique (essence) ?",
+        "electrique": "Fonctionne-t-elle à l’électricité (batterie ou fil) ?",
+        "roues": "A-t-elle des roues ?",
+        "portee": "La porte-t-on (à la main ou avec un harnais) ?",
+        "assis": "S’assoit-on dessus pour la conduire ?",
+        "gazon": "Sert-elle à l’entretien du gazon ?",
+        "coupeHerbe": "Coupe-t-elle l’herbe ?",
+        "haie": "Sert-elle à tailler ou couper des haies, des arbres ou des branches ?",
+        "chaine": "A-t-elle une chaîne qui coupe ?",
+        "sol": "Sert-elle à travailler le sol ?",
+        "tasse": "Tasse-t-elle (compacte) le sol ?",
+        "dechets": "Sert-elle à nettoyer ou à traiter les déchets verts ?"
+      },
+      "cartes": [
+        {
+          "nom": "Tondeuse thermique",
+          "icone": "🌱",
+          "oui": [
+            "thermique",
+            "roues",
+            "gazon",
+            "coupeHerbe"
+          ],
+          "image": "images/qui-est-ce/tondeuse-thermique.jpg"
+        },
+        {
+          "nom": "Tondeuse autoportée",
+          "icone": "🚜",
+          "oui": [
+            "thermique",
+            "roues",
+            "assis",
+            "gazon",
+            "coupeHerbe"
+          ],
+          "image": "images/qui-est-ce/tondeuse-autoportee.jpg"
+        },
+        {
+          "nom": "Robot de tonte",
+          "icone": "🤖",
+          "oui": [
+            "electrique",
+            "roues",
+            "gazon",
+            "coupeHerbe"
+          ],
+          "image": "images/qui-est-ce/robot-de-tonte.jpg"
+        },
+        {
+          "nom": "Débroussailleuse",
+          "icone": "🌾",
+          "oui": [
+            "thermique",
+            "portee",
+            "gazon",
+            "coupeHerbe"
+          ],
+          "image": "images/qui-est-ce/debroussailleuse.jpg"
+        },
+        {
+          "nom": "Taille-haie thermique",
+          "icone": "🌳",
+          "oui": [
+            "thermique",
+            "portee",
+            "haie"
+          ],
+          "image": "images/qui-est-ce/taille-haie-thermique.jpg"
+        },
+        {
+          "nom": "Taille-haie à batterie",
+          "icone": "🔋",
+          "oui": [
+            "electrique",
+            "portee",
+            "haie"
+          ],
+          "image": "images/qui-est-ce/taille-haie-batterie.jpg"
+        },
+        {
+          "nom": "Tronçonneuse",
+          "icone": "🪵",
+          "oui": [
+            "thermique",
+            "portee",
+            "haie",
+            "chaine"
+          ],
+          "image": "images/qui-est-ce/tronconneuse.jpg"
+        },
+        {
+          "nom": "Souffleur thermique",
+          "icone": "🍂",
+          "oui": [
+            "thermique",
+            "portee",
+            "dechets"
+          ],
+          "image": "images/qui-est-ce/souffleur.jpg"
+        },
+        {
+          "nom": "Broyeur de végétaux",
+          "icone": "🌿",
+          "oui": [
+            "thermique",
+            "roues",
+            "dechets"
+          ],
+          "image": "images/qui-est-ce/broyeur.jpg"
+        },
+        {
+          "nom": "Scarificateur",
+          "icone": "🧹",
+          "oui": [
+            "thermique",
+            "roues",
+            "gazon"
+          ],
+          "image": "images/qui-est-ce/scarificateur.jpg"
+        },
+        {
+          "nom": "Motobineuse",
+          "icone": "⚙️",
+          "oui": [
+            "thermique",
+            "sol"
+          ],
+          "image": "images/qui-est-ce/motobineuse.jpg"
+        },
+        {
+          "nom": "Plaque vibrante",
+          "icone": "🧱",
+          "oui": [
+            "thermique",
+            "sol",
+            "tasse"
+          ],
+          "image": "images/qui-est-ce/plaque-vibrante.jpg"
+        }
+      ],
+      "mots": {
+        "thermique": {
+          "mots": [
+            "thermique",
+            "essence",
+            "moteur a explosion",
+            "carburant",
+            "melange",
+            "2 temps",
+            "4 temps"
+          ],
+          "inverse": []
+        },
+        "electrique": {
+          "mots": [
+            "electricite",
+            "electrique",
+            "batterie",
+            "fil",
+            "prise",
+            "cable",
+            "accu"
+          ],
+          "inverse": []
+        },
+        "roues": {
+          "mots": [
+            "roue",
+            "roues",
+            "rouler",
+            "roule"
+          ],
+          "inverse": []
+        },
+        "portee": {
+          "mots": [
+            "porte",
+            "porter",
+            "portee",
+            "harnais",
+            "main",
+            "dos",
+            "bras"
+          ],
+          "inverse": []
+        },
+        "assis": {
+          "mots": [
+            "assoit",
+            "assis",
+            "asseoir",
+            "conduire",
+            "conduit",
+            "siege",
+            "volant",
+            "autoportee",
+            "monte",
+            "dessus",
+            "tracteur"
+          ],
+          "inverse": []
+        },
+        "gazon": {
+          "mots": [
+            "gazon",
+            "pelouse",
+            "entretien",
+            "entretenir"
+          ],
+          "inverse": []
+        },
+        "coupeHerbe": {
+          "mots": [
+            "herbe",
+            "tondre",
+            "tond",
+            "tonte",
+            "pelouse"
+          ],
+          "inverse": []
+        },
+        "haie": {
+          "mots": [
+            "haie",
+            "haies",
+            "tailler",
+            "taille",
+            "branche",
+            "branches",
+            "arbre",
+            "arbres",
+            "elaguer",
+            "abattre"
+          ],
+          "inverse": []
+        },
+        "chaine": {
+          "mots": [
+            "chaine"
+          ],
+          "inverse": []
+        },
+        "sol": {
+          "mots": [
+            "sol",
+            "terre",
+            "biner",
+            "bine",
+            "labourer",
+            "travailler",
+            "retourner"
+          ],
+          "inverse": []
+        },
+        "tasse": {
+          "mots": [
+            "tasse",
+            "tasser",
+            "compacte",
+            "compacter",
+            "compacteur",
+            "damer"
+          ],
+          "inverse": []
+        },
+        "dechets": {
+          "mots": [
+            "dechet",
+            "dechets",
+            "nettoyer",
+            "nettoie",
+            "feuilles mortes",
+            "souffler",
+            "broyer",
+            "broie",
+            "copeaux"
+          ],
+          "inverse": []
+        }
+      }
+    },
+    {
+      "id": "outils",
+      "nom": "L’outillage manuel",
+      "icone": "🧰",
+      "questions": {
+        "manche": "A-t-il un manche de plus d’un mètre ?",
+        "coupe": "Sert-il à couper ?",
+        "sol": "Sert-il à creuser ou à travailler le sol ?",
+        "lame": "A-t-il une lame plate en métal ?",
+        "dents": "A-t-il des dents ou une pointe ?",
+        "uneMain": "S’utilise-t-il d’une seule main ?",
+        "ciseaux": "A-t-il deux lames qui se croisent, comme des ciseaux ?",
+        "branches": "Coupe-t-il des branches épaisses (plus de 2 cm) ?",
+        "hauteur": "Permet-il de couper en hauteur sans échelle ?",
+        "planter": "Sert-il à planter ?",
+        "ramasser": "Sert-il à ramasser de la terre ou du sable ?",
+        "niveler": "Sert-il à niveler le sol ?",
+        "transporter": "Sert-il à transporter ?",
+        "arroser": "Sert-il à arroser ?",
+        "deuxRoues": "A-t-il deux roues ?"
+      },
+      "cartes": [
+        {
+          "nom": "Bêche",
+          "icone": "⛏️",
+          "oui": [
+            "manche",
+            "sol",
+            "lame"
+          ],
+          "image": "images/qui-est-ce/beche.jpg"
+        },
+        {
+          "nom": "Pelle",
+          "icone": "🪣",
+          "oui": [
+            "manche",
+            "lame",
+            "ramasser"
+          ],
+          "image": "images/qui-est-ce/pelle.jpg"
+        },
+        {
+          "nom": "Râteau",
+          "icone": "🧹",
+          "oui": [
+            "manche",
+            "sol",
+            "dents",
+            "niveler"
+          ],
+          "image": "images/qui-est-ce/rateau.jpg"
+        },
+        {
+          "nom": "Fourche-bêche",
+          "icone": "🔱",
+          "oui": [
+            "manche",
+            "sol",
+            "dents"
+          ],
+          "image": "images/qui-est-ce/fourche-beche.jpg"
+        },
+        {
+          "nom": "Sécateur",
+          "icone": "✂️",
+          "oui": [
+            "coupe",
+            "uneMain",
+            "ciseaux"
+          ],
+          "image": "images/qui-est-ce/secateur.jpg"
+        },
+        {
+          "nom": "Cisaille à haie",
+          "icone": "✂️",
+          "oui": [
+            "coupe",
+            "ciseaux"
+          ],
+          "image": "images/qui-est-ce/cisaille.jpg"
+        },
+        {
+          "nom": "Sécateur de force",
+          "icone": "🌳",
+          "oui": [
+            "coupe",
+            "ciseaux",
+            "branches"
+          ],
+          "image": "images/qui-est-ce/secateur-de-force.jpg"
+        },
+        {
+          "nom": "Scie d’élagage",
+          "icone": "🪚",
+          "oui": [
+            "coupe",
+            "dents",
+            "uneMain",
+            "branches"
+          ],
+          "image": "images/qui-est-ce/scie-elagage.jpg"
+        },
+        {
+          "nom": "Échenilloir",
+          "icone": "🎋",
+          "oui": [
+            "manche",
+            "coupe",
+            "hauteur"
+          ],
+          "image": "images/qui-est-ce/echenilloir.jpg"
+        },
+        {
+          "nom": "Transplantoir",
+          "icone": "🥄",
+          "oui": [
+            "uneMain",
+            "planter"
+          ],
+          "image": "images/qui-est-ce/transplantoir.jpg"
+        },
+        {
+          "nom": "Brouette",
+          "icone": "🛒",
+          "oui": [
+            "transporter"
+          ],
+          "image": "images/qui-est-ce/brouette.jpg"
+        },
+        {
+          "nom": "Viviane (brouette à deux roues)",
+          "icone": "🛒",
+          "image": "images/qui-est-ce/viviane.jpg",
+          "oui": [
+            "transporter",
+            "deuxRoues"
+          ]
+        },
+        {
+          "nom": "Arrosoir",
+          "icone": "🚿",
+          "oui": [
+            "arroser"
+          ],
+          "image": "images/qui-est-ce/arrosoir.jpg"
+        }
+      ],
+      "mots": {
+        "manche": {
+          "mots": [
+            "manche",
+            "long",
+            "grand"
+          ],
+          "inverse": [
+            "court",
+            "petit"
+          ]
+        },
+        "coupe": {
+          "mots": [
+            "couper",
+            "coupe",
+            "tranchant"
+          ],
+          "inverse": []
+        },
+        "sol": {
+          "mots": [
+            "creuser",
+            "creuse",
+            "sol",
+            "terre",
+            "becher",
+            "travailler"
+          ],
+          "inverse": []
+        },
+        "lame": {
+          "mots": [
+            "lame plate",
+            "plate",
+            "metal"
+          ],
+          "inverse": []
+        },
+        "dents": {
+          "mots": [
+            "dent",
+            "dents",
+            "pointe",
+            "pointes",
+            "pique"
+          ],
+          "inverse": []
+        },
+        "uneMain": {
+          "mots": [
+            "une main",
+            "seule main",
+            "une seule"
+          ],
+          "inverse": [
+            "deux mains"
+          ]
+        },
+        "ciseaux": {
+          "mots": [
+            "ciseaux",
+            "deux lames",
+            "croisent"
+          ],
+          "inverse": []
+        },
+        "branches": {
+          "mots": [
+            "epaisse",
+            "epaisses",
+            "grosse",
+            "grosses",
+            "branches"
+          ],
+          "inverse": []
+        },
+        "hauteur": {
+          "mots": [
+            "hauteur",
+            "haut",
+            "echelle",
+            "perche"
+          ],
+          "inverse": []
+        },
+        "planter": {
+          "mots": [
+            "planter",
+            "plante",
+            "plantation",
+            "trou"
+          ],
+          "inverse": []
+        },
+        "ramasser": {
+          "mots": [
+            "ramasser",
+            "ramasse",
+            "sable",
+            "gravier"
+          ],
+          "inverse": []
+        },
+        "niveler": {
+          "mots": [
+            "niveler",
+            "nivelle",
+            "aplanir",
+            "egaliser"
+          ],
+          "inverse": []
+        },
+        "transporter": {
+          "mots": [
+            "transporter",
+            "transporte",
+            "deplacer",
+            "charger"
+          ],
+          "inverse": []
+        },
+        "arroser": {
+          "mots": [
+            "arroser",
+            "arrose",
+            "eau",
+            "arrosage"
+          ],
+          "inverse": []
+        },
+        "deuxRoues": {
+          "mots": [
+            "deux roues",
+            "2 roues",
+            "viviane"
+          ],
+          "inverse": [
+            "une roue",
+            "une seule roue",
+            "1 roue"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vegetaux",
+      "nom": "Les végétaux",
+      "icone": "🌿",
+      "questions": {
+        "arbre": "Est-ce un arbre (et pas un arbuste) ?",
+        "persistant": "Garde-t-il ses feuilles vertes en hiver (persistant) ?",
+        "opposees": "Ses feuilles sont-elles opposées ?",
+        "lobees": "Ses feuilles sont-elles lobées ?",
+        "fleurs": "A-t-il des fleurs bien visibles, avec des pétales ?",
+        "fruitsColores": "A-t-il des fruits ou des baies colorés (rouges, roses, noirs) ?",
+        "fruitsSecs": "Fait-il des fruits secs à coque (noisette, faîne, gland) ?",
+        "ecorce": "Son écorce ou ses rameaux ont-ils une couleur remarquable (blanc, rouge) ?"
+      },
+      "cartes": [
+        {
+          "nom": "Buis (Buxus sempervirens)",
+          "icone": "🟢",
+          "oui": [
+            "persistant",
+            "opposees"
+          ],
+          "image": "images/qui-est-ce/buis.jpg"
+        },
+        {
+          "nom": "Laurier-cerise (Prunus laurocerasus)",
+          "icone": "🍃",
+          "oui": [
+            "persistant",
+            "fleurs",
+            "fruitsColores"
+          ],
+          "image": "images/qui-est-ce/laurier-cerise.jpg"
+        },
+        {
+          "nom": "Lavande vraie (Lavandula angustifolia)",
+          "icone": "💜",
+          "oui": [
+            "persistant",
+            "opposees",
+            "fleurs"
+          ],
+          "image": "images/qui-est-ce/lavande.jpg"
+        },
+        {
+          "nom": "Houx (Ilex aquifolium)",
+          "icone": "🎄",
+          "oui": [
+            "persistant",
+            "fruitsColores"
+          ],
+          "image": "images/qui-est-ce/houx.jpg"
+        },
+        {
+          "nom": "Charme (Carpinus betulus)",
+          "icone": "🌳",
+          "oui": [
+            "arbre"
+          ],
+          "image": "images/qui-est-ce/charme.jpg"
+        },
+        {
+          "nom": "Hêtre (Fagus sylvatica)",
+          "icone": "🌳",
+          "oui": [
+            "arbre",
+            "fruitsSecs"
+          ],
+          "image": "images/qui-est-ce/hetre.jpg"
+        },
+        {
+          "nom": "Chêne pédonculé (Quercus robur)",
+          "icone": "🌰",
+          "oui": [
+            "arbre",
+            "lobees",
+            "fruitsSecs"
+          ],
+          "image": "images/qui-est-ce/chene.jpg"
+        },
+        {
+          "nom": "Bouleau verruqueux (Betula pendula)",
+          "icone": "🤍",
+          "oui": [
+            "arbre",
+            "ecorce"
+          ],
+          "image": "images/qui-est-ce/bouleau.jpg"
+        },
+        {
+          "nom": "Érable champêtre (Acer campestre)",
+          "icone": "🍁",
+          "oui": [
+            "arbre",
+            "opposees",
+            "lobees"
+          ],
+          "image": "images/qui-est-ce/erable-champetre.jpg"
+        },
+        {
+          "nom": "Noisetier (Corylus avellana)",
+          "icone": "🌰",
+          "oui": [
+            "fruitsSecs"
+          ],
+          "image": "images/qui-est-ce/noisetier.jpg"
+        },
+        {
+          "nom": "Hortensia (Hydrangea macrophylla)",
+          "icone": "💠",
+          "oui": [
+            "opposees",
+            "fleurs"
+          ],
+          "image": "images/qui-est-ce/hortensia.jpg"
+        },
+        {
+          "nom": "Viorne obier (Viburnum opulus)",
+          "icone": "🔴",
+          "oui": [
+            "opposees",
+            "lobees",
+            "fleurs",
+            "fruitsColores"
+          ],
+          "image": "images/qui-est-ce/viorne-obier.jpg"
+        },
+        {
+          "nom": "Cornouiller sanguin (Cornus sanguinea)",
+          "icone": "❤️",
+          "oui": [
+            "opposees",
+            "fleurs",
+            "fruitsColores",
+            "ecorce"
+          ],
+          "image": "images/qui-est-ce/cornouiller-sanguin.jpg"
+        },
+        {
+          "nom": "Fusain d’Europe (Euonymus europaeus)",
+          "icone": "🩷",
+          "oui": [
+            "opposees",
+            "fruitsColores"
+          ],
+          "image": "images/qui-est-ce/fusain.jpg"
+        }
+      ],
+      "mots": {
+        "arbre": {
+          "mots": [
+            "arbre",
+            "grand"
+          ],
+          "inverse": [
+            "arbuste",
+            "buisson",
+            "petit"
+          ]
+        },
+        "persistant": {
+          "mots": [
+            "persistant",
+            "hiver",
+            "toujours vert",
+            "garde ses feuilles",
+            "garde"
+          ],
+          "inverse": [
+            "caduc",
+            "perd ses feuilles",
+            "perd",
+            "tombent"
+          ]
+        },
+        "opposees": {
+          "mots": [
+            "opposees",
+            "opposee",
+            "face a face"
+          ],
+          "inverse": [
+            "alternes",
+            "alterne"
+          ]
+        },
+        "lobees": {
+          "mots": [
+            "lobees",
+            "lobee",
+            "lobes",
+            "decoupees"
+          ],
+          "inverse": [
+            "entieres",
+            "entiere"
+          ]
+        },
+        "fleurs": {
+          "mots": [
+            "fleur",
+            "fleurs",
+            "fleurit",
+            "petales"
+          ],
+          "inverse": []
+        },
+        "fruitsColores": {
+          "mots": [
+            "baie",
+            "baies",
+            "fruit colore",
+            "fruits colores",
+            "rouge",
+            "rouges",
+            "noir",
+            "noirs",
+            "rose",
+            "roses"
+          ],
+          "inverse": []
+        },
+        "fruitsSecs": {
+          "mots": [
+            "coque",
+            "noisette",
+            "noisettes",
+            "gland",
+            "glands",
+            "faine",
+            "faines",
+            "fruit sec",
+            "fruits secs"
+          ],
+          "inverse": []
+        },
+        "ecorce": {
+          "mots": [
+            "ecorce",
+            "rameaux",
+            "tronc blanc",
+            "blanc",
+            "rameau rouge"
+          ],
+          "inverse": []
+        }
+      }
+    }
+  ],
+  "_photos": "Photos : stock d’images de l’Atelier Paysage (photos choisies par Anthony pour ses cours ; végétaux : Floriscope, usage pédagogique). Robot de tonte : « Husqvarna automower 430X », Syced, Wikimedia Commons, domaine public (CC0)."
+}

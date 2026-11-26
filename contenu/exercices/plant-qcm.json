@@ -1,0 +1,47 @@
+{
+ "id": "plant-qcm",
+ "type": "qcm",
+ "titre": "Questions sur la plantation",
+ "consigne": "Choisis la ou les bonnes réponses.",
+ "capacite": "C5.1",
+ "donnees": {
+  "questions": [
+   {
+    "question": "Quels EPI je porte pour planter ?",
+    "choix": [
+     "Des gants",
+     "Des chaussures de sécurité",
+     "Un casque antibruit",
+     "Des lunettes de soleil"
+    ],
+    "bonnes": [
+     0,
+     1
+    ]
+   },
+   {
+    "question": "Quelle taille doit avoir la fosse ?",
+    "choix": [
+     "La taille exacte de la motte",
+     "Deux fois plus grande que la motte",
+     "Dix fois plus grande que la motte"
+    ],
+    "bonnes": [
+     1
+    ]
+   },
+   {
+    "question": "Pourquoi je griffe le chignon ?",
+    "choix": [
+     "Pour que les racines partent dans la terre",
+     "Pour faire joli",
+     "Pour enlever la terre"
+    ],
+    "bonnes": [
+     0
+    ]
+   }
+  ]
+ },
+ "partie": 0
+}

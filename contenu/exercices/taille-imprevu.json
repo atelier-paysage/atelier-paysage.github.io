@@ -1,0 +1,21 @@
+{
+ "id": "taille-imprevu",
+ "type": "qcm",
+ "titre": "Imprévus de chantier",
+ "consigne": "Choisissez la bonne réaction pour chaque imprévu.",
+ "capacite": "C6.1",
+ "evaluation": true,
+ "donnees": {
+  "questions": [
+   { "question": "Tu tailles une haie au taille-haie quand un enfant s’approche en courant. Que fais-tu en premier ?",
+     "choix": ["J’arrête la machine et je sécurise la zone", "Je continue : il va s’arrêter tout seul", "Je lui crie de partir sans arrêter la machine"], "bonnes": [0],
+     "explication": "La sécurité des autres passe avant tout : on arrête la machine, puis on balise la zone de travail." },
+   { "question": "En taillant un arbuste, tu découvres un nid d’oiseau avec des œufs. Que fais-tu ?",
+     "choix": ["Je laisse cette partie de l’arbuste et je préviens mon responsable", "Je retire le nid pour finir la taille", "Je taille autour, tant pis si le nid tombe"], "bonnes": [0],
+     "explication": "Les nids sont protégés : on ne les détruit pas. On en parle au responsable, qui décidera de reporter la taille." },
+   { "question": "Ton sécateur écrase les rameaux au lieu de les couper net. Que fais-tu ?",
+     "choix": ["Je l’affûte (ou je change de sécateur) avant de continuer", "J’appuie plus fort", "Je continue : ce n’est pas grave"], "bonnes": [0],
+     "explication": "Une coupe écrasée cicatrise mal et laisse entrer les maladies : on travaille avec un outil bien affûté." }
+  ]
+ }
+}

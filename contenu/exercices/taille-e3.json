@@ -1,0 +1,7 @@
+{ "id": "taille-e3", "type": "groupes", "titre": "La période de taille", "consigne": "Classez les arbustes selon leur période de taille.", "capacite": "C6.1",
+  "donnees": { "groupes": [
+    { "nom": "Juste après la floraison", "elements": ["Forsythia", "Lilas", "Weigela"] },
+    { "nom": "À la fin de l'hiver", "elements": ["Buddleia", "Hibiscus", "Caryopteris"] } ] },
+  "niveaux": { "simplifie": { "consigne": "Rangez les arbustes dans la bonne boîte.", "donnees": { "groupes": [
+      { "nom": "🌸 Fleurs au printemps → je taille après les fleurs", "elements": ["Forsythia", "Lilas", "Weigela"] },
+      { "nom": "☀️ Fleurs en été → je taille à la fin de l'hiver", "elements": ["Buddleia", "Hibiscus", "Caryopteris"] } ] } } } }

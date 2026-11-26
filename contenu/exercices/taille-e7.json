@@ -1,0 +1,5 @@
+{ "id": "taille-e7", "type": "ouverte", "titre": "Le client et son forsythia", "consigne": "Répondez à la cliente en justifiant votre choix.", "capacite": "C6.1",
+  "donnees": { "question": "En janvier, Mme Martin vous demande de tailler tout de suite son forsythia. Que lui répondez-vous ?", "lignes": 5,
+    "motsCles": [["printemps", "fleurit", "floraison", "fleurs"], ["après", "apres", "attendre"], ["couper les fleurs", "perdre les fleurs", "pas de fleurs", "futures fleurs", "boutons"]] },
+  "niveaux": { "simplifie": { "type": "qcm", "consigne": "Cochez la bonne réponse à la cliente.", "donnees": { "questions": [
+      { "question": "En janvier, Mme Martin veut tailler son forsythia. Je lui dis…", "choix": ["Attendons la fin des fleurs du printemps, sinon on coupe ses fleurs", "D'accord, je taille tout de suite", "On ne taille jamais un forsythia"], "bonnes": [0] } ] } } } }

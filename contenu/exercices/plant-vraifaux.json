@@ -1,0 +1,32 @@
+{
+ "id": "plant-vraifaux",
+ "type": "vraifaux",
+ "titre": "Vrai ou faux ?",
+ "consigne": "Pour chaque phrase, réponds vrai ou faux.",
+ "capacite": "C5.2",
+ "donnees": {
+  "affirmations": [
+   {
+    "texte": "Le collet doit être enterré à 10 cm sous le sol.",
+    "vrai": false,
+    "explication": "Le collet arrive au niveau du sol, sinon la tige pourrit."
+   },
+   {
+    "texte": "On trempe la motte dans l'eau avant de planter.",
+    "vrai": true,
+    "explication": "Une motte bien humide reprend mieux."
+   },
+   {
+    "texte": "Le plombage, c'est poser des cailloux au pied de l'arbuste.",
+    "vrai": false,
+    "explication": "Le plombage est un arrosage abondant."
+   },
+   {
+    "texte": "Le paillage garde l'humidité du sol.",
+    "vrai": true,
+    "explication": "Il limite aussi les mauvaises herbes."
+   }
+  ]
+ },
+ "partie": 1
+}

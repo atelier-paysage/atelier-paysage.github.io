@@ -1,0 +1,43 @@
+{
+ "id": "plant-e2",
+ "type": "schema",
+ "titre": "La coupe d’une plantation",
+ "consigne": "Complétez le schéma de la plantation.",
+ "capacite": "C5.2",
+ "donnees": {
+  "image": "contenu/images/plantation.svg",
+  "alt": "Coupe muette d’un arbuste planté",
+  "points": [
+   {
+    "x": 50,
+    "y": 56,
+    "reponse": "Collet"
+   },
+   {
+    "x": 73.3,
+    "y": 46.5,
+    "reponse": "Cuvette"
+   },
+   {
+    "x": 36,
+    "y": 50.5,
+    "reponse": "Paillage"
+   },
+   {
+    "x": 50,
+    "y": 70,
+    "reponse": "Motte"
+   },
+   {
+    "x": 34.5,
+    "y": 83,
+    "reponse": "Fosse"
+   }
+  ],
+  "intrus": [
+   "Chignon",
+   "Bourgeon",
+   "Limbe"
+  ]
+ }
+}

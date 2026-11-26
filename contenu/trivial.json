@@ -1,0 +1,429 @@
+{
+ "_lisez_moi": "Les cartes du « Horti’Jardi Poursuit » d’Anthony (Documents_du_prof/Pedagogie alternative/Trivial poursuit), relues (orthographe) le 23/11/2026. Ajouter un thème : { id, nom, icone, couleur, questions: [{ question, nb (réponses attendues), reponse }] }.",
+ "themes": [
+  {
+   "id": "engazonnement",
+   "nom": "Engazonnement",
+   "questions": [
+    {
+     "question": "Quel type de plante compose un gazon ?",
+     "nb": 1,
+     "reponse": "Les graminées"
+    },
+    {
+     "question": "Quelles utilités peut avoir un gazon ?",
+     "nb": 3,
+     "reponse": "Esthétique, faire du sport, se détendre/se reposer, mettre en valeur les autres éléments"
+    },
+    {
+     "question": "Nommez 3 types de gazons.",
+     "nb": 3,
+     "reponse": "Gazon d’ornement, Gazon de détente/Gazon d’agrément, Gazon de sport, Gazon de végétalisation"
+    },
+    {
+     "question": "Comment appelle-t-on un gazon composé d’une seule espèce de plante ?",
+     "nb": 1,
+     "reponse": "Gazon monospécifique"
+    },
+    {
+     "question": "Comment appelle-t-on un gazon composé de plusieurs espèces de plante ?",
+     "nb": 1,
+     "reponse": "Gazon plurispécifique"
+    },
+    {
+     "question": "Quel problème présente un gazon monospécifique ?",
+     "nb": 2,
+     "reponse": "Gazon sensible aux changements du milieu, aux maladies et aux ravageurs."
+    },
+    {
+     "question": "Nommez 3 graminées différentes qui composent un gazon.",
+     "nb": 3,
+     "reponse": "Ray-grass anglais, Pâturin des prés, Fétuque rouge, Agrostis"
+    },
+    {
+     "question": "Quel est l’intérêt du ray-grass anglais ?",
+     "nb": 2,
+     "reponse": "Il résiste au piétinement et couvre bien le sol"
+    },
+    {
+     "question": "Quel est l’intérêt de la fétuque rouge ?",
+     "nb": 1,
+     "reponse": "Feuillage esthétique"
+    },
+    {
+     "question": "Quel est l’intérêt de l’agrostis ?",
+     "nb": 1,
+     "reponse": "Supporte la coupe très courte pour les terrains de golf"
+    },
+    {
+     "question": "Quels éléments climatiques sont importants pour la bonne pousse du gazon ?",
+     "nb": 3,
+     "reponse": "L’ensoleillement, les précipitations (la pluie) et une bonne température"
+    },
+    {
+     "question": "Quand sème-t-on un gazon ?",
+     "nb": 2,
+     "reponse": "2 périodes possibles : de septembre à mi-novembre (idéal) ou de mi-mars à mi-juin (bien)"
+    },
+    {
+     "question": "Quel est le dicton pour se rappeler de la date de semis du gazon ?",
+     "nb": 1,
+     "reponse": "Une pelouse semée à la Saint-Constant sera belle dès le printemps (23 septembre)."
+    },
+    {
+     "question": "Comment retirer l’ensemble des adventices présentes sur un terrain ?",
+     "nb": 1,
+     "reponse": "Faire une solarisation, faire un faux semis"
+    },
+    {
+     "question": "Quelle loi interdit le désherbage avec des produits phytosanitaires de synthèse ?",
+     "nb": 1,
+     "reponse": "La loi Labbé"
+    },
+    {
+     "question": "Quels éléments présents dans le sol peuvent gêner la pousse du gazon ?",
+     "nb": 2,
+     "reponse": "Les déchets, les cailloux, les racines"
+    },
+    {
+     "question": "Quelle machine permet de préparer le sol en retirant les pierres du sol ?",
+     "nb": 1,
+     "reponse": "L’épierreuse ramasseuse"
+    },
+    {
+     "question": "Quelle machine permet de préparer le sol en enfonçant les pierres dans le sol ?",
+     "nb": 1,
+     "reponse": "L’épierreuse enfouisseuse"
+    },
+    {
+     "question": "Comment appelle-t-on un élément que l’on ajoute au sol pour le modifier ?",
+     "nb": 1,
+     "reponse": "Un amendement"
+    },
+    {
+     "question": "Comment appelle-t-on la couche de sol très fine sur laquelle nous semons les graines ?",
+     "nb": 1,
+     "reponse": "Le lit de semis"
+    },
+    {
+     "question": "Comment appelle-t-on la technique utilisée lors du semis manuel ?",
+     "nb": 1,
+     "reponse": "Le semis à la volée"
+    },
+    {
+     "question": "Quelle quantité de graines faut-il mettre par m² pour semer un gazon ?",
+     "nb": 1,
+     "reponse": "Entre 30 g et 45 g par m²"
+    },
+    {
+     "question": "Comment appelle-t-on la zone semée proche d’une bordure ?",
+     "nb": 1,
+     "reponse": "Le filet"
+    },
+    {
+     "question": "Comment appelle-t-on la zone intermédiaire semée dans un gazon ?",
+     "nb": 1,
+     "reponse": "Le contre-filet"
+    },
+    {
+     "question": "Quelle quantité de graines faut-il semer dans le filet ?",
+     "nb": 1,
+     "reponse": "2 fois la quantité du gazon"
+    },
+    {
+     "question": "Au bout de combien de temps les graines commencent-elles à pousser dans un gazon ?",
+     "nb": 1,
+     "reponse": "1 semaine"
+    },
+    {
+     "question": "Au bout de combien de temps peut-on faire la première tonte du gazon ?",
+     "nb": 1,
+     "reponse": "1 mois"
+    },
+    {
+     "question": "À partir de quelle hauteur peut-on faire la première tonte du gazon ?",
+     "nb": 1,
+     "reponse": "10 cm"
+    },
+    {
+     "question": "Quelles techniques peut-on utiliser pour engazonner naturellement une surface ?",
+     "nb": 3,
+     "reponse": "Le semis manuel, le semis mécanique, le gazon de plaquage, l’hydroseeding"
+    },
+    {
+     "question": "Quels sont les avantages d’un gazon de plaquage ?",
+     "nb": 2,
+     "reponse": "Rendu propre dès la fin du chantier, gazon uniforme"
+    },
+    {
+     "question": "Combien de temps faut-il avant de marcher sur un gazon semé ?",
+     "nb": 1,
+     "reponse": "1 mois"
+    },
+    {
+     "question": "Quelles alternatives existe-t-il au gazon naturel ?",
+     "nb": 2,
+     "reponse": "La prairie fleurie, le gazon synthétique"
+    }
+   ],
+   "icone": "🌱",
+   "couleur": "#3f8f3a"
+  },
+  {
+   "id": "entretien-gazons",
+   "nom": "Entretien des gazons",
+   "questions": [
+    {
+     "question": "Quel est l’entretien le plus courant du gazon ?",
+     "nb": 1,
+     "reponse": "La tonte"
+    },
+    {
+     "question": "À quelle période est-il nécessaire de tondre ?",
+     "nb": 1,
+     "reponse": "De mars à novembre, hors période de gel et de canicule"
+    },
+    {
+     "question": "Quelle météo permet une pousse rapide du gazon ?",
+     "nb": 1,
+     "reponse": "L’alternance de pluie et de beau temps"
+    },
+    {
+     "question": "Pourquoi est-il déconseillé de tondre quand l’herbe est humide ?",
+     "nb": 3,
+     "reponse": "L’herbe colle à la machine, la coupe est moins nette, le risque de maladie augmente, on risque de glisser"
+    },
+    {
+     "question": "Quelle est la fréquence de tonte idéale pour un rendu régulier ?",
+     "nb": 1,
+     "reponse": "1 à 2 fois par semaine"
+    },
+    {
+     "question": "Comment appelle-t-on une tondeuse qui avance seule ?",
+     "nb": 1,
+     "reponse": "Tondeuse autotractée"
+    },
+    {
+     "question": "Comment appelle-t-on une tondeuse sur laquelle on s’assoit pour tondre ?",
+     "nb": 1,
+     "reponse": "Tondeuse autoportée"
+    },
+    {
+     "question": "Comment appelle-t-on une tondeuse dont les lames sont en forme d’hélice ?",
+     "nb": 1,
+     "reponse": "Une tondeuse hélicoïdale"
+    },
+    {
+     "question": "Quel est l’intérêt de ramasser l’herbe tondue ?",
+     "nb": 1,
+     "reponse": "Éviter la formation de feutre"
+    },
+    {
+     "question": "Quel est l’intérêt des tondeuses à hélice ?",
+     "nb": 1,
+     "reponse": "Elle réalise une coupe plus nette"
+    },
+    {
+     "question": "Quel est l’intérêt des lames mulching ?",
+     "nb": 2,
+     "reponse": "Elles coupent l’herbe en petits morceaux : pas de ramassage, l’herbe se dégrade mieux dans le sol"
+    },
+    {
+     "question": "Quels sont les risques créés par la tonte ?",
+     "nb": 5,
+     "reponse": "Vibrations, glissade, projection, coupe, manutention, bruit"
+    },
+    {
+     "question": "Quels matériels permettent de réaliser les finitions de la tonte ?",
+     "nb": 2,
+     "reponse": "La débroussailleuse et le souffleur"
+    },
+    {
+     "question": "À quels endroits la tondeuse ne peut-elle pas passer ?",
+     "nb": 2,
+     "reponse": "Proche des bordures, proche des arbres, proche des mobiliers"
+    },
+    {
+     "question": "Quels EPI sont nécessaires lors de la tonte ?",
+     "nb": 5,
+     "reponse": "Gants de protection, chaussures de sécurité, lunettes de protection, casque antibruit, tenue adaptée"
+    },
+    {
+     "question": "À quelle hauteur doit-on tondre le gazon au printemps et en automne ?",
+     "nb": 1,
+     "reponse": "À 5 cm de haut"
+    },
+    {
+     "question": "À quelle hauteur doit-on tondre le gazon en été ?",
+     "nb": 1,
+     "reponse": "Entre 6 et 8,5 cm de haut"
+    },
+    {
+     "question": "Pourquoi doit-on tondre plus haut en été ?",
+     "nb": 1,
+     "reponse": "Pour limiter le dessèchement et le jaunissement du gazon"
+    },
+    {
+     "question": "Quelle proportion de la hauteur du gazon doit-on couper en une seule fois maximum ?",
+     "nb": 1,
+     "reponse": "1/3 maximum"
+    },
+    {
+     "question": "Quel est le risque de couper un gazon trop court ?",
+     "nb": 2,
+     "reponse": "Apparition d’adventices, moins esthétique, moins résistant aux accidents climatiques"
+    },
+    {
+     "question": "Par quelle partie doit-on commencer à tondre ?",
+     "nb": 1,
+     "reponse": "Le bord du terrain et des obstacles"
+    },
+    {
+     "question": "Comment éviter d’oublier de couper des bandes d’herbe dans le gazon lors de la tonte ?",
+     "nb": 1,
+     "reponse": "En chevauchant sur la zone déjà tondue"
+    },
+    {
+     "question": "Dans quel sens doit-on projeter l’herbe tondue ?",
+     "nb": 1,
+     "reponse": "Dans le sens de l’herbe non coupée"
+    },
+    {
+     "question": "Nommez les deux techniques de déplacement lors de la tonte.",
+     "nb": 2,
+     "reponse": "La tonte en colimaçon, la tonte par bande"
+    },
+    {
+     "question": "De quel côté est-il conseillé de commencer à tondre un gazon pour préserver la biodiversité ?",
+     "nb": 1,
+     "reponse": "Par le centre vers l’extérieur ou d’une extrémité à l’autre"
+    },
+    {
+     "question": "Quelles solutions peuvent être mises en place pour protéger le collet des arbres ?",
+     "nb": 2,
+     "reponse": "Faire une tonte différenciée, pailler le pied des arbres, végétaliser le pied des arbres"
+    },
+    {
+     "question": "Comment réalise-t-on des motifs dans le gazon lors de la tonte (comme dans les stades) ?",
+     "nb": 1,
+     "reponse": "En orientant l’herbe pour faire réfléchir la lumière"
+    },
+    {
+     "question": "Quelle quantité d’eau consomme un gazon en été par mètre carré en 24h ?",
+     "nb": 1,
+     "reponse": "1 litre d’eau par mètre carré en 24h"
+    },
+    {
+     "question": "A quelle période faut-il éviter d’arroser un gazon ?",
+     "nb": 1,
+     "reponse": "De 10 h jusqu’au coucher du soleil"
+    },
+    {
+     "question": "Comment appelle-t-on le système d’arrosage sortant du sol pour arroser les gazons ?",
+     "nb": 1,
+     "reponse": "Les tuyères"
+    },
+    {
+     "question": "Comment appelle-t-on le système d’arrosage enterré dans le jardin ?",
+     "nb": 1,
+     "reponse": "L’arrosage intégré"
+    },
+    {
+     "question": "Quels éléments nutritifs doit-on privilégier pour un gazon ?",
+     "nb": 2,
+     "reponse": "L’azote et le phosphore"
+    },
+    {
+     "question": "Nommez l’action de retirer des carottes de terre avec une machine pour aérer le sol.",
+     "nb": 1,
+     "reponse": "Le carottage"
+    },
+    {
+     "question": "Nommez l’action de ressemer une zone qui a été abîmée.",
+     "nb": 1,
+     "reponse": "Le regarnissage"
+    },
+    {
+     "question": "Nommez l’action consistant à tailler des sillons verticaux dans le sol d’un gazon ?",
+     "nb": 1,
+     "reponse": "La scarification"
+    },
+    {
+     "question": "Quelle est l’utilité de tailler des sillons verticaux dans le sol d’un gazon ?",
+     "nb": 2,
+     "reponse": "Retirer le feutre du gazon, densifier le chaume, densifier les racines"
+    }
+   ],
+   "icone": "✂️",
+   "couleur": "#2f78b7"
+  },
+  {
+   "id": "culture-generale",
+   "nom": "Culture générale",
+   "questions": [
+    {
+     "question": "Comment appelle-t-on un producteur de fruit ?",
+     "nb": 1,
+     "reponse": "Un arboriculteur"
+    },
+    {
+     "question": "Comment appelle-t-on un producteur de raisin ?",
+     "nb": 1,
+     "reponse": "Un viticulteur"
+    },
+    {
+     "question": "Comment appelle-t-on un producteur d’arbres et d’arbustes ?",
+     "nb": 1,
+     "reponse": "Un pépiniériste"
+    },
+    {
+     "question": "Comment appelle-t-on un producteur de légumes ?",
+     "nb": 1,
+     "reponse": "Un maraîcher"
+    },
+    {
+     "question": "Comment appelle-t-on un producteur de plantes à fleurs ?",
+     "nb": 1,
+     "reponse": "Un horticulteur"
+    },
+    {
+     "question": "Comment appelle-t-on quelqu’un qui crée des jardins ?",
+     "nb": 1,
+     "reponse": "Un paysagiste"
+    },
+    {
+     "question": "Comment appelle-t-on quelqu’un qui entretient des jardins ?",
+     "nb": 1,
+     "reponse": "Un jardinier"
+    },
+    {
+     "question": "À 10 millions d’années près, quand sont apparus les premiers arbres ?",
+     "nb": 1,
+     "reponse": "Il y a 380 à 385 millions d’années (juste entre 370 et 395 millions d’années)"
+    },
+    {
+     "question": "Quand sont apparus les premiers humains (le genre Homo) ?",
+     "nb": 1,
+     "reponse": "Il y a environ 2,4 à 1,6 millions d’années"
+    },
+    {
+     "question": "Quel roi a fait créer les jardins de Versailles ?",
+     "nb": 1,
+     "reponse": "Louis XIV (Louis 14)"
+    },
+    {
+     "question": "Quel paysagiste a conçu les jardins du château de Versailles ?",
+     "nb": 1,
+     "reponse": "André Le Nôtre"
+    },
+    {
+     "question": "À quel siècle ont commencé les grands travaux du château de Versailles ?",
+     "nb": 1,
+     "reponse": "Au XVIIe siècle (1661, sous Louis XIV)"
+    }
+   ],
+   "icone": "🏛️",
+   "couleur": "#d98a1c"
+  }
+ ]
+}

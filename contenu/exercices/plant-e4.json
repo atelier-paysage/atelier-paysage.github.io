@@ -1,0 +1,59 @@
+{
+ "id": "plant-e4",
+ "type": "paires",
+ "titre": "Le vocabulaire",
+ "consigne": "Reliez chaque mot du métier à sa définition.",
+ "capacite": "C5.2",
+ "donnees": {
+  "paires": [
+   [
+    "La motte",
+    "La terre et les racines du pot"
+   ],
+   [
+    "Le collet",
+    "La limite entre les racines et la tige"
+   ],
+   [
+    "Le chignon",
+    "Les racines enroulées"
+   ],
+   [
+    "Le plombage",
+    "L’arrosage abondant"
+   ],
+   [
+    "La cuvette",
+    "Le cercle de terre qui garde l’eau"
+   ],
+   [
+    "Le paillage",
+    "La couche qui garde l’humidité"
+   ]
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "donnees": {
+    "paires": [
+     [
+      "La motte",
+      "La terre et les racines du pot"
+     ],
+     [
+      "Le collet",
+      "Entre les racines et la tige"
+     ],
+     [
+      "Le plombage",
+      "Arroser beaucoup"
+     ],
+     [
+      "Le paillage",
+      "Les écorces sur le sol"
+     ]
+    ]
+   }
+  }
+ }
+}

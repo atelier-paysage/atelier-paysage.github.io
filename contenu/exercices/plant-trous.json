@@ -1,0 +1,12 @@
+{
+ "id": "plant-trous",
+ "type": "trous",
+ "titre": "Complète le cours",
+ "consigne": "Choisis le bon mot pour chaque trou.",
+ "capacite": "C5.2",
+ "donnees": {
+  "mode": "liste",
+  "texte": "Je creuse une *fosse* deux fois plus large que la motte. Avant de placer l'arbuste, je griffe le *chignon*. Le *collet* doit arriver au niveau du sol. Je forme une *cuvette*, puis j'arrose abondamment : c'est le *plombage*."
+ },
+ "partie": 1
+}

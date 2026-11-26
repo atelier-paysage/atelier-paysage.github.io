@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+  <!-- La bonne coupe : en biais, 5 mm au-dessus d'un œil tourné vers l'extérieur. -->
+  <rect width="300" height="220" fill="#ffffff"/>
+  <g transform="translate(70 0)">
+    <path d="M40 215 L40 70 L56 58 L56 215 Z" fill="#7a5230"/>
+    <path d="M40 70 L56 58" stroke="#c9a46a" stroke-width="3"/>
+    <ellipse cx="62" cy="86" rx="6" ry="10" transform="rotate(30 62 86)" fill="#9a6a34"/>
+    <path d="M70 40 L22 88" stroke="#e00000" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="80" y="44" font-family="Arial" font-size="14" fill="#e00000">coupe en biais</text>
+    <text x="78" y="96" font-family="Arial" font-size="14" fill="#333">œil vers l'extérieur</text>
+    <path d="M28 60 L28 84" stroke="#333" stroke-width="1.2"/><path d="M24 60 L32 60 M24 84 L32 84" stroke="#333" stroke-width="1.2"/>
+    <text x="-60" y="76" font-family="Arial" font-size="14" fill="#333">5 mm</text>
+  </g>
+</svg>

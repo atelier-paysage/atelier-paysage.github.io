@@ -1,0 +1,11 @@
+{ "id": "plant-c1", "type": "groupes", "titre": "Le matériel de plantation", "consigne": "Classez chaque élément selon son utilisation.", "capacite": "C5.1", "partie": 0,
+  "donnees": { "groupes": [
+    { "nom": "Pour creuser", "elements": ["Bêche", "Pelle", "Fourche-bêche"] },
+    { "nom": "Pour transporter et arroser", "elements": ["Brouette", "Arrosoir"] },
+    { "nom": "Pour me protéger (EPI)", "elements": ["Gants", "Chaussures de sécurité"] } ] },
+  "niveaux": {
+    "simplifie": { "consigne": "Rangez chaque élément dans la bonne boîte.", "donnees": { "groupes": [
+      { "nom": "Je creuse", "elements": ["Bêche", "Pelle"] }, { "nom": "Je me protège (EPI)", "elements": ["Gants", "Chaussures de sécurité"] } ] } },
+    "image": { "consigne": "Touchez une étiquette, puis la bonne boîte.", "donnees": { "groupes": [
+      { "nom": "⛏️ Je creuse", "elements": ["⛏️ Bêche"] }, { "nom": "🛒 Je transporte", "elements": ["🛒 Brouette"] }, { "nom": "🧤 Je me protège", "elements": ["🧤 Gants", "🥾 Chaussures"] } ] } }
+  } }

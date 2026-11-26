@@ -1,0 +1,6 @@
+{
+  "_lisez_moi": "Envoi automatique des résultats vers Firebase. « actif » reste à false tant qu'Anthony n'a pas créé son projet Firebase et confirmé la mise en ligne (voir docs/METTRE EN LIGNE.md). À false : rien ne part sur Internet.",
+  "actif": false,
+  "projet": "",
+  "cle": ""
+}

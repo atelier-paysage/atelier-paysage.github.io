@@ -1,0 +1,55 @@
+{
+  "type": "qcm",
+  "titre": "Ce qui ne va pas (aidé)",
+  "consigne": "Coche la bonne réponse.",
+  "capacite": "C5.1",
+  "points": 4,
+  "donnees": {
+    "questions": [
+      {
+        "question": "Quelle erreur a été faite ?",
+        "choix": [
+          "Le collet est trop enterré",
+          "L'arbuste est trop petit",
+          "Il y a trop de soleil"
+        ],
+        "bonnes": [
+          0
+        ]
+      },
+      {
+        "question": "Que manque-t-il au pied ?",
+        "choix": [
+          "Une cuvette",
+          "Du sable",
+          "Une pierre"
+        ],
+        "bonnes": [
+          0
+        ]
+      },
+      {
+        "question": "Que faut-il faire ?",
+        "choix": [
+          "Remonter l'arbuste et refaire la plantation",
+          "Le laisser comme ça",
+          "Couper les branches"
+        ],
+        "bonnes": [
+          0
+        ]
+      },
+      {
+        "question": "Après avoir replanté, je…",
+        "choix": [
+          "fais un arrosage abondant (plombage)",
+          "n'arrose pas"
+        ],
+        "bonnes": [
+          0
+        ]
+      }
+    ]
+  },
+  "id": "plant-eval-situation-aide"
+}

@@ -1,0 +1,57 @@
+{
+ "id": "plant-e7",
+ "type": "ouverte",
+ "titre": "Le client et son arbuste",
+ "consigne": "Répondez au client en justifiant vos conseils.",
+ "capacite": "C5.2",
+ "donnees": {
+  "question": "En juillet, M. Durand trouve que l’arbuste planté au printemps a les feuilles qui sèchent. Que lui conseillez-vous ?",
+  "lignes": 5,
+  "motsCles": [
+   [
+    "arros",
+    "eau"
+   ],
+   [
+    "régulièrement",
+    "regulierement",
+    "souvent",
+    "chaque semaine"
+   ],
+   [
+    "racine",
+    "première année",
+    "premiere annee",
+    "jeune"
+   ],
+   [
+    "paillage",
+    "pailler",
+    "herbe",
+    "désherb",
+    "desherb"
+   ]
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "type": "qcm",
+   "consigne": "Cochez le bon conseil pour le client.",
+   "donnees": {
+    "questions": [
+     {
+      "question": "En juillet, l’arbuste planté au printemps sèche. Je conseille…",
+      "choix": [
+       "D’arroser souvent : ses racines sont encore petites",
+       "De ne plus l’arroser",
+       "De le tailler très court"
+      ],
+      "bonnes": [
+       0
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

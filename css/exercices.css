@@ -1,0 +1,99 @@
+/* Le style des exercices : grandes zones à toucher, juste en vert, faux en rouge (avec un signe, pas seulement la couleur). */
+.consigne { display: flex; align-items: center; gap: 12px; background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+.consigne p { margin: 0; font-weight: 700; }
+.consigne-simple { font-weight: 700; margin-top: 0; }
+.zone-exercice { margin: 16px 0; }
+.actions-exercice { display: flex; gap: 10px; flex-wrap: wrap; }
+.actions-exercice .bouton:not(.large) { flex: 1; }
+.resultat:empty { display: none; }
+.bilan { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 10px; margin-bottom: 12px; font-weight: 700; }
+.bilan .note { font-size: 1.6rem; }
+.bilan.bien { background: var(--vert-clair); color: var(--vert-fonce); }
+.bilan.moyen { background: var(--soleil-clair); }
+.bilan.faible { background: var(--alerte-clair); }
+
+.juste, .faux { position: relative; }
+.carte-paire.juste, .etiquette.juste, .etape.juste, .choix.juste, .ex-vf.juste { border-color: var(--vert) !important; background: var(--vert-clair) !important; }
+.carte-paire.faux, .etiquette.faux, .etape.faux, .choix.faux, .ex-vf.faux { border-color: var(--alerte) !important; background: var(--alerte-clair) !important; }
+.carte-paire.juste::after, .etiquette.juste::after, .etape.juste::after, .choix.juste::after { content: "✓"; color: var(--vert); font-weight: 700; margin-left: auto; padding-left: 6px; }
+.carte-paire.faux::after, .etiquette.faux::after, .etape.faux::after, .choix.faux::after { content: "✗"; color: var(--alerte); font-weight: 700; margin-left: auto; padding-left: 6px; }
+
+/* Paires */
+.ex-paires { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ex-paires .colonne { display: grid; gap: 8px; align-content: start; }
+.carte-paire { display: flex; align-items: center; gap: 8px; min-height: 54px; width: 100%; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--trait); border-left-width: 8px; border-left-color: var(--lien, var(--trait)); background: var(--surface); color: var(--texte); font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
+.carte-paire .badge { display: inline-grid; place-items: center; min-width: 24px; height: 24px; border-radius: 50%; flex: none; font-size: .8rem; font-weight: 700; color: #fff; background: var(--lien); }
+.carte-paire:not(.relie) .badge { display: none; }
+.carte-paire.choisi { border-color: var(--ciel); box-shadow: 0 0 0 3px var(--ciel-clair); }
+.carte-paire.relie { border-color: var(--lien); }
+
+/* Texte à trous */
+.ex-trous { line-height: 2.6; font-size: 1.05rem; }
+.place-trou { display: inline-block; }
+.trou { padding: 4px 8px !important; min-height: 40px; font-weight: 700; }
+select.trou { max-width: 180px; }
+.trou.juste { border-color: var(--vert) !important; background: var(--vert-clair); }
+.trou.faux { border-color: var(--alerte) !important; background: var(--alerte-clair); text-decoration: line-through; }
+.correction { margin-left: 6px; color: var(--vert); font-weight: 700; }
+.correction::before { content: "→ "; }
+
+/* QCM */
+.ex-qcm { border: 0; padding: 0; margin: 0 0 18px; }
+.ex-qcm legend { display: flex; align-items: center; font-weight: 700; margin-bottom: 8px; padding: 0; }
+.ex-qcm .indice { font-weight: 400; color: var(--doux); font-size: .9rem; margin-left: 4px; }
+.choix { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 8px 12px; margin: 6px 0; border: 2px solid var(--trait); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.choix:has(input:checked) { border-color: var(--ciel); background: var(--ciel-clair); }
+.choix input { width: 22px; height: 22px; accent-color: var(--vert); flex: none; }
+
+/* Remettre dans l'ordre */
+.ex-ordre { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.etape { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 10px; border: 2px solid var(--trait); border-radius: 10px; background: var(--surface); }
+.etape .texte { flex: 1; }
+.etape.bouge { animation: bouge .35s ease; }
+@keyframes bouge { from { background: var(--ciel-clair); } to { background: var(--surface); } }
+.fleches { display: flex; gap: 4px; }
+.fleche { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--trait); background: var(--surface-2); color: var(--texte); font-size: 1rem; cursor: pointer; }
+.fleche:disabled { opacity: .3; cursor: default; }
+.etape.juste .fleches, .etape.faux .fleches { display: none; }
+
+/* Classer par groupes */
+.etiquette-reserve { font-size: .9rem; margin-bottom: 4px; }
+.reserve { display: flex; flex-wrap: wrap; gap: 8px; min-height: 56px; padding: 10px; border: 2px dashed var(--trait); border-radius: 10px; background: var(--surface-2); }
+.boites { display: grid; gap: 10px; margin-top: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.boite { border: 2px solid var(--trait); border-radius: 12px; background: var(--surface); padding: 10px; min-height: 110px; cursor: pointer; }
+.en-choix .boite { border-color: var(--ciel); border-style: dashed; }
+.nom-boite { font-weight: 700; margin-bottom: 8px; }
+.boite .contenu { display: flex; flex-wrap: wrap; gap: 8px; }
+.etiquette { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 99px; border: 2px solid var(--trait); background: var(--surface); color: var(--texte); font: inherit; font-size: .95rem; cursor: pointer; }
+.etiquette.choisi { border-color: var(--ciel); background: var(--ciel-clair); box-shadow: 0 0 0 3px var(--ciel-clair); }
+
+/* Vrai ou faux */
+.ex-vf { border: 2px solid var(--trait); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--surface); }
+.ex-vf .phrase { margin: 0 0 10px; font-weight: 700; }
+.boutons-vf { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choix-vf { min-height: 46px; border-radius: 10px; border: 2px solid var(--trait); background: var(--surface); color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; }
+.choix-vf[aria-pressed=true] { border-color: var(--ciel); background: var(--ciel-clair); }
+.explication { margin: 10px 0 0; font-size: .95rem; }
+
+@media (max-width: 520px) {
+  .ex-paires { gap: 6px; }
+  .carte-paire { font-size: .88rem; padding: 6px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Nommer des images */
+.ex-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.case-image { margin: 0; padding: 8px; border: 2px solid var(--trait, #d8d4c8); border-radius: 12px; background: #fff; display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.case-image img { width: 100%; height: 120px; object-fit: contain; }
+.case-image input, .case-image select { width: 100%; }
+.case-image.juste { border-color: #2e7d32; background: #eef8ec; }
+.case-image.faux { border-color: #c62828; background: #fdf0ef; }
+.case-image .correction { display: block; margin-top: 4px; }
+
+/* « Je n’ai pas compris la consigne » */
+.ligne-consigne-aide { margin: 4px 0 10px; }
+.bouton-consigne { border: 1.5px dashed #b49c6c; background: #fffaf0; color: #6a5210; border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .9rem; cursor: pointer; }
+.bouton-consigne:hover { background: #fff2d6; }
+.carte-aide-consigne { margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: #fff8e6; border-left: 5px solid #e8b84a; color: #3a2e10; }
+.carte-aide-consigne ol { margin: 6px 0; padding-left: 1.3em; }
+.carte-aide-consigne .lien { background: none; border: 0; color: #3f6b35; text-decoration: underline; cursor: pointer; padding: 0; }

@@ -1,0 +1,25 @@
+{
+  "_lisez_moi": "Le village des élèves : un bâtiment par module, plus le secrétariat. 'style' choisit le dessin. Les cours sont rattachés à un bâtiment par leur champ \"mp\".",
+  "nom": "Le village de l'atelier",
+  "batiments": [
+    { "id": "MP1", "code": "MP1", "titre": "Insertion du salarié dans l'entreprise", "lieu": "L'entreprise du paysage", "style": "entreprise",
+      "accroche": "Ici, tu découvres la vie d'un salarié dans une entreprise du paysage : contrat, sécurité, travail en équipe." },
+    { "id": "MP2", "code": "MP2", "titre": "Maintenance des matériels", "lieu": "L'atelier mécanique", "style": "atelier",
+      "accroche": "Les machines et les outils : moteurs, entretien, réglages et sécurité." },
+    { "id": "MP3", "code": "MP3", "titre": "Mise en place d'aménagements paysagers", "lieu": "Le chantier", "style": "chantier",
+      "accroche": "Planter, construire, poser : tout ce qui crée un jardin." },
+    { "id": "MP4", "code": "MP4", "titre": "Travaux d'entretiens paysagers", "lieu": "La serre", "style": "serre",
+      "accroche": "Tailler, tondre, désherber, arroser : prendre soin des jardins." },
+    { "id": "jeux", "code": "Jeux", "titre": "Réviser ensemble", "lieu": "Le terrain de pétanque", "style": "petanque", "lien": "#/petanque",
+      "accroche": "On s'y retrouve pour réviser à deux : memory, duel de questions, et un classement par module." },
+    { "id": "admin", "code": "Docs", "titre": "Documents administratifs", "lieu": "Le secrétariat", "style": "secretariat",
+      "accroche": "Les papiers utiles : règlement, stages (PFMP), calendrier.",
+      "documents": [
+        { "titre": "Règlement intérieur", "detail": "À lire et à signer en début d'année." },
+        { "titre": "Calendrier des stages (PFMP)", "detail": "Les dates de tes périodes en entreprise." },
+        { "titre": "Convention de stage", "detail": "Le contrat entre le lycée, l'entreprise et toi." },
+        { "titre": "Fiche de suivi de stage", "detail": "À faire remplir par ton maître de stage." },
+        { "titre": "Liste des EPI", "detail": "Les équipements de protection à avoir pour l'atelier." }
+      ] }
+  ]
+}

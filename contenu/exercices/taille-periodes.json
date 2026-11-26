@@ -1,0 +1,28 @@
+{
+ "id": "taille-periodes",
+ "type": "groupes",
+ "titre": "Quand tailler ?",
+ "consigne": "Range chaque arbuste selon la période où on le taille.",
+ "capacite": "C6.1",
+ "donnees": {
+  "groupes": [
+   {
+    "nom": "Juste après la floraison (fleurit au printemps)",
+    "elements": [
+     "Forsythia",
+     "Lilas",
+     "Weigela"
+    ]
+   },
+   {
+    "nom": "À la fin de l'hiver (fleurit en été)",
+    "elements": [
+     "Buddleia",
+     "Hibiscus",
+     "Caryopteris"
+    ]
+   }
+  ]
+ },
+ "partie": 2
+}

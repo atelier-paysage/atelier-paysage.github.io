@@ -1,0 +1,16 @@
+{
+  "id": "plant-eval-ordre-aide",
+  "type": "ordre",
+  "titre": "L'ordre des étapes (aidé)",
+  "consigne": "Remets les 4 grandes étapes dans l'ordre.",
+  "capacite": "C5.2",
+  "points": 3,
+  "donnees": {
+    "elements": [
+      "Creuser la fosse",
+      "Placer la motte (collet au niveau du sol)",
+      "Reboucher et tasser",
+      "Arroser abondamment (plombage)"
+    ]
+  }
+}

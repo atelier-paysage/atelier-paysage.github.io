@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300">
+  <!-- Coupe d'une plantation d'arbuste (schéma muet : les numéros sont posés par l'exercice). -->
+  <rect width="360" height="300" fill="#ffffff"/>
+  <rect x="0" y="0" width="360" height="150" fill="#eef7fb"/>
+  <!-- Sol en place -->
+  <rect x="0" y="150" width="360" height="150" fill="#b98a5e"/>
+  <!-- Fosse rebouchée (terre + terreau, plus foncée) -->
+  <path d="M90 150 L110 270 L250 270 L270 150 Z" fill="#8a6440"/>
+  <path d="M90 150 L110 270 L250 270 L270 150" fill="none" stroke="#6a4a2c" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Fond ameubli -->
+  <path d="M112 262 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6" fill="none" stroke="#5e4026" stroke-width="2"/>
+  <!-- Motte -->
+  <rect x="145" y="168" width="70" height="78" rx="10" fill="#5e4026"/>
+  <path d="M150 200 C140 210 132 220 128 236 M210 196 C222 206 230 220 234 236 M160 240 C158 250 150 256 142 262 M200 240 C204 250 212 256 220 262" stroke="#d9c0a0" stroke-width="2" fill="none"/>
+  <!-- Paillage (au-dessus de la terre, autour du pied) -->
+  <path d="M100 150 Q180 140 260 150 L258 158 Q180 150 102 158 Z" fill="#d9822b"/>
+  <g fill="#b8641c"><rect x="120" y="148" width="8" height="3" rx="1"/><rect x="150" y="146" width="9" height="3" rx="1"/><rect x="210" y="146" width="8" height="3" rx="1"/><rect x="236" y="148" width="7" height="3" rx="1"/></g>
+  <!-- Cuvette (bourrelet de terre en cercle) -->
+  <path d="M84 150 Q96 132 110 148 M250 148 Q264 132 276 150" fill="#8a6440" stroke="#6a4a2c" stroke-width="2"/>
+  <!-- Tige et arbuste -->
+  <rect x="176" y="70" width="8" height="98" fill="#7a5230"/>
+  <circle cx="180" cy="62" r="40" fill="#4f8a3c"/><circle cx="160" cy="50" r="18" fill="#6fae52"/><circle cx="204" cy="74" r="20" fill="#3f7a32"/>
+  <!-- Collet : au niveau du sol -->
+  <path d="M168 168 L192 168" stroke="#f2c14e" stroke-width="3"/>
+</svg>

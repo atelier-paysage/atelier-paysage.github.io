@@ -1,0 +1,12 @@
+{
+  "id": "plant-eval-trous-aide",
+  "type": "trous",
+  "titre": "Les mots du métier (aidé)",
+  "consigne": "Choisis le bon mot dans la liste.",
+  "capacite": "C5.2",
+  "points": 4,
+  "donnees": {
+    "mode": "liste",
+    "texte": "La terre et les racines du végétal forment la *motte*. Les racines enroulées au fond du conteneur s'appellent le *chignon*. L'arrosage abondant après la plantation s'appelle le *plombage*. La couche d'écorces au pied de l'arbuste est le *paillage*."
+  }
+}

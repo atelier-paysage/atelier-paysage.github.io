@@ -1,0 +1,98 @@
+/* Les réglages d'affichage de l'élève (js/affichage.js) : taille, texte aéré, police, mode nuit, mode calme. */
+
+/* ——— Les boutons 🧘 🌙 Aa, sous le bouton de la musique 🎵 ——— */
+.boutons-affichage { position: fixed; z-index: 30; top: 110px; right: 12px; display: flex; flex-direction: column; gap: 6px; }
+.bouton-affichage { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,253,246,.92); box-shadow: 0 3px 10px rgba(0,0,0,.15); font-size: 1.1rem; cursor: pointer; color: #1f2a1f; }
+.bouton-affichage.texte { font: 800 .95rem/1 Arial, sans-serif; }
+.bouton-affichage.actif { background: #2e4a1e; color: #fff; box-shadow: 0 0 0 3px #b9d29a; }
+.bouton-affichage:hover { transform: scale(1.06); }
+.bouton-affichage:focus-visible { outline: 3px solid #e8742c; outline-offset: 2px; }
+.panneau-affichage { position: fixed; z-index: 31; top: 110px; right: 60px; width: 270px; display: grid; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #fffdf6; color: #1f2a1f; border: 2px solid #4f8a3a; box-shadow: 0 10px 28px rgba(0,0,0,.25); font-size: 16px; line-height: 1.4; }
+.panneau-affichage .ligne-reglage { display: grid; gap: 4px; }
+.panneau-affichage label.ligne-reglage:has(input[type=checkbox]) { display: block; }
+.panneau-affichage .tailles { display: flex; gap: 6px; }
+.panneau-affichage .tailles button { flex: 1; min-height: 40px; border-radius: 8px; border: 2px solid #c9c5b8; background: #fff; font-weight: 800; cursor: pointer; color: #1f2a1f; }
+.panneau-affichage .tailles button[aria-checked="true"] { border-color: #3f6b35; background: #e3eedb; }
+.panneau-affichage select { padding: 6px; border-radius: 8px; border: 1.5px solid #c9c5b8; font: inherit; }
+.panneau-affichage .exemple-texte { margin: 0; padding: 8px; border-radius: 8px; background: #f3f1ea; font-size: calc(16px * var(--echelle, 1)); font-family: var(--police, inherit); }
+.panneau-affichage .lien { justify-self: start; background: none; border: 0; padding: 0; color: #3f6b35; text-decoration: underline; cursor: pointer; font: inherit; }
+.bulle-affichage { position: fixed; z-index: 40; left: 50%; bottom: 90px; transform: translateX(-50%); padding: 10px 16px; border-radius: 999px; background: #2e4a1e; color: #fff; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+body.mode-focus .boutons-affichage { top: 12px; }
+@media (max-width: 600px) { .boutons-affichage { top: 106px; right: 8px; } .bouton-affichage { width: 36px; height: 36px; } .panneau-affichage { right: 52px; width: min(270px, calc(100vw - 70px)); } }
+
+/* ——— Taille du texte : 4 tailles (100 %, 112 %, 124 %, 138 % : au-delà on perd la vue d'ensemble) ——— */
+:root { --echelle: 1; }
+:root[data-taille="2"] { --echelle: 1.12; }
+:root[data-taille="3"] { --echelle: 1.24; }
+:root[data-taille="4"] { --echelle: 1.38; }
+:root:not([data-taille="1"]) body { font-size: calc(17px * var(--echelle)); }
+:root:not([data-taille="1"]) .cours-anthony { font-size: calc(1.06rem * var(--echelle)); }
+:root:not([data-taille="1"]) .ex-trous, :root:not([data-taille="1"]) .reponse-duel, :root:not([data-taille="1"]) .question-ouverte,
+:root:not([data-taille="1"]) .ex-ouverte, :root:not([data-taille="1"]) .liste-regles { font-size: calc(1rem * var(--echelle)); }
+
+/* ——— Texte aéré : plus d'interligne et d'espace entre les mots, ni italique ni texte justifié ——— */
+:root[data-aere="oui"] body, :root[data-aere="oui"] .cours-anthony, :root[data-aere="oui"] .cours-anthony p, :root[data-aere="oui"] .cours-anthony li { line-height: 1.95; }
+:root[data-aere="oui"] body, :root[data-aere="oui"] .cours-anthony { letter-spacing: .02em; word-spacing: .12em; }
+:root[data-aere="oui"] em, :root[data-aere="oui"] i { font-style: normal; }
+:root[data-aere="oui"] p, :root[data-aere="oui"] li, :root[data-aere="oui"] td { text-align: left !important; }
+
+/* ——— Police ——— */
+:root[data-police="arial"] { --police: Arial, Helvetica, sans-serif; }
+:root[data-police="verdana"] { --police: Verdana, Geneva, sans-serif; }
+:root[data-police="luciole"] { --police: Luciole, Verdana, sans-serif; }
+:root[data-police="comic"] { --police: "Comic Sans MS", "Comic Neue", cursive; }
+:root:not([data-police="site"]) body, :root:not([data-police="site"]) .cours-anthony, :root:not([data-police="site"]) button,
+:root:not([data-police="site"]) input, :root:not([data-police="site"]) select, :root:not([data-police="site"]) textarea { font-family: var(--police); }
+
+/* ——— 🌙 Mode nuit : des couleurs douces pour les yeux (pas de blanc éclatant, pas de noir pur) ——— */
+:root[data-nuit="oui"] {
+  --fond: #171c19; --surface: #20271f; --surface-2: #262e25; --texte: #e4e6dc; --doux: #a8b2a2; --trait: #36423a;
+  --vert: #8cc27a; --vert-fonce: #a9d69a; --vert-clair: #26331f; --terre: #d29a74; --terre-clair: #3a2b20;
+  --ciel: #8ab8de; --ciel-clair: #1e2c38; --soleil: #e0b45a; --soleil-clair: #3a3020; --alerte: #ec8b78; --alerte-clair: #3d2420;
+  --sur-vert: #10200c; color-scheme: dark;
+}
+/* Les cours d'Anthony (papier blanc, couleurs de ses Word) : on les « retourne » en douceur, les images gardent leurs couleurs. */
+:root[data-nuit="oui"] .cours-anthony, :root[data-nuit="oui"] .focus-cadre { filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.86); }
+:root[data-nuit="oui"] .cours-anthony img, :root[data-nuit="oui"] .cours-anthony video, :root[data-nuit="oui"] .cours-anthony iframe,
+:root[data-nuit="oui"] .focus-cadre img { filter: invert(1) hue-rotate(180deg); }
+:root[data-nuit="oui"] .boite-leitner, :root[data-nuit="oui"] .touche-pendu, :root[data-nuit="oui"] .case-image { background: var(--surface-2); color: var(--texte); }
+:root[data-nuit="oui"] .bouton-affichage, :root[data-nuit="oui"] .bouton-musique { background: rgba(40,48,40,.92); color: #e4e6dc; }
+:root[data-nuit="oui"] .bouton-affichage.actif { background: #e0b45a; color: #1d241d; box-shadow: 0 0 0 3px #6a5a2a; }
+
+/* Le jardin la nuit : ciel bleu nuit étoilé, lune, île éclairée par la lune, lucioles. */
+:root[data-nuit="oui"] .scene, :root[data-nuit="oui"] .scene.en-tempete {
+  background: radial-gradient(ellipse at 78% 12%, rgba(250,240,200,.18), transparent 22%), linear-gradient(#0b1430 0%, #16244a 40%, #1d3a3a 70%, #1b3324 100%) !important;
+}
+:root[data-nuit="oui"] .scene::before { opacity: .35; }
+:root[data-nuit="oui"] .village { filter: brightness(.6) saturate(.72) hue-rotate(12deg) contrast(1.05); }
+.nuit-ecran { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.nuit-etoiles { position: absolute; inset: 0 0 55% 0;
+  background-image: radial-gradient(1.6px 1.6px at 12% 18%, #fff, transparent), radial-gradient(1.2px 1.2px at 28% 8%, #fff, transparent), radial-gradient(1.4px 1.4px at 41% 26%, #fffbe0, transparent),
+    radial-gradient(1px 1px at 55% 12%, #fff, transparent), radial-gradient(1.8px 1.8px at 66% 30%, #fff, transparent), radial-gradient(1.2px 1.2px at 88% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 6% 40%, #fff, transparent), radial-gradient(1.3px 1.3px at 94% 44%, #fffbe0, transparent), radial-gradient(1px 1px at 35% 44%, #fff, transparent), radial-gradient(1.5px 1.5px at 72% 6%, #fff, transparent);
+  animation: scintiller 5s ease-in-out infinite alternate; }
+@keyframes scintiller { from { opacity: .55; } to { opacity: 1; } }
+.nuit-lune { position: absolute; top: 7%; right: 16%; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 38% 38%, #fffbe6, #f1e3b0 60%, #d9c98e); box-shadow: 0 0 40px 12px rgba(255,245,200,.25); }
+.nuit-lune::after { content: ''; position: absolute; width: 10px; height: 10px; left: 30px; top: 16px; border-radius: 50%; background: rgba(190,170,110,.35); box-shadow: -14px 14px 0 -2px rgba(190,170,110,.3); }
+.luciole { position: absolute; left: var(--x); top: var(--y); width: 5px; height: 5px; border-radius: 50%; background: #f9f3a0; box-shadow: 0 0 8px 3px rgba(249,243,160,.55); animation: luciole var(--d) ease-in-out var(--r) infinite; }
+@keyframes luciole { 0%, 100% { transform: translate(0, 0); opacity: .2; } 25% { opacity: 1; } 50% { transform: translate(30px, -22px); opacity: .5; } 75% { transform: translate(-18px, -40px); opacity: 1; } }
+
+/* ——— 🧘 Mode calme : rien ne bouge, rien ne clignote ——— */
+:root[data-calme="oui"] *, :root[data-calme="oui"] *::before, :root[data-calme="oui"] *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+:root[data-calme="oui"] .orage-eclair, :root[data-calme="oui"] .orage-flash, :root[data-calme="oui"] .luciole { display: none !important; }
+:root[data-calme="oui"] .cube-de { transition-duration: .15s !important; }      /* le dé tourne quand même, vite, pour qu'on voie sa face */
+@media (prefers-reduced-motion: reduce) { .nuit-etoiles, .luciole { animation: none; } }
+.panneau-affichage[hidden] { display: none; }
+
+/* Les tampons valorisants */
+.tampon { position: fixed; z-index: 45; right: 8%; top: 32%; padding: 10px 18px; border: 4px double var(--c); border-radius: 12px; color: var(--c); background: rgba(255,253,246,.85); font: 900 1.5rem/1.1 "Arial Black", Arial, sans-serif; text-transform: uppercase; letter-spacing: .04em; transform: rotate(var(--r)); pointer-events: none; animation: tampon-pose .45s cubic-bezier(.3,1.6,.5,1); box-shadow: 0 0 0 2px rgba(255,255,255,.6) inset; mix-blend-mode: multiply; }
+.tampon.part { opacity: 0; transition: opacity .6s; }
+@keyframes tampon-pose { 0% { transform: rotate(var(--r)) scale(2.4); opacity: 0; } 60% { transform: rotate(var(--r)) scale(.92); opacity: 1; } 100% { transform: rotate(var(--r)) scale(1); } }
+:root[data-nuit="oui"] .tampon { background: rgba(30,36,30,.85); mix-blend-mode: normal; }
+@media (max-width: 600px) { .tampon { right: 50%; transform: translateX(50%) rotate(var(--r)); top: 40%; font-size: 1.2rem; } }
+
+/* La police Luciole (conçue pour les personnes malvoyantes, CC BY 4.0 : voir polices/LISEZ-MOI.txt) */
+@font-face { font-family: Luciole; src: url('../polices/Luciole-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Luciole; src: url('../polices/Luciole-Bold.ttf') format('truetype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: Luciole; src: url('../polices/Luciole-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Luciole; src: url('../polices/Luciole-BoldItalic.ttf') format('truetype'); font-weight: 700 900; font-style: italic; font-display: swap; }

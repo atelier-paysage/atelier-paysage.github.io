@@ -1,0 +1,34 @@
+{
+ "id": "plant-e5",
+ "type": "ordre",
+ "titre": "Les étapes",
+ "consigne": "Classez les étapes de la plantation dans un ordre logique.",
+ "capacite": "C5.2",
+ "donnees": {
+  "elements": [
+   "Tremper la motte dans un seau d’eau",
+   "Creuser une fosse deux fois plus grande que la motte",
+   "Ameublir le fond de la fosse",
+   "Sortir l’arbuste et griffer le chignon",
+   "Placer la motte, collet au niveau du sol",
+   "Reboucher et tasser doucement",
+   "Former la cuvette et arroser (plombage)",
+   "Étaler le paillage"
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "consigne": "Remettez les étapes dans l’ordre.",
+   "donnees": {
+    "elements": [
+     "Je trempe la motte",
+     "Je creuse la fosse",
+     "Je place l’arbuste",
+     "Je rebouche",
+     "J’arrose beaucoup",
+     "Je mets le paillage"
+    ]
+   }
+  }
+ }
+}

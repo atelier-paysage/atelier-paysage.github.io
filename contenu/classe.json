@@ -1,0 +1,70 @@
+{
+  "_lisez_moi": "Classe FICTIVE pour la maquette. Un élève n'est qu'un code. « niveau » : niveau de lecture proposé d'office (standard, complete, simplifie, image). « aide_evaluation » : numéros des parties d'évaluation où la version aidée est permise (1 = première partie). « test » : compte de test du professeur (feuilles illimitées, boutons pour faire passer le temps). « empreinte » : empreinte du mot de passe (SHA-256 de « sel:CODE:mot de passe ») ; le site ne garde jamais le mot de passe lui-même. « mot_de_passe_essai » : SEULEMENT pour cette classe fictive (boutons de la maquette) ; une vraie classe exportée par l’Atelier n’aura que l’empreinte.",
+  "nom": "CAPa Jardinier paysagiste — 1re année (classe fictive)",
+  "sel": "d5f27f38ff1dece9",
+  "eleves": [
+    {
+      "code": "KP7M2H",
+      "mot_de_passe_essai": "FybjS3304",
+      "empreinte": "4178e60dbebc73b313cd27ad3de452af691e8cdf2dd1dde07450e88ac994ea63"
+    },
+    {
+      "code": "TR4WZ9",
+      "niveau": "complete",
+      "aide_evaluation": [
+        2
+      ],
+      "mot_de_passe_essai": "YTzk47156",
+      "empreinte": "33f0112e977c736da8999db0800b005bf036b7501f4dec407271a0279ee396f5"
+    },
+    {
+      "code": "BX3NQ6",
+      "niveau": "simplifie",
+      "aide_evaluation": [
+        1,
+        2,
+        4
+      ],
+      "mot_de_passe_essai": "uS5uM2187",
+      "empreinte": "53c317eb1556e0bf5f1bc983a38ebe5bf6551627f946c759642eacbbc5e742c7"
+    },
+    {
+      "code": "HD8FJ2",
+      "niveau": "image",
+      "aide_evaluation": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mot_de_passe_essai": "hpVQq7749",
+      "empreinte": "03d2005fca07024b18bdbff68041fb23d7245f663f3d739f8391897a63d6cc1c"
+    },
+    {
+      "code": "MV5LC7",
+      "mot_de_passe_essai": "QhHba2149",
+      "empreinte": "77f93e8059c9b966be47d11ce89261b0a613971f4c188c327ec5b6fcf4f63425"
+    },
+    {
+      "code": "SG2YR4",
+      "mot_de_passe_essai": "GXRbh6122",
+      "empreinte": "692ab71e1c42dbbe3888cf99d840c4ad70fd3728275c791c64717a16616e1315"
+    },
+    {
+      "code": "ZE9PK3",
+      "mot_de_passe_essai": "yKgqa1908",
+      "empreinte": "e32c9496ec16f82a25c23940078da72eb87d2f0ed69b64f3663237b93ef7d8e8"
+    },
+    {
+      "code": "WA6TU8",
+      "mot_de_passe_essai": "5Cnef8907",
+      "empreinte": "45857ed5dac210aaf9105aea8f747341b755c56a0d852f09339f080e6f76b01b"
+    },
+    {
+      "code": "TEST99",
+      "test": true,
+      "mot_de_passe_essai": "deavJ9318",
+      "empreinte": "e7862b692b62c7d4b526507023fc093d1523b5d70eb182f3de9aec799558b2ca"
+    }
+  ]
+}

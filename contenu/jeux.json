@@ -1,0 +1,91 @@
+{
+  "_lisez_moi": "Les cartes des jeux du terrain de pétanque, par classement. 'paires' : [carte A, carte B] pour le memory. 'questions' : une seule bonne réponse (index dans 'choix'). Les exercices « paires », « QCM » et « vrai ou faux » des cours du module sont ajoutés automatiquement.",
+  "categories": [
+    { "id": "MP1", "nom": "MP1 · L'entreprise du paysage", "icone": "🏢",
+      "paires": [
+        ["EPI", "Équipement de protection individuelle"],
+        ["PFMP", "Période de formation en milieu professionnel"],
+        ["Devis", "Le prix proposé au client avant les travaux"],
+        ["Facture", "Le document qui demande le paiement après les travaux"],
+        ["Contrat de travail", "L'accord entre le salarié et l'employeur"],
+        ["Chef d'équipe", "Il organise le travail sur le chantier"],
+        ["Fiche de paie", "Le document qui détaille le salaire du mois"],
+        ["Maître de stage", "Le professionnel qui t'accompagne en entreprise"]
+      ],
+      "questions": [
+        { "question": "Que veut dire EPI ?", "choix": ["Équipement de protection individuelle", "Entreprise de paysage indépendante", "Engin pour l'irrigation"], "bonne": 0 },
+        { "question": "Avant de commencer les travaux, l'entreprise envoie au client…", "choix": ["un devis", "une facture", "une fiche de paie"], "bonne": 0 },
+        { "question": "Qui organise le travail de l'équipe sur le chantier ?", "choix": ["Le chef d'équipe", "Le client", "Le fournisseur"], "bonne": 0 },
+        { "question": "Un salarié arrive en retard sans prévenir : c'est…", "choix": ["un manque de ponctualité", "un droit", "une PFMP"], "bonne": 0 }
+      ] },
+    { "id": "MP2", "nom": "MP2 · L'atelier mécanique", "icone": "🔧",
+      "paires": [
+        ["La bougie", "Elle produit l'étincelle dans le moteur"],
+        ["Le filtre à air", "Il empêche la poussière d'entrer dans le moteur"],
+        ["Moteur 2 temps", "Il fonctionne avec un mélange essence + huile"],
+        ["La vidange", "On remplace l'huile usée du moteur"],
+        ["L'affûtage", "On redonne du tranchant à une lame"],
+        ["Le graissage", "On met de la graisse pour que les pièces glissent"],
+        ["Le carburateur", "Il mélange l'air et l'essence"],
+        ["La lame de tondeuse", "Elle coupe l'herbe en tournant"]
+      ],
+      "questions": [
+        { "question": "Avant d'intervenir sur la lame d'une tondeuse, je…", "choix": ["débranche le capuchon de bougie", "laisse tourner le moteur", "ajoute de l'essence"], "bonne": 0 },
+        { "question": "Un moteur 2 temps fonctionne avec…", "choix": ["un mélange essence + huile", "du gazole", "de l'huile seule"], "bonne": 0 },
+        { "question": "Un filtre à air encrassé fait…", "choix": ["perdre de la puissance au moteur", "aller plus vite la machine", "baisser le bruit"], "bonne": 0 },
+        { "question": "Le tranchant d'une lame s'entretient par…", "choix": ["l'affûtage", "la vidange", "le graissage"], "bonne": 0 }
+      ] },
+    { "id": "MP3", "nom": "MP3 · Le chantier", "icone": "🚧",
+      "paires": [
+        ["Le géotextile", "Une toile qui sépare les couches de matériaux"],
+        ["Le drainage", "Il évacue l'eau en trop du sol"],
+        ["La bordure", "Elle délimite une allée ou un massif"],
+        ["Le nivellement", "On met le terrain à la bonne hauteur"],
+        ["Le décaissement", "On enlève la terre avant de poser un revêtement"],
+        ["Le semis", "On sème des graines (par exemple un gazon)"]
+      ],
+      "questions": [
+        { "question": "Avant de poser des pavés, on commence par…", "choix": ["décaisser le terrain", "poser les joints", "arroser les pavés"], "bonne": 0 },
+        { "question": "À quoi sert un géotextile ?", "choix": ["Séparer les couches de matériaux", "Arroser les plantes", "Décorer une allée"], "bonne": 0 },
+        { "question": "Le meilleur moment pour planter un arbuste en racines nues, c'est…", "choix": ["en automne ou en hiver, hors gel", "en plein été", "pendant le gel"], "bonne": 0 }
+      ] },
+    { "id": "MP4", "nom": "MP4 · La serre et l'entretien", "icone": "✂️",
+      "paires": [
+        ["La tonte", "Couper le gazon à la bonne hauteur"],
+        ["La scarification", "Enlever la mousse et le feutre du gazon"],
+        ["Le désherbage", "Enlever les herbes indésirables"],
+        ["Le paillage", "Couvrir le sol pour garder l'humidité"],
+        ["La taille", "Couper des branches pour former ou entretenir"],
+        ["L'arrosage", "Apporter de l'eau aux plantes"],
+        ["Le binage", "Casser la croûte du sol en surface"]
+      ],
+      "questions": [
+        { "question": "Le paillage sert à…", "choix": ["garder l'humidité et limiter les herbes", "nourrir les oiseaux", "tondre plus vite"], "bonne": 0 },
+        { "question": "Quand vaut-il mieux arroser en été ?", "choix": ["Tôt le matin ou le soir", "À midi en plein soleil", "Jamais"], "bonne": 0 },
+        { "question": "Un binage vaut…", "choix": ["deux arrosages", "une tonte", "un désherbage chimique"], "bonne": 0 }
+      ] },
+    { "id": "RV", "nom": "Reconnaissance des végétaux", "icone": "🌿",
+      "paires": [
+        ["Buis", "Buxus sempervirens"],
+        ["Laurier-cerise", "Prunus laurocerasus"],
+        ["Lavande vraie", "Lavandula angustifolia"],
+        ["Charme", "Carpinus betulus"],
+        ["Hêtre", "Fagus sylvatica"],
+        ["Érable champêtre", "Acer campestre"],
+        ["Cornouiller sanguin", "Cornus sanguinea"],
+        ["Fusain d'Europe", "Euonymus europaeus"],
+        ["Troène commun", "Ligustrum vulgare"],
+        ["Hortensia", "Hydrangea macrophylla"],
+        ["Viorne obier", "Viburnum opulus"],
+        ["Bouleau verruqueux", "Betula pendula"],
+        ["Chêne pédonculé", "Quercus robur"],
+        ["Noisetier", "Corylus avellana"]
+      ],
+      "questions": [
+        { "question": "« Fagus sylvatica », c'est…", "choix": ["le hêtre", "le charme", "le chêne"], "bonne": 0 },
+        { "question": "Quel arbuste garde ses feuilles toute l'année ?", "choix": ["Le buis", "Le cornouiller sanguin", "La viorne obier"], "bonne": 0 },
+        { "question": "« Betula pendula » a un tronc…", "choix": ["blanc", "rouge", "noir"], "bonne": 0 },
+        { "question": "Le nom latin du noisetier est…", "choix": ["Corylus avellana", "Carpinus betulus", "Cornus sanguinea"], "bonne": 0 }
+      ] }
+  ]
+}
