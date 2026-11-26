@@ -1,0 +1,46 @@
+{
+ "id": "a383-le-desherbage-v3",
+ "evaluation": true,
+ "titre": "Nommez les outils pouvant servir au désherbage",
+ "type": "images",
+ "consigne": "Nommez les outils pouvant servir au désherbage",
+ "donnees": {
+  "mode": "saisie",
+  "images": [
+   {
+    "image": "contenu/images/a383-le-desherbage/1398.png",
+    "reponse": "Couteau désherbeur ou gouge"
+   },
+   {
+    "image": "contenu/images/a383-le-desherbage/1399.jpeg",
+    "reponse": "Plantoir à main"
+   },
+   {
+    "image": "contenu/images/a383-le-desherbage/5614.png",
+    "reponse": "Racloir"
+   }
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "consigne": "Nommez les outils pouvant servir au désherbage Choisissez le bon nom.",
+   "donnees": {
+    "mode": "liste",
+    "images": [
+     {
+      "image": "contenu/images/a383-le-desherbage/1398.png",
+      "reponse": "Couteau désherbeur ou gouge"
+     },
+     {
+      "image": "contenu/images/a383-le-desherbage/1399.jpeg",
+      "reponse": "Plantoir à main"
+     },
+     {
+      "image": "contenu/images/a383-le-desherbage/5614.png",
+      "reponse": "Racloir"
+     }
+    ]
+   }
+  }
+ }
+}

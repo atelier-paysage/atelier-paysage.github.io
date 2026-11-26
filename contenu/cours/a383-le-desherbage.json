@@ -1,0 +1,556 @@
+{
+ "_lisez_moi": "Exporté de l'Atelier Paysage le 26/11/2026 (cours COURS-348). Ne pas modifier ici : modifier dans l'éditeur, puis exporter à nouveau.",
+ "id": "a383-le-desherbage",
+ "titre": "Le désherbage",
+ "titreCourt": "Le désherbage",
+ "code": "COURS-348",
+ "diplome": "CAPa Jardinier Paysagiste",
+ "module": "",
+ "mp": "",
+ "duree": "",
+ "objectif": "",
+ "capacites": [],
+ "blocs": [
+  {
+   "type": "grand_titre",
+   "texte": "Le désherbage"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "objectifs",
+   "titre": "Objectifs du chapitre :",
+   "html": "<ul class=\"fleches\"><li>1.1.1- Reconnaître les espèces végétales protégées, invasives, toxiques ou indésirables de son espace d’intervention</li><li>2.2.3- Assurer les travaux de propreté d’espaces aménagés ou d’espaces naturels.</li></ul>",
+   "lien": ""
+  },
+  {
+   "type": "texte",
+   "html": "<p>Le désherbage est une technique d’entretien courant réalisé par les jardiniers. </p><p>Cette technique fait partie des gestes de base à connaître quand on aborde le domaine de l’entretien d’espace. </p>"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "qu’Est-ce que le désherbage ?"
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"text-align: center\"><b>Le désherbage est une technique d’entretien d’espaces verts qui consiste à supprimer les plantes indésirables d’un espace choisi.</b></p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Les plantes indésirables ou adventices",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>En langage courant, on utilise le terme « mauvaise herbe » mais cette appellation ne fait pas sens dans notre métier. </p><p>Préférons le terme d’« <span class=\"rep\"><b>adventices</b></span> » ou « <span class=\"rep\"><b>plantes spontanées</b></span> » qui désigne toutes les plantes poussant par elles-mêmes. </p><p><img src=\"contenu/images/a383-le-desherbage/7151.png\" alt=\"\" style=\"width: 680px\"></p><p>Si elles n’ont pas été sélectionnées par le jardinier, certaines adventices sont pourtant intéressantes d’un point de vu esthétique ou pour la faune sauvage.  </p><p>D’autres en revanches peuvent s’avérer très gênantes.</p><p>Par exemple, du blé qui a poussé dans un champ de maïs est indésiré à cet endroit,  mais ne devient pas une herbe « mauvaise ».</p>"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "rappel",
+   "titre": "Rappel :",
+   "html": "",
+   "lien": ""
+  },
+  {
+   "type": "texte",
+   "html": "<p><img src=\"contenu/images/a383-le-desherbage/1656.png\" alt=\"\" style=\"width: 107px; float: right\"></p>"
+  },
+  {
+   "type": "titre",
+   "texte": "L’utilité des adventices",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>Les adventices possèdent plusieurs utilités importantes au jardin qu’il ne faut pas oublier ! </p><ul><li><b>Elles participent à la biodiversité</b></li></ul><p>Les adventices jouent un rôle important dans la biodiversité en étant une ressource importante pour les insectes et les pollinisateurs. </p><p>Par exemple, de nombreuses plantes servent de refuge pour les insectes. </p>"
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a383-le-desherbage/5603.png",
+   "cote": "gauche",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>De plus, les pollinisateurs butinent jusqu’à <b>4</b><b> fois</b> plus les adventices que les surfaces semées en prairie sauvage, selon certaines études. </p><p><b>Cela leur fournit une source de nourriture importante et diversifiée.</b></p>"
+  },
+  {
+   "type": "texte",
+   "html": "<ul><li><b>Elles i</b><b>nforme</b><b>nt</b><b> sur la santé du sol</b></li></ul><p>De nombreuses adventices sont favorisées par un contexte spécifique. </p><p>Cela peut être lié au climat, au sol ou même à la pollution. </p><p><img src=\"contenu/images/a383-le-desherbage/7152.png\" alt=\"\" style=\"width: 680px\"></p><p>Connaitre ces préférences permet d’avoir de nombreuses informations avant de travailler l’espace ou d’envisager différentes plantations. </p><p><b>Exemple :</b></p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/1374.png\" alt=\"\" style=\"width: 176px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1375.jpeg\" alt=\"\" style=\"width: 202px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1376.jpeg\" alt=\"\" style=\"width: 193px\"></td></tr><tr><td><span class=\"rep\"><b>Ortie</b></span><br><i>Urtica dioica</i></td><td><span class=\"rep\"><b>Ailante</b></span> <span class=\"rep\"><b>glanduleux</b></span><br><i>Ailanthus altissima</i></td><td><span class=\"rep\"><b>Pissenlit </b></span><br><i>Taraxacum officinale</i></td></tr><tr><td><img src=\"contenu/images/a383-le-desherbage/1377.png\" alt=\"\" style=\"width: 45px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1377.png\" alt=\"\" style=\"width: 45px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1377.png\" alt=\"\" style=\"width: 45px\"></td></tr><tr><td>Sol <b>frais</b>, <b>léger</b>,<br>Très riche en <b>azote</b></td><td>Sol <b>compact</b>, <b>pauvres</b>, <b>secs</b> ou <b>pollués</b></td><td>Sol plutôt <b>acide et modérément fertile</b></td></tr></tbody></table>"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "plus_loin",
+   "titre": "Pour aller plus loin",
+   "html": "",
+   "lien": "https://aiako.fr/10-plantes-bio-indicatrices-a-connaitre-au-jardin/"
+  },
+  {
+   "type": "texte",
+   "html": "<ul><li><b> </b><b>Elles limitent </b><b>l’érosion</b></li></ul>"
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a383-le-desherbage/1378.jpeg",
+   "cote": "gauche",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>Un sol nu, sans aucune plante dessus avec la terre libre, peut facilement être endommagé par le climat. </p><p>Un risque important est l’« <span class=\"rep\"><b>érosion</b></span> ».</p>"
+  },
+  {
+   "type": "texte",
+   "html": "<p>Lors de l’érosion, la surface du sol est arrachée avec la pluie et part avec l’eau. Mais la partie<b> la plus fertile du sol est la partie supérieure</b> qui disparaît avec l’érosion. </p><p><img src=\"contenu/images/a383-le-desherbage/1379.png\" alt=\"\" style=\"width: 680px\"></p>"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "plus_loin",
+   "titre": "Pour aller plus loin",
+   "html": "",
+   "lien": "https://www.iaea.org/fr/newscenter/news/techniques-nucleaires-contre-erosion-des-sols-comment"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "pourquoi desherber ?"
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a383-le-desherbage/1380.jpeg",
+   "cote": "droite",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>Cette technique nécessite de passer <b>beaucoup de temps</b> pour la réaliser correctement et obtenir des finitions propres à un niveau professionnel.</p>"
+  },
+  {
+   "type": "texte",
+   "html": "<p>Pour cette raison, il peut être nécessaire de comprendre l’utilité du désherbage :</p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Un but Esthétique",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>Le désherbage sert souvent à rendre un endroit « <span class=\"rep\"><b>propre</b></span> » en supprimant les plantes spontanées. </p>"
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a383-le-desherbage/1381.jpeg",
+   "cote": "gauche",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>L’humain a une préférence pour les espaces organisés ou les éléments sont ordonnés. </p><p>Une herbe qui n’est pas censée être là nécessite donc d’être supprimée pour rendre l’endroit « joli ». </p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Limiter la Concurrence",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>Certaines adventices poussent entre les plantes choisies et plantées par le paysagiste ou les clients.</p><p>Cependant, les adventices consomment les éléments importants dont les autres plantes ont besoin pour pousser. On parle alors de <span class=\"rep\"><b>concurrence</b></span>. </p>"
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a383-le-desherbage/1382.png",
+   "cote": "gauche",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>Cette concurrence peut se faire pour :</p><p>La réserve d’<span class=\"rep\"><b>eau</b></span> du sol, </p><p>La <span class=\"rep\"><b>lumière</b></span>,</p><p>Les <span class=\"rep\"><b>nutriments</b></span> présents dans le sol.</p>"
+  },
+  {
+   "type": "texte",
+   "html": "<p><img src=\"contenu/images/a383-le-desherbage/7153.png\" alt=\"\" style=\"width: 680px\"></p><p>Les adventices sont souvent plus vigoureuses et poussent plus vite. </p><p>Pour cette raison, elles peuvent entrainer la mort des plantes sélectionnées. </p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Préservation écologique",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<table class=\"sans-bord\"><tbody><tr><td>En raison de la concurrence provoquée par les adventices, certaines plantes disparaissent des milieux ce qui peut accélérer la <b>disparition d’espèces</b>. <br>C’est le cas par exemple des orchidées sauvages qui sont très sensibles à la concurrence dans leur milieu. </td><td><img src=\"contenu/images/a383-le-desherbage/7154.png\" alt=\"\" style=\"width: 234px\"><br>Orchis pyramidales<br><i><b>Anacamptis pyramidalis</b></i></td></tr></tbody></table>"
+  },
+  {
+   "type": "titre",
+   "texte": "Préservation des infrastructures",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>Certaines adventices ont un système racinaire puissant qui peut endommager les infrastructures lorsqu’elles poussent à des endroits indésirés.</p><p><b>On peut retrouver par exemple : </b></p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/1384.jpeg\" alt=\"\" style=\"width: 202px\"><br><span class=\"rep\"><b>Ailante glanduleux</b></span><br><i>Ailanthus altissima</i></td><td><img src=\"contenu/images/a383-le-desherbage/5607.png\" alt=\"\" style=\"width: 138px\"> <br><span class=\"rep\"><b>Arbre à papillons</b></span><br><i>Buddleia davidii</i></td></tr></tbody></table><p><img src=\"contenu/images/a383-le-desherbage/7155.png\" alt=\"\" style=\"width: 680px\"></p><p>Cette intervention sera à réaliser régulièrement car les plantes sèment leurs graines tout au long de l’année par le vent et les animaux principalement.</p><p>Ce qui permet aux plantes de repousser malgré les efforts.</p><p><img src=\"contenu/images/a383-le-desherbage/1386.png\" alt=\"\" style=\"width: 624px\"></p>"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "Comment désherber ?"
+  },
+  {
+   "type": "texte",
+   "html": "<p>Pour désherber efficacement, il faut acquérir les gestes professionnels ainsi que des habitudes de travail précises. </p><p>Voici donc quelques conseils pour être efficace durant un chantier de désherbage :</p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Se sécuriser",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>Avant toute action, il est important de penser à se sécuriser. </p><p>Pour cela, il faut penser à mettre ses <span class=\"rep\"><b>Équipements</b><b> </b><b>de </b><b>Protection Individuels</b></span> (<span class=\"rep\"><b>EPI</b></span>). </p><p><b>Pour le désherbage nous aurons besoin de</b><b> :</b></p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/467.jpeg\" alt=\"\" style=\"width: 113px\"></td><td><img src=\"contenu/images/a383-le-desherbage/468.jpeg\" alt=\"\" style=\"width: 113px\"></td><td><img src=\"contenu/images/a383-le-desherbage/474.jpeg\" alt=\"\" style=\"width: 113px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1387.png\" alt=\"\" style=\"width: 113px\"></td></tr><tr><td><span class=\"rep\"><b>Gants</b></span></td><td><span class=\"rep\"><b>Chaussures </b><b>de sécurité</b></span></td><td><span class=\"rep\"><b>Tenue de travail adaptée</b></span></td><td><span class=\"rep\"><b>Vêtements à haute visibilité</b></span></td></tr></tbody></table><p><img src=\"contenu/images/a383-le-desherbage/7156.png\" alt=\"\" style=\"width: 680px\"></p><p>Les vêtements à haute visibilité sont encore plus importants en cas de travail sur la voirie ! </p><p><img src=\"contenu/images/a383-le-desherbage/1388.jpeg\" alt=\"\" style=\"width: 269px\"></p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Nettoyer le chantier",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>Cette action est à prendre en compte avant de commencer un chantier. </p><p>Il faut donc prendre un temps pour :</p><ul><li><img src=\"contenu/images/a383-le-desherbage/5608.png\" alt=\"\" style=\"width: 223px; float: right\"><b>Chez </b><b>les particuliers : </b></li></ul><p>Libérer l’espace des objets du client qui pourraient nous gêner. </p><ul><li><b>Sur </b><b>les chantiers publics : </b></li></ul><p>Ramasser les déchets présents dans les massifs.</p><p>On appelle cela le <span class=\"rep\"><b>piq</b><b>uetage</b></span> ou le <span class=\"rep\"><b>piquage</b></span> de déchets.</p><p><img src=\"contenu/images/a383-le-desherbage/7157.png\" alt=\"\" style=\"width: 680px\"></p><p>La propreté du chantier permet d’intervenir de façon plus sereine et de façon plus agréable.</p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Repérer les adventices/ plante",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p><b>Avant de commencer à tout arracher. </b><u><b>Il est nécessaire de savoir quoi </b></u><u><b>conserver</b></u><u><b>.</b></u><b> </b></p><p><img src=\"contenu/images/a383-le-desherbage/1390.png\" alt=\"\" style=\"width: 136px; float: right\">Pour cela il faut prendre le temps d’identifier les végétaux présents et de déterminer ce qui doit rester dans le massif et ce qui est une adventice. </p><p style=\"text-align: center\"><b>Pour cela, le plus simple est de connaitre les végétaux.</b></p><p>Sinon, des applications comme <span class=\"rep\"><b>PlantNet</b></span> peuvent aider à identifier les végétaux mais cela peut être très long s’il y a plusieurs végétaux. </p><p><img src=\"contenu/images/a383-le-desherbage/7158.png\" alt=\"\" style=\"width: 680px\"></p><p>En cas de doute, il ne faut pas hésiter à demander à un collègue, à un maitre de stage ou à un enseignant</p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Organiser son travail",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>Une fois que l’on sait ce que l’on va faire, on doit organiser la zone. </p><p>Il faut se mettre d’accord en équipe sur quelques questions de sécurité : </p><ul><li><b>Comment mettre les </b><b>Équipement</b><b> de protection collectifs (EPC) : </b></li></ul>"
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a383-le-desherbage/1391.jpeg",
+   "cote": "gauche",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p><span class=\"rep\"><b>Balisage,</b></span></p><p><span class=\"rep\"><b>Barrières, </b></span></p><p><span class=\"rep\"><b>Panneaux de signalisation</b>. </span></p>"
+  },
+  {
+   "type": "texte",
+   "html": "<ul><li><b>Où </b><b>déposer les outils</b><b> ? </b></li></ul><p>L’objectif de cette question est double : </p><ul><li>Ne pas <span class=\"rep\"><b>gêner</b></span> le passage des usagers du parc</li><li>Ne pas se faire <span class=\"rep\"><b>voler</b></span> les outils </li><li><b>Où seront déposer les déchets provoqués par le chantier ? </b></li></ul><p>Les déchets doivent être déposer à un endroit stratégique :</p><ul><li><img src=\"contenu/images/a383-le-desherbage/5609.png\" alt=\"\" style=\"width: 211px; float: right\">Ils ne doivent pas <span class=\"rep\"><b>gêner</b></span> le passage,</li><li>L’endroit choisi doit permettre de <span class=\"rep\"><b>limiter les allées/retours </b></span></li><li>L’endroit choisi doit permettre de <span class=\"rep\"><b>faciliter l’évacuation</b></span></li></ul><p><img src=\"contenu/images/a383-le-desherbage/7159.png\" alt=\"\" style=\"width: 680px\"></p><p>Les réponses à ces questions dépendent des chantiers et nécessitent d’être réfléchit avant même de commencer à travailler.</p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Délimiter la zone",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>Une fois que l’on sait quoi enlever, il est temps de délimiter son travail.</p><p><b>On ne peut pas </b><b>commencer</b><b> un chantier en attaquant dans tous les sens ! </b></p><p>Il faut donc commencer d’un côté et avancer de façon régulière au fur et à mesure que l’espace est entièrement fini. </p>"
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a383-le-desherbage/7160.png",
+   "cote": "droite",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>Pour cela, on observe l’espace et on le <span class=\"rep\"><b>découpe</b></span> dans sa tête en petit morceau <b>d’un mètre maximum</b>.</p><p>On travaillera ensuite morceau par morceau.</p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Technique de désherbage",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "titre",
+   "texte": "Supprimer le système racinaire",
+   "niveau": "3",
+   "auto": false
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a383-le-desherbage/1394.jpeg",
+   "cote": "droite",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>Pour que les adventices ne repoussent pas tout de suite, la règle importante est qu’il faut supprimer <span class=\"rep\"><b>l’entièreté</b></span> de la plante. </p><p>L’objectif est donc de supprimer entièrement la <span class=\"rep\"><b>partie aérienne</b></span> <u><b>mais également</b></u> le <span class=\"rep\"><b>système racinaire</b></span>. </p><p>Certains systèmes racinaires peuvent être beaucoup plus profond et difficile à enlever.</p><p><b>Par exemple celui des graminées  </b></p>"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "rappel",
+   "titre": "Rappel :",
+   "html": "<p><span class=\"rep\"><b>Système</b></span></p><p><span class=\"rep\"><b>fasciculé</b></span></p><p><span class=\"rep\"><b>Système pivotant</b></span></p><p><span class=\"rep\"><b>Système tubéreux</b></span></p><p><span class=\"rep\"><b>Les rhizomes</b></span></p>",
+   "lien": ""
+  },
+  {
+   "type": "texte",
+   "html": "<ul><li><img src=\"contenu/images/a383-le-desherbage/1656.png\" alt=\"\" style=\"width: 107px; float: right\"></li></ul>"
+  },
+  {
+   "type": "titre",
+   "texte": "Désherbage manuel :",
+   "niveau": "3",
+   "auto": false
+  },
+  {
+   "type": "texte",
+   "html": "<p><b>Le désherbage </b><b>manuel </b><b>consiste à supprimer les plantes sans l’aide d’outils. </b></p><p>Pour cela, il faut attraper la plante au niveau du collet et tirer dessus pour supprimer le système racinaire entièrement. </p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/1395.png\" alt=\"\" style=\"width: 286px\"></td><td colspan=\"2\"><img src=\"contenu/images/a383-le-desherbage/1396.png\" alt=\"\" style=\"width: 294px\"></td></tr><tr><td>Pour les racines fasciculées, il faut tirer la plante de façon <span class=\"rep\"><b>verticale</b></span> sans la tordre</td><td colspan=\"2\">Pour les racines pivotantes, il faut <span class=\"rep\"><b>tourner</b></span> la plante au niveau du collet </td></tr><tr><td colspan=\"2\">Une fois la plante sortie de terre, il faut secouer la motte de racine pour retirer un maximum de terre avant de la jeter.<br><b>La terre est bonne, il serait dommage de la mettre à la poubelle !</b></td><td><img src=\"contenu/images/a383-le-desherbage/7162.png\" alt=\"\" style=\"width: 89px\"><img src=\"contenu/images/a383-le-desherbage/7163.png\" alt=\"\" style=\"width: 60px\"><img src=\"contenu/images/a383-le-desherbage/7164.png\" alt=\"\" style=\"width: 60px\"><img src=\"contenu/images/a383-le-desherbage/7165.png\" alt=\"\" style=\"width: 60px\"><img src=\"contenu/images/a383-le-desherbage/7166.png\" alt=\"\" style=\"width: 60px\"><img src=\"contenu/images/a383-le-desherbage/5613.png\" alt=\"\" style=\"width: 219px\"></td></tr></tbody></table><p><b>On peut également se servir de </b><b>petits outils</b><b> à mains comme</b><b> :</b><b> </b></p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/1398.png\" alt=\"\" style=\"width: 279px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1399.jpeg\" alt=\"\" style=\"width: 151px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1400.png\" alt=\"\" style=\"width: 159px\"></td></tr><tr><td><span class=\"rep\"><b>Couteau </b><b>désherbeur </b></span>ou <span class=\"rep\"><b>gouge</b></span></td><td><span class=\"rep\"><b>Plantoir </b><b>à main</b></span></td><td><span class=\"rep\"><b>Griffe à main</b></span></td></tr></tbody></table>"
+  },
+  {
+   "type": "titre",
+   "texte": "Désherbage mécanique :",
+   "niveau": "3",
+   "auto": false
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"text-align: center\"><b>Le désherbage mécanique est un désherbage durant lequel nous allons utiliser </b><b>des outils plus importants</b><b>.</b></p><p>Les outils utilisés peuvent varier en fonction de l’objectif que l’on aura : </p><ul><li><b>Trancher le végétal au niveau du sol</b></li></ul><p>C’est le cas quand le sol est minéral par exemple et que le système racinaire est peu accessible. </p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/5614.png\" alt=\"\" style=\"width: 146px\"></td><td></td><td></td><td><img src=\"contenu/images/a383-le-desherbage/1402.jpeg\" alt=\"\" style=\"width: 151px\"></td></tr><tr><td><span class=\"rep\"><b>Racloir</b></span></td><td><span class=\"rep\"><b>Sarcloir</b></span></td><td><span class=\"rep\"><b>Bi</b><b>nette</b></span></td><td><span class=\"rep\"><b>Sarcloir </b><b>électrique</b></span></td></tr></tbody></table>"
+  },
+  {
+   "type": "texte",
+   "html": "<ul><li><b>Ameublir le sol </b></li></ul><p>Décompacter le sol permet d’enlever les adventices plus facilement. </p><p>Elles ne sont plus ancrées par les racines dans le sol.</p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/1629.png\" alt=\"\" style=\"width: 153px\"></td><td></td><td><img src=\"contenu/images/a383-le-desherbage/5615.png\" alt=\"\" style=\"width: 133px\"></td></tr><tr><td><span class=\"rep\"><b>Fourche b</b><b>êche</b></span></td><td><span class=\"rep\"><b>Triandine</b></span></td><td><span class=\"rep\"><b>La grelinette</b></span></td></tr><tr><td><img src=\"contenu/images/a383-le-desherbage/7167.png\" alt=\"\" style=\"width: 60px\"><img src=\"contenu/images/a383-le-desherbage/1403.png\" alt=\"\" style=\"width: 158px\"></td><td><img src=\"contenu/images/a383-le-desherbage/7168.png\" alt=\"\" style=\"width: 60px\"><img src=\"contenu/images/a383-le-desherbage/7169.png\" alt=\"\" style=\"width: 60px\"><img src=\"contenu/images/a383-le-desherbage/1404.png\" alt=\"\" style=\"width: 160px\"></td><td><img src=\"contenu/images/a383-le-desherbage/7170.png\" alt=\"\" style=\"width: 63px\"><img src=\"contenu/images/a383-le-desherbage/1405.png\" alt=\"\" style=\"width: 139px\"></td></tr></tbody></table><ul><li><b>Retourner le sol</b></li></ul><p>Retourner le sol permet d’étouffer la plante en enterrant le système aérien</p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/1629.png\" alt=\"\" style=\"width: 191px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1406.png\" alt=\"\" style=\"width: 189px\"></td></tr><tr><td><span class=\"rep\"><b>Fourche b</b><b>êche</b></span></td><td><span class=\"rep\"><b>Motoculteur</b></span></td></tr></tbody></table>"
+  },
+  {
+   "type": "titre",
+   "texte": "Désherbage thermique :",
+   "niveau": "3",
+   "auto": false
+  },
+  {
+   "type": "texte",
+   "html": "<p>Il est possible de désherber également en utilisant d’autres méthodes moins communes. L’objectif de cette méthode sera d’appliquer une chaleur sur la plante ce qui la fera dessécher. </p><p>Cette méthode fonctionne particulièrement bien sur les <span class=\"rep\"><b>plantules</b></span> (<span class=\"rep\"><b>plantes ayant moins de 5 feuilles</b></span>) et avec un passage régulier.</p><p><u><b>Les 2 méthodes utilisées sont : </b></u></p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/1407.jpeg\" alt=\"\" style=\"width: 252px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1408.jpeg\" alt=\"\" style=\"width: 377px\"></td></tr><tr><td><span class=\"rep\"><b>Brûleur</b><b> au gaz</b></span></td><td><span class=\"rep\"><b>Désherbage à la mousse d’amidon</b></span></td></tr></tbody></table>"
+  },
+  {
+   "type": "titre",
+   "texte": "Désherbage chimique :",
+   "niveau": "3",
+   "auto": false
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a383-le-desherbage/1343.jpeg",
+   "cote": "droite",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>Il y a quelques années, il était possible de désherber en utilisant des produits chimiques qui tuaient la plante. Cela permettait de limiter le travail manuel. </p>"
+  },
+  {
+   "type": "texte",
+   "html": "<p>Cependant, il s’est avéré que ces produits étaient dangereux pour la santé ainsi que pour l’environnement en détruisant des espèces végétales et animales. </p>"
+  },
+  {
+   "type": "texte",
+   "html": "<p>L’usage des produits phytosanitaires de synthèse (herbicides sélectifs et non-sélectifs) est donc interdit par la loi <span class=\"rep\"><b>Labbé</b></span> depuis :</p><ul><li><span class=\"rep\"><b>2017</b></span> pour les collectivités.</li><li><span class=\"rep\"><b>2019 </b></span>pour les particuliers</li><li><span class=\"rep\"><b>2022</b></span> pour les entreprises</li></ul><p><img src=\"contenu/images/a383-le-desherbage/7171.png\" alt=\"\" style=\"width: 680px\"></p><p>Dans les faits, de nombreuses villes avaient préparer cette interdiction et avaient mis en place une gestion plus naturelle de leurs espaces verts</p>"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "video",
+   "titre": "Arrêt vidéo !",
+   "html": "",
+   "lien": "https://www.youtube.com/watch?v=Kfu0O8zqV6E&ab_channel=France3Hauts-de-France"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "Gestion des déchets"
+  },
+  {
+   "type": "texte",
+   "html": "<p>Les déchets en espaces verts doivent être triés pour éviter de créer une pollution importante. </p>"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "dev_durable",
+   "titre": "Parenthèse Développement Durable !",
+   "html": "<p>Par ailleurs de nombreux déchets peuvent être revalorisés afin de les transformer. </p><p><b>Pour l’écologie, on essaiera au maximum de réduire le nombre de déchets à traiter</b><b> au travers de plusieurs méthodes</b></p>",
+   "lien": ""
+  },
+  {
+   "type": "texte",
+   "html": "<p><img src=\"contenu/images/a383-le-desherbage/1377.png\" alt=\"\" style=\"width: 104px; float: right\">Le tri des déchets idéal :</p><table><tbody><tr><td style=\"background-color: #D9D9D9\"><b>Déchet non végétal</b></td><td style=\"background-color: #D4ECA1\" colspan=\"3\"><b>Déchet végétal</b></td></tr><tr><td><img src=\"contenu/images/a383-le-desherbage/1377.png\" alt=\"\" style=\"width: 45px\"></td><td colspan=\"3\"><img src=\"contenu/images/a383-le-desherbage/1377.png\" alt=\"\" style=\"width: 104px; float: right\"><img src=\"contenu/images/a383-le-desherbage/1377.png\" alt=\"\" style=\"width: 45px\"><b> </b></td></tr><tr><td><b>Plastiques, Métal, </b><b>Verre, …</b></td><td><b>Sans bois </b><br><b>Et </b><b>sans graine</b></td><td><b>Sans bois </b><br><b>mais</b><b> avec graines</b></td><td><b>Avec bois</b></td></tr><tr><td><img src=\"contenu/images/a383-le-desherbage/5618.png\" alt=\"\" style=\"width: 113px\"><img src=\"contenu/images/a383-le-desherbage/5619.png\" alt=\"\" style=\"width: 113px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1410.jpeg\" alt=\"\" style=\"width: 151px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1411.jpeg\" alt=\"\" style=\"width: 228px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1412.png\" alt=\"\" style=\"width: 121px\"></td></tr><tr><td><img src=\"contenu/images/a383-le-desherbage/1377.png\" alt=\"\" style=\"width: 45px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1377.png\" alt=\"\" style=\"width: 45px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1377.png\" alt=\"\" style=\"width: 45px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1377.png\" alt=\"\" style=\"width: 45px\"></td></tr><tr><td><b>Sépar</b><b>é</b><b> par matière pour être recyclé</b><br><img src=\"contenu/images/a383-le-desherbage/5620.png\" alt=\"\" style=\"width: 138px\"></td><td><b>Compost</b><br><img src=\"contenu/images/a383-le-desherbage/1414.jpeg\" alt=\"\" style=\"width: 170px\"></td><td><b>Benne végétale</b><br><img src=\"contenu/images/a383-le-desherbage/1415.jpeg\" alt=\"\" style=\"width: 227px\"></td><td><b>Broyage</b><br><img src=\"contenu/images/a383-le-desherbage/1416.jpeg\" alt=\"\" style=\"width: 269px\"></td></tr></tbody></table>"
+  },
+  {
+   "type": "titre",
+   "texte": "Le compostage",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a383-le-desherbage/1417.jpeg",
+   "cote": "gauche",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>Les entreprises de parcs et jardins récoltent une grande quantité de déchets végétaux herbacée qu’il faut retraiter. </p><p>L’évacuation déchèterie coûte cher donc d’autres solutions sont facilement envisagées.  </p>"
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"text-align: center\"><img src=\"contenu/images/a383-le-desherbage/7172.png\" alt=\"\" style=\"width: 680px\"></p><p>Bien compostés, ces déchets représentent un volume important de terreau, facilement réutilisable dans les jardins.</p><p>Cependant, le compostage nécessite de <b>la surface de stockage</b> et surtout des <b>conditions particulières</b> : </p><ul><li>Les déchets végétaux doivent être de <b>préférence broyés</b></li><li><img src=\"contenu/images/a383-le-desherbage/1418.jpeg\" alt=\"\" style=\"width: 189px; float: right\">Le tas de compostage doit se trouver <b>à l'abri des excès climatiques</b></li><li>La <b>teneur en eau</b> doit être suffisante</li><li><img src=\"contenu/images/a383-le-desherbage/20.png\" alt=\"\" style=\"width: 102px; float: right\">Éviter de mettre <b>des adventices en fleurs ou en graine</b><b>s</b> dans le compost </li></ul><p><span class=\"rep\"><b>Attention, il ne faut pas mettre de déchets minéraux (terre / pierres…) ou déchets plastiques, en verre, en </b><b>métal ,</b><b> etc… dans le compost ou ils se retrouveront dans les </b><b>massifs.</b></span></p><p>Au bout de <span class=\"rep\"><b>6 à 9</b></span> mois, le terreau obtenu est de bonne qualité et il peut être utilisé brut ou retravaillé en le tamisant, en le fertilisant ou en amendant selon sa valeur nutritive.</p><p style=\"text-align: center\"><img src=\"contenu/images/a383-le-desherbage/7173.png\" alt=\"\" style=\"width: 365px\"><b>Le compost obtenu sera incorporé au sol, il agira à la fois comme engrais et amendement.</b></p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Le broyage",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/1419.jpg\" alt=\"\" style=\"width: 255px\"></td><td colspan=\"3\">Les déchets ligneux peuvent être transformés en copeaux après passage dans un <span class=\"rep\"><b>broyeur</b></span>. </td></tr><tr><td colspan=\"3\">Ces copeaux peuvent être réutilisés pour le <span class=\"rep\"><b>paillage</b> </span>directement sur le chantier ou sur un autre site !<br>Le jeune bois broyé se dégradera plus vite et libérera beaucoup d’éléments nutritifs intéressants !<br>On l’appelle alors <span class=\"rep\"><b>BRF</b> </span>= <span class=\"rep\"><b>Bois Raméal Fragmenté</b></span> </td><td><img src=\"contenu/images/a383-le-desherbage/1420.jpeg\" alt=\"\" style=\"width: 262px\"></td></tr><tr><td colspan=\"2\"><img src=\"contenu/images/a383-le-desherbage/1421.jpeg\" alt=\"\" style=\"width: 285px\"></td><td colspan=\"2\">Sur les gros arbres, le tronc est ébranché puis débité en petits morceaux.</td></tr></tbody></table><p style=\"text-align: center\"><img src=\"contenu/images/a383-le-desherbage/7174.png\" alt=\"\" style=\"width: 680px\"></p><p>La solution du broyage est à privilégier chaque fois que cela s'avère possible en raison de son évacuation et de son stockage plus facile. </p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Le brûlage des déchets",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>Brûler des déchets verts relâche dans l’atmosphère une grande quantité de <span class=\"rep\"><b>CO</b><b>2</b></span> et présente un danger important d’incendie (notamment en été). </p>"
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a383-le-desherbage/5621.png",
+   "cote": "droite",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>En raison des accidents qui ont pu se produire, le brûlage des déchets verts est strictement interdit par la loi et est puni d’une amende de <span class=\"rep\"><b>450</b></span>€.</p>"
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"text-align: center\"><img src=\"contenu/images/a383-le-desherbage/7175.png\" alt=\"\" style=\"width: 680px\"></p><p>Certains déchets verts peuvent être enfouis dans le cas de remblais importants.</p><p>Leur décomposition servira <span class=\"rep\">d’amendement </span>au sol.</p>"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "dev_durable",
+   "titre": "Parenthèse Développement Durable !",
+   "html": "<p>Dans la majorité des cas, les déchets verts peuvent être <span class=\"rep\"><b>revalorisés</b> </span>ou <span class=\"rep\"><b>recyclés</b></span>. </p><p>Il est donc important d’y réfléchir en amont du chantier.</p>",
+   "lien": ""
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "Alternative au désherbage :"
+  },
+  {
+   "type": "texte",
+   "html": "<p>Pour maintenir un espace sans adventices, il n’est pas forcément nécessaire de désherber. </p><p><img src=\"contenu/images/a383-le-desherbage/7176.png\" alt=\"\" style=\"width: 680px\"></p><p>Mais quelle alternative est-il possible de mettre en œuvre pour ne pas désherber ?</p><p>Il existe une règle importante quand on s’occupe de la nature, elle dit : </p><p><img src=\"contenu/images/a383-le-desherbage/5419.png\" alt=\"\" style=\"width: 40px; float: right\"></p><p style=\"text-align: center\"><img src=\"contenu/images/a383-le-desherbage/5420.png\" alt=\"\" style=\"width: 40px; float: right\"><span style=\"color: #3E7718\"><b>La nature a horreur du vide</b></span></p><p>Pour cette raison, on remarquera que les adventices vont coloniser un sol vide et absent de végétation. </p><p><b>Les solutions au problème sont donc d’occuper cet espace avec plusieurs techniques</b><b> :</b> </p><ul><li><b>Le </b><span class=\"rep\"><b>paillage</b></span></li></ul><p>Le paillage est une couche de matière que le jardinier positionne sur le sol et qui va jouer un rôle de couverture. </p><p>Il empêchera notamment les graines de se développer et le soleil d’atteindre le sol. </p><p><b>Le paillage peut être</b><b> :</b><b> </b></p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/1423.png\" alt=\"\" style=\"width: 253px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1424.jpeg\" alt=\"\" style=\"width: 285px\"></td></tr><tr><td>En matière <span class=\"rep\"><b>végétale</b></span></td><td>En matière <span class=\"rep\"><b>minérale</b></span></td></tr></tbody></table><p>On privilégiera le paillage végétal car en plus de limiter le désherbage, il possède de nombreux autres avantages : </p><ul><li>Il maintient <span class=\"rep\"><b>l’humidité</b><b> dans le sol</b> </span>et évite le dessèchement lors des grandes chaleurs</li><li>Il protège le collet du froid lors de l’hiver et notamment des <span class=\"rep\"><b>gelées</b></span>.</li><li>Il est <span class=\"rep\"><b>esthétique</b></span>.</li><li>Il nourrit<span class=\"rep\"> </span>le sol en se dégradant et apporte de la <span class=\"rep\"><b>matière organique</b></span>. </li><li><b>Les </b><b>plantes couvre-sol</b></li></ul><p>De nombreuses surfaces peuvent simplement être <b>végétalisé</b><b>es avec des plantes désiré</b><b>es</b> plutôt que d’être envahie pas des adventices. </p><p>Certaines plantes sont particulièrement appréciées, on les appelle les <span class=\"rep\"><b>plantes </b><b>c</b><b>ouvre-sol</b></span>. Elles ont l’avantage de se tenir au niveau du sol et de l’occuper pour faire concurrence aux futurs adventices. </p><p><img src=\"contenu/images/a383-le-desherbage/7177.png\" alt=\"\" style=\"width: 680px\"></p><p>Une fois un couvre sol mis en place, il n’est plus nécessaire de désherber.</p><p><b>On peut utiliser par exemple :</b></p><table class=\"sans-bord\"><tbody><tr><td><img src=\"contenu/images/a383-le-desherbage/1425.jpeg\" alt=\"\" style=\"width: 284px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1426.jpeg\" alt=\"\" style=\"width: 189px\"></td><td><img src=\"contenu/images/a383-le-desherbage/1427.png\" alt=\"\" style=\"width: 187px\"></td></tr><tr><td>Lierre<br><span class=\"rep\"><b>Hedera </b><b>algerian</b><b> </b><b>‘</b><b>Bellecour</b><b>’</b></span></td><td>Thym précoce<br><span class=\"rep\"><b>Thymus praecox</b></span></td><td>Phlox rampant<br><span class=\"rep\"><b>Phlox subulata</b></span></td></tr></tbody></table>"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "Risques du desherbage"
+  },
+  {
+   "type": "titre",
+   "texte": "Posture de travail",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "video",
+   "titre": "Arrêt vidéo !",
+   "html": "",
+   "lien": "https://www.youtube.com/watch?v=3YWvnSer-7M&ab_channel=newsjardintv"
+  },
+  {
+   "type": "texte",
+   "html": "<p>Quelques positions permettent de se préserver des risques physiques. Pensez aux règles de <span class=\"rep\"><b>Prévention de Risques liés à l’Activité Physique</b><b> </b></span>(<span class=\"rep\"><b>PRAP</b></span>) et notamment :</p><table class=\"sans-bord\"><tbody><tr><td><b>Pensez à votre </b><span class=\"rep\"><b>dos</b></span><b> !</b><br>Conserver le dos droit lorsque vous travailler debout ou que vous portez des charges lourdes !</td><td><img src=\"contenu/images/a383-le-desherbage/1428.jpeg\" alt=\"\" style=\"width: 284px\"></td></tr><tr><td><b>Sauvez vos </b><span class=\"rep\"><b>lombaires</b></span><b> !</b><br>Utiliser vos jambes pour soulever des charges lourdes sur une courte distance.</td><td><img src=\"contenu/images/a383-le-desherbage/1429.jpeg\" alt=\"\" style=\"width: 284px\"></td></tr><tr><td><span class=\"rep\"><b>Approche</b><b>z</b><b>-vous</b></span><b> de votre zone de travail !</b><br>Mettez-vous accroupie pour se rapprocher du sol et travailler efficacement plutôt que de le faire plié en deux.</td><td><img src=\"contenu/images/a383-le-desherbage/1430.jpeg\" alt=\"\" style=\"width: 284px\"></td></tr></tbody></table>"
+  },
+  {
+   "type": "titre",
+   "texte": "Risque de blessures",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>Le désherbage qui semble une activité simple comporte pourtant des risques de blessures. </p><div class=\"cadres\"><div class=\"encadre-simple\"><p>Heureusement, ces blessures sont assez faciles à éviter !</p></div></div>"
+  },
+  {
+   "type": "titre",
+   "texte": "Les Coupures et piqures",
+   "niveau": "3",
+   "auto": false
+  },
+  {
+   "type": "texte",
+   "html": "<p><img src=\"contenu/images/a383-le-desherbage/1431.jpeg\" alt=\"\" style=\"width: 132px; float: right\">En travaillant les mains proches du sol, les risques de piqures ou de coupure superficielles sont présente. Le sol reste un élément qui renferme des <b>bactéries et des virus</b>. Même si elles ne sont pas grave, les blessures nécessitent d’être <span class=\"rep\"><b>désinfectée</b><b>s</b></span>. </p><p>Pour cela, les camions d’espaces verts sont équipés de <span class=\"rep\"><b>trousses de secours</b></span> qui contiennent ce qu’il faut pour désinfecter et protéger la plaie. </p><p><img src=\"contenu/images/a383-le-desherbage/20.png\" alt=\"\" style=\"width: 112px; float: right\"></p><p><img src=\"contenu/images/a383-le-desherbage/1432.jpeg\" alt=\"\" style=\"width: 163px; float: right\"><span class=\"rep\"><b>Malheureusement, il arrive de trouver des seringues dans les massifs d’espaces verts des collectivités. </b></span></p><p>Lors du nettoyage, <b>le responsable</b> doit les mettre dans des boites en plastiques et l’emmener en pharmacie avant que quelqu’un ne se blesse. </p><p><b>C’est une priorité importante.</b></p><p>En cas de blessure, le chantier s’arrête net et <b>le responsable</b> appelle <u><b>immédiatement</b></u> les pompiers pour une évacuation en direction de l’hôpital.</p><p><span class=\"rep\"><b>Soyez extrêmement vigilant sur ce point. </b></span> </p>"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "reference",
+   "titre": "Référence du cours :",
+   "html": "<p>Science du jardinage. A la découverte des ressources extraordinaires de votre jardin – Stuart Farrimond – Edition Eyrolles – Avril 2024</p>",
+   "lien": ""
+  }
+ ],
+ "exercices": [],
+ "entrainement_evaluation": {
+  "accroche": "Les plantes spontanées sont des plantes qui poussent seules dans des espaces libres. Il est nécessaire de les reconnaître pour les gérer de façon appropriée.",
+  "questions": [
+   {
+    "contexte": "Les plantes spontanées sont des plantes qui poussent seules dans des espaces libres. Il est nécessaire de les reconnaître pour les gérer de façon appropriée.",
+    "exercice": "a383-le-desherbage-v1",
+    "points": 1
+   },
+   {
+    "contexte": "",
+    "exercice": "a383-le-desherbage-v2",
+    "points": 4,
+    "horsNote": true
+   },
+   {
+    "contexte": "Pour désherber, on peut se servir de plusieurs outils bien différents.",
+    "exercice": "a383-le-desherbage-v3",
+    "points": 2
+   },
+   {
+    "contexte": "On peut faire le choix de supprimer les plantes spontanées pour de nombreuses raisons.",
+    "exercice": "a383-le-desherbage-v4",
+    "points": 1,
+    "horsNote": true
+   },
+   {
+    "contexte": "Avant de désherber, il est nécessaire de se protéger et de protéger les autres.",
+    "exercice": "a383-le-desherbage-v5",
+    "points": 1.5,
+    "horsNote": true
+   },
+   {
+    "contexte": "",
+    "exercice": "a383-le-desherbage-v6",
+    "points": 0.5,
+    "horsNote": true
+   },
+   {
+    "contexte": "",
+    "exercice": "a383-le-desherbage-v7",
+    "points": 3,
+    "horsNote": true
+   },
+   {
+    "contexte": "",
+    "exercice": "a383-le-desherbage-v8",
+    "points": 7,
+    "horsNote": true
+   },
+   {
+    "contexte": "Pour éviter de désherber, de nombreuses solutions sont possibles. Il faut souvent les mettre en place lors de la création du chantier.",
+    "exercice": "a383-le-desherbage-v9",
+    "points": 3,
+    "horsNote": true
+   }
+  ],
+  "source": "EVAL-034"
+ }
+}

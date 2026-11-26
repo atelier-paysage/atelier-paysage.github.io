@@ -1,0 +1,12 @@
+{
+ "id": "a383-le-desherbage-v2",
+ "evaluation": true,
+ "titre": "Définissez les mots de la liste suivante",
+ "type": "ouverte",
+ "consigne": "Définissez les mots de la liste suivante",
+ "donnees": {
+  "question": "Définissez les mots de la liste suivante",
+  "lignes": 3,
+  "motsCles": []
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "a383-le-desherbage-v6",
+ "evaluation": true,
+ "titre": "Choisissez un type de déchets",
+ "type": "ouverte",
+ "consigne": "Choisissez un type de déchets",
+ "donnees": {
+  "question": "Choisissez un type de déchets",
+  "lignes": 3,
+  "motsCles": []
+ }
+}

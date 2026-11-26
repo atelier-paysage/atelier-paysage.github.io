@@ -1,0 +1,38 @@
+{
+ "id": "a383-le-desherbage-v1",
+ "evaluation": true,
+ "titre": "Reliez la photo de la plante spontanée à son nom",
+ "type": "images",
+ "consigne": "Reliez la photo de la plante spontanée à son nom",
+ "donnees": {
+  "mode": "saisie",
+  "images": [
+   {
+    "image": "contenu/images/a383-le-desherbage/1375.jpeg",
+    "reponse": "Ailante glanduleux Ailanthus altissima"
+   },
+   {
+    "image": "contenu/images/a383-le-desherbage/1374.png",
+    "reponse": "Ortie Urtica dioica"
+   }
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "consigne": "Reliez la photo de la plante spontanée à son nom Choisissez le bon nom.",
+   "donnees": {
+    "mode": "liste",
+    "images": [
+     {
+      "image": "contenu/images/a383-le-desherbage/1375.jpeg",
+      "reponse": "Ailante glanduleux Ailanthus altissima"
+     },
+     {
+      "image": "contenu/images/a383-le-desherbage/1374.png",
+      "reponse": "Ortie Urtica dioica"
+     }
+    ]
+   }
+  }
+ }
+}

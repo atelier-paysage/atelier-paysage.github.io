@@ -1,0 +1,62 @@
+{
+ "_lisez_moi": "Exporté de l'Atelier Paysage le 26/11/2026 (cours COURS-280). Ne pas modifier ici : modifier dans l'éditeur, puis exporter à nouveau.",
+ "id": "a306-introduction-au-paysage",
+ "titre": "INTRODUCTION AU PAYSAGE",
+ "titreCourt": "INTRODUCTION AU PAYSAGE",
+ "code": "COURS-280",
+ "diplome": "CAPa Jardinier Paysagiste",
+ "module": "",
+ "mp": "",
+ "duree": "",
+ "objectif": "",
+ "capacites": [],
+ "blocs": [
+  {
+   "type": "grand_titre",
+   "texte": "INTRODUCTION AU PAYSAGE"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "objectifs",
+   "titre": "Objectifs du chapitre :",
+   "html": "<p>Découvrir le métier de Jardinier Paysagiste pour entreprendre sa formation dans le milieu</p>",
+   "lien": ""
+  },
+  {
+   "type": "texte",
+   "html": "<p><b>Partie : </b><b>Intro</b></p><table><tbody><tr><td><img src=\"contenu/images/a306-introduction-au-paysage/1662.png\" alt=\"\" style=\"width: 40px\"></td><td><b>Objectif :</b><b> </b>Comprendre la notion de CAPA</td><td>Temps :</td></tr><tr><td></td><td colspan=\"2\"></td></tr><tr><td><img src=\"contenu/images/a306-introduction-au-paysage/1660.png\" alt=\"\" style=\"width: 40px\"></td><td colspan=\"2\"><b>Notion :</b><b> </b>CAP / CAPA</td></tr></tbody></table><p><b>Partie : </b><b>1.</b><b> MAIS QU’EST-CE QU’UN JARDINIER PAYSAGISTE</b><b> ?</b></p><table><tbody><tr><td><img src=\"contenu/images/a306-introduction-au-paysage/1662.png\" alt=\"\" style=\"width: 40px\"></td><td><b>Objectif :</b><b> </b>Différencier les métiers de Jardinier et de Paysagiste</td><td>Temps :</td></tr><tr><td></td><td colspan=\"2\"></td></tr><tr><td><img src=\"contenu/images/a306-introduction-au-paysage/1660.png\" alt=\"\" style=\"width: 40px\"></td><td colspan=\"2\"><b>Notion :</b><b> </b>Jardinier Paysagiste</td></tr></tbody></table>"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "activite",
+   "titre": "Activité !",
+   "html": "<p><b>Activité</b><b> : </b><b>Découvrir les activités du métier de Jardinier Paysagiste</b></p><p><b>Objectif :</b><b> </b>Différencier concrètement les activités d’un jardinier et un paysagiste</p><p>Temps :</p><p><b>Notion :</b> Taille, plantation tonte, paillage, dallage, murs, arrosage, ramassage de feuilles, fauches, fertilisation, terrasse, ramassage de déchets, désherbage</p><p><b>Matériel</b><b> :</b> Cours</p>",
+   "lien": ""
+  }
+ ],
+ "exercices": [],
+ "entrainement_evaluation": {
+  "accroche": "",
+  "questions": [
+   {
+    "contexte": "",
+    "exercice": "a306-introduction-au-paysage-v1",
+    "points": 1,
+    "horsNote": true
+   },
+   {
+    "contexte": "",
+    "exercice": "a306-introduction-au-paysage-v2",
+    "points": 1,
+    "horsNote": true
+   },
+   {
+    "contexte": "",
+    "exercice": "a306-introduction-au-paysage-v3",
+    "points": 3,
+    "horsNote": true
+   }
+  ],
+  "source": "EVAL-025"
+ }
+}

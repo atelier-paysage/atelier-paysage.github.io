@@ -1,0 +1,133 @@
+{
+ "_lisez_moi": "Exporté de l'Atelier Paysage le 26/11/2026 (cours COURS-022). Ne pas modifier ici : modifier dans l'éditeur, puis exporter à nouveau.",
+ "id": "a28-herbier",
+ "titre": "Herbier",
+ "titreCourt": "Herbier",
+ "code": "COURS-022",
+ "diplome": "CAPa Jardinier Paysagiste",
+ "module": "",
+ "mp": "",
+ "duree": "",
+ "objectif": "",
+ "capacites": [],
+ "blocs": [
+  {
+   "type": "grand_titre",
+   "texte": "Herbier"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "objectifs",
+   "titre": "Objectifs du chapitre :",
+   "html": "<ul class=\"fleches\"><li>Réaliser un herbier pour faciliter l’apprentissage de la reconnaissance des végétaux </li></ul>",
+   "lien": ""
+  },
+  {
+   "type": "texte",
+   "html": "<p>Un herbier est un outil du Jardinier paysagiste qui sert à identifier des végétaux. </p><p>Le principe est simple ! Le but est de faire sécher des parties de la plante et de les positionner sur une feuille avec son identification</p>"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "Matériel pour faire un herbier"
+  },
+  {
+   "type": "texte",
+   "html": "<ul><li><img src=\"contenu/images/a28-herbier/3402.png\" alt=\"\" style=\"width: 209px; float: right\">Des feuilles blanches épaisses</li><li>Des feuilles de papier buvard ou du papier journal (éventuellement du papier absorbant)</li><li>Du scotch</li><li>Un sécateur</li><li>Une paire de ciseaux</li></ul>"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "Étapes de fabrication d’un herbier"
+  },
+  {
+   "type": "titre",
+   "texte": "Partez à l’aventure",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p><img src=\"contenu/images/a28-herbier/3403.png\" alt=\"\" style=\"width: 252px; float: left\">Équipez-vous de votre journal et de votre sécateur, puis partez à la recherche de feuilles de plantes intéressante dans la nature. </p><p>Observez et choisissez des plantes qui vous inspirent.</p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Récoltez avec soin",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "texte",
+   "html": "<p>Préférez les spécimens en bonne santé. Si les feuilles sont abimées ou malades. Le séchage ne sera pas bon. </p><p><img src=\"contenu/images/a28-herbier/3406.png\" alt=\"\" style=\"width: 175px\"><b>E</b><b>vitez de prélever des espèces protégées. </b></p><p>Pour protéger la biodiversité, évitez de récolter les plantes sauvages avec leur système racinaire; vous pouvez simplement prélever certaines parties précises comme un pétale, une feuille, etc.</p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Préparez les spécimens",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a28-herbier/3407.png",
+   "cote": "gauche",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>Une fois de retour chez vous, déposez vos plantes sur une surface plane. </p><p>En utilisant vos ciseaux, découpez délicatement les feuilles, les fleurs ou les tiges que vous souhaitez inclure dans votre herbier.</p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Faites sécher vos spécimens",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a28-herbier/3408.png",
+   "cote": "gauche",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>Placez vos spécimens entre deux feuilles de papier buvard, de journal ou un papier absorbant (style sopalin). </p><p>Ajoutez du poids sur le dessus.<b>  </b></p><p>Cela peut être avec une presse (voir photo) ou de grands livres pour faciliter un séchage uniforme. </p>"
+  },
+  {
+   "type": "texte",
+   "html": "<p>Laissez sécher les plantes pendant deux à trois semaines dans un endroit sec et bien ventilé. </p>"
+  },
+  {
+   "type": "texte",
+   "html": "<p>Pour éviter la moisissure, changer le papier tous les jours pendant la première semaine, puis aux bout 2 à 3 jours par la suite.</p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Collez les feuilles",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a28-herbier/3409.png",
+   "cote": "gauche",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>Une fois les plantes séchées, vous n’avez plus qu’à les coller sur des pages blanches. </p><p>Il doit y avoir un seul type d'échantillon (espèce de plante) par feuille de papier. </p>"
+  },
+  {
+   "type": "texte",
+   "html": "<p><b>Préparer le support</b></p><p>Feuille blanche + cartouche</p><p><b>Positionner le végétal</b></p><p>Centrer la feuille </p><p>Ne pas déborder de la feuille </p><p>Ne pas déborder sur le cartouche</p><p>L'échantillon est maintenu sur la feuille par des petits morceaux de scotch (voir schéma).</p><p>Le scotch doit être subtile et doit se voir un minimum pour être esthétique.</p>"
+  },
+  {
+   "type": "titre",
+   "texte": "Identifier la feuille",
+   "niveau": "2",
+   "auto": true
+  },
+  {
+   "type": "image_texte",
+   "image": "contenu/images/a28-herbier/3410.png",
+   "cote": "droite",
+   "largeur": "40",
+   "legende": "",
+   "html": "<p>Une fois le végétal bien positionné, il est temps de l’identifier pour pouvoir garder le nom. </p><p>Cette identification doit comprendre plusieurs parties : </p><p> - le nom latin de la plante</p><p> - le nom français de la plante</p><p> - le nom de la famille du végétal</p><p> - la date de la récolte</p><p> - le nom de la ville (nom de la montagne) de récolte</p>"
+  }
+ ],
+ "exercices": []
+}

@@ -1,0 +1,12 @@
+{
+ "id": "a383-le-desherbage-v4",
+ "evaluation": true,
+ "titre": "Indiquez 1 raison pour lesquelles il est possible de faire d",
+ "type": "ouverte",
+ "consigne": "Indiquez 1 raison pour lesquelles il est possible de faire du désherbage",
+ "donnees": {
+  "question": "Indiquez 1 raison pour lesquelles il est possible de faire du désherbage",
+  "lignes": 3,
+  "motsCles": []
+ }
+}

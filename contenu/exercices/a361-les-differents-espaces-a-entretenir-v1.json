@@ -1,0 +1,12 @@
+{
+ "id": "a361-les-differents-espaces-a-entretenir-v1",
+ "evaluation": true,
+ "titre": "Identifier les différents espaces qui composent un jardin",
+ "type": "ouverte",
+ "consigne": "Identifier les différents espaces qui composent un jardin",
+ "donnees": {
+  "question": "Identifier les différents espaces qui composent un jardin",
+  "lignes": 3,
+  "motsCles": []
+ }
+}

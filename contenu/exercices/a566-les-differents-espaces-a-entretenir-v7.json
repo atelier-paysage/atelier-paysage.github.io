@@ -1,0 +1,12 @@
+{
+ "id": "a566-les-differents-espaces-a-entretenir-v7",
+ "evaluation": true,
+ "titre": "Indiquer les risques pouvant être provoqués par un chantier ",
+ "type": "ouverte",
+ "consigne": "Indiquer les risques pouvant être provoqués par un chantier d’entretien ?",
+ "donnees": {
+  "question": "Indiquer les risques pouvant être provoqués par un chantier d’entretien ?",
+  "lignes": 3,
+  "motsCles": []
+ }
+}
