@@ -1,0 +1,9 @@
+{
+  "name": "Atelier Paysage — Télécommande",
+  "short_name": "Télécommande",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#2f5228",
+  "icons": [{ "src": "icone.png", "sizes": "256x256", "type": "image/png" }]
+}
