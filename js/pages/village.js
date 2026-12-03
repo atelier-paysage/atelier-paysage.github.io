@@ -22,6 +22,9 @@ import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
 import { ouvrirCommentaire } from '../commentaire.js';
 import { bilanFait, FEUILLES_BILAN } from '../bilan.js';
 
+// Notification du bilan fermée pendant cette ouverture du site (revient au prochain chargement).
+let bilanFermeIci = false;
+
 // La visite guidée du village (bulles une par une, lecture à voix haute possible). Phrases courtes, tutoiement.
 const VISITE_VILLAGE = [
   { icone: '👋', titre: 'Bienvenue dans ton village !', texte: 'Ici, tu travailles tes cours et tu fais pousser ta forêt. Je te montre tout, en quelques bulles.' },
@@ -274,10 +277,15 @@ export async function afficher(main) {
 
     // ——— Notification : le bilan de la semaine n'est pas encore fait (03/12/2026) ———
     // Pas pendant une tempête ni une construction (même place à l'écran).
-    const alerteBilan = !alerteTempete && !bandeau && !bilanFait(code) ? h('a', { class: 'hud alerte-bilan', href: '#/bilan-semaine', role: 'status' },
-      h('span', { class: 'icone', 'aria-hidden': 'true' }, '🪞'),
-      h('span', {}, h('strong', {}, 'Ton bilan de la semaine t’attend !'), h('br'),
-        `Humeur, forces, objectif : 2 minutes. Fais-le et gagne ${FEUILLES_BILAN} 🍃 pour ta forêt.`)) : null;
+    // Croix pour la fermer (demande d'Anthony, 03/12) : elle disparaît jusqu'à la prochaine ouverture du site,
+    // puis revient tant que le bilan n'est pas fait.
+    const alerteBilan = !alerteTempete && !bandeau && !bilanFermeIci && !bilanFait(code) ? h('div', { class: 'hud alerte-bilan', role: 'status' },
+      h('a', { class: 'lien-bilan', href: '#/bilan-semaine' },
+        h('span', { class: 'icone', 'aria-hidden': 'true' }, '🪞'),
+        h('span', {}, h('strong', {}, 'Ton bilan de la semaine t’attend !'), h('br'),
+          `Humeur, forces, objectif : 2 minutes. Fais-le et gagne ${FEUILLES_BILAN} 🍃 pour ta forêt.`)),
+      h('button', { type: 'button', class: 'fermer-bilan', title: 'Fermer (elle reviendra à la prochaine ouverture)', 'aria-label': 'Fermer la notification du bilan',
+        onclick: e => { bilanFermeIci = true; e.currentTarget.closest('.alerte-bilan')?.remove(); } }, '✕')) : null;
 
     const commandes = h('div', { class: 'commandes-vue', role: 'group', 'aria-label': 'Zoom' },
       h('button', { type: 'button', title: 'Zoomer', 'aria-label': 'Zoomer', onclick: () => vue.plus() }, '+'),

@@ -214,8 +214,12 @@ body.immersif main { max-width: none; padding: 0; }
 /* Notification « bilan de la semaine » (03/12/2026) : même place que la tempête, ton doux et engageant. */
 .alerte-bilan { position: absolute; z-index: 9; left: 50%; top: 84px; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 14px; background: #f8eed7; color: #1f2a1f; text-decoration: none; border: 2px solid #c9932b; box-shadow: 0 8px 22px rgba(0,0,0,.2); animation: flotte-bilan 2.6s ease-in-out infinite; }
 @keyframes flotte-bilan { 0%, 100% { transform: translateX(-50%); } 50% { transform: translate(-50%, -4px); } }
+.alerte-bilan { padding: 0; gap: 0; }
+.alerte-bilan .lien-bilan { flex: 1; display: flex; gap: 12px; align-items: center; padding: 12px 4px 12px 16px; color: inherit; text-decoration: none; border-radius: 12px; }
 .alerte-bilan .icone { font-size: 1.8rem; }
-.alerte-bilan:hover, .alerte-bilan:focus-visible { background: #fff6e0; }
+.alerte-bilan:hover, .alerte-bilan:focus-within { background: #fff6e0; }
+.fermer-bilan { align-self: flex-start; margin: 6px; width: 32px; height: 32px; flex: none; border: 0; border-radius: 50%; background: transparent; color: #6b5a2e; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.fermer-bilan:hover, .fermer-bilan:focus-visible { background: #ecd9ae; color: #1f2a1f; }
 @keyframes secousse { 0%, 92%, 100% { transform: translateX(-50%); } 94% { transform: translateX(calc(-50% - 4px)); } 96% { transform: translateX(calc(-50% + 4px)); } }
 .bandeau-demande { background: #2b3540; color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 700; border-left: 6px solid #f6d77a; }
 button.ligne-document { width: 100%; font: inherit; text-align: left; cursor: pointer; border: 1px solid var(--trait); }
