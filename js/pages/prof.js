@@ -6,6 +6,7 @@ import * as J from '../jeu/regles.js';
 import { etatCompetence } from './reviser.js';
 import { compteRenduProf } from './compte-rendu.js';
 import { motsDePasseEleves } from './mots-de-passe-prof.js';
+import { sectionPages, sectionEspaceEleve } from './prof-regard.js';
 
 // Les mots de passe des élèves, montrés après avoir retapé le mot de passe du professeur (gardés en mémoire seulement,
 // effacés dès qu'on quitte l'espace professeur).
@@ -37,6 +38,13 @@ export async function afficher(main) {
     h('p', { class: 'bandeau-maquette' }, 'Maquette : cette page sera remplacée par l\'Atelier Paysage, qui recevra les résultats automatiquement.'),
     h('h1', {}, 'Espace professeur'),
     h('p', { class: 'doux' }, classe.nom),
+    h('section', { class: 'carte mode-prof' },
+      h('h2', {}, '👁 Voir le site comme un élève, tout débloqué'),
+      h('p', {}, 'Tous les cours en entier (sans valider les parties), le mode évaluation, tout le village et tous les jeux. Pour vérifier au fur et à mesure ce que voient les élèves.'),
+      h('p', { class: 'doux petit' }, 'Vos essais restent sur cet appareil : ils ne vont ni dans l\'Atelier ni dans les résultats de la classe.'),
+      h('a', { class: 'bouton principal', href: '#/', onclick: () => D.ouvrirModeProf() }, 'Ouvrir le mode professeur')),
+    sectionEspaceEleve(classe, motsVisibles),
+    await sectionPages(),
     h('div', { class: 'defilement' }, h('table', { class: 'tableau-classe' },
       h('thead', {},
         h('tr', {}, h('th', { rowspan: 2 }, 'Code'), motsVisibles ? h('th', { rowspan: 2 }, 'Mot de passe') : null, h('th', { colspan: 3 }, 'Forêt'), liste.map(c => h('th', { colspan: c.evaluation ? 3 : 2 }, c.titre))),

@@ -1,8 +1,10 @@
 // Petite annonce flottante (« +3 🍃 », « Chêne planté ! ») et gain de feuilles autour d'une action.
 import { h } from '../dom.js';
 import { feuillesGagnees } from './regles.js';
+import { lectureSeule } from '../donnees.js';
 
 export function annoncer(texte) {
+  if (lectureSeule()) return;   // consultation du professeur : rien ne s'est passé, donc rien à annoncer (03/12/2026)
   const el = h('div', { class: 'annonce-jeu', role: 'status' }, texte);
   document.body.append(el);
   setTimeout(() => el.remove(), 2600);

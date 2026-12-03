@@ -1,4 +1,4 @@
-// La course du jardinier (multijoueur, de 1 à 8, sur le même écran) : un jeu de plateau de 30 cases.
+// La course du jardinier (multijoueur, de 1 à 8, sur le même écran ou chacun sur son ordinateur) : un jeu de plateau de 30 cases.
 // Chacun son tour lance le dé (un dé en 3D qui roule, rapide) et répond à une question : bonne réponse = il avance du
 // nombre du dé (le pion saute case par case), mauvaise = il reste sur place.
 // Sur le plateau (demande d'Anthony, 23/11/2026) :
@@ -9,7 +9,7 @@
 //   - ❓ case SURPRISE : coup de vent sur les autres, rejouer, arrosoir magique (+3) ou échanger sa place.
 // Le premier au portail gagne ; sinon, après 10 tours, le plus avancé gagne. Score = la case atteinte (classement).
 import { h, vider } from '../dom.js';
-import { melanger } from './paquet.js';
+import { creerTable } from './table.js';
 
 const CASES = 30, PAR_RANG = 6, TOURS_MAX = 10;
 const MONTEES = { 3: 8, 10: 13, 16: 19, 22: 25 };       // pied de l'échelle → haut
@@ -38,12 +38,12 @@ function creerDe() {
   return boite;
 }
 
-export function jouer(zone, { paquet, joueurs, fin }) {
-  let questions = melanger(paquet.questions);
+export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs }) }) {
+  let questions = table.melanger(paquet.questions);
   if (!questions.length) { vider(zone, h('p', { class: 'carte doux' }, 'Pas encore assez de questions dans ce classement.')); return; }
   const positions = joueurs.map(() => 0), passeTour = joueurs.map(() => false);
   let qui = 0, tour = 1, q = 0, bouge = -1;
-  const prochaineQuestion = () => { if (q >= questions.length) { questions = melanger(questions); q = 0; } return questions[q++]; };
+  const prochaineQuestion = () => { if (q >= questions.length) { questions = table.melanger(questions); q = 0; } return questions[q++]; };
 
   // Le plateau : un chemin en serpentin (6 cases par rangée), les échelles par-dessus, puis les pions.
   const coord = k => { const r = Math.floor(k / PAR_RANG), c = k % PAR_RANG; return [32 + (r % 2 ? PAR_RANG - 1 - c : c) * 59, 30 + r * 56]; };
@@ -91,7 +91,23 @@ export function jouer(zone, { paquet, joueurs, fin }) {
     bouge = -1; redessiner();
   }
 
-  function finPartie() { fin(positions.slice(), {}); }
+  // Table de jeu (27/11/2026) : chaque action est un coup (dé, réponse, suite), traité dans l'ordre, un à la fois
+  // (les animations finissent avant le coup suivant). « pas » numérote les actions : un coup en retard est ignoré.
+  // Le hasard des cases (piège, surprise) vient de la graine commune : le même sur tous les ordinateurs.
+  let pas = 0, attendu = null, file = Promise.resolve(), finie = false;
+  const attendre = (type, faire) => { attendu = { type, faire }; };
+  const jouerCoup = (type, extra = {}) => { if (!finie && attendu?.type === type && table.peutJouer(qui)) table.coup({ type, pas, ...extra }); };
+  table.surCoup(c => {
+    file = file.then(async () => {
+      if (finie || !attendu || c.type !== attendu.type || c.pas !== pas) return;
+      const { faire } = attendu;
+      attendu = null; pas++;
+      await faire(c);
+    }).catch(e => console.error(e));
+  });
+  const aQui = () => (table.enLigne ? (table.peutJouer(qui) ? 'À toi de jouer' : `${joueurs[qui]} joue…`) : `À ${joueurs[qui]} de jouer`);
+
+  function finPartie() { if (finie) return; finie = true; fin(positions.slice(), {}); }
   function suivantJoueur(rejouer = false) {
     if (!rejouer) { qui = (qui + 1) % joueurs.length; if (qui === 0) tour++; }
     if (tour > TOURS_MAX) { finPartie(); return; }
@@ -105,33 +121,43 @@ export function jouer(zone, { paquet, joueurs, fin }) {
   function jouerTour(passe = null) {
     const de = creerDe();
     const action = h('div', { class: 'course-action' });
+    const monTour = table.peutJouer(qui);
     vider(zone, h('div', { class: 'statut-jeu' }, h('span', { class: 'message' }, `Tour ${tour} / ${TOURS_MAX}`)), legende(),
       h('div', { class: 'carte course' }, h('div', { class: 'course-haut' }, h('div', { class: 'cadre-plateau', html: plateau() }), action)),
       h('p', { class: 'legende-cases doux petit' }, '🪜 échelle : on monte · échelle rouge cassée : on glisse · 🌱 +2 · 🐌 −2 · ⭐ défi · ⚠️ piège · ❓ surprise'));
-    if (passe) { vider(action, h('p', { class: 'a-qui' }, passe), h('button', { type: 'button', class: 'bouton principal', onclick: () => suivantJoueur() }, 'Joueur suivant →')); return; }
-    const lancer = h('button', { type: 'button', class: 'bouton principal', onclick: async () => {
+    if (passe) {
+      vider(action, h('p', { class: 'a-qui' }, passe), h('button', { type: 'button', class: 'bouton principal', disabled: !monTour, onclick: () => jouerCoup('suite') }, 'Joueur suivant →'));
+      attendre('suite', () => suivantJoueur());
+      return;
+    }
+    const lancer = h('button', { type: 'button', class: 'bouton principal', disabled: !monTour, onclick: () => { lancer.disabled = true; jouerCoup('de', { valeur: 1 + Math.floor(Math.random() * 6) }); } }, '🎲 Lancer le dé');
+    vider(action, h('div', { class: 'ligne-de' }, h('div', { class: 'zone-de' }, de), h('div', {}, h('p', { class: 'a-qui' }, aQui()), lancer)));
+    attendre('de', async c => {
       lancer.disabled = true;
-      const valeur = 1 + Math.floor(Math.random() * 6);
+      const valeur = Math.min(6, Math.max(1, Math.round(Number(c.valeur)) || 1));
       await de.lancer(valeur);
       poser(valeur);
-    } }, '🎲 Lancer le dé');
-    vider(action, h('div', { class: 'ligne-de' }, h('div', { class: 'zone-de' }, de), h('div', {}, h('p', { class: 'a-qui' }, `À ${joueurs[qui]} de jouer`), lancer)));
+    });
 
     function poserQuestion(titre, reponse) {
       const qu = prochaineQuestion();
-      const ordre = melanger(qu.choix.map((texte, i) => ({ texte, bonne: i === qu.bonne })));
-      const boutons = ordre.map(o => h('button', { type: 'button', class: 'reponse-duel', onclick: () => {
+      const ordre = table.melanger(qu.choix.map((texte, i) => ({ texte, bonne: i === qu.bonne })));
+      const boutons = ordre.map((o, i) => h('button', { type: 'button', class: 'reponse-duel', disabled: !monTour, onclick: () => jouerCoup('reponse', { i }) }, o.texte));
+      vider(action, h('div', { class: 'ligne-de petite' }, h('div', { class: 'zone-de' }, de), h('p', { class: 'a-qui' }, titre)), h('h3', {}, qu.question), h('div', { class: 'reponses-duel' }, boutons));
+      attendre('reponse', async c => {
+        const o = ordre[c.i];
+        if (!o) return;
         boutons.forEach(b => { b.disabled = true; });
         ordre.forEach((x, i) => { if (x.bonne) boutons[i].classList.add('bonne'); });
-        if (!o.bonne) boutons[ordre.indexOf(o)].classList.add('fausse');
-        reponse(o.bonne);
-      } }, o.texte));
-      vider(action, h('div', { class: 'ligne-de petite' }, h('div', { class: 'zone-de' }, de), h('p', { class: 'a-qui' }, titre)), h('h3', {}, qu.question), h('div', { class: 'reponses-duel' }, boutons));
+        if (!o.bonne) boutons[c.i].classList.add('fausse');
+        await reponse(o.bonne);
+      });
     }
     const terminer = (texte, rejouer = false) => {
       const gagne = positions[qui] >= CASES - 1;
       action.append(h('p', { class: 'retour-question' }, gagne ? `🎉 ${joueurs[qui]} arrive au portail et gagne !` : texte),
-        h('button', { type: 'button', class: 'bouton principal', onclick: gagne ? finPartie : () => suivantJoueur(rejouer) }, gagne ? 'Voir le résultat' : rejouer ? '🔁 Rejouer' : 'Joueur suivant →'));
+        h('button', { type: 'button', class: 'bouton principal', disabled: !monTour, onclick: () => jouerCoup('suite') }, gagne ? 'Voir le résultat' : rejouer ? '🔁 Rejouer' : 'Joueur suivant →'));
+      attendre('suite', () => (gagne ? finPartie() : suivantJoueur(rejouer)));
     };
 
     function poser(valeur) {
@@ -157,7 +183,7 @@ export function jouer(zone, { paquet, joueurs, fin }) {
         });
       }
       if (sp === 'piege') {
-        const piege = Math.floor(Math.random() * 3);
+        const piege = Math.floor(table.hasard() * 3);
         await pause(250);
         if (piege === 0) { passeTour[qui] = true; redessiner(); return terminer(`${texte} ⚠️ Un orage éclate : ${moi} passera son prochain tour.`); }
         if (piege === 1) { await deplacer(qui, k - 3); return terminer(`${texte} ⚠️ Un trou de taupe : ${moi} recule de 3.`); }
@@ -166,7 +192,7 @@ export function jouer(zone, { paquet, joueurs, fin }) {
       if (sp === 'surprise') {
         const devant = positions.map((p, i) => ({ p, i })).filter(x => x.i !== qui && x.p > k).sort((a, b) => a.p - b.p)[0];
         const choix = [0, 1, 2]; if (devant) choix.push(3);
-        const s = choix[Math.floor(Math.random() * choix.length)];
+        const s = choix[Math.floor(table.hasard() * choix.length)];
         await pause(250);
         if (s === 0) { for (let i = 0; i < joueurs.length; i++) if (i !== qui) positions[i] = Math.max(0, positions[i] - 1); redessiner(); return terminer(`${texte} ❓ Coup de vent : tous les autres reculent d’une case !`); }
         if (s === 1) return terminer(`${texte} ❓ Surprise : ${moi} rejoue tout de suite !`, true);

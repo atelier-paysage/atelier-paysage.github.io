@@ -40,8 +40,23 @@ export const village = async () => lireJSON((await sommaire()).village ?? 'villa
 // Le cours tel qu'il est écrit, plus les exercices validés (ajoutés à la fin de la liste).
 // Un cours au format de l'éditeur de l'Atelier (« blocs ») reçoit aussi ses « parties » (une par titre de niveau 1),
 // et l'exercice de compréhension de chaque partie est ajouté en tête de la liste des exercices.
+// Les titres écrits TOUT EN MAJUSCULES dans Word (« LES MATERIELS MANUELS… ») sont remis en minuscules, avec leurs
+// accents (demande d'Anthony, 27/11/2026). Les titres déjà écrits normalement ne changent pas.
+const ACCENTS = { materiel: 'matériel', materiels: 'matériels', differents: 'différents', differentes: 'différentes', desherbage: 'désherbage',
+  amenagement: 'aménagement', amenagements: 'aménagements', vegetaux: 'végétaux', vegetal: 'végétal', entraine: 'entraîne', securite: 'sécurité', elagage: 'élagage', etre: 'être' };
+function accentuer(texte) {
+  const mots = texte.replace(/[a-z]+/g, m => ACCENTS[m] ?? m);
+  return mots.replace(/ a (?=[a-zé]+(ir|er|re)( |$))/g, ' à ');
+}
+export function titreLisible(t) {
+  let s = String(t ?? '').trim();
+  if (s && s === s.toUpperCase() && /[A-Z]{3}/.test(s)) s = s.toLowerCase();
+  s = accentuer(s);
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
 export async function cours(id) {
-  const c = await lireJSON(`cours/${id}.json`);
+  const brut = await lireJSON(`cours/${id}.json`);
+  const c = { ...brut, titre: titreLisible(brut.titre), titreCourt: brut.titreCourt ? titreLisible(brut.titreCourt) : brut.titreCourt };
   const valides = (exercicesValides()[id] ?? []).map(x => x.id);
   if (!c.blocs) return { ...c, exercices: [...(c.exercices ?? []), ...valides] };
   const { decouper, htmlDesBlocs } = await import('./cours/blocs.js');
@@ -57,36 +72,96 @@ export async function tousLesCours() { return Promise.all((await sommaire()).cou
 // Le mot de passe (5 caractères + 4 chiffres) est créé et modifiable dans l'Atelier. Le site ne connaît que son
 // EMPREINTE : SHA-256 de « sel:CODE:mot de passe » (même calcul que l'Atelier, app/main/mot-de-passe.js).
 // Un élève sans empreinte (ancienne classe) entre encore avec son code seul.
-export const codeConnecte = () => lire('site.code', null);
+// Pendant que le professeur regarde l'espace d'un élève, c'est cet élève qui est « connecté » (dans cet onglet seulement).
+export const codeConnecte = () => regard()?.code ?? lire('site.code', null);
 async function empreinte(sel, code, motDePasse) {
   const octets = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${sel}:${code}:${motDePasse}`));
   return [...new Uint8Array(octets)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 // → { code } si c'est bon ; sinon { erreur: 'code' | 'mot-de-passe' }.
-export async function connecter(saisie, motDePasse = '') {
+// Le mot de passe changé par l'élève (27/11/2026) marche tout de suite sur CET ordinateur ; ailleurs, quand l'Atelier
+// a renvoyé la classe sur le site (empreinte à jour dans classe-reelle.json).
+const empreintesLocales = () => lire('site.mdpLocal', {});
+export function retenirNouveauMotDePasse(code, emp) { ecrire('site.mdpLocal', { ...empreintesLocales(), [code]: emp }); }
+export { empreinte as empreinteMotDePasse };
+// Vérifie un code et un mot de passe SANS changer qui est connecté (coéquipier sur le même ordinateur).
+export async function verifierMotDePasse(saisie, motDePasse = '') {
   const code = String(saisie ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const c = await classe();
   const eleve = c.eleves.find(e => e.code === code);
   if (!eleve) return { erreur: 'code' };
-  if (eleve.empreinte && (await empreinte(c.sel ?? '', code, String(motDePasse).trim())) !== eleve.empreinte) return { erreur: 'mot-de-passe' };
+  if (eleve.empreinte) {
+    const emp = await empreinte(c.sel ?? '', code, String(motDePasse).trim());
+    if (emp !== eleve.empreinte && emp !== empreintesLocales()[code]) return { erreur: 'mot-de-passe' };
+  }
+  return { code, eleve };
+}
+// → { code } si c'est bon ; sinon { erreur: 'code' | 'mot-de-passe' }.
+export async function connecter(saisie, motDePasse = '') {
+  const r = await verifierMotDePasse(saisie, motDePasse);
+  if (r.erreur) return r;
+  const { cleEspace, memoriserEspace } = await import('./en-commun.js');
+  memoriserEspace(r.code, await cleEspace(r.code, motDePasse));
+  return ouvrirSession(r.code);
+}
+// La carte « connexion automatique » (élèves en difficulté, 27/11/2026) : #/carte/CODE.jeton ; le site ne connaît que
+// l'empreinte du jeton (« auto » dans la classe). Le professeur peut la désactiver (nouveau jeton) dans l'Atelier.
+export async function connecterParCarte(code, jeton) {
+  const c = await classe();
+  const eleve = c.eleves.find(e => e.code === code);
+  if (!eleve?.auto || !jeton) return { erreur: 'carte' };
+  if ((await empreinte(`auto:${c.sel ?? ''}`, code, jeton)) !== eleve.auto) return { erreur: 'carte' };
+  const { cleEspace, memoriserEspace } = await import('./en-commun.js');
+  memoriserEspace(code, await cleEspace(code, jeton, { carte: true }));
+  return ouvrirSession(code);
+}
+function ouvrirSession(code) {
   ecrire('site.code', code);
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('site:connexion'));   // ses réglages d'affichage
+  import('./en-commun.js').then(m => m.rapatrier(code)).catch(() => 0);                          // son travail des autres ordinateurs
   return { code };
 }
 export const infosEleve = async code => (await classe()).eleves.find(e => e.code === code) ?? null;
-export const deconnecter = () => { try { localStorage.removeItem('site.code'); } catch { /* rien */ } };
+export const deconnecter = () => { try { const code = codeConnecte(); localStorage.removeItem('site.code'); const t = lire('site.espaces', {}); delete t[code]; ecrire('site.espaces', t); } catch { /* rien */ } };
 
 // ——— Le journal des actions des élèves ———
 // Chaque action a un numéro unique : plus tard, l'Atelier ne la recevra jamais deux fois.
 const numero = () => (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`);
-export const journal = () => lire('site.journal', []);
-export function noterAction(action) {
+// Le journal de CET appareil. Pendant un regard du professeur, journal() donne celui de l'élève regardé (chargé de
+// son espace en ligne) ; tout ce qui ÉCRIT sur l'appareil utilise journalLocal(), pour ne jamais mélanger les deux.
+export const journalLocal = () => lire('site.journal', []);
+export const journal = () => regard()?.actions ?? journalLocal();
+// codes : les élèves dans l'espace en ligne desquels l'action est AUSSI rangée (les joueurs d'une partie ; 27/11/2026).
+export function noterAction(action, { codes = null } = {}) {
+  // Le professeur regarde sans intervenir : rien n'est enregistré (03/12/2026).
+  if (lectureSeule()) {
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('site:bloque'));
+    return { ...action, bloquee: true };
+  }
+  const r = regard();
+  if (r) {   // Intervention du professeur dans l'espace d'un élève (après confirmation) : au nom de l'élève, signée.
+    const entree = { id: numero(), code: r.code, date: new Date().toISOString(), ...action, par: 'professeur' };
+    ecrireSession('site.regard', { ...r, actions: [...r.actions, entree] });
+    import('./en-commun.js').then(m => m.envoyerIntervention(entree, r.cle)).catch(() => null);
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('site:intervention', { detail: entree }));
+    return entree;
+  }
   const entree = { id: numero(), code: codeConnecte(), date: new Date().toISOString(), ...action };
-  ecrire('site.journal', [...journal(), entree]);
-  // File d'attente pour l'envoi automatique (en-ligne.js) : ne sert que le jour où l'envoi sera activé.
-  ecrire('site.aEnvoyer', [...lire('site.aEnvoyer', []), entree.id]);
+  ecrire('site.journal', [...journalLocal(), entree]);
+  import('./en-commun.js').then(m => m.partagerAction(entree, codes ?? [entree.code])).catch(() => null);
+  // File d'attente pour l'envoi automatique (en-ligne.js) ; jamais pour le mode professeur (essais).
+  if (!estToutDebloque(entree.code)) ecrire('site.aEnvoyer', [...lire('site.aEnvoyer', []), entree.id]);
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('site:action', { detail: entree }));
   return entree;
+}
+// Le travail rapatrié des autres ordinateurs (espace en ligne de l'élève) : ajouté s'il manque (même numéro = même action).
+export function ajouterAuJournal(liste) {
+  const actuel = journalLocal(), ids = new Set(actuel.map(a => a.id));
+  const nouvelles = (liste ?? []).filter(a => a?.id && !ids.has(a.id));
+  if (!nouvelles.length) return 0;
+  ecrire('site.journal', [...actuel, ...nouvelles].sort((a, b) => String(a.date).localeCompare(String(b.date))));
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('site:journal', { detail: nouvelles.length }));
+  return nouvelles.length;
 }
 export const actionsDe = code => journal().filter(a => a.code === code);
 // Les parties du terrain de pétanque : notées une seule fois, au nom des deux joueurs (champ « joueurs »).
@@ -97,7 +172,32 @@ export const partiesCoopDe = code => journal().filter(a => a.type === 'partie-co
 export const effacerJournal = () => ecrire('site.journal', []);
 // Compte de test du professeur (code commençant par TEST) : feuilles illimitées, et on peut l'effacer pour repartir de zéro.
 export const estCompteTest = code => /^TEST/.test(code ?? '');
-export function effacerActionsDe(code) { if (estCompteTest(code)) ecrire('site.journal', journal().filter(a => a.code !== code)); }
+// Le MODE PROFESSEUR « tout débloqué » (demande d'Anthony, 30/11/2026) : ouvert depuis l'espace professeur, pour voir
+// tout le site comme un élève, sans rien avoir à valider (toutes les parties des cours, le mode évaluation, tout le
+// village). C'est un compte de test : rien n'est envoyé à l'Atelier ni rangé en ligne, il ne compte dans aucun classement.
+export const CODE_PROF = 'TESTPROF';
+// Seulement si l'espace professeur a été ouvert dans cet onglet (identifiant + mot de passe, prof-acces.js).
+const profOuvertIci = () => { try { return sessionStorage.getItem('site.prof') === '1'; } catch { return false; } };
+export const estToutDebloque = code => code === CODE_PROF && profOuvertIci();
+export const ouvrirModeProf = () => { fermerRegard(); return ouvrirSession(CODE_PROF); };   // s'ouvre en consultation
+export function effacerActionsDe(code) { if (estCompteTest(code)) ecrire('site.journal', journalLocal().filter(a => a.code !== code)); }
+
+// ——— Le professeur REGARDE (demande d'Anthony, 03/12/2026) ———
+// Dans le mode professeur, ou dans l'espace d'un élève choisi dans l'espace professeur, on navigue en CONSULTATION :
+// rien n'est enregistré, les visites guidées ne s'ouvrent pas. « Intervenir » (après confirmation) permet d'agir :
+// dans le mode professeur, comme avant (essais sur cet appareil) ; dans l'espace d'un élève, au nom de l'élève, signé
+// « par: professeur », rangé dans son espace en ligne et envoyé à l'Atelier. Tout est gardé dans CET ONGLET seulement
+// (sessionStorage) : en le fermant, ou en revenant à l'espace professeur, on sort du regard.
+const lireSession = (cle, d) => { try { return JSON.parse(sessionStorage.getItem(cle)) ?? d; } catch { return d; } };
+const ecrireSession = (cle, v) => { try { if (v == null) sessionStorage.removeItem(cle); else sessionStorage.setItem(cle, JSON.stringify(v)); } catch { /* rien */ } };
+// { code, cle (adresse de son espace, ou null), actions, source: 'en-ligne' | 'appareil', le }
+export function regard() { return profOuvertIci() ? lireSession('site.regard', null) : null; }
+export function ouvrirRegard(r) { ecrireSession('site.regard', r); ecrireSession('site.intervention', null); }
+export function fermerRegard() { ecrireSession('site.regard', null); ecrireSession('site.intervention', null); }
+export const profRegarde = () => profOuvertIci() && (!!lireSession('site.regard', null) || lire('site.code', null) === CODE_PROF);
+export const enIntervention = () => profRegarde() && lireSession('site.intervention', false) === true;
+export const lectureSeule = () => profRegarde() && !enIntervention();
+export const changerIntervention = oui => ecrireSession('site.intervention', oui ? true : null);
 
 // ——— Ce qu'on en déduit pour un élève ———
 export function partiesLues(code, coursId) {

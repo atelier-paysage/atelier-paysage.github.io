@@ -20,6 +20,7 @@ import { badgesDe, nouveauxBadges, medaille, NIVEAUX } from '../jeu/badges.js';
 import { vitrineDe } from './badges.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
 import { ouvrirCommentaire } from '../commentaire.js';
+import { bilanFait, FEUILLES_BILAN } from '../bilan.js';
 
 // La visite guidée du village (bulles une par une, lecture à voix haute possible). Phrases courtes, tutoiement.
 const VISITE_VILLAGE = [
@@ -82,7 +83,7 @@ export async function afficher(main) {
     const liste = await J.aFaire(code, coursListe);
     const aReviser = await nombreARevoir(code);          // boîte de Leitner : les cartes du jour
     const badges = await badgesDe(code);                 // badges : la vitrine (3) et les nouveaux à annoncer
-    const gagnesBadges = nouveauxBadges(code, badges);
+    const gagnesBadges = D.profRegarde() ? [] : nouveauxBadges(code, badges);   // pas de fenêtre de badges quand le professeur regarde
     const sante = J.sante(liste);
     const arbres = J.arbres(code);
     const { allees } = J.etatForet(code);
@@ -253,11 +254,12 @@ export async function afficher(main) {
       bouton('pepiniere', '🌳', 'Ma forêt'),
       bouton('afaire', '📋', 'À faire', (retards.length + prochains.length + (aReviser ? 1 : 0)) || null),
       h('a', { class: 'bouton-rond', href: '#/petanque' }, h('span', { class: 'icone', 'aria-hidden': 'true' }, '🎯'), h('span', { class: 'texte' }, 'Jouer')),
+      h('a', { class: 'bouton-rond', href: '#/outils' }, h('span', { class: 'icone', 'aria-hidden': 'true' }, '🧰'), h('span', { class: 'texte' }, 'Outils')),
       bouton('batiments', '🏡', 'Bâtiments', demandes.length ? '!' : totalATravailler || null),
       h('a', { class: 'bouton-rond', href: '#/progression' }, h('span', { class: 'icone', 'aria-hidden': 'true' }, '📈'), h('span', { class: 'texte' }, 'Ma progression')),
       h('button', { type: 'button', class: 'bouton-rond', onclick: () => { panneau = null; rendre().then(() => lancerVisite('village', code, VISITE_VILLAGE, { toutLire: () => ouvrir('regles') })); } },
         h('span', { class: 'icone', 'aria-hidden': 'true' }, '❓'), h('span', { class: 'texte' }, 'Aide')),
-      h('button', { type: 'button', class: 'bouton-rond', onclick: () => ouvrirCommentaire() },
+      D.profRegarde() ? null : h('button', { type: 'button', class: 'bouton-rond', onclick: () => ouvrirCommentaire() },   // pas quand le professeur regarde
         h('span', { class: 'icone', 'aria-hidden': 'true' }, '💬'), h('span', { class: 'texte' }, 'Commentaire')));
 
     // ——— Bandeau pendant une construction ———
@@ -269,6 +271,13 @@ export async function afficher(main) {
         : `${J.nomDe(choix)} (🍃 ${J.CATALOGUE[choix].prix}) : touche autant de cases libres que tu veux.${posees ? ` ${posees} ${mode === 'objet' ? 'posé' : 'planté'}${posees > 1 ? 's' : ''}.` : ''} Il te reste 🍃 ${J.afficherFeuilles(solde)}.`;
       bandeau = h('div', { class: 'hud bandeau-plantation', role: 'status' }, h('span', {}, texte), annuler);
     }
+
+    // ——— Notification : le bilan de la semaine n'est pas encore fait (03/12/2026) ———
+    // Pas pendant une tempête ni une construction (même place à l'écran).
+    const alerteBilan = !alerteTempete && !bandeau && !bilanFait(code) ? h('a', { class: 'hud alerte-bilan', href: '#/bilan-semaine', role: 'status' },
+      h('span', { class: 'icone', 'aria-hidden': 'true' }, '🪞'),
+      h('span', {}, h('strong', {}, 'Ton bilan de la semaine t’attend !'), h('br'),
+        `Humeur, forces, objectif : 2 minutes. Fais-le et gagne ${FEUILLES_BILAN} 🍃 pour ta forêt.`)) : null;
 
     const commandes = h('div', { class: 'commandes-vue', role: 'group', 'aria-label': 'Zoom' },
       h('button', { type: 'button', title: 'Zoomer', 'aria-label': 'Zoomer', onclick: () => vue.plus() }, '+'),
@@ -404,7 +413,7 @@ export async function afficher(main) {
     const nuit = modeNuit() ? h('div', { class: 'nuit-ecran', 'aria-hidden': 'true' },
       h('div', { class: 'nuit-etoiles' }), h('div', { class: 'nuit-lune' }),
       modeCalme() ? null : Array.from({ length: 14 }, (_, i) => h('span', { class: 'luciole', style: `--x:${(i * 37) % 100}%;--y:${35 + ((i * 53) % 60)}%;--d:${6 + (i % 5) * 2}s;--r:-${i * 1.3}s` }))) : null;
-    scene.append(orage ?? '', nuit ?? '', hudHaut, alerteTempete ?? '', bandeau ?? '', outilsTest ?? '', commandes, hudBas, fenetre ?? '', fenetreBulle ?? '');
+    scene.append(orage ?? '', nuit ?? '', hudHaut, alerteTempete ?? '', alerteBilan ?? '', bandeau ?? '', outilsTest ?? '', commandes, hudBas, fenetre ?? '', fenetreBulle ?? '');
     // Redessiner le village ne doit pas faire sauter les animaux : on reprend le temps des animations là où il en était,
     // et l'animal sauvage en pleine traversée passe dans le nouveau dessin.
     const ancienSvg = main.querySelector('svg.village');

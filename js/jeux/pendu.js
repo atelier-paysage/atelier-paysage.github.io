@@ -5,8 +5,10 @@
 // L'indice (la définition) n'apparaît qu'à partir de la moitié des erreurs.
 // Mise en page (demande d'Anthony) : l'arbre à gauche ; à droite le mot, la consigne, l'indice, puis les tuiles des
 // lettres — le tout visible sans descendre dans la page.
+// Table de jeu (27/11/2026) : même ordinateur, ou chacun sur le sien (coups { type: 'lettre', mot, l, joueur } et
+// { type: 'suivant', mot } ; mêmes mots partout grâce à la graine).
 import { h, vider } from '../dom.js';
-import { melanger } from './paquet.js';
+import { creerTable } from './table.js';
 
 const normal = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
 const ALPHABET = 'AZERTYUIOPQSDFGHJKLMWXCVBN'.split('');      // dans l'ordre du clavier, plus facile à repérer
@@ -43,13 +45,13 @@ function dessinArbre() {
     ${branches}${touffes}</svg>`;
 }
 
-export function jouer(zone, { paquet, joueurs, fin }) {
+export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs }) }) {
   // Les mots : le premier élément des paires (« La motte » → MOTTE), d'au moins 4 lettres, sans l'article.
-  const mots = melanger(paquet.paires.map(([mot, def]) => ({ mot: mot.replace(/^(?:(?:le|la|les|un|une)\s+|l['’]\s*)/i, '').replace(/\s*[⛏️🛒🚿🧤✂️🪚]\s*/gu, '').trim(), def })))
+  const mots = table.melanger(paquet.paires.map(([mot, def]) => ({ mot: mot.replace(/^(?:(?:le|la|les|un|une)\s+|l['’]\s*)/i, '').replace(/\s*[⛏️🛒🚿🧤✂️🪚]\s*/gu, '').trim(), def })))
     .filter(m => /^[\p{L}' -]{4,18}$/u.test(m.mot)).slice(0, Math.min(6, Math.max(2, joueurs.length)));
   if (!mots.length) { vider(zone, h('p', { class: 'carte doux' }, 'Pas encore assez de mots dans ce classement.')); return; }
   const scores = joueurs.map(() => 0);
-  let n = 0, tour = 0, trouves = 0;
+  let n = 0, tour = 0, trouves = 0, courant = null;
 
   function manche() {
     if (n >= mots.length) { fin(scores, { trouves, total: mots.length, detail: `${trouves} mot${trouves > 1 ? 's' : ''} trouvé${trouves > 1 ? 's' : ''} sur ${mots.length}` }); return; }
@@ -65,12 +67,13 @@ export function jouer(zone, { paquet, joueurs, fin }) {
     const indice = h('p', { class: 'pendu-indice' });
     const clavier = h('div', { class: 'pendu-clavier' });
     const message = h('p', { class: 'retour-question', 'aria-live': 'polite' });
-    const suivant = h('button', { type: 'button', class: 'bouton principal', hidden: true, onclick: () => { n++; manche(); } }, n + 1 < mots.length ? 'Mot suivant →' : 'Voir le résultat');
+    const suivant = h('button', { type: 'button', class: 'bouton principal', hidden: true, onclick: () => table.coup({ type: 'suivant', mot: n }) }, n + 1 < mots.length ? 'Mot suivant →' : 'Voir le résultat');
 
     const montrer = () => {
       affichage.textContent = [...mot].map(c => (/[\p{L}]/u.test(c) && !essayees.has(normal(c)) ? '_' : c.toUpperCase())).join(' ');
       compteur.textContent = `🍂 ${erreurs} / ${MAX_ERREURS} erreurs`;
-      if (joueurs.length > 1) aQui.textContent = `À ${joueurs[tour]} de choisir une lettre`;
+      if (joueurs.length > 1) aQui.textContent = table.enLigne ? (table.peutJouer(tour) ? 'À toi de choisir une lettre' : `${joueurs[tour]} choisit une lettre…`) : `À ${joueurs[tour]} de choisir une lettre`;
+      for (const b of clavier.children) if (!b.classList.contains('bonne') && !b.classList.contains('fausse')) b.disabled = !suivant.hidden || !table.peutJouer(tour);
       if (erreurs >= SEUIL_INDICE) { indice.className = 'pendu-indice visible'; indice.textContent = `💡 Indice : ${def}`; }
       else { indice.className = 'pendu-indice'; indice.textContent = `💡 L’indice apparaîtra après ${SEUIL_INDICE} erreurs (encore ${SEUIL_INDICE - erreurs}).`; }
       vider(statut, joueurs.length > 1 ? joueurs.map((j, i) => h('span', { class: ['joueur', i === tour && 'a-toi'] }, `${j} : ${scores[i]}`)) : h('span', { class: 'joueur a-toi' }, `Points : ${scores[0]}`),
@@ -78,15 +81,16 @@ export function jouer(zone, { paquet, joueurs, fin }) {
     };
     const faireTomber = () => arbre.querySelector(`.touffe[data-i="${MAX_ERREURS - erreurs}"]`)?.classList.add('tombe');
     const finir = (trouve) => {
-      for (const b of clavier.children) b.disabled = true;
       [...cible].forEach(c => essayees.add(c)); montrer();
+      for (const b of clavier.children) b.disabled = true;
       aQui.textContent = '';
       message.textContent = trouve ? `Bravo ${joueurs[tour]} ! « ${mot} » (+3)` : `Le mot était « ${mot} ».`;
-      suivant.hidden = false; suivant.focus();
+      suivant.hidden = false; if (!table.enLigne || table.peutJouer(tour)) suivant.focus();
       tour = (tour + 1) % joueurs.length;
     };
-    for (const l of ALPHABET) clavier.append(h('button', { type: 'button', class: 'touche-pendu', 'aria-label': `Lettre ${l}`, onclick: e => {
-      const touche = e.currentTarget;
+    const jouerLettre = (l, joueur) => {
+      if (joueur !== tour || essayees.has(l) || !suivant.hidden) return;
+      const touche = [...clavier.children].find(b => b.textContent === l);
       touche.disabled = true; essayees.add(l);
       const nb = [...cible].filter(c => c === l).length;
       if (nb) {
@@ -100,7 +104,10 @@ export function jouer(zone, { paquet, joueurs, fin }) {
         message.textContent = joueurs.length > 1 ? `Non… à ${joueurs[tour]} de jouer.` : 'Non… une touffe de feuilles tombe.';
       }
       montrer();
-    } }, l));
+    };
+    courant = { jouerLettre, n };
+    for (const l of ALPHABET) clavier.append(h('button', { type: 'button', class: 'touche-pendu', 'aria-label': `Lettre ${l}`,
+      onclick: () => { if (table.peutJouer(tour) && !essayees.has(l)) table.coup({ type: 'lettre', mot: n, l, joueur: tour }); } }, l));
     vider(zone, statut, h('div', { class: 'carte pendu' },
       h('div', { class: 'pendu-gauche' }, arbre, compteur),
       h('div', { class: 'pendu-droite' },
@@ -109,5 +116,10 @@ export function jouer(zone, { paquet, joueurs, fin }) {
         indice, aQui, clavier, h('div', { class: 'pendu-bas' }, message, suivant))));
     montrer();
   }
+  table.surCoup(c => {
+    if (!courant || c.mot !== n) return;
+    if (c.type === 'lettre') courant.jouerLettre(c.l, c.joueur);
+    else if (c.type === 'suivant') { courant = null; n++; manche(); }
+  });
   manche();
 }

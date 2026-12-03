@@ -96,3 +96,17 @@ body.mode-focus .boutons-affichage { top: 12px; }
 @font-face { font-family: Luciole; src: url('../polices/Luciole-Bold.ttf') format('truetype'); font-weight: 700 900; font-style: normal; font-display: swap; }
 @font-face { font-family: Luciole; src: url('../polices/Luciole-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: Luciole; src: url('../polices/Luciole-BoldItalic.ttf') format('truetype'); font-weight: 700 900; font-style: italic; font-display: swap; }
+
+/* ——— Lisibilité la nuit (27/11/2026 : des textes disparaissaient, blanc sur blanc) ———
+   La feuille de cours d'Anthony est une « feuille de papier » : fond clair dessiné en dur (couleurs de son Word).
+   Ses textes doivent donc garder les couleurs du JOUR, même quand le site (ou l'ordinateur) est en mode sombre.
+   En mode nuit, toute la feuille est ensuite retournée d'un bloc (filtre ci-dessus) : tout reste lisible. */
+.cours-anthony, .focus-cadre {
+  --fond: #f7f5ef; --surface: #fff; --surface-2: #f0ede4; --texte: #1f2a1f; --doux: #5b665a; --trait: #dcd7c9;
+  --vert: #3f6b35; --vert-fonce: #2f5228; --vert-clair: #e3eedb; --terre: #8a5a3b; --terre-clair: #f3e6dc;
+  --ciel: #3a6f9a; --ciel-clair: #e1ecf5; --soleil: #c9932b; --soleil-clair: #f8eed7; --alerte: #b3412f; --alerte-clair: #f6e1dc;
+  --sur-vert: #fff; color-scheme: light; color: var(--texte);
+}
+/* L'en-tête qui flotte sur le village : fond sombre la nuit (il était blanc, avec un texte clair). */
+:root[data-nuit="oui"] body.immersif .entete { background: rgba(29,36,29,.82); }
+@media (prefers-color-scheme: dark) { body.immersif .entete { background: rgba(29,36,29,.82); } }

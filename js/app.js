@@ -2,6 +2,8 @@
 import { h, vider } from './dom.js';
 import * as D from './donnees.js';
 import { appliquerAffichage, installerAffichage } from './affichage.js';
+import { PAGES_EN_ATTENTE, surCetOrdinateur } from './en-attente.js';
+import { barreRegard, installerRegard } from './regard.js';
 
 appliquerAffichage();          // taille, police, mode nuit, mode calme : avant le premier affichage
 
@@ -18,7 +20,16 @@ const PAGES = {
   leitner:      { module: () => import('./pages/leitner.js'),     eleve: true,  nav: 'cours' },
   badges:       { module: () => import('./pages/badges.js'),      eleve: true,  nav: 'progression' },
   entrainement: { module: () => import('./pages/entrainement.js'), eleve: true,  nav: 'cours' },
+  outils:       { module: () => import('./pages/outils.js'),      eleve: true,  nav: 'cours' },
+  securite:     { module: () => import('./pages/securite.js'),    eleve: true,  nav: 'cours' },
+  'calculs-metier': { module: () => import('./pages/calculs-metier.js'), eleve: true, nav: 'cours' },
+  'calendrier-jardin': { module: () => import('./pages/calendrier-jardin.js'), eleve: true, nav: 'cours' },
+  'bilan-semaine': { module: () => import('./pages/bilan-semaine.js'), eleve: true, nav: 'cours' },
+  'plante-du-jour': { module: () => import('./pages/plante-du-jour.js'), eleve: true, nav: 'cours' },
+  guide:        { module: () => import('./pages/guide.js'), nav: 'cours' },
   connexion:    { module: () => import('./pages/connexion.js') },
+  carte:        { module: () => import('./pages/carte.js') },
+  'mot-de-passe': { module: () => import('./pages/mot-de-passe.js'), eleve: true, nav: 'progression' },
   prof:         { module: () => import('./pages/prof.js'),        nav: 'prof' },
   creer:        { module: () => import('./pages/createur.js'),    nav: 'prof' },
   proposer:     { module: () => import('./pages/propositions.js'), nav: 'prof' },
@@ -29,23 +40,34 @@ const PAGES = {
 const main = document.getElementById('page');
 const entete = document.getElementById('entete');
 
-function dessinerEntete(nav) {
+function dessinerEntete(nav, surLeVillage = false) {
   const code = D.codeConnecte();
+  // Le bouton « Commentaire » : sur le village il reste dans la barre du bas ; ailleurs, en haut à droite (03/12/2026).
+  const commentaire = surLeVillage || D.profRegarde() ? null : h('button', { type: 'button', class: 'bouton-commentaire-entete', title: 'Écrire ou dire quelque chose à ton professeur (un problème, une idée)',
+    onclick: () => import('./commentaire.js').then(m => m.ouvrirCommentaire()) }, h('span', { 'aria-hidden': 'true' }, '💬'), ' Commentaire');
   const lien = (cle, href, texte) => h('a', { href, class: ['nav-lien', nav === cle && 'actif'], 'aria-current': nav === cle ? 'page' : null }, texte);
   vider(entete,
     h('a', { class: 'marque', href: '#/' }, h('img', { src: 'logo.svg', alt: '', width: 32, height: 32 }), h('span', {}, 'Atelier Paysage')),
     code && nav && nav !== 'prof' ? h('nav', { class: 'nav', 'aria-label': 'Navigation' },
       lien('cours', '#/', 'Mon village'), lien('progression', '#/progression', 'Ma progression'),
-      h('span', { class: 'code-eleve', title: 'Ton code' }, code),
-      h('a', { class: 'nav-lien', href: '#/connexion', onclick: () => D.deconnecter() }, 'Quitter')) : null,
-    nav === 'prof' ? h('nav', { class: 'nav' }, h('span', { class: 'code-eleve prof' }, 'Professeur'), h('a', { class: 'nav-lien', href: '#/demandes' }, '⛈️ Documents demandés'), h('a', { class: 'nav-lien', href: '#/connexion', onclick: () => { try { sessionStorage.removeItem('site.prof'); } catch { /* rien */ } } }, 'Fermer l\'espace professeur')) : null);
+      D.profRegarde() ? barreRegard(code) : [
+        h('a', { class: 'code-eleve', href: '#/mot-de-passe', title: 'Ton code · changer ton mot de passe' }, code),
+        h('a', { class: 'nav-lien', href: '#/connexion', onclick: () => D.deconnecter() }, 'Quitter')], commentaire) : null,
+    nav === 'prof' ? h('nav', { class: 'nav' }, h('span', { class: 'code-eleve prof' }, 'Professeur'), h('a', { class: 'nav-lien', href: '#/', onclick: () => D.ouvrirModeProf() }, '👁 Voir le site, tout débloqué'), h('a', { class: 'nav-lien', href: '#/demandes' }, '⛈️ Documents demandés'), h('a', { class: 'nav-lien', href: '#/connexion', onclick: () => { try { sessionStorage.removeItem('site.prof'); } catch { /* rien */ } if (D.codeConnecte() === D.CODE_PROF) D.deconnecter(); } }, 'Fermer l\'espace professeur')) : null);
 }
 
 async function router() {
   const [nom = '', ...params] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   let page = PAGES[nom] ?? PAGES[''];
+  // Boîte à outils pas publiée (à retravailler) : en ligne, son adresse ramène au village.
+  if (PAGES_EN_ATTENTE.has(nom) && !surCetOrdinateur()) { history.replaceState(null, '', '#/'); page = PAGES['']; }
+  // Mode professeur sans l'espace professeur ouvert (onglet fermé, code recopié…) : on le referme, il faut se reconnecter.
+  if (D.codeConnecte() === D.CODE_PROF && !D.estToutDebloque(D.CODE_PROF)) { D.deconnecter(); history.replaceState(null, '', '#/prof'); page = PAGES.prof; }
+  // En revenant à l'espace professeur, on sort de l'espace de l'élève regardé (03/12/2026).
+  if (page.nav === 'prof' && D.regard()) D.fermerRegard();
+  document.body.classList.toggle('consultation', D.lectureSeule());
   if (page.eleve && !D.codeConnecte()) { if (nom !== 'connexion') history.replaceState(null, '', '#/connexion'); page = PAGES.connexion; }
-  dessinerEntete(page.nav);
+  dessinerEntete(page.nav, page === PAGES['']);
   document.body.classList.remove('immersif');          // seul le village le remet (plein écran)
   main.classList.remove('entree-zoom'); void main.offsetWidth;
   if (page.zoom) main.classList.add('entree-zoom');   // on « entre » dans un bâtiment avec un petit zoom
@@ -73,6 +95,11 @@ let minuteurEnvoi;
 addEventListener('site:action', () => { clearTimeout(minuteurEnvoi); minuteurEnvoi = setTimeout(envoyer, 3000); });
 addEventListener('online', envoyer);
 envoyer();
+// Le travail fait sur les autres ordinateurs (espace en ligne de l'élève, 27/11/2026) : rapatrié à l'ouverture du site.
+if (D.codeConnecte()) import('./en-commun.js').then(m => m.rapatrier(D.codeConnecte())).catch(() => {});
+// Le professeur regarde (03/12/2026) : messages de la consultation ; interventions pas encore parties, réessayées.
+installerRegard();
+import('./en-commun.js').then(m => m.reessayerInterventions()).catch(() => {});
 
 // La musique d'ambiance (bouton 🎵 en haut à droite) : elle ne démarre qu'au premier clic de l'élève.
 import('./musique.js').then(m => m.installerMusique()).catch(() => {});

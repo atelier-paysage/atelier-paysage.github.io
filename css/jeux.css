@@ -2,7 +2,7 @@
 .onglets-categories, .modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
 .onglet { padding: 8px 14px; border-radius: 99px; border: 2px solid var(--trait); background: var(--surface); color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; }
 .onglet:hover { border-color: #c98a3a; }
-.onglet.actif { background: #c98a3a; border-color: #c98a3a; color: #fff; }
+.onglet.actif { background: #a8681c; border-color: #a8681c; color: #fff; }
 .deux-colonnes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
 .deux-colonnes .carte h2 { margin-top: 0; }
 main:has(.deux-colonnes) { max-width: 1100px; }
@@ -63,7 +63,7 @@ main:has(.deux-colonnes) { max-width: 1100px; }
 .case-qui { position: relative; display: grid; }
 .loupe-qui { position: absolute; top: 4px; right: 4px; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #c9c5b8; background: #fffdf6e6; font-size: 1rem; cursor: pointer; display: grid; place-items: center; padding: 0; box-shadow: 0 1px 3px #0003; }
 .loupe-qui:hover, .loupe-qui:focus-visible { border-color: #e8742c; background: #fff; }
-.grande-photo-qui { border: none; border-radius: 14px; padding: 12px; max-width: min(94vw, 900px); background: #fffdf6; text-align: center; }
+.grande-photo-qui { border: none; border-radius: 14px; padding: 12px; max-width: min(94vw, 900px); background: var(--surface); color: var(--texte); text-align: center; }
 .grande-photo-qui::backdrop { background: #000b; }
 .grande-photo-qui img { display: block; width: min(88vw, 840px); max-height: 78vh; object-fit: contain; border-radius: 8px; cursor: zoom-out; }
 .grande-photo-qui p { margin: 8px 0 0; font-weight: 800; font-size: 1.15rem; color: #1f2a1f; }
@@ -105,8 +105,8 @@ main:has(.deux-colonnes) { max-width: 1100px; }
 .ligne-ajout { display: flex; gap: 8px; }
 .ligne-ajout input { flex: 1; }
 .liste-joueurs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0 4px; }
-.liste-joueurs li { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: #eef5e6; border: 1.5px solid #9cc47a; font-weight: 700; font-size: .9rem; }
-.liste-joueurs li.moi { background: #fff4d6; border-color: #e8b84a; }
+.liste-joueurs li { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: var(--vert-clair); color: var(--texte); border: 1.5px solid #9cc47a; font-weight: 700; font-size: .9rem; }
+.liste-joueurs li.moi { background: var(--soleil-clair); border-color: #e8b84a; }
 .retirer-joueur { border: 0; background: transparent; cursor: pointer; color: #8a2a1a; font-weight: 700; }
 .resultat-groupe { margin: 10px 0; }
 .choix-jeux { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
@@ -199,10 +199,10 @@ main:has(.carte.course) { max-width: 1240px; }                 /* la course : un
 /* ——— La boîte de Leitner ——— */
 .entete-leitner p { max-width: 60ch; }
 .boites-leitner { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 14px 0 18px; }
-.boite-leitner { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px 12px; border-radius: 12px; background: #fffdf6; border: 2px solid #c9b48a; box-shadow: 0 3px 0 #b49c6c; text-align: center; }
+.boite-leitner { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px 12px; border-radius: 12px; background: var(--surface); color: var(--texte); border: 2px solid #c9b48a; box-shadow: 0 3px 0 #b49c6c; text-align: center; }
 .boite-leitner .tiroir { position: relative; width: 70%; height: 46px; margin-bottom: 6px; border-radius: 6px 6px 3px 3px; background: linear-gradient(#a8865a, #8a6a42); }
 .boite-leitner .fiche { position: absolute; left: calc(10% + var(--i) * 6%); bottom: 10px; width: 60%; height: 34px; border-radius: 3px; background: var(--teinte); border: 1px solid rgba(0,0,0,.15); transform: rotate(calc((var(--i) - 2) * 2deg)); }
-.boite-leitner .nombre { font-weight: 800; color: #2e4a1e; }
+.boite-leitner .nombre { font-weight: 800; color: var(--vert-fonce); }
 .seance-leitner.fini { background: #f1f5ea; }
 .fiche-leitner { border-top: 10px solid var(--teinte); }
 .fiche-leitner h2 { font-size: 1.3rem; }

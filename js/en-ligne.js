@@ -19,7 +19,7 @@ export const fileAttente = () => lire(CLE_FILE, []);
 export function mettreEnAttente(action) { ecrire(CLE_FILE, [...fileAttente(), action.id]); }
 
 // Une valeur JSON → le format des documents Firestore (API REST, sans bibliothèque à télécharger).
-function versFirestore(v) {
+export function versFirestore(v) {
   if (v === null || v === undefined) return { nullValue: null };
   if (typeof v === 'boolean') return { booleanValue: v };
   if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
@@ -33,7 +33,7 @@ export async function envoyerEnAttente() {
   const r = await reglageEnLigne();
   if (!r.actif || !r.projet || !r.cle || !navigator.onLine) return { envoyees: 0, raison: r.actif ? 'hors ligne' : 'non activé' };
   const classe = (await D.classe()).id ?? 'classe';
-  const journal = new Map(D.journal().map(a => [a.id, a]));
+  const journal = new Map(D.journalLocal().map(a => [a.id, a]));   // celui de l'appareil, même pendant un regard du professeur
   let envoyees = 0;
   const reste = [];
   for (const id of fileAttente()) {
@@ -48,4 +48,31 @@ export async function envoyerEnAttente() {
   }
   ecrire(CLE_FILE, reste);
   return { envoyees, enAttente: reste.length };
+}
+
+// Une intervention du professeur dans l'espace d'un élève (03/12/2026) : envoyée tout de suite à l'Atelier.
+// → 'envoyee' | 'refusee' | 'pas-envoyee' (pas de réseau, ou envoi non activé).
+export async function envoyerUneAction(a) {
+  const r = await reglageEnLigne();
+  if (!r.actif || !r.projet || !r.cle || !navigator.onLine) return 'pas-envoyee';
+  const classe = (await D.classe()).id ?? 'classe';
+  try {
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(r.projet)}/databases/(default)/documents/classes/${encodeURIComponent(classe)}/actions?documentId=${encodeURIComponent(a.id)}&key=${encodeURIComponent(r.cle)}`;
+    const rep = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: versFirestore(a).mapValue.fields }) });
+    return rep.ok || rep.status === 409 ? 'envoyee' : rep.status === 400 || rep.status === 403 ? 'refusee' : 'pas-envoyee';
+  } catch { return 'pas-envoyee'; }
+}
+
+// Un document Firestore → une valeur JSON simple (l'inverse de versFirestore).
+export function depuisFirestore(v) {
+  if (!v || typeof v !== 'object') return null;
+  if ('stringValue' in v) return v.stringValue;
+  if ('integerValue' in v) return Number(v.integerValue);
+  if ('doubleValue' in v) return Number(v.doubleValue);
+  if ('booleanValue' in v) return v.booleanValue;
+  if ('nullValue' in v) return null;
+  if ('timestampValue' in v) return v.timestampValue;
+  if ('arrayValue' in v) return (v.arrayValue.values ?? []).map(depuisFirestore);
+  if ('mapValue' in v) return Object.fromEntries(Object.entries(v.mapValue.fields ?? {}).map(([k, x]) => [k, depuisFirestore(x)]));
+  return null;
 }

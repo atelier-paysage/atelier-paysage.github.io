@@ -1,0 +1,39 @@
+/* Terrain de pétanque, 27/11/2026 : chapitres, jeu en ligne, pions, plateau du Horti'Jardi Poursuit, mot de passe. */
+.choix-chapitres { border: 1px solid var(--trait); border-radius: 12px; padding: 10px 14px; margin: 12px 0; background: var(--surface-2); }
+.choix-chapitres legend { font-weight: 700; padding: 0 6px; color: var(--texte); }
+.groupe-chapitres { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0; }
+.groupe-chapitres > p { flex-basis: 100%; margin: 6px 0 0; }
+.case-chapitre { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: var(--texte); }
+.case-chapitre input { width: 18px; height: 18px; accent-color: var(--vert); }
+.ou-jouer { margin-top: 8px; }
+.ou-jouer .onglet:disabled, .modes .onglet:disabled { opacity: .45; cursor: not-allowed; }
+.ligne-ajout { display: flex; flex-wrap: wrap; gap: 6px; }
+.ligne-ajout input { flex: 1 1 120px; min-width: 0; }
+.en-ligne-actions { display: grid; gap: 10px; margin-top: 12px; }
+.rejoindre-salon { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--texte); }
+.champ-salon { width: 7.5em; text-transform: uppercase; letter-spacing: .25em; font-weight: 700; text-align: center; }
+.salle-attente { text-align: center; }
+.code-salon { font: 800 3.4rem/1.1 ui-monospace, Consolas, monospace; letter-spacing: .3em; color: var(--vert-fonce); margin: 6px 0 12px; }
+.salon-joueurs { justify-content: center; }
+.deuxieme-chance { font-weight: 700; color: var(--terre); margin: 0 0 6px; }
+.bouton-fin-partie { margin-left: auto; }
+.choix-manches .choix-jeux { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.repondre-qui { border: 2px solid var(--vert); background: var(--vert-clair); color: var(--texte); margin: 8px 0; }
+.idees-qui-deux summary { cursor: pointer; font-weight: 700; margin: 8px 0; color: var(--texte); }
+/* Pions */
+.grille-pions { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; margin: 10px 0; }
+.bouton-pion { display: grid; justify-items: center; gap: 4px; padding: 10px 6px; border-radius: 12px; border: 2px solid var(--trait); background: var(--surface); color: var(--texte); cursor: pointer; font: inherit; font-size: .85rem; }
+.bouton-pion.actif { border-color: var(--vert); box-shadow: 0 0 0 3px var(--vert-clair); }
+.bouton-pion:disabled, .bouton-couleur:disabled { opacity: .3; cursor: not-allowed; }
+.grille-couleurs { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.bouton-couleur { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--surface); background: var(--c); box-shadow: 0 0 0 2px var(--trait); cursor: pointer; }
+.bouton-couleur.actif { box-shadow: 0 0 0 3px var(--texte); }
+.ligne-apercu { display: flex; align-items: center; gap: 16px; margin: 12px 0; }
+.apercu-pion { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--surface-2); }
+/* Plateau */
+.trivial-plateau { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 16px; align-items: start; }
+.cadre-plateau-trivial svg { width: 100%; height: auto; display: block; }
+@media (max-width: 720px) { .trivial-plateau { grid-template-columns: 1fr; } }
+/* Mot de passe */
+.case-voir { display: flex; align-items: center; gap: 6px; margin: 8px 0; color: var(--texte); }
+p.succes { color: var(--vert-fonce); background: var(--vert-clair); padding: 10px 12px; border-radius: 10px; }

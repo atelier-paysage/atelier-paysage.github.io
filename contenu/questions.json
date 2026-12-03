@@ -1,0 +1,3151 @@
+{
+ "_lisez_moi": "Questions simples écrites d'après les cours, validées par Anthony le 27/11/2026 (jeux du terrain de pétanque).",
+ "chapitres": {
+  "a4-les-materiels-manuels-et-leur-maintenanc": {
+   "titre": "LES MATERIELS MANUELS ET LEUR MAINTENANCE",
+   "mp": "MP2",
+   "questions": [
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q01",
+     "question": "Quel outil sert surtout à creuser ?",
+     "choix": [
+      "Le râteau à feuilles",
+      "La binette",
+      "La bêche",
+      "La brouette"
+     ],
+     "bonne": 2,
+     "explication": "La bêche fait partie des outils pour creuser.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q02",
+     "question": "La binette fait partie des outils…",
+     "choix": [
+      "D'entretien et d'aération du sol",
+      "Pour creuser",
+      "De manutention",
+      "De taille"
+     ],
+     "bonne": 0,
+     "explication": "La binette sert à entretenir et aérer le sol.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q03",
+     "question": "À quoi sert le louchet ?",
+     "choix": [
+      "À ratisser les feuilles",
+      "À transporter",
+      "À tailler",
+      "À creuser"
+     ],
+     "bonne": 3,
+     "explication": "Le louchet est rangé avec les outils pour creuser.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q04",
+     "question": "Quel outil sert à transporter la terre sur le chantier ?",
+     "choix": [
+      "La grelinette",
+      "La brouette",
+      "La serfouette",
+      "Le piochon"
+     ],
+     "bonne": 1,
+     "explication": "La brouette est un outil de manutention : elle transporte.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q05",
+     "question": "Dans quelle famille range-t-on la brouette ?",
+     "choix": [
+      "Les outils pour creuser",
+      "Les outils de manutention",
+      "Les outils d'aération du sol",
+      "Les outils de taille"
+     ],
+     "bonne": 1,
+     "explication": "Brouette, Viviane, seau et big bag servent à la manutention.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q06",
+     "question": "Quel outil sert à ramasser les feuilles mortes ?",
+     "choix": [
+      "La pioche",
+      "Le louchet",
+      "La houe",
+      "Le râteau à feuilles"
+     ],
+     "bonne": 3,
+     "explication": "Le râteau à feuilles est un outil de manipulation.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q07",
+     "question": "La grelinette sert à…",
+     "choix": [
+      "Ameublir et aérer le sol",
+      "Couper les branches",
+      "Transporter des sacs",
+      "Ratisser le gravier"
+     ],
+     "bonne": 0,
+     "explication": "La grelinette décompacte le sol sans le retourner.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q08",
+     "question": "Nettoyer un outil, c'est une maintenance…",
+     "choix": [
+      "Corrective",
+      "Interdite",
+      "Conditionnelle",
+      "Inutile"
+     ],
+     "bonne": 2,
+     "explication": "Le nettoyage fait partie de la maintenance conditionnelle.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q09",
+     "question": "Changer un manche cassé, c'est une maintenance…",
+     "choix": [
+      "Conditionnelle",
+      "Quotidienne",
+      "Décorative",
+      "Corrective"
+     ],
+     "bonne": 3,
+     "explication": "Réparer après une casse, c'est de la maintenance corrective.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q10",
+     "question": "Quelle action est une maintenance conditionnelle ?",
+     "choix": [
+      "Changer la tête cassée",
+      "Ressouder une pelle",
+      "Retordre les dents d'un râteau",
+      "Changer les roues"
+     ],
+     "bonne": 2,
+     "explication": "Retordre les dents est une maintenance conditionnelle.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q11",
+     "question": "Quelle action est une maintenance corrective ?",
+     "choix": [
+      "Nettoyer l'outil",
+      "Ressouder un outil cassé",
+      "Regonfler les roues",
+      "Refixer la tête au manche"
+     ],
+     "bonne": 1,
+     "explication": "Ressouder un outil cassé est une réparation : maintenance corrective.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q12",
+     "question": "La tête de la binette se détache. Que faire ?",
+     "choix": [
+      "La refixer avant de travailler",
+      "Continuer à travailler",
+      "La laisser dans le massif",
+      "La lancer dans la brouette"
+     ],
+     "bonne": 0,
+     "explication": "Une tête mal fixée peut partir et blesser : on la refixe.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q13",
+     "question": "La Viviane est un outil de…",
+     "choix": [
+      "Taille",
+      "Aération du sol",
+      "Manutention",
+      "Ratissage"
+     ],
+     "bonne": 2,
+     "explication": "La Viviane est rangée avec la brouette, dans la manutention.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q14",
+     "question": "La fourche à cailloux sert à…",
+     "choix": [
+      "Ramasser et manipuler des cailloux",
+      "Tailler une haie",
+      "Creuser une tranchée",
+      "Couper les racines"
+     ],
+     "bonne": 0,
+     "explication": "C'est un outil de manipulation.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q15",
+     "question": "Quel outil fait partie des outils pour creuser ?",
+     "choix": [
+      "Le râteau à gravier",
+      "La serfouette",
+      "Le seau",
+      "La pioche"
+     ],
+     "bonne": 3,
+     "explication": "La pioche et le piochon servent à creuser.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q16",
+     "question": "Le râteau scarificateur s'utilise surtout sur…",
+     "choix": [
+      "Les branches",
+      "Le gazon",
+      "Les murets",
+      "Les terrasses"
+     ],
+     "bonne": 1,
+     "explication": "Il gratte le gazon pour enlever la mousse et le feutre.",
+     "theme": "outillage",
+     "source": "niveau CAPa"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q17",
+     "question": "Le croc (ou griffe) sert à…",
+     "choix": [
+      "Couper les branches",
+      "Gratter et aérer le sol",
+      "Transporter les déchets",
+      "Arroser les massifs"
+     ],
+     "bonne": 1,
+     "explication": "Le croc est un outil d'entretien et d'aération du sol.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q18",
+     "question": "Un big bag sert à…",
+     "choix": [
+      "Aérer le sol",
+      "Tailler les arbustes",
+      "Arroser les plantes",
+      "Transporter matériaux ou déchets"
+     ],
+     "bonne": 3,
+     "explication": "Le big bag est un outil de manutention.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q19",
+     "question": "Quel autre nom donne-t-on à la pelle de terrassier ?",
+     "choix": [
+      "La pelle plate",
+      "La pelle à neige",
+      "La pelle ronde",
+      "Le louchet"
+     ],
+     "bonne": 0,
+     "explication": "Le cours écrit : pelle de terrassier / pelle plate.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q20",
+     "question": "Quel EPI porter pour manier les outils à main ?",
+     "choix": [
+      "Un casque antibruit",
+      "Une visière grillagée",
+      "Des gants",
+      "Un gilet de sauvetage"
+     ],
+     "bonne": 2,
+     "explication": "Les gants protègent des ampoules, échardes et coupures.",
+     "theme": "securite",
+     "source": "niveau CAPa"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q21",
+     "question": "Comment poser un râteau quand on ne s'en sert pas ?",
+     "choix": [
+      "Dents vers le haut, par terre",
+      "Au milieu du passage",
+      "Debout contre un passant",
+      "Suspendu ou dents vers le sol"
+     ],
+     "bonne": 3,
+     "explication": "Des dents vers le haut peuvent blesser quelqu'un qui marche dessus.",
+     "theme": "securite",
+     "source": "niveau CAPa"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q22",
+     "question": "Pourquoi faire l'inventaire de l'outillage ?",
+     "choix": [
+      "Tailler plus vite",
+      "Arroser les plantes",
+      "Savoir quels outils on a",
+      "Choisir le gazon"
+     ],
+     "bonne": 2,
+     "explication": "L'inventaire permet de connaître les outils et leur place.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a4-les-materiels-manuels-et-leur-maintenanc-q23",
+     "question": "En entreprise, l'outillage manuel reste indispensable.",
+     "choix": [
+      "Vrai",
+      "Faux"
+     ],
+     "bonne": 0,
+     "explication": "Même avec des machines, les outils à main servent dans la plupart des travaux.",
+     "theme": "notion",
+     "source": "cours"
+    }
+   ],
+   "paires": [
+    [
+     "Bêche",
+     "Outil à lame plate et droite pour retourner la terre"
+    ],
+    [
+     "Louchet",
+     "Outil étroit et long pour creuser des trous profonds"
+    ],
+    [
+     "Binette",
+     "Outil à lame pour couper les herbes et ameublir le sol"
+    ],
+    [
+     "Grelinette",
+     "Grande fourche à deux manches pour aérer le sol"
+    ],
+    [
+     "Serfouette",
+     "Petit outil à lame et à dents pour gratter le sol"
+    ],
+    [
+     "Pioche",
+     "Outil lourd pour creuser un sol dur ou caillouteux"
+    ],
+    [
+     "Brouette",
+     "Engin à une roue pour transporter terre et déchets"
+    ],
+    [
+     "Râteau",
+     "Outil à dents pour niveler la terre et ramasser"
+    ],
+    [
+     "Fourche-bêche",
+     "Outil à dents plates pour ameublir et retourner le sol"
+    ],
+    [
+     "Sarcloir",
+     "Outil qui tranche les herbes au ras du sol"
+    ],
+    [
+     "Big bag",
+     "Grand sac solide pour transporter matériaux ou déchets"
+    ],
+    [
+     "Manche",
+     "Partie de l'outil que l'on tient dans les mains"
+    ],
+    [
+     "Maintenance",
+     "Actions pour garder un outil en bon état"
+    ],
+    [
+     "Inventaire",
+     "Liste et comptage de tous les outils d'un local"
+    ],
+    [
+     "Manutention",
+     "Action de déplacer et transporter des charges"
+    ]
+   ]
+  },
+  "a566-les-differents-espaces-a-entretenir": {
+   "titre": "les differents espaces a entretenir",
+   "mp": "MP4",
+   "questions": [
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q01",
+     "question": "Un gazon est…",
+     "choix": [
+      "Une surface végétalisée",
+      "Une infrastructure paysagère",
+      "Une petite construction",
+      "Une circulation"
+     ],
+     "bonne": 0,
+     "explication": "Le gazon est composé de plantes vivantes.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q02",
+     "question": "Une terrasse est…",
+     "choix": [
+      "Une surface végétalisée",
+      "Une haie",
+      "Une infrastructure paysagère",
+      "Un massif"
+     ],
+     "bonne": 2,
+     "explication": "La terrasse n'est pas composée de végétation.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q03",
+     "question": "De quoi est composé un gazon ?",
+     "choix": [
+      "De petits arbustes",
+      "De mousse seulement",
+      "De plantes grimpantes",
+      "D'un mélange de graminées"
+     ],
+     "bonne": 3,
+     "explication": "Le gazon est un mélange de graminées.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q04",
+     "question": "Les infrastructures sont souvent faites de…",
+     "choix": [
+      "Gazon et graminées",
+      "Arbustes et haies",
+      "Pierre, béton ou bois",
+      "Feuilles et fleurs"
+     ],
+     "bonne": 2,
+     "explication": "Matières minérales, synthétiques ou bois.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q05",
+     "question": "Lequel est une surface végétalisée ?",
+     "choix": [
+      "Un escalier",
+      "Une haie",
+      "Une clôture",
+      "Une allée"
+     ],
+     "bonne": 1,
+     "explication": "La haie est vivante : surface végétalisée.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q06",
+     "question": "Lequel est une petite construction ?",
+     "choix": [
+      "Un muret",
+      "Un massif",
+      "Une haie",
+      "Un gazon"
+     ],
+     "bonne": 0,
+     "explication": "Le muret est une petite construction.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q07",
+     "question": "Un massif peut contenir des plantes…",
+     "choix": [
+      "Uniquement des graminées de gazon",
+      "Seulement des arbres",
+      "Herbacées, arbustives ou arborées",
+      "Seulement en pot"
+     ],
+     "bonne": 2,
+     "explication": "Le massif mélange plusieurs types de plantes.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q08",
+     "question": "Comment appelle-t-on les allées et les chemins ?",
+     "choix": [
+      "Les circulations",
+      "Les massifs",
+      "Les haies",
+      "Les surfaces enherbées"
+     ],
+     "bonne": 0,
+     "explication": "Les circulations servent aux piétons et aux voitures.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q09",
+     "question": "Les circulations sont faites pour…",
+     "choix": [
+      "Les racines des arbres",
+      "L'eau de pluie seulement",
+      "Les plantes grimpantes",
+      "Les piétons et les voitures"
+     ],
+     "bonne": 3,
+     "explication": "On crée des circulations pour se déplacer.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q10",
+     "question": "Le jardin d'un particulier est un espace…",
+     "choix": [
+      "Public",
+      "Privé",
+      "Communal",
+      "Naturel protégé"
+     ],
+     "bonne": 1,
+     "explication": "Il appartient à un particulier.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q11",
+     "question": "Un rond-point est un espace…",
+     "choix": [
+      "Privé",
+      "Public",
+      "De particulier",
+      "D'entreprise"
+     ],
+     "bonne": 1,
+     "explication": "Il appartient à la commune.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q12",
+     "question": "Le parking d'un magasin est un espace…",
+     "choix": [
+      "Public",
+      "Communal",
+      "Naturel",
+      "Privé"
+     ],
+     "bonne": 3,
+     "explication": "Il appartient à une entreprise.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q13",
+     "question": "À qui appartiennent les espaces publics ?",
+     "choix": [
+      "À la commune (l'État)",
+      "À un particulier",
+      "Au jardinier",
+      "À un magasin"
+     ],
+     "bonne": 0,
+     "explication": "Les espaces de la commune sont publics.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q14",
+     "question": "Le Parc de la Tête d'Or est…",
+     "choix": [
+      "Un jardin de particulier",
+      "Un parking privé",
+      "Un grand parc public",
+      "Une terrasse"
+     ],
+     "bonne": 2,
+     "explication": "C'est l'exemple de grand parc public du cours.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q15",
+     "question": "Un coup de machine sur un passant : quelle blessure ?",
+     "choix": [
+      "Indirecte",
+      "Encombrement",
+      "Climatique",
+      "Directe"
+     ],
+     "bonne": 3,
+     "explication": "Le coup d'outil ou de machine est une blessure directe.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q16",
+     "question": "Une pierre projetée contre une voiture : quel risque ?",
+     "choix": [
+      "Blessure directe",
+      "Encombrement",
+      "Blessure ou dégât indirect",
+      "Aucun risque"
+     ],
+     "bonne": 2,
+     "explication": "La projection d'objet est un risque indirect.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q17",
+     "question": "Un outil laissé sur le chemin crée…",
+     "choix": [
+      "Une projection",
+      "Un encombrement de l'espace",
+      "Du gel",
+      "De l'érosion"
+     ],
+     "bonne": 1,
+     "explication": "On peut trébucher dessus : c'est un encombrement.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q18",
+     "question": "En cas d'accident, qui est responsable de la machine ?",
+     "choix": [
+      "Le jardinier",
+      "Le passant",
+      "Le client",
+      "La mairie"
+     ],
+     "bonne": 0,
+     "explication": "Le jardinier est toujours responsable de sa machine.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q19",
+     "question": "Pourquoi les travaux au bord des routes sont-ils dangereux ?",
+     "choix": [
+      "À cause des fleurs",
+      "À cause du gazon",
+      "À cause des voitures",
+      "À cause des oiseaux"
+     ],
+     "bonne": 2,
+     "explication": "La circulation rend ces chantiers parmi les plus dangereux.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q20",
+     "question": "Que veut dire EPC ?",
+     "choix": [
+      "Équipement de protection collective",
+      "Engin de plantation communal",
+      "Entretien des parcs et chantiers",
+      "Espace public communal"
+     ],
+     "bonne": 0,
+     "explication": "Les EPC protègent tout le monde autour du chantier.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q21",
+     "question": "Quel est un exemple d'EPC ?",
+     "choix": [
+      "Des gants",
+      "Des chaussures de sécurité",
+      "Des lunettes",
+      "Un panneau de signalisation"
+     ],
+     "bonne": 3,
+     "explication": "Panneaux, barrières, balisage : ce sont des EPC.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q22",
+     "question": "Un arbre isolé dans une pelouse est…",
+     "choix": [
+      "Une infrastructure",
+      "Une surface végétalisée",
+      "Une circulation",
+      "Une petite construction"
+     ],
+     "bonne": 1,
+     "explication": "Arbres et arbustes isolés sont des surfaces végétalisées.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a566-les-differents-espaces-a-entretenir-q23",
+     "question": "Les usagers d'un parc peuvent aussi être un danger pour nous.",
+     "choix": [
+      "Vrai",
+      "Faux"
+     ],
+     "bonne": 0,
+     "explication": "Inattentifs ou sur leur téléphone, ils peuvent créer un risque.",
+     "theme": "securite",
+     "source": "cours"
+    }
+   ],
+   "paires": [
+    [
+     "Gazon",
+     "Surface couverte d'un mélange de graminées"
+    ],
+    [
+     "Massif",
+     "Zone plantée de plantes herbacées ou arbustives"
+    ],
+    [
+     "Haie",
+     "Rangée d'arbustes plantés en ligne"
+    ],
+    [
+     "Allée",
+     "Chemin pour circuler dans un jardin"
+    ],
+    [
+     "Terrasse",
+     "Surface plate et dure pour s'installer dehors"
+    ],
+    [
+     "Muret",
+     "Petit mur bas en pierre ou en béton"
+    ],
+    [
+     "Clôture",
+     "Élément qui ferme et délimite un terrain"
+    ],
+    [
+     "Graminées",
+     "Famille de plantes qui composent les gazons"
+    ],
+    [
+     "Infrastructure",
+     "Élément non vivant d'un espace vert : allée, muret…"
+    ],
+    [
+     "Circulation",
+     "Allée ou chemin pour les piétons ou les voitures"
+    ],
+    [
+     "Espace public",
+     "Lieu qui appartient à la commune"
+    ],
+    [
+     "Espace privé",
+     "Lieu qui appartient à un particulier ou une entreprise"
+    ],
+    [
+     "EPC",
+     "Protection collective : balisage, barrières, panneaux"
+    ],
+    [
+     "Projection",
+     "Objet lancé par une machine vers les gens"
+    ],
+    [
+     "Encombrement",
+     "Outils ou véhicule qui gênent le passage"
+    ]
+   ]
+  },
+  "a383-le-desherbage": {
+   "titre": "Le désherbage",
+   "mp": "MP4",
+   "questions": [
+    {
+     "id": "a383-le-desherbage-q01",
+     "question": "Le désherbage consiste à…",
+     "choix": [
+      "Planter des fleurs",
+      "Supprimer les plantes indésirables",
+      "Tailler les haies",
+      "Arroser le gazon"
+     ],
+     "bonne": 1,
+     "explication": "On enlève les plantes non voulues d'un espace.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q02",
+     "question": "Quel est le mot du métier pour « mauvaise herbe » ?",
+     "choix": [
+      "Graminée",
+      "Vivace",
+      "Couvre-sol",
+      "Adventice"
+     ],
+     "bonne": 3,
+     "explication": "On dit adventice ou plante spontanée.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q03",
+     "question": "Pourquoi les adventices sont-elles utiles ?",
+     "choix": [
+      "Elles nourrissent les pollinisateurs",
+      "Elles abîment les murs",
+      "Elles polluent le sol",
+      "Elles attirent les maladies"
+     ],
+     "bonne": 0,
+     "explication": "Elles sont une ressource pour les insectes et la biodiversité.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q04",
+     "question": "L'ortie indique un sol…",
+     "choix": [
+      "Compact et pollué",
+      "Acide et pauvre",
+      "Très riche en azote",
+      "Sec et sableux"
+     ],
+     "bonne": 2,
+     "explication": "L'ortie aime les sols frais, légers, riches en azote.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q05",
+     "question": "Un sol nu, sans plante, risque…",
+     "choix": [
+      "Le compostage",
+      "La taille",
+      "Le paillage",
+      "L'érosion"
+     ],
+     "bonne": 3,
+     "explication": "La pluie arrache la partie fertile du sol.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q06",
+     "question": "Pour quoi les adventices font-elles concurrence ?",
+     "choix": [
+      "Le vent et le bruit",
+      "Les outils du jardinier",
+      "L'eau, la lumière, les nutriments",
+      "Le gravier des allées"
+     ],
+     "bonne": 2,
+     "explication": "Elles prennent ce dont les autres plantes ont besoin.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q07",
+     "question": "Quelle plante peut abîmer les infrastructures ?",
+     "choix": [
+      "Le thym précoce",
+      "L'ailante glanduleux",
+      "Le phlox rampant",
+      "L'orchis pyramidal"
+     ],
+     "bonne": 1,
+     "explication": "Ses racines puissantes endommagent les constructions.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q08",
+     "question": "Quel est le nom latin de l'arbre à papillons ?",
+     "choix": [
+      "Buddleia davidii",
+      "Urtica dioica",
+      "Thymus praecox",
+      "Taraxacum officinale"
+     ],
+     "bonne": 0,
+     "explication": "Buddleia davidii pousse même dans les murs.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q09",
+     "question": "Quels EPI porter pour désherber ?",
+     "choix": [
+      "Casque antibruit seulement",
+      "Masque de plongée",
+      "Gants et chaussures de sécurité",
+      "Aucun EPI"
+     ],
+     "bonne": 2,
+     "explication": "Gants, chaussures de sécurité, tenue adaptée, haute visibilité.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q10",
+     "question": "Ramasser les déchets dans les massifs s'appelle…",
+     "choix": [
+      "Le piquetage",
+      "Le paillage",
+      "Le plombage",
+      "Le binage"
+     ],
+     "bonne": 0,
+     "explication": "On dit aussi le piquage de déchets.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q11",
+     "question": "En cas de doute sur une plante, je…",
+     "choix": [
+      "Arrache tout",
+      "Laisse tout",
+      "Coupe au hasard",
+      "Demande à un collègue"
+     ],
+     "bonne": 3,
+     "explication": "On demande à un collègue, au maître de stage ou au prof.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q12",
+     "question": "Pour éviter la repousse, que faut-il enlever aussi ?",
+     "choix": [
+      "Seulement les fleurs",
+      "Le système racinaire",
+      "La terre autour",
+      "Le paillage"
+     ],
+     "bonne": 1,
+     "explication": "Il faut supprimer la plante entière, racines comprises.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q13",
+     "question": "Racine pivotante : comment l'arracher à la main ?",
+     "choix": [
+      "En coupant les feuilles",
+      "En tournant la plante au collet",
+      "En tapant la plante",
+      "En tirant les feuilles"
+     ],
+     "bonne": 1,
+     "explication": "On tourne au collet pour sortir la racine pivotante.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q14",
+     "question": "Quel outil tranche l'adventice au ras du sol ?",
+     "choix": [
+      "La grelinette",
+      "La fourche-bêche",
+      "Le motoculteur",
+      "Le sarcloir"
+     ],
+     "bonne": 3,
+     "explication": "Racloir, sarcloir et binette tranchent au niveau du sol.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q15",
+     "question": "Le désherbage thermique marche bien sur…",
+     "choix": [
+      "Les plantules",
+      "Les grands arbres",
+      "Les racines profondes",
+      "Les rhizomes"
+     ],
+     "bonne": 0,
+     "explication": "Plantule = jeune plante de moins de 5 feuilles.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q16",
+     "question": "Quelle loi interdit les désherbants chimiques de synthèse ?",
+     "choix": [
+      "La loi Évin",
+      "Le Code de la route",
+      "La loi Labbé",
+      "La loi Montagne"
+     ],
+     "bonne": 2,
+     "explication": "La loi Labbé interdit les produits phytosanitaires de synthèse.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q17",
+     "question": "Depuis quelle année les particuliers sont-ils concernés ?",
+     "choix": [
+      "2017",
+      "2022",
+      "2010",
+      "2019"
+     ],
+     "bonne": 3,
+     "explication": "2017 collectivités, 2019 particuliers, 2022 entreprises.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q18",
+     "question": "Que veut dire BRF ?",
+     "choix": [
+      "Bois rapidement fendu",
+      "Branche rare fleurie",
+      "Bois raméal fragmenté",
+      "Bac à résidus fins"
+     ],
+     "bonne": 2,
+     "explication": "Le BRF, c'est du jeune bois broyé.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q19",
+     "question": "Brûler les déchets verts, c'est…",
+     "choix": [
+      "Conseillé en été",
+      "Interdit par la loi",
+      "Obligatoire",
+      "Autorisé partout"
+     ],
+     "bonne": 1,
+     "explication": "C'est interdit : amende de 450 €.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q20",
+     "question": "Que ne faut-il pas mettre dans le compost ?",
+     "choix": [
+      "Des pierres et du plastique",
+      "Des tontes de gazon",
+      "Des feuilles broyées",
+      "Des déchets végétaux"
+     ],
+     "bonne": 0,
+     "explication": "Les déchets minéraux et plastiques finiraient dans les massifs.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q21",
+     "question": "Pour éviter de désherber, on occupe le sol avec…",
+     "choix": [
+      "Un sol nu bien gratté",
+      "Un désherbant chimique",
+      "Un paillage ou des couvre-sol",
+      "Rien du tout"
+     ],
+     "bonne": 2,
+     "explication": "La nature a horreur du vide : on couvre le sol.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q22",
+     "question": "Quelle plante est un couvre-sol ?",
+     "choix": [
+      "Le thym précoce",
+      "L'ailante glanduleux",
+      "L'arbre à papillons",
+      "L'ortie"
+     ],
+     "bonne": 0,
+     "explication": "Thym précoce, lierre, phlox rampant couvrent le sol.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q23",
+     "question": "Pour travailler près du sol, je me mets…",
+     "choix": [
+      "Plié en deux",
+      "Sur la pointe des pieds",
+      "Penché, jambes tendues",
+      "Accroupi"
+     ],
+     "bonne": 3,
+     "explication": "Accroupi, je protège mon dos (règles PRAP).",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q24",
+     "question": "Je trouve une seringue dans un massif. Que faire ?",
+     "choix": [
+      "La ramasser à mains nues",
+      "Prévenir mon responsable",
+      "La laisser et continuer",
+      "La jeter à la poubelle"
+     ],
+     "bonne": 1,
+     "explication": "Le responsable la met en boîte et l'apporte en pharmacie.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a383-le-desherbage-q25",
+     "question": "Le paillage végétal nourrit le sol en se dégradant.",
+     "choix": [
+      "Vrai",
+      "Faux"
+     ],
+     "bonne": 0,
+     "explication": "Il apporte de la matière organique au sol.",
+     "theme": "notion",
+     "source": "cours"
+    }
+   ],
+   "paires": [
+    [
+     "Adventice",
+     "Plante qui pousse seule, là où on ne la veut pas"
+    ],
+    [
+     "Désherbage",
+     "Action de supprimer les plantes indésirables"
+    ],
+    [
+     "Sarcloir",
+     "Outil qui tranche les herbes au ras du sol"
+    ],
+    [
+     "Binette",
+     "Outil à lame pour couper les herbes et ameublir le sol"
+    ],
+    [
+     "Plantule",
+     "Jeune plante de moins de cinq feuilles"
+    ],
+    [
+     "Érosion",
+     "Perte de la terre fertile emportée par la pluie"
+    ],
+    [
+     "Concurrence",
+     "Lutte des plantes pour l'eau, la lumière et les nutriments"
+    ],
+    [
+     "Piquetage",
+     "Ramassage des déchets dans les massifs"
+    ],
+    [
+     "Compost",
+     "Déchets végétaux décomposés qui donnent du terreau"
+    ],
+    [
+     "BRF",
+     "Jeune bois broyé utilisé en paillage"
+    ],
+    [
+     "Paillage",
+     "Couche qui couvre le sol et limite les herbes"
+    ],
+    [
+     "Couvre-sol",
+     "Plante basse qui occupe le terrain contre les adventices"
+    ],
+    [
+     "Loi Labbé",
+     "Texte qui interdit les désherbants chimiques de synthèse"
+    ],
+    [
+     "Ortie",
+     "Plante piquante qui indique un sol riche en azote"
+    ],
+    [
+     "Collet",
+     "Limite entre les racines et la tige"
+    ]
+   ]
+  },
+  "a387-la-taille-des-arbres-et-des-arbustes": {
+   "titre": "La Taille des arbres et des arbustes",
+   "mp": "MP4",
+   "questions": [
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q01",
+     "question": "Qui taille les arbres pour produire des fruits ?",
+     "choix": [
+      "Le forestier",
+      "L'arboriculteur",
+      "Le maçon",
+      "Le maraîcher"
+     ],
+     "bonne": 1,
+     "explication": "L'arboriculteur taille pour la production de fruits.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q02",
+     "question": "Le forestier taille pour obtenir…",
+     "choix": [
+      "Plus de fleurs",
+      "Des fruits",
+      "Une forme en topiaire",
+      "Un fût droit"
+     ],
+     "bonne": 3,
+     "explication": "Le forestier ou l'élagueur cherche un fût droit.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q03",
+     "question": "Une coupe de taille est…",
+     "choix": [
+      "Irréversible",
+      "Réparable",
+      "Sans effet",
+      "Toujours réussie"
+     ],
+     "bonne": 0,
+     "explication": "On ne peut pas refixer une branche mal coupée.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q04",
+     "question": "Pourquoi désinfecter les outils entre chaque plante ?",
+     "choix": [
+      "Pour qu'ils brillent",
+      "Pour couper plus vite",
+      "Pour ne pas propager les maladies",
+      "Pour les alléger"
+     ],
+     "bonne": 2,
+     "explication": "Comme des scalpels : on ne transmet pas les maladies.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q05",
+     "question": "Avec quoi désinfecte-t-on les lames ?",
+     "choix": [
+      "Eau de pluie",
+      "Huile de vidange",
+      "Essence",
+      "Alcool à 90° ou à brûler"
+     ],
+     "bonne": 3,
+     "explication": "On tapote la lame avec un coton imbibé d'alcool.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q06",
+     "question": "Une plante dont la tige a du bois est…",
+     "choix": [
+      "Herbacée",
+      "Aquatique",
+      "Ligneuse",
+      "Grimpante"
+     ],
+     "bonne": 2,
+     "explication": "Avec du bois : plante ligneuse (arbres, arbustes).",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q07",
+     "question": "Une plante dont la tige n'a pas de bois est…",
+     "choix": [
+      "Ligneuse",
+      "Herbacée",
+      "Fruitière",
+      "Persistante"
+     ],
+     "bonne": 1,
+     "explication": "Sans bois : plante herbacée, comme la tomate.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q08",
+     "question": "Un arbre à plusieurs troncs s'appelle…",
+     "choix": [
+      "Une cépée",
+      "Une haie",
+      "Un topiaire",
+      "Un chicot"
+     ],
+     "bonne": 0,
+     "explication": "Une cépée a plusieurs troncs.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q09",
+     "question": "Les bourgeons au bout de la tige sont…",
+     "choix": [
+      "Axillaires",
+      "Racinaires",
+      "Terminaux",
+      "Végétatifs"
+     ],
+     "bonne": 2,
+     "explication": "Au bout : terminal ; le long de la tige : axillaire.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q10",
+     "question": "Un bourgeon qui donnera des fleurs est…",
+     "choix": [
+      "Floral",
+      "Végétatif",
+      "Racinaire",
+      "Mort"
+     ],
+     "bonne": 0,
+     "explication": "Bourgeon floral : fleurs ; bourgeon végétatif : feuilles.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q11",
+     "question": "Quand ne faut-il pas tailler un arbuste ?",
+     "choix": [
+      "Juste après la floraison",
+      "Fin d'hiver, hors gel",
+      "Par temps doux, hors floraison",
+      "Pendant le gel ou la canicule"
+     ],
+     "bonne": 3,
+     "explication": "On évite aussi la floraison et l'automne.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q12",
+     "question": "La descente de sève en automne s'appelle…",
+     "choix": [
+      "Le plombage",
+      "L'aoûtement",
+      "Le piquetage",
+      "La floraison"
+     ],
+     "bonne": 1,
+     "explication": "Pendant l'aoûtement, on ne taille pas.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q13",
+     "question": "Pour une haie bien droite, la cisaille et…",
+     "choix": [
+      "Un arrosoir",
+      "Un cordeau",
+      "Un râteau",
+      "Une brouette"
+     ],
+     "bonne": 1,
+     "explication": "Le cordeau garde une ligne parfaite : l'œil ne suffit pas.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q14",
+     "question": "Avec la tronçonneuse, quel EPI protège les jambes ?",
+     "choix": [
+      "Le casque antibruit",
+      "La visière grillagée",
+      "Les lunettes",
+      "Le pantalon anti-coupure"
+     ],
+     "bonne": 3,
+     "explication": "Pantalon, bottes et manchettes anti-coupure.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q15",
+     "question": "En cas de blessure grave, j'appelle…",
+     "choix": [
+      "Le 15, le SAMU",
+      "Le client",
+      "Mon chef demain",
+      "Personne, je continue"
+     ],
+     "bonne": 0,
+     "explication": "Blessure sévère : on contacte les secours au 15.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q16",
+     "question": "Tailler un végétal en forme décorative s'appelle…",
+     "choix": [
+      "La taille douce",
+      "La taille de détail",
+      "La taille en topiaire",
+      "Le désherbage"
+     ],
+     "bonne": 2,
+     "explication": "Le topiaire donne une forme particulière au végétal.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q17",
+     "question": "Quel port de végétal retombe vers le bas ?",
+     "choix": [
+      "Fastigié",
+      "Pyramidal",
+      "Colonnaire",
+      "Pleureur"
+     ],
+     "bonne": 3,
+     "explication": "Un port pleureur a des branches qui retombent.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q18",
+     "question": "Méthode DAAC : à quelle distance du bourgeon couper ?",
+     "choix": [
+      "5 cm",
+      "20 cm",
+      "5 mm",
+      "1 m"
+     ],
+     "bonne": 2,
+     "explication": "Distance de 5 mm, au-dessus, angle opposé, côté du bourgeon.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q19",
+     "question": "Une coupe trop loin du bourgeon crée…",
+     "choix": [
+      "Un bourrelet",
+      "Un chicot",
+      "Une cépée",
+      "Un topiaire"
+     ],
+     "bonne": 1,
+     "explication": "Le chicot peut amener champignons et maladies.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q20",
+     "question": "La taille de détail se fait avec…",
+     "choix": [
+      "Le sécateur",
+      "Le taille-haie",
+      "La tronçonneuse",
+      "La cisaille"
+     ],
+     "bonne": 0,
+     "explication": "Uniquement sécateur ou sécateur de force.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q21",
+     "question": "Couper sur un bourgeon tourné vers le bas donne…",
+     "choix": [
+      "Une pousse vers le haut",
+      "Aucune pousse",
+      "Un port plus étalé",
+      "Une plante morte"
+     ],
+     "bonne": 2,
+     "explication": "La ramification part vers l'horizontale.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q22",
+     "question": "La grosseur ridée à la base d'une branche s'appelle…",
+     "choix": [
+      "Le bourrelet de cicatrisation",
+      "Le collet",
+      "Le chicot",
+      "Le limbe"
+     ],
+     "bonne": 0,
+     "explication": "On coupe à ras du bourrelet, sans l'abîmer.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q23",
+     "question": "En combien de temps une plaie de coupe se ferme-t-elle ?",
+     "choix": [
+      "Une semaine",
+      "Un mois",
+      "Jamais",
+      "Environ 4 ans"
+     ],
+     "bonne": 3,
+     "explication": "Le calus recouvre la plaie en 4 ans environ.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q24",
+     "question": "La taille douce, c'est…",
+     "choix": [
+      "Couper toutes les grosses branches",
+      "Tailler souvent de petites branches",
+      "Tailler tous les 20 ans",
+      "Tailler sans outil"
+     ],
+     "bonne": 1,
+     "explication": "Peu de branches, de petit diamètre, régulièrement.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a387-la-taille-des-arbres-et-des-arbustes-q25",
+     "question": "Un végétal cicatrise comme la peau d'un animal.",
+     "choix": [
+      "Vrai",
+      "Faux"
+     ],
+     "bonne": 1,
+     "explication": "La plante compartimente : elle isole la blessure et la recouvre.",
+     "theme": "notion",
+     "source": "cours"
+    }
+   ],
+   "paires": [
+    [
+     "Sécateur",
+     "Outil à deux lames pour couper les rameaux fins"
+    ],
+    [
+     "Cisaille",
+     "Outil à deux longues lames pour tailler les haies"
+    ],
+    [
+     "Échenilloir",
+     "Outil au bout d'une perche pour couper en hauteur"
+    ],
+    [
+     "Chicot",
+     "Morceau de branche laissé trop long après une coupe"
+    ],
+    [
+     "Cépée",
+     "Arbre qui a plusieurs troncs"
+    ],
+    [
+     "Topiaire",
+     "Taille d'un végétal en forme décorative"
+    ],
+    [
+     "Aoûtement",
+     "Descente de la sève à l'automne"
+    ],
+    [
+     "Bourrelet",
+     "Grosseur ridée à la base d'une branche, qui cicatrise"
+    ],
+    [
+     "Calus",
+     "Tissu qui recouvre peu à peu la plaie de coupe"
+    ],
+    [
+     "Ligneuse",
+     "Se dit d'une plante dont la tige a du bois"
+    ],
+    [
+     "Herbacée",
+     "Se dit d'une plante dont la tige n'a pas de bois"
+    ],
+    [
+     "Écorce",
+     "Tissu extérieur du tronc où circule la sève"
+    ],
+    [
+     "Cordeau",
+     "Ficelle tendue pour tailler bien droit"
+    ],
+    [
+     "Pleureur",
+     "Port d'un arbre aux branches qui retombent"
+    ],
+    [
+     "Taille douce",
+     "Couper peu et souvent de petites branches"
+    ]
+   ]
+  },
+  "a28-herbier": {
+   "titre": "Herbier",
+   "mp": "VEG",
+   "questions": [
+    {
+     "id": "a28-herbier-q01",
+     "question": "À quoi sert un herbier ?",
+     "choix": [
+      "À arroser les plantes",
+      "À apprendre à reconnaître les végétaux",
+      "À tailler les haies",
+      "À faire du compost"
+     ],
+     "bonne": 1,
+     "explication": "L'herbier aide à identifier les végétaux.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q02",
+     "question": "Le principe de l'herbier : faire … des parties de plante.",
+     "choix": [
+      "Pousser",
+      "Brûler",
+      "Geler",
+      "Sécher"
+     ],
+     "bonne": 3,
+     "explication": "On fait sécher les échantillons à plat.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q03",
+     "question": "Quel outil sert à prélever les échantillons ?",
+     "choix": [
+      "Le sécateur",
+      "La pioche",
+      "La brouette",
+      "Le râteau"
+     ],
+     "bonne": 0,
+     "explication": "Sécateur et ciseaux font partie du matériel.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q04",
+     "question": "Sur quel papier colle-t-on les échantillons ?",
+     "choix": [
+      "Du papier aluminium",
+      "Du film plastique",
+      "Des feuilles blanches épaisses",
+      "Du papier calque"
+     ],
+     "bonne": 2,
+     "explication": "Le support est une feuille blanche épaisse.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q05",
+     "question": "Pour sécher, je place la plante entre…",
+     "choix": [
+      "Deux sacs plastiques",
+      "Deux planches mouillées",
+      "Deux plaques de métal",
+      "Deux feuilles de papier buvard"
+     ],
+     "bonne": 3,
+     "explication": "Papier buvard, journal ou essuie-tout absorbent l'eau.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q06",
+     "question": "Quelle plante choisir pour l'herbier ?",
+     "choix": [
+      "Une plante malade",
+      "Des feuilles abîmées",
+      "Une plante en bonne santé",
+      "Une espèce protégée"
+     ],
+     "bonne": 2,
+     "explication": "Une plante abîmée ou malade sèche mal.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q07",
+     "question": "Que faut-il éviter de prélever ?",
+     "choix": [
+      "Une feuille saine",
+      "Les espèces protégées",
+      "Un pétale",
+      "Une petite tige"
+     ],
+     "bonne": 1,
+     "explication": "On protège la biodiversité.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q08",
+     "question": "Pour protéger la biodiversité, j'évite d'arracher…",
+     "choix": [
+      "Les racines des plantes sauvages",
+      "Un pétale",
+      "Une feuille",
+      "Une petite tige"
+     ],
+     "bonne": 0,
+     "explication": "On prélève seulement une partie, sans les racines.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q09",
+     "question": "Pourquoi mettre du poids sur les plantes ?",
+     "choix": [
+      "Pour les colorer",
+      "Pour les faire pousser",
+      "Pour un séchage uniforme",
+      "Pour les arroser"
+     ],
+     "bonne": 2,
+     "explication": "Une presse ou de gros livres aplatissent bien.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q10",
+     "question": "Combien de temps faut-il laisser sécher ?",
+     "choix": [
+      "2 à 3 semaines",
+      "2 à 3 heures",
+      "2 à 3 jours",
+      "2 à 3 ans"
+     ],
+     "bonne": 0,
+     "explication": "Le séchage dure deux à trois semaines.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q11",
+     "question": "Où faire sécher l'herbier ?",
+     "choix": [
+      "Dans un endroit humide",
+      "Au congélateur",
+      "Dans un seau d'eau",
+      "Dans un endroit sec et ventilé"
+     ],
+     "bonne": 3,
+     "explication": "Le sec et l'air évitent la moisissure.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q12",
+     "question": "Pour éviter la moisissure, je…",
+     "choix": [
+      "Arrose la plante chaque jour",
+      "Change le papier régulièrement",
+      "L'enferme dans un sac plastique",
+      "La mets au réfrigérateur"
+     ],
+     "bonne": 1,
+     "explication": "Tous les jours la 1re semaine, puis tous les 2 à 3 jours.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q13",
+     "question": "La première semaine, on change le papier…",
+     "choix": [
+      "Une fois par mois",
+      "Tous les jours",
+      "Jamais",
+      "Une seule fois"
+     ],
+     "bonne": 1,
+     "explication": "Ensuite, tous les 2 à 3 jours.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q14",
+     "question": "Combien d'espèces met-on par feuille ?",
+     "choix": [
+      "Deux",
+      "Cinq",
+      "Autant qu'on veut",
+      "Une seule"
+     ],
+     "bonne": 3,
+     "explication": "Un seul type d'échantillon par feuille.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q15",
+     "question": "Comment l'échantillon tient-il sur la feuille ?",
+     "choix": [
+      "Avec de petits morceaux de scotch",
+      "Avec des clous",
+      "Avec du fil de fer",
+      "Avec des agrafes"
+     ],
+     "bonne": 0,
+     "explication": "Le scotch doit se voir le moins possible.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q16",
+     "question": "Le cadre où l'on écrit le nom s'appelle…",
+     "choix": [
+      "Le buvard",
+      "Le limbe",
+      "Le cartouche",
+      "Le chignon"
+     ],
+     "bonne": 2,
+     "explication": "La feuille blanche porte un cartouche pour l'identification.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q17",
+     "question": "Le végétal ne doit pas…",
+     "choix": [
+      "Être centré",
+      "Être bien sec",
+      "Être identifié",
+      "Déborder sur le cartouche"
+     ],
+     "bonne": 3,
+     "explication": "On centre la plante sans déborder.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q18",
+     "question": "Quel nom doit figurer sur la feuille ?",
+     "choix": [
+      "Le prix de la plante",
+      "Le nom du magasin",
+      "Le nom latin de la plante",
+      "La couleur du pot"
+     ],
+     "bonne": 2,
+     "explication": "Nom latin, nom français et famille.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q19",
+     "question": "Quelle autre information note-t-on ?",
+     "choix": [
+      "La météo du jour",
+      "La date de la récolte",
+      "Le prix du scotch",
+      "Le nombre de feuilles"
+     ],
+     "bonne": 1,
+     "explication": "On note aussi la ville ou le lieu de récolte.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "a28-herbier-q20",
+     "question": "« Fagus sylvatica », c'est…",
+     "choix": [
+      "Le hêtre",
+      "Le charme",
+      "Le chêne",
+      "Le noisetier"
+     ],
+     "bonne": 0,
+     "explication": "Fagus sylvatica est le nom latin du hêtre.",
+     "theme": "vegetal",
+     "source": "niveau CAPa"
+    },
+    {
+     "id": "a28-herbier-q21",
+     "question": "Quel est le nom latin du noisetier ?",
+     "choix": [
+      "Carpinus betulus",
+      "Cornus sanguinea",
+      "Corylus avellana",
+      "Fagus sylvatica"
+     ],
+     "bonne": 2,
+     "explication": "Corylus avellana = noisetier.",
+     "theme": "vegetal",
+     "source": "niveau CAPa"
+    },
+    {
+     "id": "a28-herbier-q22",
+     "question": "« Betula pendula » (le bouleau) a un tronc…",
+     "choix": [
+      "Blanc",
+      "Rouge",
+      "Noir",
+      "Vert"
+     ],
+     "bonne": 0,
+     "explication": "L'écorce blanche aide à reconnaître le bouleau.",
+     "theme": "vegetal",
+     "source": "niveau CAPa"
+    },
+    {
+     "id": "a28-herbier-q23",
+     "question": "Quel arbuste garde ses feuilles toute l'année ?",
+     "choix": [
+      "Le cornouiller sanguin",
+      "La viorne obier",
+      "Le forsythia",
+      "Le buis"
+     ],
+     "bonne": 3,
+     "explication": "Le buis a un feuillage persistant.",
+     "theme": "vegetal",
+     "source": "niveau CAPa"
+    },
+    {
+     "id": "a28-herbier-q24",
+     "question": "Le scotch doit se voir le moins possible.",
+     "choix": [
+      "Vrai",
+      "Faux"
+     ],
+     "bonne": 0,
+     "explication": "Il doit être discret pour que l'herbier soit esthétique.",
+     "theme": "notion",
+     "source": "cours"
+    }
+   ],
+   "paires": [
+    [
+     "Herbier",
+     "Collection de plantes séchées et identifiées"
+    ],
+    [
+     "Buvard",
+     "Papier très absorbant pour sécher les plantes"
+    ],
+    [
+     "Cartouche",
+     "Cadre où l'on écrit le nom de la plante"
+    ],
+    [
+     "Échantillon",
+     "Morceau de plante prélevé pour être séché"
+    ],
+    [
+     "Nom latin",
+     "Appellation scientifique d'une plante, la même partout"
+    ],
+    [
+     "Famille",
+     "Groupe de plantes qui se ressemblent"
+    ],
+    [
+     "Moisissure",
+     "Champignon qui abîme les plantes trop humides"
+    ],
+    [
+     "Presse",
+     "Appareil qui met du poids sur les plantes à sécher"
+    ],
+    [
+     "Sécateur",
+     "Outil pour couper proprement les tiges"
+    ],
+    [
+     "Espèce protégée",
+     "Plante rare qu'il est interdit de cueillir"
+    ],
+    [
+     "Séchage",
+     "Étape où l'on retire l'eau de la plante"
+    ],
+    [
+     "Biodiversité",
+     "Ensemble des êtres vivants d'un milieu"
+    ],
+    [
+     "Hêtre",
+     "Arbre dont le nom latin est Fagus sylvatica"
+    ]
+   ]
+  },
+  "plant-arbuste": {
+   "titre": "Planter un arbuste en conteneur",
+   "mp": "MP3",
+   "questions": [
+    {
+     "id": "plant-arbuste-q01",
+     "question": "Que veut dire EPI ?",
+     "choix": [
+      "Engin de plantation intérieur",
+      "Équipement de protection individuelle",
+      "Entretien des plantes d'intérieur",
+      "Espace public interdit"
+     ],
+     "bonne": 1,
+     "explication": "Les EPI protègent la personne qui travaille.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q02",
+     "question": "Quels EPI porter pour planter ?",
+     "choix": [
+      "Casque antibruit seulement",
+      "Gants et chaussures de sécurité",
+      "Lunettes de soleil",
+      "Tongs et short"
+     ],
+     "bonne": 1,
+     "explication": "Pour planter : gants et chaussures de sécurité.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q03",
+     "question": "Pour creuser la fosse, j'utilise…",
+     "choix": [
+      "L'arrosoir",
+      "La brouette",
+      "Le râteau",
+      "La bêche"
+     ],
+     "bonne": 3,
+     "explication": "Bêche, pelle et fourche-bêche servent à creuser.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q04",
+     "question": "La brouette sert à…",
+     "choix": [
+      "Transporter",
+      "Creuser",
+      "Arroser",
+      "Tasser"
+     ],
+     "bonne": 0,
+     "explication": "Je déplace la terre avec la brouette.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q05",
+     "question": "Quel outil ameublit le fond de la fosse ?",
+     "choix": [
+      "Le râteau",
+      "L'arrosoir",
+      "La fourche-bêche",
+      "La brouette"
+     ],
+     "bonne": 2,
+     "explication": "La fourche-bêche ameublit le fond.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q06",
+     "question": "Pour creuser sans me faire mal au dos, je…",
+     "choix": [
+      "Garde les jambes tendues",
+      "Courbe bien le dos",
+      "Soulève avec les bras tendus",
+      "Plie les jambes, dos droit"
+     ],
+     "bonne": 3,
+     "explication": "Ce sont les jambes qui portent l'effort.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q07",
+     "question": "La motte, c'est…",
+     "choix": [
+      "Le trou de plantation",
+      "Le cercle de terre",
+      "La terre et les racines",
+      "La couche d'écorces"
+     ],
+     "bonne": 2,
+     "explication": "La motte a la forme du conteneur.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q08",
+     "question": "Le collet, c'est…",
+     "choix": [
+      "Le bout de la branche",
+      "La limite entre racines et tige",
+      "Le fond du pot",
+      "Une feuille"
+     ],
+     "bonne": 1,
+     "explication": "C'est le « cou » de la plante.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q09",
+     "question": "Le chignon, c'est…",
+     "choix": [
+      "Les racines enroulées du pot",
+      "Le haut de l'arbuste",
+      "Le paillage",
+      "Un outil pour creuser"
+     ],
+     "bonne": 0,
+     "explication": "Les racines tournent en rond, comme des cheveux.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q10",
+     "question": "Le plombage, c'est…",
+     "choix": [
+      "Poser des cailloux au pied",
+      "Mettre du métal dans le trou",
+      "L'arrosage abondant après plantation",
+      "Tailler les racines"
+     ],
+     "bonne": 2,
+     "explication": "L'eau colle la terre contre les racines.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q11",
+     "question": "À quoi sert la cuvette ?",
+     "choix": [
+      "À garder l'eau au pied",
+      "À porter l'arbuste",
+      "À cacher le collet",
+      "À ranger les outils"
+     ],
+     "bonne": 0,
+     "explication": "Le petit cercle de terre retient l'eau d'arrosage.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q12",
+     "question": "À quoi sert le paillage ?",
+     "choix": [
+      "À enterrer le collet",
+      "À attirer les adventices",
+      "À tasser la terre",
+      "À garder l'humidité du sol"
+     ],
+     "bonne": 3,
+     "explication": "Il garde l'humidité et limite les herbes.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q14",
+     "question": "Où doit arriver le collet ?",
+     "choix": [
+      "10 cm sous le sol",
+      "Au niveau du sol",
+      "10 cm au-dessus du sol",
+      "Au fond de la fosse"
+     ],
+     "bonne": 1,
+     "explication": "Ni plus haut, ni plus bas : au niveau du sol.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q15",
+     "question": "Quelle est la première étape ?",
+     "choix": [
+      "Étaler le paillage",
+      "Faire le plombage",
+      "Reboucher la fosse",
+      "Tremper la motte dans l'eau"
+     ],
+     "bonne": 3,
+     "explication": "Je trempe la motte pendant que je creuse.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q16",
+     "question": "Pourquoi griffer le chignon ?",
+     "choix": [
+      "Pour que les racines s'étalent",
+      "Pour faire joli",
+      "Pour enlever toute la terre",
+      "Pour raccourcir l'arbuste"
+     ],
+     "bonne": 0,
+     "explication": "Les racines repartent vers l'extérieur.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q17",
+     "question": "Avec quoi rebouche-t-on la fosse ?",
+     "choix": [
+      "Du sable seul",
+      "Des cailloux",
+      "De la terre et du terreau",
+      "Du gravier"
+     ],
+     "bonne": 2,
+     "explication": "Terre mélangée à du terreau, tassée doucement.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q18",
+     "question": "Quelle est la dernière étape ?",
+     "choix": [
+      "Creuser la fosse",
+      "Tremper la motte",
+      "Griffer le chignon",
+      "Étaler le paillage"
+     ],
+     "bonne": 3,
+     "explication": "Le paillage se met en dernier, au pied.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q19",
+     "question": "La première année, je dois…",
+     "choix": [
+      "Ne plus rien faire",
+      "Tailler chaque semaine",
+      "Arroser souvent, surtout l'été",
+      "Enterrer le collet"
+     ],
+     "bonne": 2,
+     "explication": "Les racines sont encore petites.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q20",
+     "question": "Pourquoi enlever les herbes au pied ?",
+     "choix": [
+      "Elles font de l'ombre au client",
+      "Elles prennent l'eau de l'arbuste",
+      "Elles abîment le sécateur",
+      "Elles cachent le paillage"
+     ],
+     "bonne": 1,
+     "explication": "Elles prennent l'eau et la nourriture.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q21",
+     "question": "Quelle saison convient pour planter en conteneur ?",
+     "choix": [
+      "L'automne",
+      "Le plein été",
+      "Pendant le gel",
+      "Pendant la canicule"
+     ],
+     "bonne": 0,
+     "explication": "On plante au printemps et à l'automne.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q22",
+     "question": "En creusant, je trouve un câble. Que faire ?",
+     "choix": [
+      "Je coupe ce qui gêne",
+      "Je creuse à côté, sans prévenir",
+      "J'arrête et je préviens",
+      "Je tire dessus"
+     ],
+     "bonne": 2,
+     "explication": "Un câble ou un tuyau peut être dangereux.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q23",
+     "question": "Le collet doit être enterré à 10 cm sous le sol.",
+     "choix": [
+      "Vrai",
+      "Faux"
+     ],
+     "bonne": 1,
+     "explication": "Le collet arrive au niveau du sol, sinon la tige pourrit.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "plant-arbuste-q24",
+     "question": "On trempe la motte dans l'eau avant de planter.",
+     "choix": [
+      "Vrai",
+      "Faux"
+     ],
+     "bonne": 0,
+     "explication": "Une motte bien humide reprend mieux.",
+     "theme": "notion",
+     "source": "cours"
+    }
+   ],
+   "paires": [
+    [
+     "Motte",
+     "Terre et racines qui ont la forme du pot"
+    ],
+    [
+     "Collet",
+     "Limite entre les racines et la tige"
+    ],
+    [
+     "Chignon",
+     "Racines enroulées au fond du conteneur"
+    ],
+    [
+     "Plombage",
+     "Arrosage abondant qui colle la terre aux racines"
+    ],
+    [
+     "Cuvette",
+     "Bourrelet de terre en cercle qui garde l'eau"
+    ],
+    [
+     "Paillage",
+     "Couche d'écorces qui garde l'humidité du sol"
+    ],
+    [
+     "Conteneur",
+     "Pot dans lequel l'arbuste est livré"
+    ],
+    [
+     "Terreau",
+     "Matière riche mélangée à la terre pour reboucher"
+    ],
+    [
+     "Bêche",
+     "Outil pour creuser le trou de plantation"
+    ],
+    [
+     "Brouette",
+     "Engin à une roue pour transporter la terre"
+    ],
+    [
+     "Arrosoir",
+     "Récipient à bec pour apporter de l'eau"
+    ],
+    [
+     "Fourche-bêche",
+     "Outil à dents pour ameublir le fond du trou"
+    ],
+    [
+     "EPI",
+     "Équipements de protection individuelle : gants, chaussures"
+    ]
+   ]
+  },
+  "taille-arbustes": {
+   "titre": "Tailler les arbustes d'ornement",
+   "mp": "MP4",
+   "questions": [
+    {
+     "id": "taille-arbustes-q01",
+     "question": "Tailler, c'est…",
+     "choix": [
+      "Couper une partie des rameaux",
+      "Arracher les plantes indésirables",
+      "Arroser au pied",
+      "Couper tout l'arbuste"
+     ],
+     "bonne": 0,
+     "explication": "On ne coupe pas tout : seulement une partie.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q02",
+     "question": "Un rameau, c'est…",
+     "choix": [
+      "Une racine",
+      "Une feuille",
+      "Une fleur",
+      "Une jeune branche"
+     ],
+     "bonne": 3,
+     "explication": "Les rameaux sont les jeunes tiges de l'année.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q03",
+     "question": "Pourquoi taille-t-on un arbuste ?",
+     "choix": [
+      "Pour qu'il perde ses feuilles",
+      "Forme, fleurs et santé",
+      "Pour l'empêcher de fleurir",
+      "Pour le faire mourir"
+     ],
+     "bonne": 1,
+     "explication": "Forme, floraison et bois mort : 3 raisons.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q04",
+     "question": "Quel est le terme professionnel ?",
+     "choix": [
+      "L'élagage de l'arbuste",
+      "La taille d'entretien",
+      "La coupe rase",
+      "Le plombage"
+     ],
+     "bonne": 1,
+     "explication": "Pour un arbuste, on parle de taille d'entretien.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q05",
+     "question": "Le bourgeon au bout du rameau est…",
+     "choix": [
+      "Axillaire",
+      "Floral",
+      "Racinaire",
+      "Terminal"
+     ],
+     "bonne": 3,
+     "explication": "Terminal = à la fin du rameau.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q06",
+     "question": "Le bourgeon à l'aisselle de la feuille est…",
+     "choix": [
+      "Axillaire",
+      "Terminal",
+      "Mort",
+      "Racinaire"
+     ],
+     "bonne": 0,
+     "explication": "Il est entre la tige et le pétiole.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q07",
+     "question": "Comment les jardiniers appellent-ils le bourgeon axillaire ?",
+     "choix": [
+      "Un collet",
+      "Un chignon",
+      "Un œil",
+      "Un limbe"
+     ],
+     "bonne": 2,
+     "explication": "Un œil, c'est le mot des jardiniers.",
+     "theme": "vocabulaire",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q08",
+     "question": "La partie verte et plate de la feuille s'appelle…",
+     "choix": [
+      "Le pétiole",
+      "Le collet",
+      "L'œil",
+      "Le limbe"
+     ],
+     "bonne": 3,
+     "explication": "Le limbe est la partie plate de la feuille.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q09",
+     "question": "Le bourgeon terminal fait pousser le rameau…",
+     "choix": [
+      "Vers le sol",
+      "En racines",
+      "En longueur",
+      "En épines"
+     ],
+     "bonne": 2,
+     "explication": "Il allonge le rameau.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q10",
+     "question": "Comment reconnaît-on le bois mort ?",
+     "choix": [
+      "Vert et souple",
+      "Gris, sec, il casse",
+      "Plein de bourgeons",
+      "Couvert de fleurs"
+     ],
+     "bonne": 1,
+     "explication": "Le bois mort n'a plus de bourgeons vivants.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q11",
+     "question": "Quand taille-t-on le forsythia ?",
+     "choix": [
+      "Juste après la floraison",
+      "En plein hiver",
+      "À la fin de l'hiver",
+      "En automne"
+     ],
+     "bonne": 0,
+     "explication": "Il fleurit au printemps : on taille après les fleurs.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q12",
+     "question": "Quand taille-t-on le buddleia ?",
+     "choix": [
+      "Juste après la floraison",
+      "En plein été",
+      "À la fin de l'hiver",
+      "En automne"
+     ],
+     "bonne": 2,
+     "explication": "Il fleurit l'été : on taille avant, à la fin de l'hiver.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q13",
+     "question": "Quel arbuste fleurit au printemps ?",
+     "choix": [
+      "Le lilas",
+      "Le buddleia",
+      "L'hibiscus",
+      "Le caryopteris"
+     ],
+     "bonne": 0,
+     "explication": "Forsythia, lilas, weigela fleurissent au printemps.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q14",
+     "question": "Quel arbuste fleurit en été ?",
+     "choix": [
+      "Le forsythia",
+      "Le lilas",
+      "Le weigela",
+      "L'hibiscus"
+     ],
+     "bonne": 3,
+     "explication": "Buddleia, hibiscus, caryopteris fleurissent l'été.",
+     "theme": "vegetal",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q15",
+     "question": "Si je taille un forsythia en hiver, je…",
+     "choix": [
+      "Le fais fleurir plus",
+      "Coupe ses futures fleurs",
+      "Le protège du gel",
+      "N'ai aucun effet"
+     ],
+     "bonne": 1,
+     "explication": "Ses fleurs se préparent : on attend après la floraison.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q16",
+     "question": "Où est-ce que je coupe ?",
+     "choix": [
+      "Au milieu de la branche",
+      "Au-dessus d'un œil vers l'extérieur",
+      "Au ras du sol",
+      "Sous l'œil"
+     ],
+     "bonne": 1,
+     "explication": "Le nouveau rameau poussera vers l'extérieur.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q17",
+     "question": "À quelle distance au-dessus de l'œil ?",
+     "choix": [
+      "5 cm",
+      "20 cm",
+      "1 m",
+      "Environ 5 mm"
+     ],
+     "bonne": 3,
+     "explication": "On coupe à environ 5 mm au-dessus de l'œil.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q18",
+     "question": "Pourquoi couper en biais ?",
+     "choix": [
+      "Pour que l'eau de pluie s'écoule",
+      "Pour aller plus vite",
+      "Pour que ce soit plus joli",
+      "Pour faire moins de bruit"
+     ],
+     "bonne": 0,
+     "explication": "Une coupe à plat garde l'eau et le bois pourrit.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q19",
+     "question": "Quel outil pour une grosse branche ?",
+     "choix": [
+      "Le sécateur",
+      "La cisaille à gazon",
+      "La scie d'élagage",
+      "La binette"
+     ],
+     "bonne": 2,
+     "explication": "Le sécateur n'est pas fait pour les grosses branches.",
+     "theme": "outillage",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q20",
+     "question": "Après usage, le sécateur…",
+     "choix": [
+      "Reste ouvert au sol",
+      "Se range dans la poche, ouvert",
+      "Se laisse dans l'arbuste",
+      "Se ferme"
+     ],
+     "bonne": 3,
+     "explication": "Un sécateur fermé ne blesse personne.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q21",
+     "question": "Quels EPI pour tailler au sécateur ?",
+     "choix": [
+      "Maillot de bain",
+      "Tongs",
+      "Gants et lunettes de protection",
+      "Casque antibruit seulement"
+     ],
+     "bonne": 2,
+     "explication": "Gants, lunettes et chaussures de sécurité.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q22",
+     "question": "Quelle est la dernière étape de la taille ?",
+     "choix": [
+      "Mettre ses EPI",
+      "Ramasser et nettoyer l'outil",
+      "Repérer un œil",
+      "Couper en biais"
+     ],
+     "bonne": 1,
+     "explication": "On ramasse les déchets verts et on nettoie.",
+     "theme": "notion",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q23",
+     "question": "Un enfant approche pendant la taille au taille-haie ?",
+     "choix": [
+      "J'arrête la machine et je sécurise",
+      "Je continue, il s'arrêtera",
+      "Je crie sans arrêter",
+      "J'accélère pour finir"
+     ],
+     "bonne": 0,
+     "explication": "La sécurité des autres passe avant tout.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q24",
+     "question": "Je découvre un nid avec des œufs. Que faire ?",
+     "choix": [
+      "Retirer le nid",
+      "Tailler autour, tant pis",
+      "Laisser cette partie et prévenir",
+      "Secouer la branche"
+     ],
+     "bonne": 2,
+     "explication": "Les nids sont protégés : on ne les détruit pas.",
+     "theme": "securite",
+     "source": "cours"
+    },
+    {
+     "id": "taille-arbustes-q25",
+     "question": "Pour une grosse branche, j'utilise le sécateur.",
+     "choix": [
+      "Vrai",
+      "Faux"
+     ],
+     "bonne": 1,
+     "explication": "Pour une grosse branche, on prend la scie d'élagage.",
+     "theme": "outillage",
+     "source": "cours"
+    }
+   ],
+   "paires": [
+    [
+     "Rameau",
+     "Jeune branche de l'année"
+    ],
+    [
+     "Bourgeon terminal",
+     "Organe au bout du rameau, qui le fait pousser en longueur"
+    ],
+    [
+     "Bourgeon axillaire",
+     "Organe à l'aisselle d'une feuille, appelé aussi œil"
+    ],
+    [
+     "Limbe",
+     "Partie verte et plate de la feuille"
+    ],
+    [
+     "Pétiole",
+     "Petite queue qui relie la feuille à la tige"
+    ],
+    [
+     "Bois mort",
+     "Branche grise et sèche qui casse facilement"
+    ],
+    [
+     "Taille d'entretien",
+     "Coupe régulière des rameaux pour la forme et la santé"
+    ],
+    [
+     "Sécateur",
+     "Outil pour couper les rameaux fins"
+    ],
+    [
+     "Scie d'élagage",
+     "Outil pour couper les grosses branches"
+    ],
+    [
+     "Cisaille",
+     "Outil à deux longues lames pour tailler une haie"
+    ],
+    [
+     "Floraison",
+     "Période où l'arbuste fait ses fleurs"
+    ],
+    [
+     "Coupe en biais",
+     "Taille inclinée pour que l'eau de pluie s'écoule"
+    ],
+    [
+     "Forsythia",
+     "Arbuste jaune qui fleurit au printemps"
+    ],
+    [
+     "Buddleia",
+     "Arbuste qui fleurit l'été, appelé arbre à papillons"
+    ],
+    [
+     "Lilas",
+     "Arbuste parfumé qui fleurit au printemps"
+    ]
+   ]
+  }
+ },
+ "transversales": [
+  {
+   "id": "tr-q01",
+   "question": "Quel EPI sert pour désherber, planter et tailler ?",
+   "choix": [
+    "Les gants",
+    "Le casque antibruit",
+    "La visière grillagée",
+    "Le pantalon anti-coupure"
+   ],
+   "bonne": 0,
+   "explication": "Les gants protègent les mains dans tous ces travaux.",
+   "theme": "securite",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q02",
+   "question": "Où se trouve le collet d'une plante ?",
+   "choix": [
+    "Au bout du rameau",
+    "Sous la feuille",
+    "Au fond de la fosse",
+    "Entre les racines et la tige"
+   ],
+   "bonne": 3,
+   "explication": "On plante collet au niveau du sol ; on arrache par le collet.",
+   "theme": "vocabulaire",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q03",
+   "question": "Le paillage sert à…",
+   "choix": [
+    "Nourrir les oiseaux",
+    "Limiter les adventices, garder l'humidité",
+    "Tondre plus vite",
+    "Enterrer le collet"
+   ],
+   "bonne": 1,
+   "explication": "Utile en plantation comme contre le désherbage.",
+   "theme": "notion",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q04",
+   "question": "Que veut dire EPC ?",
+   "choix": [
+    "Engin pour chantier",
+    "Équipement de protection collective",
+    "Entretien des plantes en conteneur",
+    "Espace privé clos"
+   ],
+   "bonne": 1,
+   "explication": "Balisage, barrières, panneaux protègent tout le monde.",
+   "theme": "vocabulaire",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q05",
+   "question": "Quel outil sert à désherber et entretenir le sol ?",
+   "choix": [
+    "Le sécateur",
+    "La scie d'élagage",
+    "L'arrosoir",
+    "La binette"
+   ],
+   "bonne": 3,
+   "explication": "La binette tranche les adventices et aère le sol.",
+   "theme": "outillage",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q06",
+   "question": "La fourche-bêche sert à planter et aussi à…",
+   "choix": [
+    "Ameublir le sol",
+    "Tailler les haies",
+    "Transporter la terre",
+    "Arroser"
+   ],
+   "bonne": 0,
+   "explication": "Elle ameublit la fosse et décompacte le sol à désherber.",
+   "theme": "outillage",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q07",
+   "question": "Le bourgeon axillaire est situé…",
+   "choix": [
+    "Au bout de la tige",
+    "Dans les racines",
+    "À l'aisselle d'une feuille",
+    "Dans la motte"
+   ],
+   "bonne": 2,
+   "explication": "Le bourgeon du bout est le bourgeon terminal.",
+   "theme": "vegetal",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q08",
+   "question": "L'arbre à papillons (buddleia) fleurit en…",
+   "choix": [
+    "Hiver",
+    "Début du printemps",
+    "Automne seulement",
+    "Été"
+   ],
+   "bonne": 3,
+   "explication": "Il fleurit l'été : on le taille à la fin de l'hiver.",
+   "theme": "vegetal",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q09",
+   "question": "Je taille la haie d'un rond-point : c'est un espace…",
+   "choix": [
+    "Privé",
+    "De particulier",
+    "Public",
+    "D'entreprise"
+   ],
+   "bonne": 2,
+   "explication": "Le rond-point appartient à la commune.",
+   "theme": "notion",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q10",
+   "question": "Je désherbe le jardin d'un particulier : c'est un espace…",
+   "choix": [
+    "Public",
+    "Privé",
+    "Communal",
+    "Naturel protégé"
+   ],
+   "bonne": 1,
+   "explication": "Il appartient à un particulier.",
+   "theme": "notion",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q11",
+   "question": "Au bord d'une route, quel vêtement est indispensable ?",
+   "choix": [
+    "Un vêtement à haute visibilité",
+    "Un short",
+    "Un bonnet",
+    "Un tablier"
+   ],
+   "bonne": 0,
+   "explication": "Les voitures doivent bien me voir.",
+   "theme": "securite",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q12",
+   "question": "Pour soulever une charge lourde, je…",
+   "choix": [
+    "Garde les jambes tendues",
+    "Courbe le dos",
+    "Plie les jambes, dos droit",
+    "Tourne le dos en soulevant"
+   ],
+   "bonne": 2,
+   "explication": "Ce sont les jambes qui portent l'effort.",
+   "theme": "securite",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q13",
+   "question": "Que veut dire PRAP ?",
+   "choix": [
+    "Prévention des risques liés à l'activité physique",
+    "Plantation rapide d'arbustes en pot",
+    "Protection des routes et des parcs",
+    "Paillage, rebouchage, arrosage, plombage"
+   ],
+   "bonne": 0,
+   "explication": "Les règles PRAP protègent le dos et les articulations.",
+   "theme": "vocabulaire",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q14",
+   "question": "Les branches coupées lors d'une taille peuvent être…",
+   "choix": [
+    "Brûlées au jardin",
+    "Laissées sur le trottoir",
+    "Mises dans le plastique",
+    "Broyées en copeaux"
+   ],
+   "bonne": 3,
+   "explication": "Le broyat sert ensuite de paillage.",
+   "theme": "notion",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q15",
+   "question": "Brûler les déchets de taille au jardin, c'est…",
+   "choix": [
+    "Conseillé",
+    "Interdit",
+    "Obligatoire",
+    "Autorisé l'été"
+   ],
+   "bonne": 1,
+   "explication": "Le brûlage des déchets verts est interdit par la loi.",
+   "theme": "notion",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q16",
+   "question": "Quelle application peut aider à identifier une plante ?",
+   "choix": [
+    "Un GPS",
+    "PlantNet",
+    "Une calculatrice",
+    "Un réveil"
+   ],
+   "bonne": 1,
+   "explication": "PlantNet aide à reconnaître un végétal, comme l'herbier.",
+   "theme": "vegetal",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q17",
+   "question": "« Urtica dioica », c'est…",
+   "choix": [
+    "Le pissenlit",
+    "Le thym",
+    "Le lierre",
+    "L'ortie"
+   ],
+   "bonne": 3,
+   "explication": "L'ortie indique un sol riche en azote.",
+   "theme": "vegetal",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q18",
+   "question": "Le jardinier entretient, le paysagiste…",
+   "choix": [
+    "Crée",
+    "Vend",
+    "Produit des fruits",
+    "Cultive la vigne"
+   ],
+   "bonne": 0,
+   "explication": "Le jardinier paysagiste fait les deux.",
+   "theme": "vocabulaire",
+   "source": "niveau CAPa"
+  },
+  {
+   "id": "tr-q19",
+   "question": "Petite coupure sur le chantier : que faire ?",
+   "choix": [
+    "Continuer sans rien faire",
+    "Mettre de la terre dessus",
+    "Désinfecter et protéger la plaie",
+    "Attendre la fin de semaine"
+   ],
+   "bonne": 2,
+   "explication": "Le sol contient des bactéries : on désinfecte.",
+   "theme": "securite",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q20",
+   "question": "Quel est le numéro du SAMU ?",
+   "choix": [
+    "Le 12",
+    "Le 36",
+    "Le 10",
+    "Le 15"
+   ],
+   "bonne": 3,
+   "explication": "Blessure grave : j'appelle le 15.",
+   "theme": "securite",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q21",
+   "question": "Un sécateur mal affûté donne…",
+   "choix": [
+    "Une coupe plus nette",
+    "Plus de fleurs",
+    "Une coupe de mauvaise qualité",
+    "Une plante plus grande"
+   ],
+   "bonne": 2,
+   "explication": "La qualité de la coupe dépend de l'affûtage.",
+   "theme": "outillage",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q22",
+   "question": "Pourquoi éviter de laisser un sol nu ?",
+   "choix": [
+    "Il devient plus fertile",
+    "Les adventices s'y installent vite",
+    "Les racines aiment le vide",
+    "Il ne pleut plus dessus"
+   ],
+   "bonne": 1,
+   "explication": "La nature a horreur du vide.",
+   "theme": "notion",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q23",
+   "question": "Le terreau du compost peut servir à…",
+   "choix": [
+    "Reboucher une plantation",
+    "Désinfecter les outils",
+    "Faire un dallage",
+    "Tailler une haie"
+   ],
+   "bonne": 0,
+   "explication": "On rebouche la fosse avec terre et terreau.",
+   "theme": "notion",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q24",
+   "question": "Taille, tonte et désherbage sont des travaux…",
+   "choix": [
+    "De création",
+    "De production",
+    "D'entretien",
+    "De maçonnerie"
+   ],
+   "bonne": 2,
+   "explication": "Ce sont les travaux du jardinier.",
+   "theme": "notion",
+   "source": "cours"
+  },
+  {
+   "id": "tr-q25",
+   "question": "Les adventices peuvent être utiles à la biodiversité.",
+   "choix": [
+    "Vrai",
+    "Faux"
+   ],
+   "bonne": 0,
+   "explication": "Elles nourrissent et abritent les insectes.",
+   "theme": "vegetal",
+   "source": "cours"
+  }
+ ]
+}

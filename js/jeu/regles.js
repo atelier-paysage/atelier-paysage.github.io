@@ -111,6 +111,7 @@ export function casesDe(e) {
 }
 
 export const FEUILLES_PAR_PARTIE = 2, PARTIES_PAR_JOUR = 3;
+export const FEUILLES_BILAN = 5;   // bilan de la semaine fait (voir js/bilan.js)
 export const PALIERS_EXERCICE = [[50, 2], [80, 3], [100, 2]];
 export const STADES = [
   { nom: 'jeune pousse', apres: 0 },
@@ -129,7 +130,7 @@ const pct = a => (a.max ? Math.round((a.score / a.max) * 100) : 0);
 
 // Tous les gains de feuilles d'un élève, dans l'ordre, avec leur date (pour faire grandir les arbres).
 export function gains(code) {
-  const res = [], lues = new Set(), meilleurs = new Map(), evals = new Set(), acquises = new Set(), seances = new Set();
+  const res = [], lues = new Set(), meilleurs = new Map(), evals = new Set(), acquises = new Set(), seances = new Set(), bilans = new Set();
   for (const a of D.actionsDe(code)) {
     if (a.type === 'lecture') {
       const cle = `${a.cours}#${a.partie}`;
@@ -145,6 +146,8 @@ export function gains(code) {
       seances.add(a.date.slice(0, 10)); res.push({ date: a.date, n: 1, pourquoi: 'séance de révision' });
     } else if (a.type === 'test-temps' && D.estCompteTest(code)) {      // compte de test : « faire passer le temps »
       res.push({ date: a.date, n: a.n ?? 10, pourquoi: 'temps simulé (compte de test)' });
+    } else if (a.type === 'bilan-semaine' && !bilans.has(a.semaine)) {   // bilan de la semaine fait : une fois par semaine
+      bilans.add(a.semaine); res.push({ date: a.date, n: FEUILLES_BILAN, pourquoi: 'bilan de la semaine' });
     } else if (a.type === 'evaluation' && !evals.has(a.evaluation)) {
       evals.add(a.evaluation);
       res.push({ date: a.date, n: 5 + (a.total && a.note / a.total >= 0.8 ? 5 : 0), pourquoi: 'évaluation' });
@@ -183,7 +186,8 @@ export function etatForet(code) {
 // Retirer un végétal ou un décor rend la moitié de son prix, arrondie en dessous (une case d'allée : tout).
 export const remboursement = cout => Math.floor((cout ?? 0) / 2);
 export const plantations = code => etatForet(code).elements;
-export const feuillesGagnees = code => gains(code).reduce((s, g) => s + g.n, 0);
+// Mode professeur : tout le village est débloqué (comme si toutes les feuilles étaient gagnées).
+export const feuillesGagnees = code => (D.estToutDebloque(code) ? 1e6 : gains(code).reduce((s, g) => s + g.n, 0));
 // Les agrandissements achetés (action « agrandissement » { cout }) : définitifs, ils ne sont pas remboursés.
 export const agrandissementsAchetes = code => D.actionsDe(code).filter(a => a.type === 'agrandissement');
 // Ce qui est dans la forêt coûte ; ce qui a été retiré est rendu. Les agrandissements restent payés.

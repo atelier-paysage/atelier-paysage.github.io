@@ -15,6 +15,7 @@ import { avecGain } from '../jeu/annonce.js';
 import { niveauDe, choisirNiveau, preparerMots, selecteurNiveau } from '../pages/niveaux-lecture.js';
 import { rendreBloc, blocPourNiveau, decouper, encadre } from './blocs.js';
 import { champsACompleter } from './completer.js';
+import { cacherReponses, retirerFichesPapier } from './reponses-cachees.js';
 import { boutonEcouter, arreterLecture } from './voix.js';
 import { proposer } from '../exercices/propositions.js';
 import { activerLearningApps } from './learningapps.js';
@@ -122,13 +123,13 @@ export async function afficher(main, c, rerendre) {
     } catch { /* pas de proposition possible : la partie reste ouverte */ }
   });
   let toutVoir = false;
-  try { toutVoir = D.estCompteTest(code) && sessionStorage.getItem(cleToutVoir(code)) === '1'; } catch { /* rien */ }
+  try { toutVoir = D.estToutDebloque(code) || (D.estCompteTest(code) && sessionStorage.getItem(cleToutVoir(code)) === '1'); } catch { /* rien */ }
 
   // Jusqu'où l'élève peut lire : la première partie dont le contrôle n'est pas encore débloqué.
   const etats = parties.map(p => etatControle(meilleurs, p.controle));
   let ouvertes = parties.length;
   if (!toutVoir) { ouvertes = 1; while (ouvertes < parties.length && etats[ouvertes - 1].debloque) ouvertes++; }
-  const toutFini = ouvertes === parties.length && (etats.at(-1)?.debloque ?? true);
+  const toutFini = D.estToutDebloque(code) || (ouvertes === parties.length && (etats.at(-1)?.debloque ?? true));
 
   let numeroImage = 0;
   const rendre = blocs => blocs.map(b => blocPourNiveau(b, niveau)).filter(Boolean)
@@ -221,7 +222,7 @@ export async function afficher(main, c, rerendre) {
         h('p', { class: 'doux' }, 'Avant de refaire les exercices, reprends ces parties : relis-les, écoute-les, puis refais leur contrôle.'),
         h('ul', {}, aRevoir.map(({ p, n }) => h('li', {}, h('a', { href: `#/cours/${c.id}`, onclick: e => { e.preventDefault(); rerendre(n); } }, `Partie ${n + 1} — ${titreDe(p)}`), h('span', { class: 'doux petit' }, ` (${etats[n].pct} %)`))))) : null,
       // Le mode évaluation s'ouvre quand toutes les parties sont validées (aucune « à retravailler »).
-      c.entrainement_evaluation ? (aRevoir.length
+      c.entrainement_evaluation ? (aRevoir.length && !D.estToutDebloque(code)
         ? h('div', { class: 'carte carte-entrainement-eval verrouillee' },
           h('strong', {}, '🔒 Mode évaluation'),
           h('span', {}, `Valide d’abord ${aRevoir.length > 1 ? `les ${aRevoir.length} parties` : 'la partie'} à retravailler (plus haut) : le mode évaluation s’ouvrira ensuite.`))
@@ -248,7 +249,7 @@ export async function afficher(main, c, rerendre) {
   vider(main,
     h('a', { class: 'retour', href: c.mp ? `#/batiment/${c.mp}` : '#/' }, c.mp ? `← ${c.mp}` : '← Mon village'),
     h('article', { class: ['cours-anthony', `niveau-${niveau}`] },
-      h('button', { type: 'button', class: 'bouton-aide-cours', onclick: () => ouvrirCommentaire() }, '💬 Commentaire'),
+      D.profRegarde() ? null : h('button', { type: 'button', class: 'bouton-aide-cours', onclick: () => ouvrirCommentaire() }, '💬 Commentaire'),   // pas quand le professeur regarde
       h('button', { type: 'button', class: 'bouton-aide-cours', onclick: () => lancerVisite('cours', code, VISITE_COURS) }, '❓ Aide'),
       h('div', { class: 'g-entete-web' }, h('span', { class: 'g-titre-cours' }, `${c.mp ? `${c.mp} – ` : ''}${c.titreCourt ?? c.titre}`), h('span', {}, c.diplome ?? '')),
       selecteurNiveau(niveau, nv => { choisirNiveau(code, nv); rerendre(); }),
@@ -260,7 +261,7 @@ export async function afficher(main, c, rerendre) {
           n < ouvertes ? h('a', { href: `#/cours/${c.id}`, onclick: aller(n) }, titreDe(p)) : h('span', {}, `🔒 ${titreDe(p)}`),
           n < ouvertes && etats[n].aRetravailler ? h('span', { class: 'etiquette-retravailler' }, 'à retravailler') : null)))),
       sections,
-      D.estCompteTest(code) ? h('p', { class: 'outil-test-cours' }, h('button', { type: 'button', class: 'bouton secondaire petit', onclick: () => {
+      D.estCompteTest(code) && !D.estToutDebloque(code) ? h('p', { class: 'outil-test-cours' }, h('button', { type: 'button', class: 'bouton secondaire petit', onclick: () => {
         try { sessionStorage.setItem(cleToutVoir(code), toutVoir ? '0' : '1'); } catch { /* rien */ }
         rerendre();
       } }, toutVoir ? '🔒 Remettre les verrous (compte de test)' : '🔓 Tout débloquer (compte de test)')) : null),
@@ -282,6 +283,7 @@ export async function afficher(main, c, rerendre) {
     if (img.complete) verifier(); else img.addEventListener('load', verifier, { once: true });
   }
   for (const z of main.querySelectorAll('.feuille-web')) {
+    retirerFichesPapier(z); cacherReponses(z, niveau);
     if (niveau === 'standard') champsACompleter(z); else preparerMots(z, niveau);
   }
 }

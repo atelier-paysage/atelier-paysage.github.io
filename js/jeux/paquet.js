@@ -40,3 +40,34 @@ export function melanger(liste) {
   for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
   return l;
 }
+
+// ——— Plusieurs chapitres à la fois (27/11/2026 : « tout le module » est retiré, trop difficile) ———
+// Les questions simples écrites d'après les cours et VALIDÉES par Anthony : contenu/questions.json
+// ({ chapitres: { coursId: { questions: [{ question, choix, bonne, explication }] } }, transversales: [...] }).
+export async function banque() {
+  const vide = { chapitres: {}, transversales: [] };
+  // Sur l'ordinateur de Claude (localhost) seulement : les questions PROPOSÉES, pour les essayer avant validation.
+  const essai = () => (location.hostname === 'localhost' ? fetch('_validation/questions-proposees.json').then(r => (r.ok ? r.json() : vide)).catch(() => vide) : vide);
+  return D.lireJSON('questions.json').catch(essai);
+}
+// Le paquet de plusieurs cours : leurs exercices + leurs questions de la banque (+ les transversales si plusieurs cours).
+export async function paquetDeChapitres(categorieId, coursIds) {
+  const b = await banque();
+  const paires = [], questions = [];
+  for (const id of coursIds) {
+    const p = await paquet(categorieId, id);
+    paires.push(...p.paires); questions.push(...p.questions);
+    questions.push(...(b.chapitres?.[id]?.questions ?? []).map(q => ({ ...q, chapitre: id })));
+    paires.push(...(b.chapitres?.[id]?.paires ?? []));
+  }
+  if (coursIds.length > 1) questions.push(...(b.transversales ?? []));
+  const vues = new Set();
+  return { paires: paires.filter(([a]) => !vues.has(a) && vues.add(a)), questions };
+}
+// Les questions d'UN chapitre (pour le Horti'Jardi Poursuit : une couleur par chapitre).
+export async function questionsDuChapitre(coursId) {
+  const b = await banque();
+  const c = (await D.tousLesCours()).find(x => x.id === coursId);
+  const p = c ? await paquet(c.mp, coursId) : { questions: [] };
+  return [...p.questions, ...(b.chapitres?.[coursId]?.questions ?? [])];
+}

@@ -15,8 +15,10 @@ import { melanger } from './paquet.js';
 
 const MAX_QUESTIONS_COOP = 6;
 
-export async function jouer(zone, { joueurs, fin, coop = false, categorie = null }) {
+export async function jouer(zone, { joueurs, fin, coop = false, categorie = null, table = null }) {
   const { paquets } = await D.lireJSON('qui-est-ce.json');
+  // À deux, chacun sur son ordinateur (27/11/2026) : chaque joueur choisit sa carte secrète (qui-est-ce-deux.js).
+  if (table?.enLigne) { (await import('./qui-est-ce-deux.js')).jouerADeux(zone, { paquets, joueurs, fin, table, categorie }); return; }
   // Choisir le paquet (les végétaux d'office en Reconnaissance des végétaux).
   const choisir = () => vider(zone, h('section', { class: 'carte choix-paquet' },
     h('h2', {}, 'Quel paquet de cartes ?'),

@@ -26,7 +26,7 @@ export { cle as cleProf };
 // Rend une Map code → mot de passe, ou null si le mot de passe du professeur est faux.
 export async function motsDePasseEleves(classe, saisie) {
   const motDePasse = saisie.replace(/\s+/g, '');
-  if (!(await verifierProf(motDePasse))) return null;
+  if (!(await verifierProf(saisie))) return null;
   const res = new Map();
   const k = classe.sel_prof ? await cle(motDePasse, classe.sel_prof) : null;
   for (const e of classe.eleves) {

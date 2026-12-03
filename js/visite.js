@@ -5,6 +5,7 @@
 // etapes : [{ titre, texte, cible }] — cible = sélecteur CSS (facultatif : sans cible, la bulle est au centre).
 import { h } from './dom.js';
 import { lireTexte, arreterLecture, voixDisponible } from './cours/voix.js';
+import { profRegarde } from './donnees.js';
 
 const cleVue = (espace, code) => `site.visite.${espace}.${code ?? 'invite'}`;
 const lire = (cle, d) => { try { return localStorage.getItem(cle) ?? d; } catch { return d; } };
@@ -98,6 +99,6 @@ export function lancerVisite(espace, code, etapes, { toutLire = null } = {}) {
 
 // La première fois dans cet espace : la visite part toute seule (un instant après l'affichage).
 export function visiteSiPremiereFois(espace, code, etapes) {
-  if (dejaVue(espace, code)) return;
+  if (dejaVue(espace, code) || profRegarde()) return;   // le professeur regarde : pas de visite automatique (03/12/2026)
   setTimeout(() => { if (!document.querySelector('.visite-bulle')) lancerVisite(espace, code, etapes); }, 900);
 }
