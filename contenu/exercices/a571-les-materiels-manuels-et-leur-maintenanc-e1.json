@@ -1,0 +1,20 @@
+{
+ "id": "a571-les-materiels-manuels-et-leur-maintenanc-e1",
+ "evaluation": true,
+ "type": "trous",
+ "titre": "Les notions à retenir",
+ "consigne": "Complétez les phrases suivantes.",
+ "donnees": {
+  "mode": "saisie",
+  "texte": "*Nettoyage* , *Retordre les dents* , refixer la tête si elle se détache *Nettoyer l’outil* , *retordre la pelle* , refixer la tête de l’outil au manche *Nettoyage* , *Retordre les dents* , refixer la tête si elle se détache *Nettoyage* , *regonfler les roues* (brouette et viviane)"
+ },
+ "niveaux": {
+  "simplifie": {
+   "consigne": "Complétez les phrases : choisissez le bon mot.",
+   "donnees": {
+    "mode": "liste",
+    "texte": "*Nettoyage* , *Retordre les dents* , refixer la tête si elle se détache *Nettoyer l’outil* , *retordre la pelle* , refixer la tête de l’outil au manche *Nettoyage* , *Retordre les dents* , refixer la tête si elle se détache *Nettoyage* , *regonfler les roues* (brouette et viviane)"
+   }
+  }
+ }
+}

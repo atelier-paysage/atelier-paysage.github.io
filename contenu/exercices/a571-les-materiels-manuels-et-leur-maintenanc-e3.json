@@ -1,0 +1,28 @@
+{
+ "id": "a571-les-materiels-manuels-et-leur-maintenanc-e3",
+ "evaluation": true,
+ "type": "ouverte",
+ "titre": "Mise en situation",
+ "consigne": "Expliquez au client ce que vous allez faire et pourquoi, avec le vocabulaire du métier.",
+ "donnees": {
+  "question": "Votre réponse au client :",
+  "lignes": 6,
+  "motsCles": [
+   [
+    "nettoyage"
+   ],
+   [
+    "retordre les dents"
+   ],
+   [
+    "nettoyer l’outil"
+   ],
+   [
+    "retordre la pelle"
+   ],
+   [
+    "regonfler les roues"
+   ]
+  ]
+ }
+}

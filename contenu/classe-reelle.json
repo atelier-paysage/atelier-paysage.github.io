@@ -2,37 +2,47 @@
  "_lisez_moi": "Classe préparée par l'Atelier Paysage : codes et empreintes des mots de passe seulement (aucun nom, aucun mot de passe lisible). Fichier gardé hors de git.",
  "id": "classe-1",
  "nom": "C1JP",
- "sel": "467a1847577d9786",
- "prepare_le": "2026-11-26",
+ "sel": "e7556a7a4e60d03c",
+ "prepare_le": "2026-11-27",
  "eleves": [
   {
    "code": "URLR",
-   "empreinte": "55fd0b46ea9ed1cde8c8be1d8a9ad38abb0e9a5eca3afbec284417d911de70d9"
+   "empreinte": "c49f7df1528496da49bf60cdf637fe38265c4013596cf4c2fe44c060e1e09c66"
   },
   {
    "code": "K2FR",
-   "empreinte": "9e6bfe3281d0caae20cb9b82181bebbb8c447daac9ec8cba8f24d4215c5a2c70"
+   "empreinte": "9881f5d601a63c9b99bc1ab194f86beb4bd904d275b07cb637200375347d7b30"
   },
   {
    "code": "XTV4",
-   "empreinte": "50672545b70057a829504e6fe4241e699cbd7409f1a6192909988a50aefad70c"
+   "empreinte": "6e476c0d3c1fc9ac8c65baf04f0ed944556e3a5aed28f909e50b778580a47677"
   },
   {
    "code": "GVJY",
-   "empreinte": "928e64017834116a2d377ef56c86e6f167aef1d68ff9bcfcccf385aa33abe179"
+   "empreinte": "a870dfbed2906bafb31fcf50d9e4e0fc347fca74d25dd8421014917c97446506"
   },
   {
    "code": "TS2C",
-   "empreinte": "01f4396afa69fac6d884a8370cdfca41c5563d69fd7d2af0fb34652e14cc7883"
+   "empreinte": "fdc89d10e05c19b48491312b8676038b031904c05582430af3cf2fea93c039f1"
   },
   {
    "code": "CEDV",
-   "empreinte": "39870620b0f28bf97448035c364326a0bfb54f9475077ed976b387ce55375c21"
+   "empreinte": "57b9504bd11c0350e22c827454cb34200be2d34612a8d741ae49340342442321"
+  },
+  {
+   "code": "8K2R",
+   "empreinte": "bd279e9fcada7c43da7ffa4c3e771e25386cbebb09b92e1dcb35e065ba8455ec",
+   "invite": "AESH"
   },
   {
    "code": "PE8C",
-   "empreinte": "1b9efdded06912a9a87d0ecdb39087203f1093ba710076fe37c167d3a2144f6e",
+   "empreinte": "e5ae47549e19b86e0571bd40710a193396513a9655d882cab4cfbe0df7326730",
    "invite": "Coordinatrice ULIS"
+  },
+  {
+   "code": "ECNA",
+   "empreinte": "1a6880de5961bb6f113f9caa5c2e03e37ac08e3ef1ddce349e221fc48b8bd400",
+   "invite": "Enseignant PSE"
   }
  ]
 }
