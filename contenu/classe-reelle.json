@@ -3,46 +3,61 @@
  "id": "classe-1",
  "nom": "C1JP",
  "sel": "e7556a7a4e60d03c",
- "prepare_le": "2026-11-27",
+ "prepare_le": "2026-12-03",
+ "acces_prof": {
+  "identifiant": "DI PALMA",
+  "sel": "pedCwWlbI38loSh/2G+AAg==",
+  "iterations": 600000,
+  "hash": "7cCAUrYEkDKNtFyIipCyW0ncuegrogvBQKDp/U/5VlE="
+ },
  "eleves": [
   {
    "code": "URLR",
-   "empreinte": "c49f7df1528496da49bf60cdf637fe38265c4013596cf4c2fe44c060e1e09c66"
+   "empreinte": "c49f7df1528496da49bf60cdf637fe38265c4013596cf4c2fe44c060e1e09c66",
+   "espace": "1a+oRMuBBVsOWkap1t6aVzVBgHRkkLztaZfIxOuWUptinWYmQZ3qhOpH66vrOcC1azR/VDM2quOBB7C4wqt2YtgAV9HgvyeIIQISgFZf+7TOpzm9/lv/JSux0xo="
   },
   {
    "code": "K2FR",
-   "empreinte": "9881f5d601a63c9b99bc1ab194f86beb4bd904d275b07cb637200375347d7b30"
+   "empreinte": "9881f5d601a63c9b99bc1ab194f86beb4bd904d275b07cb637200375347d7b30",
+   "espace": "DzCAKsn5AwxgaeklOPHkl3/yfLq6Gp3Bfj1U4Nn449/8A3ZYjWgGVrAI88+3JqHF9jykIxn+VQ4RBS3S2Q5m2MqZIVzFwqtFjPPIIZnRlAE1glR8wkBXrlwRswc="
   },
   {
    "code": "XTV4",
-   "empreinte": "6e476c0d3c1fc9ac8c65baf04f0ed944556e3a5aed28f909e50b778580a47677"
+   "empreinte": "6e476c0d3c1fc9ac8c65baf04f0ed944556e3a5aed28f909e50b778580a47677",
+   "espace": "ZQ9/Ktw2p9gfoDKtsqSigSMsDvHDz+ARiX76SbwofDzH1m7yhCSgkbFCC4FcD3jkWPReadeY5u8Cu5XDyYBuU6kmkkcJ3XHWi+9tpC/XAJWtGXueFbdylCetVQ8="
   },
   {
    "code": "GVJY",
-   "empreinte": "a870dfbed2906bafb31fcf50d9e4e0fc347fca74d25dd8421014917c97446506"
+   "empreinte": "a870dfbed2906bafb31fcf50d9e4e0fc347fca74d25dd8421014917c97446506",
+   "espace": "OMMBO6ndlSCrI1iSFfm2ibrzwZEaIOWnrnmGTSo32Up6lHcSuvwkwpnBraq7nWwRWlHxbKyqfQksjf1HYXoNrbqBgH5YwE4Vsbm12tViXD9hnCI7ZTrHyLIQKvc="
   },
   {
    "code": "TS2C",
-   "empreinte": "fdc89d10e05c19b48491312b8676038b031904c05582430af3cf2fea93c039f1"
+   "empreinte": "fdc89d10e05c19b48491312b8676038b031904c05582430af3cf2fea93c039f1",
+   "espace": "tQEhQ+cDjx2Ck/w1DcXGpKkoOZbxWYMGOX4infR913LgAx06TsiXX0cvMeI58WXwyP3MnI1Q621Tj+pXcSmm4uLpT7r+rjJ14GkXWkHNt5UmlelpfavskLw6Gg4="
   },
   {
    "code": "CEDV",
-   "empreinte": "57b9504bd11c0350e22c827454cb34200be2d34612a8d741ae49340342442321"
+   "empreinte": "57b9504bd11c0350e22c827454cb34200be2d34612a8d741ae49340342442321",
+   "espace": "32ju597ZhU9s+SyK8tX6t6AoWrT+RdMtft78EyUfvNKQOAjJOPai+VnuaKvD5oaRWhg2JF5xG6J5uZH9WBUmm16lVwdV9jwBKVr/esK0EknZgVvBO71lG58z9TI="
   },
   {
    "code": "8K2R",
    "empreinte": "bd279e9fcada7c43da7ffa4c3e771e25386cbebb09b92e1dcb35e065ba8455ec",
-   "invite": "AESH"
+   "invite": "AESH",
+   "espace": "z23m6FXH5NVddUvrszyKwzdE/F18cr31DucqqcKc5FodreiK+pqXpqaS8CIVGLidGE0O5UPN79AHKmVwkZ+eX4dqfBcbZnpi7nQ8fGWxRjXmCg3KSYpPUWPd1Dg="
   },
   {
    "code": "PE8C",
    "empreinte": "e5ae47549e19b86e0571bd40710a193396513a9655d882cab4cfbe0df7326730",
-   "invite": "Coordinatrice ULIS"
+   "invite": "Coordinatrice ULIS",
+   "espace": "MkbFlKollYnljaobi+4RqZ9qrskDsaUWr9I/zh0uxE0FOTChYJZ6kNd/A264b+LAjpHTT3/nHSFiaRUcDShWI5YLX/srobL/7dxppSfa3eqw+JBgRqVpBynT6Pg="
   },
   {
    "code": "ECNA",
    "empreinte": "1a6880de5961bb6f113f9caa5c2e03e37ac08e3ef1ddce349e221fc48b8bd400",
-   "invite": "Enseignant PSE"
+   "invite": "Enseignant PSE",
+   "espace": "4pJ/5AtXMJQvClTCDpRmLwpFoknZxXhAC3hDfdMUAlkLDOpEajGo+E/P/N4U0lIpx6mK4gqk4oJwb5YfVqVGQkC4KGZa5utXp+RfJM4sVefxa8EUO9C2qYdAMos="
   }
  ]
 }
