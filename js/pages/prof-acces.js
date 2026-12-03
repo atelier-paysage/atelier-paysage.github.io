@@ -20,16 +20,31 @@ async function pbkdf2(mdp, sel, iterations) {
   return btoa(String.fromCharCode(...new Uint8Array(bits)));
 }
 export const normaliserIdentifiant = t => String(t ?? '').trim().replace(/\s+/g, ' ').toUpperCase();
+// Pour comparer (03/12/2026 : « DIPALMA », « Di Palma » ou « di-palma » valent « DI PALMA ») : sans espaces, accents ni tirets.
+const compact = t => normaliserIdentifiant(t).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Z0-9]/g, '');
 const accesDeLaClasse = async () => { try { return (await classe())?.acces_prof ?? null; } catch { return null; } };
 
-// identifiant = null : on ne vérifie que le mot de passe (ex. avant de montrer les mots de passe des élèves).
-export async function verifierProf(mdp, identifiant = null) {
+// Rend 'ok', 'identifiant' (identifiant inconnu) ou 'mot-de-passe' (mot de passe faux).
+// identifiant = null : on ne vérifie que le mot de passe.
+export async function verifierProfDetail(mdp, identifiant = null) {
   const a = await accesDeLaClasse();
   if (a?.hash) {
-    if (identifiant !== null && normaliserIdentifiant(identifiant) !== a.identifiant) return false;
-    return (await pbkdf2(String(mdp), a.sel, a.iterations)) === a.hash;
+    if (identifiant !== null && compact(identifiant) !== compact(a.identifiant)) return 'identifiant';
+    return (await pbkdf2(String(mdp), a.sel, a.iterations)) === a.hash ? 'ok' : 'mot-de-passe';
   }
-  return (await sha256(String(mdp).replace(/\s+/g, ''))) === ANCIENNE_EMPREINTE;
+  return (await sha256(String(mdp).replace(/\s+/g, ''))) === ANCIENNE_EMPREINTE ? 'ok' : 'mot-de-passe';
+}
+export const verifierProf = async (mdp, identifiant = null) => (await verifierProfDetail(mdp, identifiant)) === 'ok';
+
+// La clé du professeur pour ouvrir l'espace d'un élève (même calcul que l'Atelier : app/main/acces-prof-site.js,
+// calculerCleEspaces). Null si la classe n'a pas d'accès professeur.
+export async function cleEspacesProf(mdp) {
+  const a = await accesDeLaClasse();
+  if (!a?.sel) return null;
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(String(mdp)), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(`espaces-prof:${a.sel}`), iterations: 200000 }, base, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
 }
 
 export const profOuvert = () => { try { return sessionStorage.getItem(CLE) === '1'; } catch { return false; } };
@@ -47,16 +62,21 @@ export async function afficher(main, apres) {
     if (avecIdentifiant && !ident.value.trim()) { erreur.textContent = 'Tapez votre identifiant.'; ident.focus(); return; }
     if (!champ.value) { erreur.textContent = 'Tapez votre mot de passe.'; champ.focus(); return; }
     bouton.disabled = true; erreur.textContent = 'Vérification…';
-    const ok = await verifierProf(champ.value, avecIdentifiant ? ident.value : null);
-    if (ok) {
+    const reponse = await verifierProfDetail(champ.value, avecIdentifiant ? ident.value : null);
+    if (reponse === 'ok') {
       try { sessionStorage.setItem(CLE, '1'); } catch { /* rien */ }
       apres(); return;
     }
     echecs++;
     await new Promise(r => setTimeout(r, Math.min(8000, 600 * echecs)));   // ralentit les essais au hasard
     bouton.disabled = false;
-    erreur.textContent = avecIdentifiant ? 'Identifiant ou mot de passe incorrect.' : 'Mot de passe incorrect.';
-    champ.select();
+    if (reponse === 'identifiant') {
+      erreur.textContent = 'Identifiant incorrect : c’est celui écrit au-dessus du mot de passe, sur la page d’accueil de l’Atelier Paysage.';
+      ident.select();
+    } else {
+      erreur.textContent = 'Mot de passe incorrect : c’est celui que vous tapez pour ouvrir l’Atelier Paysage (les majuscules comptent).';
+      champ.select();
+    }
   };
   vider(main, h('section', { class: 'connexion' },
     h('h1', {}, 'Espace professeur'),

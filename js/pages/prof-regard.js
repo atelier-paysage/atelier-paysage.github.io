@@ -29,21 +29,34 @@ export async function sectionPages() {
       lienProf('#/calendrier-jardin', '📅 Calendrier du jardin'), lienProf('#/guide', '📘 Mon guide du site')]));
 }
 
-// 2. L'espace d'un élève précis.
+// 2. L'espace d'un élève précis. On redemande l'identifiant et le mot de passe de l'Atelier (demande d'Anthony, 03/12) :
+// l'adresse de son espace est envoyée par l'Atelier chiffrée avec la clé du professeur (« espace_prof »).
 export function sectionEspaceEleve(classe, motsVisibles) {
   const choix = h('select', { 'aria-label': 'Élève' }, classe.eleves.map(e => h('option', { value: e.code }, e.code)));
-  const mdp = motsVisibles ? null : h('input', { type: 'password', autocomplete: 'current-password', placeholder: 'Votre mot de passe (professeur)', 'aria-label': 'Votre mot de passe de professeur' });
+  const ident = h('input', { type: 'text', autocomplete: 'username', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'Identifiant (Atelier)', 'aria-label': 'Votre identifiant de l’Atelier Paysage' });
+  const mdp = h('input', { type: 'password', autocomplete: 'current-password', placeholder: 'Mot de passe (Atelier)', 'aria-label': 'Votre mot de passe de l’Atelier Paysage' });
   const message = h('p', { role: 'status', class: 'doux petit' });
   const bouton = h('button', { type: 'button', class: 'bouton principal' }, '👁 Voir son espace');
+  const erreur = t => { message.className = 'erreur'; message.textContent = t; };
   bouton.onclick = async () => {
+    if (!ident.value.trim()) { erreur('Tapez votre identifiant de l’Atelier Paysage.'); ident.focus(); return; }
+    if (!mdp.value) { erreur('Tapez votre mot de passe de l’Atelier Paysage.'); mdp.focus(); return; }
     message.className = 'doux petit'; message.textContent = 'Ouverture de son espace…'; bouton.disabled = true;
     try {
       const code = choix.value;
-      const mots = motsVisibles ?? (mdp.value.trim() ? await motsDePasseEleves(classe, mdp.value) : null);
-      if (!mots) { message.className = 'erreur'; message.textContent = mdp?.value.trim() ? 'Mot de passe faux.' : 'Tapez votre mot de passe de professeur.'; return; }
-      const motEleve = mots.get(code);
-      const { cleEspace, lireEspace } = await import('../en-commun.js');
-      const cle = motEleve ? await cleEspace(code, motEleve) : null;
+      const { verifierProfDetail, cleEspacesProf } = await import('./prof-acces.js');
+      const reponse = await verifierProfDetail(mdp.value, ident.value);
+      if (reponse === 'identifiant') { erreur('Identifiant incorrect : c’est celui écrit au-dessus du mot de passe, sur la page d’accueil de l’Atelier Paysage.'); return; }
+      if (reponse !== 'ok') { erreur('Mot de passe incorrect : c’est celui que vous tapez pour ouvrir l’Atelier Paysage.'); return; }
+      const { cleEspace, lireEspace, dechiffrerGraine } = await import('../en-commun.js');
+      const eleve = classe.eleves.find(e => e.code === code);
+      let cle = null;
+      if (eleve?.espace_prof) cle = await dechiffrerGraine(await cleEspacesProf(mdp.value), classe.sel ?? '', code, eleve.espace_prof);
+      if (!cle) {   // classe envoyée par un Atelier d'avant le 03/12 : par le mot de passe de l'élève, s'il est connu
+        const mots = motsVisibles ?? await motsDePasseEleves(classe, mdp.value);
+        const motEleve = mots?.get(code);
+        cle = motEleve ? await cleEspace(code, motEleve) : null;
+      }
       const enLigne = cle ? await lireEspace(cle) : null;
       // Son travail en ligne, complété par ce qui est sur cet appareil (même numéro = même action).
       const ici = D.journalLocal().filter(a => a.code === code);
@@ -57,5 +70,5 @@ export function sectionEspaceEleve(classe, motsVisibles) {
     h('h2', {}, '👤 Voir l\'espace d\'un élève'),
     h('p', { class: 'doux' }, 'Son village, sa forêt, ses cours et sa progression, exactement comme il les voit. En consultation : rien n\'est modifié. « Intervenir » (avec confirmation) enregistre à son nom, signé « professeur », et l\'envoie à l\'Atelier.'),
     h('p', { class: 'doux petit' }, 'Son travail est lu dans son espace en ligne (il faut le réseau, et la classe envoyée par l\'Atelier). Sinon, on voit seulement ce qu\'il a fait sur cet appareil.'),
-    h('div', { class: 'ligne-espace-eleve' }, choix, mdp, bouton), message);
+    h('div', { class: 'ligne-espace-eleve' }, choix, ident, mdp, bouton), message);
 }

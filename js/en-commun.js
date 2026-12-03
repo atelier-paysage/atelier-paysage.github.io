@@ -33,7 +33,7 @@ export async function sha256(texte) {
 // app/main/espace-eleve.js de l'Atelier). Elle ne change ni quand la classe est renvoyée, ni quand l'élève change son mot
 // de passe, et c'est la même avec la carte ou le mot de passe. Sans elle (ancienne classe) : l'ancien calcul.
 const ITERATIONS_ESPACE = 100000;
-async function dechiffrerGraine(secret, sel, code, donnees) {
+export async function dechiffrerGraine(secret, sel, code, donnees) {
   try {
     const CODE = String(code).toUpperCase(), enc = new TextEncoder();
     const base = await crypto.subtle.importKey('raw', enc.encode(String(secret)), 'PBKDF2', false, ['deriveKey']);
