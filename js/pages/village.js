@@ -357,9 +357,11 @@ export async function afficher(main) {
       batiments: () => [h('h2', {}, 'Les bâtiments'),
         h('div', { class: 'liste-batiments' }, village.batiments.map(b => {
           const nb = coursListe.filter(c => c.mp === b.id).length;
+          const nbDocs = (b.documents ?? []).filter(d => D.visiblePour(d)).length;   // seulement ceux que l'élève voit (idée 114)
+          const avecDocs = nbDocs && b.id !== 'admin' ? ` · ${nbDocs} document${nbDocs > 1 ? 's' : ''}` : '';
           const n = aTravaillerPar[b.id] ?? 0;
-          const detail = b.id === 'admin' ? (demandes.length ? '⛈️ Un document t\'attend !' : `${b.documents?.length ?? 0} documents`) : b.id === 'jeux' ? 'Jeux à deux et classements'
-            : n ? `${nb} cours · ${n} à travailler` : `${nb} cours`;
+          const detail = b.id === 'admin' ? (demandes.length ? '⛈️ Un document t\'attend !' : `${nbDocs} documents`) : b.id === 'jeux' ? 'Jeux à deux et classements'
+            : n ? `${nb} cours · ${n} à travailler${avecDocs}` : `${nb} cours${avecDocs}`;
           const badge = (b.id === 'admin' && demandes.length) ? '!' : n || null;
           return h('a', { class: ['bouton-batiment', `style-${b.style}`, badge && 'a-travailler'], href: lienBatiment(b) },
             badge ? h('span', { class: 'badge-batiment', 'aria-label': b.id === 'admin' ? 'document demandé' : `${n} cours à travailler` }, badge) : null,

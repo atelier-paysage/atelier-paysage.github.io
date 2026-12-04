@@ -66,7 +66,10 @@ export async function cours(id) {
     exercices: [...controles, ...(c.exercices ?? []), ...valides] };
 }
 export const exercice = async id => valideParId(id) ?? lireJSON(`exercices/${id}.json`);
-export async function tousLesCours() { return Promise.all((await sommaire()).cours.map(cours)); }
+export async function tousLesCours() { return (await Promise.all((await sommaire()).cours.map(cours))).filter(c => visiblePour(c)); }
+// Un cours ou un document réservé à certains élèves par le professeur (« pour » : leurs codes ; idée 114, 03/12/2026).
+// Le professeur voit tout ; quand il regarde l'espace d'un élève, il voit ce que cet élève voit.
+export const visiblePour = (x, code = codeConnecte()) => !Array.isArray(x?.pour) || !x.pour.length || code === CODE_PROF || (!!code && x.pour.includes(code));
 
 // ——— Connexion : le code élève et son mot de passe (demande d'Anthony, 23/11/2026) ———
 // Le mot de passe (5 caractères + 4 chiffres) est créé et modifiable dans l'Atelier. Le site ne connaît que son

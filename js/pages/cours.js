@@ -9,6 +9,7 @@ import { niveauDe, choisirNiveau, htmlPartie, preparerMots, selecteurNiveau } fr
 export async function afficher(main, [coursId]) {
   const code = D.codeConnecte();
   const c = await D.cours(coursId);
+  if (!D.visiblePour(c)) { location.hash = '#/'; return; }   // cours réservé à d'autres élèves
   // Cours écrit avec les blocs de l'éditeur de l'Atelier : page au style des cours d'Anthony, une partie après l'autre.
   if (c.blocs) {
     const { afficher: afficherAtelier } = await import('../cours/page-cours.js');

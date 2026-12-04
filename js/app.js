@@ -4,6 +4,7 @@ import * as D from './donnees.js';
 import { appliquerAffichage, installerAffichage } from './affichage.js';
 import { PAGES_EN_ATTENTE, surCetOrdinateur } from './en-attente.js';
 import { barreRegard, installerRegard } from './regard.js';
+import { preparerVoix, arreterLecture } from './cours/voix.js';
 
 appliquerAffichage();          // taille, police, mode nuit, mode calme : avant le premier affichage
 
@@ -77,6 +78,8 @@ async function router() {
       const acces = await import('./pages/prof-acces.js');
       if (!acces.profOuvert()) { await acces.afficher(main, router); return; }
     }
+    arreterLecture();                                  // on change de page : la lecture à voix haute s'arrête
+    await preparerVoix(D.codeConnecte());              // le bouton « Écouter » : selon le choix du professeur (idée 115)
     const m = await page.module();
     await m.afficher(main, params);
     if (!location.hash.includes('evaluation')) scrollTo(0, 0);

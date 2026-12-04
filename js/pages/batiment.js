@@ -1,4 +1,5 @@
-// L'intérieur d'un bâtiment : le module (ses cours) ou le secrétariat (les documents administratifs).
+// L'intérieur d'un bâtiment : ses documents (secrétariat, ou documents publiés dans un module) puis ses cours.
+// Seuls les documents et cours visibles par l'élève connecté sont montrés (idée 114).
 import { h, vider } from '../dom.js';
 import * as D from '../donnees.js';
 import { dessinerBatiment } from '../jeu/batiments.js';
@@ -13,8 +14,9 @@ export async function afficher(main, [id]) {
   const dessin = dessinerBatiment(b.style, 0, 0);
   const illustration = h('div', { class: 'illustration-batiment', html: `<svg viewBox="-110 -${dessin.hauteur + 30} 220 ${dessin.hauteur + 110}" aria-hidden="true">${dessin.svg}</svg>` });
 
-  let contenu;
-  if (b.documents) {
+  let sectionDocs = null, sectionCours = null;
+  const documents = (b.documents ?? []).filter(doc => D.visiblePour(doc));
+  if (documents.length || (b.documents && !b.documents.length)) {
     // Un document demandé par le professeur est mis en avant ; l'ouvrir le marque « lu » et calme la tempête.
     const code = D.codeConnecte();
     const demandes = D.demandesEnAttente(code);
@@ -24,8 +26,8 @@ export async function afficher(main, [id]) {
       afficher(main, [id]);
       if (!D.demandesEnAttente(code).length) annoncer('Merci ! La tempête se calme ☀️');
     };
-    const docs = [...b.documents].sort((x, y) => demandes.some(d => d.document === y.titre) - demandes.some(d => d.document === x.titre));
-    contenu = h('section', {}, h('h2', {}, 'Les documents'),
+    const docs = [...documents].sort((x, y) => demandes.some(d => d.document === y.titre) - demandes.some(d => d.document === x.titre));
+    sectionDocs = h('section', {}, h('h2', {}, 'Les documents'),
       demandes.length ? h('p', { class: 'bandeau-demande', role: 'alert' }, '⛈️ Ton professeur te demande un document. Ouvre-le pour calmer la tempête sur le village.') : null,
       h('div', { class: 'liste-documents' }, docs.map(doc => {
         const demande = demandes.find(d => d.document === doc.titre);
@@ -35,11 +37,12 @@ export async function afficher(main, [id]) {
           h('span', { class: 'quoi' }, h('strong', {}, doc.titre), h('span', { class: 'doux petit' }, demande?.message || doc.detail || '')),
           h('span', { class: ['score', demande ? 'moyen' : vu ? 'bien' : 'vide'] }, demande ? 'Demandé · Ouvrir' : vu ? '✓ Lu' : doc.fichier ? 'Ouvrir' : 'Voir'));
       })));
-  } else {
+  }
+  const cours = (await D.tousLesCours()).filter(c => c.mp === b.id);
+  if (cours.length || !b.documents) {
     const code = D.codeConnecte();
-    const cours = (await D.tousLesCours()).filter(c => c.mp === b.id);
     const bilans = await Promise.all(cours.map(c => bilanCours(code, c)));
-    contenu = h('section', {}, h('h2', {}, 'Les cours'),
+    sectionCours = h('section', {}, h('h2', {}, 'Les cours'),
       cours.length ? h('div', { class: 'grille-cours' }, cours.map((c, i) => {
         const bl = bilans[i];
         // Ce qu'il reste à faire : cours jamais ouvert, ou exercices pas encore faits.
@@ -62,5 +65,6 @@ export async function afficher(main, [id]) {
     h('header', { class: ['entete-batiment', `style-${b.style}`] },
       illustration,
       h('div', {}, h('p', { class: 'module' }, `${b.code} · ${b.lieu}`), h('h1', {}, b.titre), h('p', {}, b.accroche ?? ''))),
-    contenu);
+    sectionDocs, sectionCours,
+    !sectionDocs && !sectionCours ? h('p', { class: 'carte doux' }, 'Rien pour toi ici pour le moment.') : null);
 }

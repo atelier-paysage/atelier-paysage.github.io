@@ -267,6 +267,7 @@ body.mode-focus #page { max-width: 900px; }
 .picto-case .picto-mot { font-size: .9rem; line-height: 1.15; word-break: break-word; }
 .picto-texte { color: #333; }
 li > .picto-ligne, li > .picto-texte { display: inline-flex; margin: .1rem 0; border: 0; }
+.picto-ligne > .picto-texte { flex: 1 1 14rem; align-self: center; font-size: 1.05rem; }   /* idée 109 : le texte à côté des pictogrammes */
 
 /* ——— Cours venus de Word (02/12/2026) : tableaux d'images sans traits et bandeaux « Activité pratique » ——— */
 .cours-anthony .b-texte table.sans-bord { display: table; table-layout: fixed; }
@@ -274,3 +275,8 @@ li > .picto-ligne, li > .picto-texte { display: inline-flex; margin: .1rem 0; bo
 .cours-anthony .b-texte td p { margin: 0; }
 .cours-anthony .b-texte img { max-width: 100%; height: auto !important; }
 .cours-anthony .b-texte p.bandeau-titre { text-align: center; font-weight: 700; font-size: 1.25rem; color: #FFC000; border-top: 3px dashed currentColor; border-bottom: 3px dashed currentColor; padding: 2px 0; margin: 12px 0; }
+
+/* Lecture à voix haute avec effets (idée 115) : le paragraphe lu encadré, le mot lu surligné. */
+.voix-en-lecture { background: #fff8d6; box-shadow: 0 0 0 4px #fff8d6; border-radius: 4px; transition: background .2s; }
+::highlight(voix-mot) { background-color: #ffd43b; color: #1d1d1d; }
+html[data-nuit="oui"] .voix-en-lecture { background: #3d3720; box-shadow: 0 0 0 4px #3d3720; }
