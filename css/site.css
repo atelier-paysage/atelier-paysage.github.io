@@ -325,3 +325,28 @@ body.consultation .entete { border-bottom: 3px solid #4a6b8a; }
 .lien-page-eleve:hover, .lien-page-eleve:focus-visible { border-color: var(--teinte, #3b6d11); background: var(--teinte-clair, #eaf3de); }
 .ligne-espace-eleve { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ligne-espace-eleve select, .ligne-espace-eleve input { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--trait); }
+
+/* Vérifier un cours et ses exercices (espace professeur, 04/12/2026) : panneau du professeur sous chaque partie */
+.panneau-prof-partie { margin-top: 14px; border: 3px solid var(--vert); border-radius: 14px; background: var(--vert-clair); padding: 12px 14px; }
+.titre-panneau-prof { margin: 0 0 8px; color: var(--vert); }
+.panneau-prof-partie h4 { margin: 12px 0 6px; }
+.panneau-prof-partie .apercu-proposition { background: var(--surface); }
+.essai-exercice { background: var(--surface); border-radius: 10px; padding: 6px 10px; }
+.essai-exercice > summary { cursor: pointer; font-weight: 700; }
+.essai-exercice[open] > summary { margin-bottom: 8px; }
+.ligne-valide { display: grid; gap: 6px; margin-bottom: 8px; }
+.actions-valide { display: flex; gap: 6px; flex-wrap: wrap; }
+.partie-a-verifier + .partie-a-verifier { margin-top: 28px; }
+
+/* Exercices au milieu d'une partie (04/12/2026) : l'endroit où en ajouter (professeur) et l'exercice lui-même (élève) */
+.point-insertion { margin: 6px 0; }
+.ligne-ajout-milieu { display: flex; align-items: center; gap: 8px; }
+.ligne-ajout-milieu::before, .ligne-ajout-milieu::after { content: ""; flex: 1; border-top: 1px dashed #c9d7b8; }
+.bouton-ajout-milieu { font: inherit; font-size: .82rem; color: var(--vert); background: transparent; border: 1px dashed #c9d7b8; border-radius: 999px; padding: 2px 12px; cursor: pointer; opacity: .55; }
+.bouton-ajout-milieu:hover, .bouton-ajout-milieu:focus-visible, .bouton-ajout-milieu[aria-expanded="true"] { opacity: 1; background: var(--vert-clair); border-color: var(--vert); }
+.point-insertion.avec-exercices .valides-partie, .ajout-milieu { border: 2px solid var(--vert); border-radius: 12px; background: var(--vert-clair); padding: 10px 12px; margin: 6px 0; }
+.point-insertion .valides-partie:empty { display: none; }
+.exercice-milieu { margin: 16px 0; border: 2px solid #9cc27a; border-radius: 12px; background: #f6faef; padding: 10px 14px; }
+.icone-milieu { font-size: 1.4rem; }
+.etat-atelier[data-genre="ok"] { background: var(--vert-clair); border-color: var(--vert); }
+.etat-atelier[data-genre="alerte"] { font-weight: 700; }

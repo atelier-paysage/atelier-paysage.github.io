@@ -21,6 +21,8 @@ import { proposer } from '../exercices/propositions.js';
 import { activerLearningApps } from './learningapps.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
 import { ouvrirCommentaire } from '../commentaire.js';
+import { exercicesDuMilieu } from './milieu-partie.js';
+import { lecteur } from '../pages/exercice.js';
 
 const VISITE_COURS = [
   { icone: '📖', titre: 'Un cours', texte: 'Tu lis le cours partie par partie. À la fin de chaque partie, quelques questions débloquent la suite.' },
@@ -80,6 +82,17 @@ function exerciceDesMotsRouges(html, titre, partie) {
   }
   if (paires.length >= 3) return { type: 'paires', titre: `${titre} : relie`, consigne: 'Reliez chaque élément à sa réponse.', partie, donnees: { paires } };
   return null;
+}
+
+// Le contrôle de fin de partie que voient les élèves : celui écrit dans l'Atelier, sinon celui proposé automatiquement
+// (même calcul que dans afficher, plus bas). p : une partie de decouper(c.blocs). → { ex, auto } ou null.
+// Sert aussi à la page professeur « Vérifier un cours et ses exercices » (pages/propositions.js).
+export async function controleDePartie(c, p, n) {
+  if (p.controle) { const ex = await D.exercice(p.controle).catch(() => null); return ex ? { ex, auto: false } : null; }
+  try {
+    const exo = exerciceDesMotsRouges(c.parties[n]?.html ?? '', p.titre, n) ?? proposer(c, n)[0]?.exercice;
+    return exo ? { ex: { ...exo, id: `${c.id}-auto-p${n + 1}` }, auto: true } : null;
+  } catch { return null; }
 }
 
 // Les phrases d'une partie qui contiennent un mot important (gras ou rouge), pour la reformulation automatique.
@@ -189,6 +202,16 @@ export async function afficher(main, c, rerendre) {
     return boite;
   }
 
+  // ——— Un exercice au milieu d'une partie : l'élève le fait pendant sa lecture ; il ne bloque pas la suite ———
+  function exerciceMilieu(n, exBrut) {
+    const ex = exercicePourNiveau(exBrut, niveau);
+    const m = meilleurs.get(ex.id);
+    return h('section', { class: 'exercice-milieu', 'aria-label': `Exercice : ${ex.titre}` },
+      h('div', { class: 'controle-titre' }, h('span', { class: 'icone-milieu', 'aria-hidden': 'true' }, '✏️'),
+        h('div', {}, h('strong', {}, 'Je m\'entraîne'), h('span', { class: 'doux petit' }, ` · ${ex.titre}${m ? ` · déjà fait (${m.pct} %)` : ''}`))),
+      lecteur(ex, { surVerification: r => avecGain(code, () => D.noterAction({ type: 'exercice', cours: c.id, exercice: ex.id, capacite: ex.capacite ?? null, score: r.score, max: r.max, details: r.details, partie: n, niveau })) }));
+  }
+
   // ——— Les parties ———
   const sections = [];
   for (let n = 0; n < parties.length; n++) {
@@ -201,7 +224,20 @@ export async function afficher(main, c, rerendre) {
       continue;
     }
     const ex = p.auto ?? (p.controle ? await D.exercice(p.controle) : null);
-    const texte = h('div', { class: 'feuille-web', html: rendreBloc(blocPourNiveau(p.titreBloc, niveau) ?? p.titreBloc, { numeroTitre: `${n + 1}.` }) + rendre(p.blocs) });
+    const titreHtml = rendreBloc(blocPourNiveau(p.titreBloc, niveau) ?? p.titreBloc, { numeroTitre: `${n + 1}.` });
+    // Exercices placés par le professeur au milieu de la partie (04/12/2026) : le texte est coupé à ces endroits.
+    const milieu = exercicesDuMilieu(D.exercicesAjoutes(c), n, p.blocs);
+    let texte;
+    if (!milieu.size) texte = h('div', { class: 'feuille-web', html: titreHtml + rendre(p.blocs) });
+    else {
+      const morceaux = []; let debut = 0;
+      for (const a of [...milieu.keys()].sort((x, y) => x - y)) {
+        morceaux.push(h('div', { class: 'feuille-web', html: (debut ? '' : titreHtml) + rendre(p.blocs.slice(debut, a + 1)) }), milieu.get(a).map(x => exerciceMilieu(n, x)));
+        debut = a + 1;
+      }
+      morceaux.push(h('div', { class: 'feuille-web', html: rendre(p.blocs.slice(debut)) }));
+      texte = h('div', { class: 'texte-partie' }, morceaux);
+    }
     sections.push(h('section', { class: ['partie-anthony', etats[n].aRetravailler && 'a-retravailler'], id: `partie-${n}` },
       etats[n].aRetravailler ? h('p', { class: 'bandeau-retravailler' }, '⚠ Partie à retravailler') : null,
       h('div', { class: 'outils-partie' }, boutonEcouter(texte)),

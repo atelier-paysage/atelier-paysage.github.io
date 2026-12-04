@@ -48,7 +48,7 @@ export async function cleEspacesProf(mdp) {
 }
 
 export const profOuvert = () => { try { return sessionStorage.getItem(CLE) === '1'; } catch { return false; } };
-export const fermerProf = () => { try { sessionStorage.removeItem(CLE); } catch { /* rien */ } };
+export const fermerProf = () => { try { sessionStorage.removeItem(CLE); sessionStorage.removeItem('site.prof.cle'); } catch { /* rien */ } };
 
 export async function afficher(main, apres) {
   const avecIdentifiant = !!(await accesDeLaClasse())?.hash;
@@ -65,6 +65,8 @@ export async function afficher(main, apres) {
     const reponse = await verifierProfDetail(champ.value, avecIdentifiant ? ident.value : null);
     if (reponse === 'ok') {
       try { sessionStorage.setItem(CLE, '1'); } catch { /* rien */ }
+      // La clé pour signer les exercices envoyés à l'Atelier (exercices-prof.js), gardée pour cet onglet seulement.
+      try { const { retenirCleProf } = await import('../exercices-prof.js'); retenirCleProf(await cleEspacesProf(champ.value)); } catch { /* rien */ }
       apres(); return;
     }
     echecs++;

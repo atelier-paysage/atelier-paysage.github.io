@@ -280,3 +280,11 @@ li > .picto-ligne, li > .picto-texte { display: inline-flex; margin: .1rem 0; bo
 .voix-en-lecture { background: #fff8d6; box-shadow: 0 0 0 4px #fff8d6; border-radius: 4px; transition: background .2s; }
 ::highlight(voix-mot) { background-color: #ffd43b; color: #1d1d1d; }
 html[data-nuit="oui"] .voix-en-lecture { background: #3d3720; box-shadow: 0 0 0 4px #3d3720; }
+
+/* Images placées dans l'éditeur de l'Atelier : habillage comme Word (04/12/2026). */
+.cours-anthony .b-texte { position: relative; isolation: isolate; }
+.cours-anthony img.img-gauche { float: left; margin: .2rem .9rem .4rem 0; } .cours-anthony img.img-droite { float: right; margin: .2rem 0 .4rem .9rem; }
+.cours-anthony img.hab-rapproche.img-gauche { margin: 0 .3rem .1rem 0; } .cours-anthony img.hab-rapproche.img-droite { margin: 0 0 .1rem .3rem; }
+.cours-anthony img.img-centre { display: block; float: none; margin: .4rem auto; }
+.cours-anthony img.hb-gauche { display: block; margin: .4rem auto .4rem 0; } .cours-anthony img.hb-droite { display: block; margin: .4rem 0 .4rem auto; }
+.cours-anthony img.hab-derriere, .cours-anthony img.hab-devant { position: absolute; float: none; margin: 0; }

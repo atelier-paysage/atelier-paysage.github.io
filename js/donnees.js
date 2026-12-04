@@ -18,20 +18,36 @@ export async function lireJSON(chemin) {
 const lire = (cle, defaut) => { try { return JSON.parse(localStorage.getItem(cle)) ?? defaut; } catch { return defaut; } };
 const ecrire = (cle, valeur) => { try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch { /* mémoire indisponible : le site marche quand même */ } };
 
-// ——— Exercices validés par le professeur (propositions automatiques ou demandés à Claude) ———
-// MAQUETTE : gardés dans ce navigateur (et téléchargeables en fichier). Plus tard : enregistrés dans l'Atelier.
+// ——— Exercices validés par le professeur (page « Vérifier un cours et ses exercices ») ———
+// Gardés dans ce navigateur ET envoyés à l'Atelier, signés avec la clé du professeur (exercices-prof.js, 04/12/2026).
+// L'Atelier les garde (avec leur historique) et les renvoie avec le cours : champ « exercices_prof » du cours.
+// Un exercice retiré ici est noté dans « site.retires » (pour le cacher tout de suite, avant le prochain envoi du cours).
 export const exercicesValides = () => lire('site.valides', {});            // { coursId: [exercice, …] }
+const retires = () => lire('site.retires', {});                            // { coursId: [id, …] }
+const versAtelier = (op, coursId, x) => import('./exercices-prof.js').then(m => m.envoyerExerciceProf(op, coursId, x)).catch(() => 'pas-envoyee');
 export function validerExercice(coursId, ex) {
   const tous = exercicesValides();
   tous[coursId] = [...(tous[coursId] ?? []).filter(x => x.id !== ex.id), ex];
   ecrire('site.valides', tous);
+  const r = retires(); if (r[coursId]?.includes(ex.id)) { r[coursId] = r[coursId].filter(x => x !== ex.id); ecrire('site.retires', r); }
+  return versAtelier('valider', coursId, ex);
 }
 export function retirerExercice(coursId, id) {
   const tous = exercicesValides();
   tous[coursId] = (tous[coursId] ?? []).filter(x => x.id !== id);
   ecrire('site.valides', tous);
+  const r = retires(); r[coursId] = [...new Set([...(r[coursId] ?? []), id])]; ecrire('site.retires', r);
+  return versAtelier('retirer', coursId, id);
 }
-const valideParId = id => Object.values(exercicesValides()).flat().find(x => x.id === id);
+// Les exercices ajoutés par le professeur à un cours : ceux venus de l'Atelier avec le cours, plus ceux validés ici
+// (ceux d'ici gagnent : version plus récente), sans les retirés.
+export function exercicesAjoutes(c) {
+  const locaux = exercicesValides()[c.id] ?? [];
+  const caches = new Set([...(retires()[c.id] ?? []), ...locaux.map(x => x.id)]);
+  return [...(c.exercices_prof ?? []).filter(x => x?.id && !caches.has(x.id)), ...locaux];
+}
+const venusDeLAtelier = new Map();   // id → exercice (champ exercices_prof des cours déjà lus)
+const valideParId = id => Object.values(exercicesValides()).flat().find(x => x.id === id) ?? venusDeLAtelier.get(id);
 
 export const sommaire = () => lireJSON('index.json');
 // La VRAIE classe, préparée par l'Atelier (classe-reelle.json, gardée hors de git) ; sinon la classe fictive de la maquette.
@@ -57,7 +73,8 @@ export function titreLisible(t) {
 export async function cours(id) {
   const brut = await lireJSON(`cours/${id}.json`);
   const c = { ...brut, titre: titreLisible(brut.titre), titreCourt: brut.titreCourt ? titreLisible(brut.titreCourt) : brut.titreCourt };
-  const valides = (exercicesValides()[id] ?? []).map(x => x.id);
+  for (const x of c.exercices_prof ?? []) if (x?.id) venusDeLAtelier.set(x.id, x);
+  const valides = exercicesAjoutes(c).map(x => x.id);
   if (!c.blocs) return { ...c, exercices: [...(c.exercices ?? []), ...valides] };
   const { decouper, htmlDesBlocs } = await import('./cours/blocs.js');
   const { parties } = decouper(c.blocs);

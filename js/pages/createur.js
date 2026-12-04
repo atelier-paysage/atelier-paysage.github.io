@@ -105,23 +105,32 @@ export async function afficher(main) {
       h('div', { class: 'carte colonne-apercu' }, h('p', { class: 'etiquette-apercu' }, 'Aperçu élève'), apercu)));
   choisirType('paires', true);
 
-  // Arrivée depuis « Propositions d'exercices » → « Modifier » : on reprend la proposition, et on peut la valider ici.
+  // Arrivée depuis « Vérifier un cours et ses exercices » : « Modifier » (on reprend l'exercice) ou « J'écris mes questions »
+  // (exercice nouveau, sans données : on part de l'exemple du type). On le valide ici pour sa partie, à sa place
+  // (fin de partie, ou au milieu : « apres » = le bloc du cours juste avant, voir cours/milieu-partie.js).
   let brouillon = null;
   try { brouillon = JSON.parse(sessionStorage.getItem('site.brouillon')); sessionStorage.removeItem('site.brouillon'); } catch { /* rien */ }
   if (brouillon?.exercice && TYPES[brouillon.exercice.type]) {
     const e = brouillon.exercice;
-    choisirType(e.type, false);
-    titre.value = e.titre; consigne.value = e.consigne ?? ''; capacite.value = e.capacite ?? '';
-    if (e.type === 'trous') mode.value = e.donnees.mode ?? 'liste';
-    texte.value = donneesVersTexte(e.type, e.donnees);
+    if (e.donnees) {
+      choisirType(e.type, false);
+      titre.value = e.titre ?? ''; consigne.value = e.consigne ?? ''; capacite.value = e.capacite ?? '';
+      if (e.type === 'trous') mode.value = e.donnees.mode ?? 'liste';
+      texte.value = donneesVersTexte(e.type, e.donnees);
+    } else {
+      choisirType(e.type, true);
+      capacite.value = e.capacite ?? '';
+      setTimeout(() => titre.focus(), 0);
+    }
     rafraichir();
-    main.querySelector('.retour').href = `#/proposer/${brouillon.coursId}`;
-    main.querySelector('.retour').textContent = '← Propositions d\'exercices';
+    const place = e.apres != null ? { apres: e.apres, apresTexte: e.apresTexte } : {};
+    main.querySelector('.retour').href = `#/proposer/${brouillon.coursId}/${e.partie}`;
+    main.querySelector('.retour').textContent = '← Vérifier le cours';
     main.querySelector('.actions-createur').prepend(h('button', { class: 'bouton principal', type: 'button', onclick: () => {
       const { ex, errs } = exerciceCourant();
       if (errs.length) { sortie.textContent = 'Corrigez d\'abord les points en rouge.'; return; }
-      D.validerExercice(brouillon.coursId, { ...ex, id: e.id, partie: e.partie });
-      location.hash = `#/proposer/${brouillon.coursId}`;
-    } }, `✓ Valider pour la partie ${e.partie + 1}`));
+      D.validerExercice(brouillon.coursId, { ...ex, id: e.id ?? `${brouillon.coursId}-prof-${Date.now().toString(36)}`, partie: e.partie, ...place });
+      location.hash = `#/proposer/${brouillon.coursId}/${e.partie}`;
+    } }, `✓ Valider pour la partie ${e.partie + 1}${e.apres != null ? ' (au milieu)' : ''}`));
   }
 }

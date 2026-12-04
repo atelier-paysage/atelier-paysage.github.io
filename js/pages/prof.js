@@ -77,7 +77,7 @@ export async function afficher(main) {
         const a = h('a', { href: URL.createObjectURL(new Blob([contenu], { type: 'application/json' })), download: `resultats-site-${new Date().toISOString().slice(0, 10)}.json` });
         document.body.append(a); a.click(); a.remove();
       } }, '⬇ Exporter les résultats pour l\'Atelier'),
-      h('a', { class: 'bouton principal', href: '#/proposer' }, 'Propositions d\'exercices'),
+      h('a', { class: 'bouton principal', href: '#/proposer' }, '📖 Vérifier un cours et ses exercices'),
       h('a', { class: 'bouton secondaire', href: '#/stop-verifie' }, '🛑 Questions « Stop, vérifie ! » à valider'),
       h('a', { class: 'bouton secondaire', href: '#/creer' }, 'Créer un exercice'),
       h('button', { class: 'bouton danger', type: 'button', onclick: () => {
