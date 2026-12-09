@@ -11,9 +11,10 @@ import * as trivial from './trivial.js';
 import * as haie from './haie.js';
 
 export const JEUX = {
-  memory: { nom: 'Memory', icone: '🃏', phrase: 'Retrouve les paires : un mot et sa définition, un nom et son nom latin.', module: memory, ici: true, enLigne: true,
+  // Memory : mêmes règles que dans l'Atelier (idée 156, 09/12/2026 ; voir memory.js et memory-regles.js).
+  memory: { nom: 'Memory', icone: '🃏', phrase: 'Une carte à gauche, une carte à droite : la paire est-elle juste ?', module: memory, ici: true, enLigne: true,
     objectif: 'Ensemble : trouvez toutes les paires en peu de coups (2 fois et demie le nombre de paires au plus).',
-    regles: ['Les cartes sont retournées, face cachée.', 'À ton tour, retourne 2 cartes : un mot et sa définition (ou un nom et son nom latin).', 'Si elles vont ensemble, tu gagnes la paire et tu rejoues. Sinon, elles se retournent et c’est au suivant.', 'Le joueur qui a le plus de paires à la fin gagne.'] },
+    regles: ['À gauche les mots (ou les noms des végétaux), à droite leurs définitions (ou leurs photos). Une lettre ou un numéro au dos aide à se souvenir des cartes.', 'À ton tour, retourne une carte à gauche et une carte à droite, puis dis si la paire est juste : Oui ou Non.', 'Oui et la paire est juste : +3 points, les cartes restent visibles et tu rejoues. Oui mais elle est fausse : −1 point. Non : les cartes se retournent.', 'Après une erreur ou un Non, c’est au suivant. Le joueur qui a le plus de points à la fin gagne.'] },
   duel: { nom: 'Duel de questions', icone: '⚔️', phrase: 'Chacun son tour, une question. Le plus de bonnes réponses gagne.', module: duel, ici: true, enLigne: true,
     objectif: 'Ensemble : l’équipe doit réussir au moins 7 questions sur 10.',
     regles: ['Chacun son tour, une question s’affiche avec plusieurs réponses.', 'Lis bien la question, puis clique sur la bonne réponse.', 'Bonne réponse : 1 point. La bonne réponse s’affiche toujours, pour apprendre.', 'Le joueur qui a le plus de points à la fin gagne.'] },

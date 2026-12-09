@@ -29,17 +29,6 @@ main:has(.deux-colonnes) { max-width: 1100px; }
 .statut-jeu .joueur.a-toi { border-color: #c98a3a; background: var(--soleil-clair); }
 .statut-jeu .message { font-weight: 700; color: var(--vert); }
 
-.memory-grille { display: grid; gap: 10px; grid-template-columns: repeat(var(--colonnes, 4), 1fr); max-width: 760px; }
-.carte-memory { position: relative; aspect-ratio: 4 / 3; border: 0; border-radius: 14px; padding: 0; font: inherit; cursor: pointer; perspective: 600px; background: transparent; }
-.carte-memory .dos, .carte-memory .recto { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; border-radius: 14px; backface-visibility: hidden; transition: transform .35s; box-shadow: var(--ombre); }
-.carte-memory .dos { background: repeating-linear-gradient(45deg, #3f6b35, #3f6b35 10px, #4a7a3f 10px, #4a7a3f 20px); color: #fff; font-size: 1.8rem; }
-.carte-memory .recto { transform: rotateY(180deg); background: var(--surface); color: var(--texte); border: 2px solid var(--trait); font-size: .95rem; font-weight: 700; line-height: 1.25; text-align: center; overflow: hidden; }
-.carte-memory.face-b .recto { font-weight: 400; font-size: .88rem; }
-.carte-memory.ouverte .dos, .carte-memory.trouvee .dos { transform: rotateY(180deg); }
-.carte-memory.ouverte .recto, .carte-memory.trouvee .recto { transform: rotateY(0); }
-.carte-memory.trouvee { cursor: default; }
-.carte-memory.trouvee.joueur-0 .recto { border-color: #4f9a3c; background: var(--vert-clair); }
-.carte-memory.trouvee.joueur-1 .recto { border-color: #c98a3a; background: var(--soleil-clair); }
 
 .question-duel h3 { font-size: 1.25rem; margin: .3em 0 .8em; }
 .a-qui { margin: 0; font-weight: 700; color: #c98a3a; }
@@ -96,8 +85,6 @@ main:has(.deux-colonnes) { max-width: 1100px; }
 .resultat-partie .actions-village { justify-content: center; display: flex; gap: 10px; flex-wrap: wrap; }
 
 @media (max-width: 600px) {
-  .memory-grille { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .carte-memory .recto { font-size: .8rem; padding: 4px; }
   .choix-jeux { grid-template-columns: 1fr; }
 }
 
@@ -270,3 +257,65 @@ main:has(.carte.course) { max-width: 1240px; }                 /* la course : un
 .tableau-compte-rendu tr + tr { border-top: 1px solid var(--trait); }
 .compte-rendu .pastille-niveau { display: inline-block; margin: 2px 4px 2px 0; }
 @media print { body * { visibility: hidden; } .compte-rendu, .compte-rendu * { visibility: visible; } .compte-rendu { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; } .compte-rendu button { display: none; } }
+
+/* ——— Memory, comme dans l'Atelier (idée 156, 09/12/2026) : identifications à gauche (vert sapin), photos ou
+   définitions à droite (bordeaux), cartes au format A6 aussi grandes que possible (taille calculée dans memory.js) ——— */
+main:has(.mem-jeu) { max-width: 1400px; }
+.mem-jeu { position: relative; display: flex; flex-direction: column; gap: 8px; height: max(440px, calc(100dvh - 200px)); padding: 8px; box-sizing: border-box; border-radius: 14px; background: linear-gradient(135deg, #e9f1e2, #cfe0c4); color: #1f2a1f; }
+.mem-jeu:fullscreen { height: 100vh; border-radius: 0; padding: 10px 12px; }
+.mem-bandeau { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-right: 40px; }
+.mem-jeu:fullscreen .mem-bandeau { padding-right: 0; }
+.mem-compte { font-weight: 700; }
+.mem-joueur { padding: 4px 10px; border-radius: 99px; background: #fff; border: 2px solid transparent; font-weight: 700; font-size: .92rem; }
+.mem-joueur.actif { border-color: #1e4d2b; color: #1e4d2b; }
+.mem-message { font-weight: 700; color: #2f5228; }
+.mem-vide { flex: 1; }
+.mem-zones { flex: 1; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.mem-zone { display: flex; flex-direction: column; min-height: 0; min-width: 0; padding: 6px 8px 8px; border: 3px solid; border-radius: 12px; background: rgba(255,255,255,.45); }
+.mem-zone h3 { margin: 0 0 4px; font-size: 1rem; }
+.mem-zone.identification { border-color: #1e4d2b; } .mem-zone.identification h3 { color: #1e4d2b; }
+.mem-zone.photo { border-color: #7b1e2b; } .mem-zone.photo h3 { color: #7b1e2b; }
+.mem-grille { flex: 1; min-height: 0; min-width: 0; display: grid; gap: 8px; justify-content: center; align-content: center; overflow: hidden; }
+.mem-carte { position: relative; border: 0; padding: 0; border-radius: 10px; background: none; cursor: pointer; perspective: 900px; font: inherit; container-type: size; }
+.mem-carte > span { position: absolute; inset: 0; border-radius: 10px; border: clamp(3px, 2.4cqw, 8px) solid; box-sizing: border-box; backface-visibility: hidden; transition: transform .45s; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.mem-carte.identification > span { border-color: #1e4d2b; }
+.mem-carte.photo > span { border-color: #7b1e2b; }
+.mem-dos { display: flex; align-items: center; justify-content: center; font-size: 30cqw; background: repeating-linear-gradient(45deg, #3f6b35 0 12px, #4f7d43 12px 24px); }
+.mem-dos.motif { background: #fff center / cover no-repeat; }
+.mem-face { transform: rotateY(180deg); background: #fff; color: #1f2a1f; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqh; padding: 7cqw; text-align: center; }
+.mem-face.identification b { font-size: clamp(11px, 11cqw, 40px); line-height: 1.15; }
+.mem-face.identification i { font-size: clamp(10px, 9cqw, 32px); }
+.mem-face.definition { font-size: clamp(10px, 8.5cqw, 28px); line-height: 1.2; }
+.mem-face.photo { padding: 0; }
+.mem-face.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mem-carte.ouverte .mem-dos, .mem-carte.trouvee .mem-dos { transform: rotateY(180deg); }
+.mem-carte.ouverte .mem-face, .mem-carte.trouvee .mem-face { transform: rotateY(360deg); }
+.mem-carte.trouvee { cursor: default; }
+.mem-carte.trouvee .mem-face { outline: 4px solid #3f9a3d; outline-offset: -4px; }
+.mem-carte.refus { animation: mem-refus .35s; }
+@keyframes mem-refus { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.mem-repere { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); min-width: 1.9em; height: 1.9em; padding: 0 .3em; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 99px; background: #fff; border: 2px solid; font-weight: 700; font-size: clamp(11px, 12cqw, 40px); }
+.mem-carte.identification .mem-repere { color: #1e4d2b; border-color: #1e4d2b; }
+.mem-carte.photo .mem-repere { color: #7b1e2b; border-color: #7b1e2b; }
+.mem-calque { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: rgba(20, 35, 18, .55); }
+.mem-calque[hidden] { display: none; }
+.mem-calque.bas { background: transparent; align-items: flex-end; padding-bottom: 18px; pointer-events: none; }
+.mem-calque.bas > * { pointer-events: auto; }
+.mem-annonce, .mem-question { background: #fff; color: #1f2a1f; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.35); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.mem-annonce { padding: 22px 34px; min-width: min(420px, 90%); max-width: 90%; max-height: 90%; overflow: auto; box-sizing: border-box; }
+.mem-question { padding: 14px 28px; }
+.mem-au-tour { font-size: 1.6rem; font-weight: 700; color: #555; }
+.mem-qui { font-size: clamp(2rem, 5vw, 4rem); font-weight: 700; color: #1e4d2b; line-height: 1.1; }
+.mem-resultat { font-size: 1.5rem; font-weight: 700; color: #a12a1a; }
+.mem-resultat.juste { color: #2f7d2c; }
+.mem-question-texte { font-size: 1.7rem; font-weight: 700; }
+.mem-boutons { display: flex; gap: 14px; }
+.mem-boutons .bouton { min-width: 110px; font-size: 1.2rem; }
+.mem-scores { margin: 0; padding-left: 1.4em; text-align: left; columns: 2 160px; }
+.mem-scores li.moi { font-weight: 700; }
+@media (max-width: 600px) and (orientation: portrait) {
+  .mem-zones { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .mem-question-texte { font-size: 1.3rem; }
+  .mem-annonce { padding: 16px; }
+  .mem-jeu { height: max(520px, calc(100dvh - 150px)); }
+}
