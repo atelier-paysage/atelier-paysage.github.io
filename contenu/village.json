@@ -76,10 +76,6 @@
           "titre": "Fiche de suivi de stage",
           "detail": "À faire remplir par ton maître de stage.",
           "a_rendre": true
-        },
-        {
-          "titre": "Liste des EPI",
-          "detail": "Les équipements de protection à avoir pour l'atelier."
         }
       ]
     }
