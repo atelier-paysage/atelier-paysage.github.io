@@ -6,6 +6,33 @@ import { dessinerBatiment } from '../jeu/batiments.js';
 import { bilanCours } from './calculs.js';
 import { annoncer } from '../jeu/annonce.js';
 import { bordures } from '../jeu/bordures.js';
+import { deposerDocument } from '../depot-document.js';
+
+// La zone « Déposer mon document » sous un document à rendre (idée 179).
+function zoneDepot(doc, code, rafraichir) {
+  const deja = D.depotsDe(code, doc.titre)[0];
+  const etat = h('p', { class: 'etat-depot petit', role: 'status' },
+    deja ? `✓ Déposé le ${new Date(deja.date).toLocaleDateString('fr-FR')} à ${new Date(deja.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}${deja.nom ? ` (${deja.nom})` : ''}. C'est envoyé à ton professeur.` : '');
+  const barre = h('progress', { max: 1, value: 0, hidden: true });
+  const choisir = h('input', { type: 'file', accept: 'image/*,application/pdf,.pdf,.docx,.odt', hidden: true, 'aria-label': `Déposer : ${doc.titre}` });
+  const bouton = h('button', { type: 'button', class: ['bouton', deja ? 'secondaire' : 'principal'], onclick: () => choisir.click() },
+    deja ? '📤 Déposer une autre page ou version' : '📤 Déposer mon document');
+  choisir.addEventListener('change', async () => {
+    const fichier = choisir.files?.[0];
+    if (!fichier) return;
+    bouton.disabled = true; barre.hidden = false; barre.value = 0; etat.textContent = 'Envoi en cours… ne ferme pas la page.';
+    try {
+      await deposerDocument({ document: doc.titre, fichier, avancer: f => { barre.value = f; } });
+      etat.textContent = 'Merci ! Ton document est envoyé à ton professeur. ✅';
+      if (!D.demandesEnAttente(code).length) annoncer('Merci ! La tempête se calme ☀️');
+      setTimeout(rafraichir, 1500);
+    } catch (e) { etat.textContent = e.message; bouton.disabled = false; barre.hidden = true; }
+    choisir.value = '';
+  });
+  return h('div', { class: 'zone-depot' },
+    h('p', { class: 'doux petit' }, 'À rendre : prends-le en photo (une photo par page) ou envoie le PDF.'),
+    h('div', { class: 'ligne-depot' }, bouton, choisir), barre, etat);
+}
 
 export async function afficher(main, [id]) {
   const village = await D.village();
@@ -28,14 +55,18 @@ export async function afficher(main, [id]) {
     };
     const docs = [...documents].sort((x, y) => demandes.some(d => d.document === y.titre) - demandes.some(d => d.document === x.titre));
     sectionDocs = h('section', {}, h('h2', {}, 'Les documents'),
-      demandes.length ? h('p', { class: 'bandeau-demande', role: 'alert' }, '⛈️ Ton professeur te demande un document. Ouvre-le pour calmer la tempête sur le village.') : null,
+      demandes.length ? h('p', { class: 'bandeau-demande', role: 'alert' }, demandes.some(d => d.rendre)
+        ? '⛈️ Ton professeur te demande de lui rendre un document. Dépose-le (photo ou PDF) pour calmer la tempête sur le village.'
+        : '⛈️ Ton professeur te demande un document. Ouvre-le pour calmer la tempête sur le village.') : null,
       h('div', { class: 'liste-documents' }, docs.map(doc => {
         const demande = demandes.find(d => d.document === doc.titre);
         const vu = D.actionsDe(code).some(a => a.type === 'document-vu' && a.document === doc.titre);
-        return h('button', { type: 'button', class: ['ligne-document', 'carte', demande && 'demande'], onclick: () => ouvrir(doc) },
+        const ligne = h('button', { type: 'button', class: ['ligne-document', 'carte', demande && 'demande'], onclick: () => ouvrir(doc) },
           h('span', { class: 'icone-type', 'aria-hidden': 'true' }, demande ? '⛈️' : '📄'),
           h('span', { class: 'quoi' }, h('strong', {}, doc.titre), h('span', { class: 'doux petit' }, demande?.message || doc.detail || '')),
-          h('span', { class: ['score', demande ? 'moyen' : vu ? 'bien' : 'vide'] }, demande ? 'Demandé · Ouvrir' : vu ? '✓ Lu' : doc.fichier ? 'Ouvrir' : 'Voir'));
+          h('span', { class: ['score', demande ? 'moyen' : vu ? 'bien' : 'vide'] }, demande ? (demande.rendre ? 'À déposer' : 'Demandé · Ouvrir') : vu ? '✓ Lu' : doc.fichier ? 'Ouvrir' : 'Voir'));
+        // Un document à rendre (idée 179) : l'élève peut le déposer (photo ou PDF), son professeur le reçoit.
+        return doc.a_rendre || demande?.rendre ? h('div', { class: 'document-a-rendre' }, ligne, zoneDepot(doc, code, () => afficher(main, [id]))) : ligne;
       })));
   }
   const cours = (await D.tousLesCours()).filter(c => c.mp === b.id);

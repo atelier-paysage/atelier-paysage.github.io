@@ -18,6 +18,7 @@ import { champsACompleter } from './completer.js';
 import { cacherReponses, retirerFichesPapier } from './reponses-cachees.js';
 import { boutonEcouter, arreterLecture } from './voix.js';
 import { proposer } from '../exercices/propositions.js';
+import { titreCorrect } from '../exercices/ecrire-correct.js';
 import { activerLearningApps } from './learningapps.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
 import { ouvrirCommentaire } from '../commentaire.js';
@@ -70,7 +71,7 @@ function exerciceDesMotsRouges(html, titre, partie) {
     mots += reps.length;
     if (phrases.length >= 5) break;
   }
-  if (mots >= 2) return { type: 'trous', titre: `${titre} : complète`, consigne: 'Complétez les phrases : choisissez le bon mot pour chaque trou.', partie, donnees: { mode: 'liste', texte: phrases.join(' ') } };
+  if (mots >= 2) return { type: 'trous', titre: `Complétez les phrases — ${titreCorrect(titre)}`, consigne: 'Lisez chaque phrase en entier. Pour chaque trou, ouvrez la liste et choisissez le mot du cours qui convient.', partie, donnees: { mode: 'liste', texte: phrases.join(' ') } };
   // 2. Des tableaux dont une case est en rouge → relier la ligne à sa réponse.
   const paires = [];
   for (const tr of div.querySelectorAll('tr')) {
@@ -80,7 +81,7 @@ function exerciceDesMotsRouges(html, titre, partie) {
     if (rouge && autre) paires.push([autre.textContent.replace(/\s+/g, ' ').trim(), rouge.textContent.replace(/\s+/g, ' ').trim()]);
     if (paires.length >= 6) break;
   }
-  if (paires.length >= 3) return { type: 'paires', titre: `${titre} : relie`, consigne: 'Reliez chaque élément à sa réponse.', partie, donnees: { paires } };
+  if (paires.length >= 3) return { type: 'paires', titre: `Reliez — ${titreCorrect(titre)}`, consigne: 'Reliez chaque élément de gauche à la réponse qui lui correspond à droite : touchez d’abord l’élément, puis sa réponse.', partie, donnees: { paires } };
   return null;
 }
 

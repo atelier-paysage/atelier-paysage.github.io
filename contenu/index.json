@@ -2,10 +2,8 @@
   "_lisez_moi": "Le sommaire du site : la classe, et la liste des cours dans l'ordre où les élèves les voient.",
   "classe": "classe.json",
   "cours": [
-    "taille-arbustes",
     "a566-les-differents-espaces-a-entretenir",
     "a383-le-desherbage",
-    "a361-les-differents-espaces-a-entretenir",
     "a571-les-materiels-manuels-et-leur-maintenanc"
   ],
   "village": "village.json"

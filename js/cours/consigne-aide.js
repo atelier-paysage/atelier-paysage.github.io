@@ -13,7 +13,10 @@ const sansAccents = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, ''
 // 1. Le verbe de la consigne → une phrase simple.
 const VERBES = [
   [/^(completez|complete|completer)\b.*schema|^legende/, 'Écris le nom de chaque partie montrée par un numéro ou une flèche.'],
-  [/^(completez|complete|completer)/, 'Il manque des mots. Écris (ou choisis) le mot qui manque dans chaque trou.'],
+  [/^(ouvrez|ouvre) la liste/, 'Il manque des mots. Clique sur la petite liste dans le trou, puis choisis le mot qui va dans la phrase.'],
+  [/^(ecris|ecrivez) le mot (du cours )?qui manque/, 'Il manque des mots. Écris toi-même le mot qui manque dans chaque trou.'],
+  [/^si elle dit la meme chose/, 'Pour chaque phrase, dis si elle est vraie ou fausse : vraie si c’est ce que dit le cours.'],
+  [/^(completez|complete|completer)/,'Il manque des mots. Écris (ou choisis) le mot qui manque dans chaque trou.'],
   [/^(reliez|relie|associez|associe)/, 'Mets ensemble chaque élément avec celui qui va avec.'],
   [/^(classez|classe|rangez|range|triez|trie).*(ordre|etape)/, 'Mets les étapes dans l’ordre : de la première à la dernière.'],
   [/^(remettez|remets|ordonnez|ordonne)/, 'Mets les éléments dans l’ordre : du premier au dernier.'],
@@ -53,8 +56,11 @@ const EXEMPLES = {
 };
 
 export function aidesConsigne(consigne, type) {
-  const v = sansAccents(consigne).trim();
-  const simple = VERBES.find(([re]) => re.test(v))?.[1] ?? 'Lis la consigne mot à mot. Le premier mot dit ce que tu dois faire.';
+  // Une consigne en plusieurs phrases (« Lis tout le texte. Pour chaque trou, choisis… ») : on cherche le verbe dans
+  // chaque phrase, puis après « pour chaque … , » (09/12/2026).
+  const morceaux = sansAccents(consigne).split(/[.!?]\s+|,\s+/).map(x => x.trim().replace(/^(dans|pour) chaque [^,]*,?\s*/, '')).filter(Boolean);
+  const simple = morceaux.map(v => VERBES.find(([re]) => re.test(v))?.[1]).find(Boolean)
+    ?? 'Lis la consigne mot à mot. Le premier mot dit ce que tu dois faire.';
   return [
     { titre: 'Je redis la consigne plus simplement', html: `<p>${simple}</p>` },
     { titre: 'Étape par étape', html: `<ol>${(ETAPES[type] ?? ETAPES.ouverte).map(e => `<li>${e}</li>`).join('')}</ol>` },

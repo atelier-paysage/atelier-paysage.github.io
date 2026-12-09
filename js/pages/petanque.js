@@ -1,12 +1,14 @@
 // Le terrain de pétanque : l'espace de jeu en commun. On y révise ensemble (de 2 à 8 élèves) ou seul pour
-// s'entraîner, avec 8 jeux (liste dans jeux/liste-jeux.js). Trois façons de jouer (au choix des élèves) :
-//   - ENSEMBLE (coopération, par défaut) : l'équipe contre le jeu, un objectif commun ; ne compte PAS au classement ;
-//   - LES UNS CONTRE LES AUTRES : la partie fait bouger le classement du module (façon Elo, comparé deux à deux) ;
-//   - SEUL : entraînement.
-// Et deux endroits (27/11/2026) : SUR CET ORDINATEUR (chaque coéquipier entre son code ET son mot de passe) ou
-// CHACUN SUR SON ORDINATEUR (une partie en ligne de 4 lettres, par Firebase : voir jeux/salon.js).
-// La partie est rangée dans l'espace de CHAQUE joueur : badges, feuilles et progression pour tous.
-// Les questions viennent seulement des cours cochés (l'option « tout le module », trop difficile, est retirée).
+// s'entraîner, avec 8 jeux (liste dans jeux/liste-jeux.js).
+// La page (idée 177, 09/12/2026, demande d'Anthony) : l'encadré d'accueil, puis une TUILE par jeu, puis tout en bas le
+// CLASSEMENT. Un clic sur un jeu ouvre ses réglages :
+//   1. Comment jouez-vous ? ENSEMBLE (l'équipe contre le jeu, ne compte PAS au classement), LES UNS CONTRE LES AUTRES
+//      (la partie fait bouger le classement du module, façon Elo), ou SEUL (entraînement) ;
+//   2. Où jouez-vous ? SUR CET ORDINATEUR, ou CHACUN SUR SON ORDINATEUR (partie en ligne de 4 lettres, jeux/salon.js) ;
+//   3. Que révisez-vous ? le module et les chapitres (les questions viennent seulement des chapitres cochés) ;
+//   puis, sur cet ordinateur, « Qui joue ? » : chaque camarade tape son code ET son mot de passe.
+// La partie est rangée dans l'espace de CHAQUE joueur (badges, feuilles, progression) et, si elle compte, dans le
+// classement commun de la classe (jeux/classement-commun.js) : tout le monde voit le même classement.
 import { h, vider } from '../dom.js';
 import * as D from '../donnees.js';
 import * as J from '../jeu/regles.js';
@@ -16,6 +18,7 @@ import { categories, paquetDeChapitres } from '../jeux/paquet.js';
 import { classement, niveau, apresPartieMulti, pointsDe, DEPART } from '../jeux/elo.js';
 import { JEUX } from '../jeux/liste-jeux.js';
 import { creerTable } from '../jeux/table.js';
+import { partiesDeLaClasse, partagerPartie } from '../jeux/classement-commun.js';
 import * as salon from '../jeux/salon.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
 import { lireTexte, arreterLecture, voixDisponible } from '../cours/voix.js';
@@ -24,17 +27,15 @@ const MAX_JOUEURS = 8;
 
 const VISITE_JEUX = [
   { icone: '🎯', titre: 'Le terrain de pétanque', texte: 'Ici, tu révises en jouant : seul, ou jusqu’à 8 camarades.' },
-  { icone: '📚', titre: 'Choisis le module', cible: '.onglets-categories', texte: 'MP1, MP2, MP3, MP4 ou les végétaux.' },
-  { icone: '📖', titre: 'Coche tes chapitres', cible: '.choix-chapitres', texte: 'Les questions viennent seulement des chapitres cochés.' },
-  { icone: '🃏', titre: 'Choisis ton jeu', cible: '.choix-jeux', texte: 'Memory, duel, pendu, mot juste, course du jardinier, Qui est-ce, Horti’Jardi Poursuit ou la haie avant l’orage.' },
-  { icone: '🤝', titre: 'Ensemble, contre ou seul', cible: '.modes', texte: 'Ensemble : toute l’équipe contre le jeu, sans classement. Les uns contre les autres : la partie compte pour le classement. Seul : pour t’entraîner.' },
-  { icone: '💻', titre: 'Où jouez-vous ?', cible: '.ou-jouer', texte: 'Sur cet ordinateur : chaque camarade tape son code et son mot de passe. Chacun sur son ordinateur : l’un crée la partie, les autres la rejoignent avec ses 4 lettres.' },
-  { icone: '🏆', titre: 'Le classement', cible: '.classement', texte: 'Battre un joueur mieux classé rapporte beaucoup de points. Ta ligne est en couleur.' },
+  { icone: '🃏', titre: 'Choisis ton jeu', cible: '.tuiles-jeux', texte: 'Clique sur la tuile d’un jeu : Memory, duel, pendu, mot juste, course du jardinier, Qui est-ce, Horti’Jardi Poursuit ou la haie avant l’orage.' },
+  { icone: '🤝', titre: 'Ensemble, contre ou seul', texte: 'Ensuite, choisis : Ensemble (toute l’équipe contre le jeu, sans classement), Les uns contre les autres (la partie compte pour le classement) ou Seul (pour t’entraîner).' },
+  { icone: '💻', titre: 'Où jouez-vous ?', texte: 'Sur cet ordinateur : chaque camarade tape son code et son mot de passe. Chacun sur son ordinateur : l’un crée la partie, les autres la rejoignent avec ses 4 lettres.' },
+  { icone: '🏆', titre: 'Le classement', cible: '.bloc-classement', texte: 'Tout en bas : le classement de toute la classe, module par module. Battre un joueur mieux classé rapporte beaucoup de points. Ta ligne est en couleur.' },
   { icone: '🍃', titre: 'Des feuilles pour ta forêt', texte: `Chaque partie en groupe rapporte ${J.FEUILLES_PAR_PARTIE} feuilles à chacun, ${J.PARTIES_PAR_JOUR} parties par jour au plus — même si tu as joué sur l’ordinateur d’un camarade.` },
 ];
 
-// Derniers choix (gardés pendant la visite). ou : ici | enligne.
-let memo = { categorie: 'RV', chapitres: [], jeu: 'memory', mode: 'coop', ou: 'ici', autres: [] };
+// Derniers choix (gardés pendant la visite). mode : coop | groupe | solo | null (pas encore choisi) ; ou : ici | enligne | null.
+let memo = { categorie: 'RV', classementCat: null, chapitres: [], jeu: 'memory', mode: null, ou: null, autres: [] };
 
 export async function afficher(main, params = []) {
   const moi = D.codeConnecte();
@@ -45,8 +46,14 @@ export async function afficher(main, params = []) {
   const coursSite = await D.tousLesCours();
   memo.autres = memo.autres.filter(c => codes.includes(c) && c !== moi);
   const dessin = dessinerBatiment('petanque', 0, 0);
-  const illustration = h('div', { class: 'illustration-batiment', html: `<svg viewBox="-110 -${dessin.hauteur + 40} 220 ${dessin.hauteur + 120}" aria-hidden="true">${dessin.svg}</svg>` });
+  const illustration = () => h('div', { class: 'illustration-batiment', html: `<svg viewBox="-110 -${dessin.hauteur + 40} 220 ${dessin.hauteur + 120}" aria-hidden="true">${dessin.svg}</svg>` });
   const enLigneOk = await import('../en-commun.js').then(m => m.enLignePossible()).catch(() => false);
+  const nomModule = c => (c.id === 'RV' ? `${c.icone} Reconnaissance des végétaux` : `${c.icone} ${c.id}`);
+
+  // Les parties du classement : d'abord celles de cet ordinateur, puis celles de toute la classe (lues en ligne).
+  let parties = D.toutesLesParties();
+  let communLu = null;          // null : en cours de lecture ; true : classement de la classe ; false : cet ordinateur seulement
+  const lireClassement = async () => { const r = await partiesDeLaClasse(codes); parties = r.parties; communLu = r.commun; };
 
   // Les chapitres proposés : les cours ouverts du module (Horti’Jardi Poursuit : tous les cours du site + les thèmes
   // des cartes papier d'Anthony).
@@ -60,21 +67,83 @@ export async function afficher(main, params = []) {
     return coursSite.filter(c => c.mp === cat.id).map(c => ({ id: c.id, titre: c.titreCourt ?? c.titre, groupe: cat.id }));
   }
 
-  async function accueil(erreur = '') {
-    const cat = cats.find(c => c.id === memo.categorie) ?? cats[0];
+  // Rejoindre la partie en ligne d'un camarade (4 lettres) : sur l'accueil et dans les réglages « chacun sur son ordinateur ».
+  function blocRejoindre(retour) {
+    const champ = h('input', { type: 'text', class: 'champ-salon', maxlength: 4, autocomplete: 'off', placeholder: 'K7QM', 'aria-label': 'Les 4 lettres de la partie' });
+    const rejoindre = () => salon.rejoindre(main, String(champ.value).toUpperCase().trim(), { moi, lancer: s => explicationEnLigne(s), retour })
+      .catch(err => retour(err.message));
+    champ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); rejoindre(); } });
+    return h('div', { class: 'rejoindre-salon' }, h('span', {}, '🌐 Rejoindre la partie d’un camarade :'), champ, h('button', { type: 'button', class: 'bouton secondaire', onclick: rejoindre }, 'Rejoindre'));
+  }
+
+  const entete = () => [
+    h('a', { class: 'retour', href: '#/' }, '← Retour au village'),
+    h('button', { type: 'button', class: 'bouton-aide-cours', onclick: () => lancerVisite('jeux', moi, VISITE_JEUX) }, '❓ Aide'),
+    h('header', { class: ['entete-batiment', 'style-petanque'] }, illustration(),
+      h('div', {}, h('p', { class: 'module' }, 'Jeux · Le terrain de pétanque'), h('h1', {}, 'Réviser ensemble'),
+        h('p', {}, 'Défie tes camarades (jusqu’à 8), gagne des points dans le classement du module et des feuilles pour ta forêt.')))];
+
+  // ——— L'accueil : l'encadré, les tuiles des jeux, le classement tout en bas ———
+  function accueil(erreur = '') {
+    const zoneClassement = h('section', { class: ['carte', 'bloc-classement'] });
+    vider(main, ...entete(),
+      h('section', { class: ['carte', 'bloc-jeux'] },
+        h('h2', {}, '🎯 Choisis ton jeu'),
+        h('div', { class: 'tuiles-jeux' }, Object.entries(JEUX).map(([cle, j]) => h('button', { type: 'button', class: 'tuile-jeu',
+          onclick: () => { if (memo.jeu !== cle) { memo.jeu = cle; memo.chapitres = []; } memo.mode = null; memo.ou = null; reglerJeu(); } },
+          h('span', { class: 'icone', 'aria-hidden': 'true' }, j.icone), h('strong', {}, j.nom), h('span', { class: 'doux petit' }, j.phrase),
+          h('span', { class: 'etiquettes-jeu' },
+            j.coopSeul ? h('span', { class: 'etiquette-coop' }, '🤝 jeu d’équipe') : null,
+            j.deux ? h('span', { class: 'etiquette-coop' }, '👥 à deux') : null,
+            j.enLigne ? h('span', { class: 'etiquette-coop' }, '🌐 en ligne possible') : null)))),
+        enLigneOk ? blocRejoindre(m => accueil(typeof m === 'string' ? m : '')) : null,
+        erreur ? h('p', { class: 'erreur', role: 'alert' }, erreur) : null),
+      zoneClassement);
+    dessinerClassement(zoneClassement);
+    lireClassement().then(() => { if (zoneClassement.isConnected) dessinerClassement(zoneClassement); }).catch(() => null);
+    visiteSiPremiereFois('jeux', moi, VISITE_JEUX);
+  }
+
+  function dessinerClassement(zone) {
+    const cat = cats.find(c => c.id === memo.classementCat) ?? cats.find(c => c.id === memo.categorie) ?? cats[0];
+    const lignes = classement(cat.id, codesClassement, parties);
+    vider(zone,
+      h('h2', {}, '🏆 Le classement'),
+      h('nav', { class: 'onglets-categories', 'aria-label': 'Classement de quel module ?' }, cats.map(c => h('button', { type: 'button', class: ['onglet', c.id === cat.id && 'actif'],
+        'aria-pressed': c.id === cat.id ? 'true' : 'false', onclick: () => { memo.classementCat = c.id; dessinerClassement(zone); } }, nomModule(c)))),
+      communLu === null ? h('p', { class: 'doux petit' }, '⏳ Je récupère les parties de toute la classe…')
+        : communLu ? h('p', { class: 'doux petit' }, `✅ Classement de toute la classe · ${parties.filter(p => p.categorie === cat.id).length} partie(s) dans ce module.`)
+          : h('p', { class: 'doux petit avertissement-classement' }, '⚠️ Seulement les parties jouées sur cet ordinateur : le classement de toute la classe n’a pas pu être lu (pas d’Internet ?). Rien n’est perdu : les parties sont gardées et partiront plus tard.'),
+      h('table', { class: 'classement' },
+        h('thead', {}, h('tr', {}, h('th', {}, '#'), h('th', {}, 'Élève'), h('th', {}, 'Points'), h('th', {}, 'Niveau'), h('th', { title: 'Victoires – égalités – défaites' }, 'V-N-D'))),
+        h('tbody', {}, lignes.map((l, i) => {
+          const nv = niveau(l.points);
+          return h('tr', { class: l.code === moi ? 'moi' : null },
+            h('td', {}, i === 0 && l.parties ? '🥇' : i === 1 && l.parties ? '🥈' : i === 2 && l.parties ? '🥉' : i + 1),
+            h('td', { class: 'code' }, l.code === moi ? `${l.code} (toi)` : l.code),
+            h('td', { class: 'points' }, l.points),
+            h('td', {}, `${nv.icone} ${nv.nom}`),
+            h('td', { class: 'doux' }, `${l.victoires}-${l.egalites}-${l.defaites}`));
+        }))),
+      h('details', { class: 'petit' }, h('summary', {}, 'Comment marchent les points ?'),
+        h('p', {}, `Tout le monde commence à ${DEPART} points. Seules les parties « Les uns contre les autres » comptent (pas « Ensemble », pas « Seul »). À la fin d'une partie, chaque joueur est comparé à chacun des autres : battre un joueur mieux classé rapporte beaucoup de points, battre un joueur moins bien classé en rapporte peu. C'est le système « Elo » des échecs.`),
+        h('p', {}, `Chaque partie en groupe rapporte aussi +${J.FEUILLES_PAR_PARTIE} 🍃 à chacun pour sa forêt (${J.PARTIES_PAR_JOUR} parties par jour au plus).`)));
+  }
+
+  // ——— Les réglages d'un jeu : comment, où, quoi réviser ———
+  async function reglerJeu(erreur = '') {
     const jeu = JEUX[memo.jeu];
-    if (jeu.coopSeul && memo.mode === 'groupe') memo.mode = 'coop';
-    if (jeu.sansCoop && memo.mode === 'coop') memo.mode = 'groupe';
-    if (!jeu.ici && memo.mode !== 'solo') memo.ou = 'enligne';
-    if (!jeu.enLigne) memo.ou = 'ici';
+    const cat = cats.find(c => c.id === memo.categorie) ?? cats[0];
+    if (jeu.coopSeul && memo.mode === 'groupe') memo.mode = null;
+    if (jeu.sansCoop && memo.mode === 'coop') memo.mode = null;
+    if (memo.mode && memo.mode !== 'solo' && !jeu.ici) memo.ou = 'enligne';
+    if (!jeu.enLigne || (!enLigneOk && memo.ou === 'enligne')) memo.ou = jeu.ici ? 'ici' : null;
     const proposes = await chapitresProposes(cat);
     memo.chapitres = memo.chapitres.filter(id => proposes.some(p => p.id === id));
     if (!memo.chapitres.length && proposes.length && !jeu.chapitres) memo.chapitres = [proposes[0].id];
-    const lignes = classement(cat.id, codesClassement);
 
-    // ——— Les chapitres (cases à cocher) ———
     const [mini, maxi] = jeu.chapitres ?? [1, 99];
-    const cocher = (id, oui) => { memo.chapitres = oui ? [...new Set([...memo.chapitres, id])] : memo.chapitres.filter(x => x !== id); accueil(); };
+    const cocher = (id, oui) => { memo.chapitres = oui ? [...new Set([...memo.chapitres, id])] : memo.chapitres.filter(x => x !== id); reglerJeu(); };
     const groupes = [...new Set(proposes.map(p => p.groupe))];
     const blocChapitres = jeu.sansChapitre ? null : h('fieldset', { class: 'choix-chapitres' },
       h('legend', {}, jeu.chapitres ? `📖 Coche de ${mini} à ${maxi} chapitres (${memo.chapitres.length} choisi${memo.chapitres.length > 1 ? 's' : ''})` : '📖 Réviser les chapitres :'),
@@ -84,106 +153,104 @@ export async function afficher(main, params = []) {
           h('input', { type: 'checkbox', checked: memo.chapitres.includes(p.id), disabled: !memo.chapitres.includes(p.id) && memo.chapitres.length >= maxi, onchange: e => cocher(p.id, e.target.checked) }),
           ` ${p.titre}`)))) : h('p', { class: 'doux' }, 'Pas encore de cours ouvert dans ce module : choisis un autre module.'));
 
-    // ——— Les joueurs sur cet ordinateur : code + mot de passe ———
+    const gros = (actif, icone, titre, sous, onclick, desactive = false, aide = '') => h('button', { type: 'button', role: 'radio', 'aria-checked': actif ? 'true' : 'false',
+      class: ['gros-choix', actif && 'actif'], disabled: desactive, title: aide, onclick },
+      h('span', { class: 'icone', 'aria-hidden': 'true' }, icone), h('strong', {}, titre), h('span', { class: 'doux petit' }, sous));
+    const choisirMode = m => { memo.mode = m; reglerJeu(); };
+    const choisirOu = o => { memo.ou = o; reglerJeu(); };
+    const pret = memo.mode === 'solo' || (memo.mode && memo.ou);
+    const verifierChoix = () => {
+      if (!jeu.sansChapitre && memo.chapitres.length < mini) return jeu.chapitres ? `Coche au moins ${mini} chapitres.` : 'Coche au moins un chapitre.';
+      return '';
+    };
+    const continuer = () => {
+      const e = verifierChoix(); if (e) return reglerJeu(e);
+      if (memo.mode === 'solo') return explication(cat, [moi], null);
+      return quiJoue();
+    };
+    const creerEnLigne = async () => {
+      const e = verifierChoix(); if (e) return reglerJeu(e);
+      const reglages = await reglagesPartie(cat);
+      salon.creer(main, { ...reglages, hote: moi, joueurs: [moi] }, { moi, deux: !!jeu.deux, lancer: s => explicationEnLigne(s), retour: m => reglerJeu(typeof m === 'string' ? m : '') })
+        .catch(err => reglerJeu(err.message));
+    };
+    const pasAssez = !!(jeu.chapitres && memo.chapitres.length < mini);
+
+    vider(main,
+      h('button', { type: 'button', class: 'retour lien', onclick: () => accueil() }, '← Retour aux jeux'),
+      h('section', { class: ['carte', 'reglages-jeu'] },
+        h('header', { class: 'titre-reglages' }, h('span', { class: 'icone', 'aria-hidden': 'true' }, jeu.icone),
+          h('div', {}, h('h1', {}, jeu.nom), h('p', { class: 'doux' }, jeu.phrase))),
+        h('h2', {}, '1. Comment jouez-vous ?'),
+        h('div', { class: 'gros-choix-ligne modes', role: 'radiogroup', 'aria-label': 'Comment jouez-vous ?' },
+          jeu.sansCoop ? null : gros(memo.mode === 'coop', '🤝', 'Ensemble', 'Toute l’équipe contre le jeu. Ne compte pas pour le classement.', () => choisirMode('coop')),
+          jeu.coopSeul ? null : gros(memo.mode === 'groupe', '👥', jeu.deux ? 'À deux' : 'Les uns contre les autres', 'Compte pour le classement du module.', () => choisirMode('groupe')),
+          gros(memo.mode === 'solo', '🙋', 'Seul', jeu.deux ? 'Contre l’ordinateur.' : 'Pour t’entraîner. Ne compte pas pour le classement.', () => choisirMode('solo'))),
+        memo.mode && memo.mode !== 'solo' ? [
+          h('h2', {}, '2. Où jouez-vous ?'),
+          h('div', { class: 'gros-choix-ligne ou-jouer', role: 'radiogroup', 'aria-label': 'Où jouez-vous ?' },
+            gros(memo.ou === 'ici', '💻', 'Sur cet ordinateur', 'Chacun son tour sur le même écran. Chaque camarade tape son code et son mot de passe.', () => choisirOu('ici'),
+              !jeu.ici, jeu.ici ? '' : 'Ce jeu n’a pas de sens sur un seul écran (on verrait la carte de l’autre).'),
+            gros(memo.ou === 'enligne', '🌐', 'Chacun sur son ordinateur', enLigneOk ? 'L’un crée la partie, les autres la rejoignent avec ses 4 lettres.' : 'Demande Internet.', () => choisirOu('enligne'),
+              !jeu.enLigne || !enLigneOk, !enLigneOk ? 'Le jeu en ligne demande Internet.' : ''))] : null,
+        pret ? [
+          jeu.sansChapitre ? null : h('h2', {}, `${memo.mode === 'solo' ? 2 : 3}. Que révisez-vous ?`),
+          jeu.chapitres || jeu.sansChapitre ? null : h('nav', { class: 'onglets-categories', 'aria-label': 'Modules' }, cats.map(c => h('button', { type: 'button', class: ['onglet', c.id === cat.id && 'actif'],
+            'aria-pressed': c.id === cat.id ? 'true' : 'false', onclick: () => { memo.categorie = c.id; memo.chapitres = []; reglerJeu(); } }, nomModule(c)))),
+          blocChapitres,
+          erreur ? h('p', { class: 'erreur', role: 'alert' }, erreur) : null,
+          memo.mode === 'solo' || memo.ou === 'ici'
+            ? h('button', { type: 'button', class: 'bouton principal large', onclick: continuer, disabled: pasAssez }, memo.mode === 'solo' ? `${jeu.icone} Lancer la partie` : '➡️ Continuer : qui joue ?')
+            : h('div', { class: 'en-ligne-actions' },
+              h('button', { type: 'button', class: 'bouton principal large', onclick: creerEnLigne, disabled: pasAssez }, '🌐 Créer une partie en ligne'),
+              blocRejoindre(m => reglerJeu(typeof m === 'string' ? m : '')))]
+          : h('p', { class: 'doux consigne-choix' }, memo.mode ? '👆 Choisis où vous jouez.' : '👆 Choisis comment vous jouez.')));
+  }
+
+  // ——— Sur cet ordinateur : qui joue ? Chaque camarade prouve que c'est bien lui (code + mot de passe) ———
+  function quiJoue(erreur = '') {
+    const jeu = JEUX[memo.jeu];
+    const cat = cats.find(c => c.id === memo.categorie) ?? cats[0];
     const champCode = h('input', { type: 'text', id: 'adversaire', autocomplete: 'off', maxlength: 8, placeholder: 'Code', 'aria-label': 'Code du camarade' });
     const champMdp = h('input', { type: 'password', id: 'adversaire-mdp', autocomplete: 'off', maxlength: 12, placeholder: 'Mot de passe', 'aria-label': 'Mot de passe du camarade' });
     const ajouter = async () => {
       const autre = String(champCode.value).toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (!autre) return;
-      if (autre === moi) return accueil('C’est ton propre code : ajoute un camarade.');
-      if (memo.autres.includes(autre)) return accueil('Ce joueur est déjà inscrit.');
-      if (memo.autres.length >= MAX_JOUEURS - 1) return accueil(`${MAX_JOUEURS} joueurs au plus.`);
+      if (!autre) return quiJoue('Tape le code du camarade.');
+      if (autre === moi) return quiJoue('C’est ton propre code : ajoute un camarade.');
+      if (memo.autres.includes(autre)) return quiJoue('Ce joueur est déjà inscrit.');
+      if (memo.autres.length >= MAX_JOUEURS - 1) return quiJoue(`${MAX_JOUEURS} joueurs au plus.`);
       const r = await D.verifierMotDePasse(autre, champMdp.value);
-      if (r.erreur === 'code') return accueil('Ce code n’existe pas dans la classe.');
-      if (r.erreur) return accueil(`Le mot de passe de ${autre} n’est pas le bon.`);
+      if (r.erreur === 'code') return quiJoue('Ce code n’existe pas dans la classe.');
+      if (r.erreur) return quiJoue(`Le mot de passe de ${autre} n’est pas le bon.`);
       const commun = await import('../en-commun.js');
       commun.ajouterCoequipier(autre, await commun.cleEspace(autre, champMdp.value));
-      memo.autres.push(autre); await accueil();
+      memo.autres.push(autre); quiJoue();
       document.getElementById('adversaire')?.focus();
     };
     for (const c of [champCode, champMdp]) c.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ajouter(); } });
-
-    const verifierChoix = () => {
-      if (!jeu.sansChapitre && memo.chapitres.length < mini) return jeu.chapitres ? `Coche au moins ${mini} chapitres.` : 'Coche au moins un chapitre.';
-      if (memo.mode === 'groupe' && jeu.coopSeul) return 'Ce jeu se joue en équipe : choisis « Ensemble » ou « Seul ».';
-      return '';
+    const lancer = async () => {
+      if (champCode.value.trim()) return ajouter();
+      if (!memo.autres.length && memo.mode === 'groupe') return quiJoue('Ajoute au moins un camarade (son code et son mot de passe) pour jouer les uns contre les autres.');
+      explication(cat, [moi, ...memo.autres], null);
     };
-    const commencerIci = async () => {
-      const e = verifierChoix(); if (e) return accueil(e);
-      let joueurs = [moi];
-      if (memo.mode !== 'solo') {
-        if (champCode.value.trim()) { await ajouter(); return; }
-        if (!memo.autres.length && memo.mode === 'groupe') return accueil('Ajoute au moins un camarade (son code et son mot de passe), ou choisis « Seul ».');
-        joueurs = [moi, ...memo.autres];
-      }
-      explication(cat, joueurs, null);
-    };
-    const creerEnLigne = async () => {
-      const e = verifierChoix(); if (e) return accueil(e);
-      const reglages = await reglagesPartie(cat);
-      salon.creer(main, { ...reglages, hote: moi, joueurs: [moi] }, { moi, deux: !!jeu.deux, lancer: s => explicationEnLigne(s), retour: () => accueil() })
-        .catch(err => accueil(err.message));
-    };
-    const champSalon = h('input', { type: 'text', class: 'champ-salon', maxlength: 4, autocomplete: 'off', placeholder: 'K7QM', 'aria-label': 'Les 4 lettres de la partie' });
-    const rejoindre = () => salon.rejoindre(main, String(champSalon.value).toUpperCase().trim(), { moi, lancer: s => explicationEnLigne(s), retour: () => accueil() })
-      .catch(err => accueil(err.message));
-    champSalon.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); rejoindre(); } });
-
-    const bouton = (actif, texte, onclick, desactive = false, titre = '') => h('button', { type: 'button', role: 'radio', 'aria-checked': actif ? 'true' : 'false', class: ['onglet', actif && 'actif'], disabled: desactive, title: titre, onclick }, texte);
-    const ici = memo.ou === 'ici' || memo.mode === 'solo';
-
     vider(main,
-      h('a', { class: 'retour', href: '#/' }, '← Retour au village'),
-      h('button', { type: 'button', class: 'bouton-aide-cours', onclick: () => lancerVisite('jeux', moi, VISITE_JEUX) }, '❓ Aide'),
-      h('header', { class: ['entete-batiment', 'style-petanque'] }, illustration,
-        h('div', {}, h('p', { class: 'module' }, 'Jeux · Le terrain de pétanque'), h('h1', {}, 'Réviser ensemble'),
-          h('p', {}, 'Défie tes camarades (jusqu’à 8), gagne des points dans le classement du module et des feuilles pour ta forêt.'))),
-      jeu.chapitres || jeu.sansChapitre ? null : h('nav', { class: 'onglets-categories', 'aria-label': 'Modules' }, cats.map(c => h('button', { type: 'button', class: ['onglet', c.id === cat.id && 'actif'], 'aria-pressed': c.id === cat.id ? 'true' : 'false', onclick: () => { memo.categorie = c.id; memo.chapitres = []; accueil(); } }, c.id === 'RV' ? `${c.icone} Reconnaissance des végétaux` : `${c.icone} ${c.id}`))),
-      h('div', { class: 'deux-colonnes' },
-        h('section', { class: 'carte' },
-          h('h2', {}, jeu.chapitres ? `Jouer · ${jeu.nom}` : `Jouer · ${cat.nom}`),
-          h('div', { class: 'choix-jeux' }, Object.entries(JEUX).map(([cle, j]) => h('button', { type: 'button', class: ['choix-jeu', memo.jeu === cle && 'actif'], 'aria-pressed': memo.jeu === cle ? 'true' : 'false', onclick: () => { memo.jeu = cle; memo.chapitres = []; accueil(); } },
-            h('span', { class: 'icone' }, j.icone), h('strong', {}, j.nom), h('span', { class: 'doux petit' }, j.phrase),
-            j.coopSeul ? h('span', { class: 'etiquette-coop' }, '🤝 jeu d’équipe') : null, j.enLigne ? h('span', { class: 'etiquette-coop' }, '🌐 en ligne possible') : null))),
-          blocChapitres,
-          h('div', { class: 'modes', role: 'radiogroup', 'aria-label': 'Comment jouer ?' },
-            jeu.sansCoop ? null : bouton(memo.mode === 'coop', '🤝 Ensemble (équipe, sans classement)', () => { memo.mode = 'coop'; accueil(); }),
-            jeu.coopSeul ? null : bouton(memo.mode === 'groupe', jeu.deux ? '👥 À deux (classement)' : '👥 Les uns contre les autres (classement)', () => { memo.mode = 'groupe'; accueil(); }),
-            bouton(memo.mode === 'solo', jeu.deux ? '🙋 Seul contre l’ordinateur' : '🙋 Seul (entraînement)', () => { memo.mode = 'solo'; accueil(); })),
-          memo.mode !== 'solo' ? h('div', { class: 'ou-jouer modes', role: 'radiogroup', 'aria-label': 'Où jouez-vous ?' },
-            bouton(memo.ou === 'ici', '💻 Sur cet ordinateur', () => { memo.ou = 'ici'; accueil(); }, !jeu.ici, jeu.ici ? '' : 'Ce jeu n’a pas de sens sur un seul écran (on verrait la carte de l’autre).'),
-            bouton(memo.ou === 'enligne', '🌐 Chacun sur son ordinateur', () => { memo.ou = 'enligne'; accueil(); }, !jeu.enLigne || !enLigneOk,
-              !enLigneOk ? 'Le jeu en ligne demande Internet.' : jeu.enLigne ? '' : 'Ce jeu se joue sur un seul ordinateur pour l’instant.')) : null,
-          memo.mode !== 'solo' && memo.ou === 'ici' ? h('div', { class: 'champ-adversaire' },
-            h('label', { for: 'adversaire' }, 'Ajouter un camarade : son code et son mot de passe'),
-            h('div', { class: 'ligne-ajout' }, champCode, champMdp, h('button', { type: 'button', class: 'bouton secondaire', onclick: ajouter, disabled: memo.autres.length >= MAX_JOUEURS - 1 }, '+ Ajouter')),
-            h('ul', { class: 'liste-joueurs', 'aria-label': 'Les joueurs' },
-              h('li', { class: 'moi' }, `${moi} (toi)`),
-              memo.autres.map(c => h('li', {}, c, h('button', { type: 'button', class: 'retirer-joueur', 'aria-label': `Retirer ${c}`, onclick: () => { memo.autres = memo.autres.filter(x => x !== c); accueil(); } }, '✕')))),
-            h('span', { class: 'doux petit' }, `${memo.autres.length + 1} joueur${memo.autres.length ? 's' : ''} sur ${MAX_JOUEURS} · chacun son tour sur cet écran. La partie compte pour chaque joueur (badges, feuilles).`)) : null,
-          erreur ? h('p', { class: 'erreur', role: 'alert' }, erreur) : null,
-          ici ? h('button', { type: 'button', class: 'bouton principal large', onclick: commencerIci, disabled: !!(jeu.chapitres && memo.chapitres.length < mini) }, `${jeu.icone} Lancer la partie`)
-            : h('div', { class: 'en-ligne-actions' },
-              h('button', { type: 'button', class: 'bouton principal large', onclick: creerEnLigne, disabled: !!(jeu.chapitres && memo.chapitres.length < mini) }, `🌐 Créer une partie en ligne`),
-              h('div', { class: 'rejoindre-salon' }, h('span', {}, 'ou rejoindre la partie d’un camarade :'), champSalon, h('button', { type: 'button', class: 'bouton secondaire', onclick: rejoindre }, 'Rejoindre')))),
-        h('section', { class: 'carte' },
-          h('h2', {}, `Classement ${cat.id}`),
-          h('table', { class: 'classement' },
-            h('thead', {}, h('tr', {}, h('th', {}, '#'), h('th', {}, 'Élève'), h('th', {}, 'Points'), h('th', {}, 'Niveau'), h('th', { title: 'Victoires – égalités – défaites' }, 'V-N-D'))),
-            h('tbody', {}, lignes.map((l, i) => {
-              const nv = niveau(l.points);
-              return h('tr', { class: l.code === moi ? 'moi' : null },
-                h('td', {}, i === 0 && l.parties ? '🥇' : i === 1 && l.parties ? '🥈' : i === 2 && l.parties ? '🥉' : i + 1),
-                h('td', { class: 'code' }, l.code === moi ? `${l.code} (toi)` : l.code),
-                h('td', { class: 'points' }, l.points),
-                h('td', {}, `${nv.icone} ${nv.nom}`),
-                h('td', { class: 'doux' }, `${l.victoires}-${l.egalites}-${l.defaites}`));
-            }))),
-          h('details', { class: 'petit' }, h('summary', {}, 'Comment marchent les points ?'),
-            h('p', {}, `Tout le monde commence à ${DEPART} points. À la fin d'une partie, chaque joueur est comparé à chacun des autres : battre un joueur mieux classé rapporte beaucoup de points, battre un joueur moins bien classé en rapporte peu. C'est le système « Elo » des échecs.`),
-            h('p', {}, `Chaque partie en groupe rapporte aussi +${J.FEUILLES_PAR_PARTIE} 🍃 à chacun pour sa forêt (${J.PARTIES_PAR_JOUR} parties par jour au plus).`)))));
-    visiteSiPremiereFois('jeux', moi, VISITE_JEUX);
+      h('button', { type: 'button', class: 'retour lien', onclick: () => reglerJeu() }, '← Retour aux réglages'),
+      h('section', { class: ['carte', 'reglages-jeu', 'qui-joue'] },
+        h('header', { class: 'titre-reglages' }, h('span', { class: 'icone', 'aria-hidden': 'true' }, jeu.icone),
+          h('div', {}, h('h1', {}, `${jeu.nom} · Qui joue ?`),
+            h('p', { class: 'doux' }, memo.mode === 'groupe' ? '👥 Les uns contre les autres : la partie compte pour le classement de chaque joueur.' : '🤝 Ensemble : toute l’équipe contre le jeu.'))),
+        h('div', { class: 'champ-adversaire' },
+          h('label', { for: 'adversaire' }, 'Chaque camarade tape son code et son mot de passe (c’est la preuve que c’est bien lui) :'),
+          h('div', { class: 'ligne-ajout' }, champCode, champMdp, h('button', { type: 'button', class: 'bouton secondaire', onclick: ajouter, disabled: memo.autres.length >= MAX_JOUEURS - 1 }, '+ Ajouter')),
+          h('ul', { class: 'liste-joueurs', 'aria-label': 'Les joueurs' },
+            h('li', { class: 'moi' }, `${moi} (toi, déjà connecté)`),
+            memo.autres.map(c => h('li', {}, `✅ ${c}`, h('button', { type: 'button', class: 'retirer-joueur', 'aria-label': `Retirer ${c}`, onclick: () => { memo.autres = memo.autres.filter(x => x !== c); quiJoue(); } }, '✕')))),
+          h('span', { class: 'doux petit' }, `${memo.autres.length + 1} joueur${memo.autres.length ? 's' : ''} sur ${MAX_JOUEURS} · chacun son tour sur cet écran. La partie compte pour chaque joueur (badges, feuilles).`)),
+        erreur ? h('p', { class: 'erreur', role: 'alert' }, erreur) : null,
+        h('button', { type: 'button', class: 'bouton principal large', onclick: lancer }, `${jeu.icone} Lancer la partie`)));
+    champCode.focus();
   }
+
 
   // Les réglages d'une partie (les mêmes pour tous les ordinateurs d'une partie en ligne).
   async function reglagesPartie(cat) {
@@ -203,7 +270,7 @@ export async function afficher(main, params = []) {
     const texteOral = `${jeu.nom}. ${jeu.regles.join(' ')}`;
     const lancer = async () => { arreterLecture(); partie(enLigne ?? { ...(await reglagesPartie(cat)), joueurs }); };
     vider(main,
-      h('button', { type: 'button', class: 'retour lien', onclick: () => { arreterLecture(); accueil(); } }, '← Retour'),
+      h('button', { type: 'button', class: 'retour lien', onclick: () => { arreterLecture(); if (enLigne) accueil(); else reglerJeu(); } }, '← Retour'),
       h('section', { class: 'carte regles-jeu' },
         h('p', { class: 'icone-regles', 'aria-hidden': 'true' }, jeu.icone),
         h('h1', {}, `Comment on joue ? · ${jeu.nom}`),
@@ -290,10 +357,12 @@ export async function afficher(main, params = []) {
   function resultat(r, cat, joueurs, scores, infos, ctx, id) {
     let bilan;
     if (joueurs.length >= 2) {
-      const avantPts = joueurs.map(c => pointsDe(cat.id, c, codes));
+      const avantPts = joueurs.map(c => pointsDe(cat.id, c, codes, parties));
       const deltas = apresPartieMulti(avantPts, scores);
       const avant = J.feuillesGagnees(moi);
-      noter({ type: 'partie', jeu: r.jeu, categorie: cat.id, joueurs, scores }, joueurs, id);
+      const entree = noter({ type: 'partie', jeu: r.jeu, categorie: cat.id, joueurs, scores }, joueurs, id);
+      // Le classement commun de la classe (idée 177) : la partie y est rangée tout de suite (sinon au prochain passage).
+      if (!entree.bloquee) { partagerPartie(entree, codes); parties = [...parties.filter(p => p.id !== entree.id), entree]; }
       const gain = J.feuillesGagnees(moi) - avant;
       if (gain > 0) setTimeout(() => annoncer(`+${gain} 🍃 pour ta forêt !`), 400);
       const ordre = joueurs.map((j, i) => i).sort((a, b) => scores[b] - scores[a]);

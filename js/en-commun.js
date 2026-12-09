@@ -235,3 +235,37 @@ export async function demanderNouveauMotDePasse(code, ancien, nouveau) {
   if (!rep.ok) throw new Error('Firebase refuse la demande : réessaie plus tard.');
   return true;
 }
+
+// ——— 4. Le classement COMMUN du terrain de pétanque (idée 177, 09/12/2026) ———
+// Avant, chaque ordinateur calculait le classement avec les seules parties qu'il connaissait : un élève ne voyait
+// jamais les parties des autres. Maintenant chaque partie « les uns contre les autres » est aussi rangée dans un
+// dossier commun de la classe (codes et scores seulement, jamais de nom) : tout le monde voit le même classement.
+// Même numéro = même partie : jamais comptée deux fois (en ligne, chaque ordinateur l'envoie avec le même numéro).
+export async function rangerPartie(p) {
+  const b = await base();
+  if (!b || !p?.id) return false;
+  const propre = { id: p.id, type: 'partie', date: String(p.date ?? ''), code: p.code ?? null, jeu: p.jeu ?? null,
+    categorie: p.categorie, joueurs: p.joueurs, scores: p.scores };
+  try {
+    const rep = await fetch(`${b.racine}/parties?documentId=${encodeURIComponent(p.id)}&key=${encodeURIComponent(b.cle)}`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(champs({ json: JSON.stringify(propre), date: propre.date })) });
+    return rep.ok || rep.status === 409;
+  } catch { return false; }
+}
+// Toutes les parties de la classe (null si le dossier commun n'est pas joignable : pas d'Internet, règle absente).
+export async function lireParties() {
+  const b = await base();
+  if (!b) return null;
+  const liste = [];
+  let page = '';
+  try {
+    do {
+      const rep = await fetch(`${b.racine}/parties?pageSize=300&key=${encodeURIComponent(b.cle)}${page ? `&pageToken=${encodeURIComponent(page)}` : ''}`, { cache: 'no-store' });
+      if (!rep.ok) return null;
+      const corps = await rep.json();
+      for (const doc of corps.documents ?? []) { try { liste.push(JSON.parse(objet(doc).json)); } catch { /* document abîmé : ignoré */ } }
+      page = corps.nextPageToken ?? '';
+    } while (page);
+  } catch { return null; }
+  return liste;
+}

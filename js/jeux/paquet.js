@@ -1,6 +1,7 @@
 // Le paquet de cartes d'une catégorie : les cartes de « jeux.json » + les exercices des cours du module
 // (paires, QCM à une seule bonne réponse, vrai ou faux). Le professeur n'a rien de plus à écrire.
 import * as D from '../donnees.js';
+import { appliquerChoix } from './banque-jeux.js';
 
 export const categories = async () => (await D.lireJSON('jeux.json')).categories;
 
@@ -48,8 +49,12 @@ export async function banque() {
   const vide = { chapitres: {}, transversales: [] };
   // Sur l'ordinateur de Claude (localhost) seulement : les questions PROPOSÉES, pour les essayer avant validation.
   const essai = () => (location.hostname === 'localhost' ? fetch('_validation/questions-proposees.json').then(r => (r.ok ? r.json() : vide)).catch(() => vide) : vide);
-  return D.lireJSON('questions.json').catch(essai);
+  const b = await D.lireJSON('questions.json').catch(essai);
+  // Les choix du professeur par cours (refusées, modifiées, ajoutées, ordre : idée 84, 09/12/2026).
+  return appliquerChoix(b, await D.tousLesCours().catch(() => []));
 }
+// La banque telle qu'elle est écrite, sans les choix du professeur (pour le panneau « Questions des jeux »).
+export const banqueBrute = () => D.lireJSON('questions.json').catch(() => ({ chapitres: {}, transversales: [] }));
 // Le paquet de plusieurs cours : leurs exercices + leurs questions de la banque (+ les transversales si plusieurs cours).
 export async function paquetDeChapitres(categorieId, coursIds) {
   const b = await banque();

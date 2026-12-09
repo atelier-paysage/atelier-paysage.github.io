@@ -3,10 +3,11 @@
 // Le professeur relit toujours la réponse : la note proposée n'est qu'une aide.
 import { h, vider } from '../dom.js';
 import { normaliser } from './outils.js';
+import { boutonQuestion } from './reformuler.js';
 
 export function creer(zone, donnees) {
   const champ = h('textarea', { class: 'ex-ouverte', rows: donnees.lignes ?? 4, 'aria-label': donnees.question });
-  vider(zone, h('p', { class: 'question-ouverte' }, donnees.question), champ);
+  vider(zone, h('p', { class: 'question-ouverte' }, donnees.question), boutonQuestion(donnees.question, 'question', donnees), champ);
   const idees = donnees.motsCles ?? [];
   return {
     verifier(afficher = true) {

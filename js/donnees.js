@@ -41,11 +41,40 @@ export function retirerExercice(coursId, id) {
 }
 // Les exercices ajoutés par le professeur à un cours : ceux venus de l'Atelier avec le cours, plus ceux validés ici
 // (ceux d'ici gagnent : version plus récente), sans les retirés.
+// Rangés selon l'ordre choisi par le professeur (« ordre », flèches ↑ ↓ : idée 84, 09/12/2026) ; sans ordre, à la suite.
 export function exercicesAjoutes(c) {
   const locaux = exercicesValides()[c.id] ?? [];
   const caches = new Set([...(retires()[c.id] ?? []), ...locaux.map(x => x.id)]);
-  return [...(c.exercices_prof ?? []).filter(x => x?.id && !caches.has(x.id)), ...locaux];
+  return [...(c.exercices_prof ?? []).filter(x => x?.id && !caches.has(x.id)), ...locaux]
+    .sort((a, b) => (Number.isFinite(a.ordre) ? a.ordre : 1e9) - (Number.isFinite(b.ordre) ? b.ordre : 1e9));
 }
+// Déplacer un exercice d'un cran dans SA liste (même partie, même endroit) : chacun reçoit son rang, et ceux qui
+// changent de rang repartent vers l'Atelier (signés, comme une modification). sens : -1 (monter) ou +1 (descendre).
+export function deplacerExercice(coursId, liste, i, sens) {
+  const j = i + sens;
+  if (j < 0 || j >= liste.length) return;
+  const l = [...liste];
+  [l[i], l[j]] = [l[j], l[i]];
+  l.forEach((x, rang) => { if (x.ordre !== rang) validerExercice(coursId, { ...x, ordre: rang }); });
+}
+// Les propositions automatiques refusées par le professeur (« ✕ Refuser ») : elles ne reviennent plus, sur ce navigateur.
+const clePropo = ex => `${ex.type}|${ex.partie ?? ''}|${ex.apres ?? ''}|${ex.titre ?? ''}`;   // pas l'id : il change à chaque calcul
+export const propositionRefusee = (coursId, ex) => (lire('site.propsRefusees', {})[coursId] ?? []).includes(clePropo(ex));
+export function refuserProposition(coursId, ex) {
+  const tous = lire('site.propsRefusees', {});
+  tous[coursId] = [...new Set([...(tous[coursId] ?? []), clePropo(ex)])];
+  ecrire('site.propsRefusees', tous);
+}
+export function remettreLesPropositions(coursId) {
+  const tous = lire('site.propsRefusees', {});
+  delete tous[coursId];
+  ecrire('site.propsRefusees', tous);
+}
+export const nbPropositionsRefusees = coursId => (lire('site.propsRefusees', {})[coursId] ?? []).length;
+// Les choix du professeur sur les questions des JEUX d'un cours (banque-jeux, idée 84) : un « exercice » à part,
+// marqué banqueJeux, qui voyage par le même chemin (Atelier, historique, retour avec le cours) mais n'est jamais
+// montré comme un exercice du cours.
+export const choixBanqueJeux = c => exercicesAjoutes(c).find(x => x.banqueJeux) ?? null;
 const venusDeLAtelier = new Map();   // id → exercice (champ exercices_prof des cours déjà lus)
 const valideParId = id => Object.values(exercicesValides()).flat().find(x => x.id === id) ?? venusDeLAtelier.get(id);
 
@@ -74,7 +103,7 @@ export async function cours(id) {
   const brut = await lireJSON(`cours/${id}.json`);
   const c = { ...brut, titre: titreLisible(brut.titre), titreCourt: brut.titreCourt ? titreLisible(brut.titreCourt) : brut.titreCourt };
   for (const x of c.exercices_prof ?? []) if (x?.id) venusDeLAtelier.set(x.id, x);
-  const valides = exercicesAjoutes(c).map(x => x.id);
+  const valides = exercicesAjoutes(c).filter(x => !x.banqueJeux).map(x => x.id);
   if (!c.blocs) return { ...c, exercices: [...(c.exercices ?? []), ...valides] };
   const { decouper, htmlDesBlocs } = await import('./cours/blocs.js');
   const { parties } = decouper(c.blocs);
@@ -150,7 +179,15 @@ const numero = () => (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().to
 // Le journal de CET appareil. Pendant un regard du professeur, journal() donne celui de l'élève regardé (chargé de
 // son espace en ligne) ; tout ce qui ÉCRIT sur l'appareil utilise journalLocal(), pour ne jamais mélanger les deux.
 export const journalLocal = () => lire('site.journal', []);
-export const journal = () => regard()?.actions ?? journalLocal();
+export const journal = () => regard()?.actions ?? journalClasseVisible() ?? journalLocal();
+// Les VRAIS résultats de la classe (espace professeur, 09/12/2026) : le travail en ligne de tous les élèves, lu par
+// pages/resultats-classe.js. Gardé en mémoire seulement, et utilisé uniquement sur la page de l'espace professeur.
+let journalClasse = null;
+export const montrerJournalClasse = actions => { journalClasse = actions ?? null; };
+function journalClasseVisible() {
+  if (!journalClasse || !profOuvertIci()) return null;
+  return typeof location !== 'undefined' && location.hash.startsWith('#/prof') ? journalClasse : null;
+}
 // codes : les élèves dans l'espace en ligne desquels l'action est AUSSI rangée (les joueurs d'une partie ; 27/11/2026).
 export function noterAction(action, { codes = null } = {}) {
   // Le professeur regarde sans intervenir : rien n'est enregistré (03/12/2026).
@@ -235,18 +272,22 @@ export function meilleursResultats(code) {          // exercice → meilleur pou
 }
 // ——— Documents administratifs demandés par le professeur (la tempête souffle tant qu'ils ne sont pas consultés) ———
 // MAQUETTE : la demande est gardée dans ce navigateur. Plus tard : envoyée par l'Atelier, pour une classe ou un élève.
-export const demandesDocuments = () => lire('site.demandes', []);          // [{ id, document, date, message }]
-export function demanderDocument(document, message = '') {
-  const d = { id: numero(), document, date: new Date().toISOString(), message };
+export const demandesDocuments = () => lire('site.demandes', []);          // [{ id, document, date, message, rendre }]
+// rendre : l'élève doit DÉPOSER le document (photo ou PDF, idée 179) ; sinon il suffit de l'ouvrir.
+export function demanderDocument(document, message = '', rendre = false) {
+  const d = { id: numero(), document, date: new Date().toISOString(), message, ...(rendre ? { rendre: true } : {}) };
   ecrire('site.demandes', [...demandesDocuments().filter(x => x.document !== document), d]);
   return d;
 }
 export const annulerDemande = document => ecrire('site.demandes', demandesDocuments().filter(x => x.document !== document));
 // Les demandes qu'un élève n'a pas encore consultées (une consultation compte si elle est postérieure à la demande).
+// Pour un document à rendre, seul un dépôt calme la tempête.
 export function demandesEnAttente(code) {
-  const vus = actionsDe(code).filter(a => a.type === 'document-vu');
-  return demandesDocuments().filter(d => !vus.some(v => v.document === d.document && v.date >= d.date));
+  const actions = actionsDe(code);
+  return demandesDocuments().filter(d => !actions.some(v => v.type === (d.rendre ? 'document-depose' : 'document-vu') && v.document === d.document && v.date >= d.date));
 }
+// Les documents déposés par un élève (idée 179), du plus récent au plus ancien.
+export const depotsDe = (code, document) => actionsDe(code).filter(a => a.type === 'document-depose' && a.document === document).reverse();
 export const consulterDocument = document => noterAction({ type: 'document-vu', document });
 
 export const evaluationRendue = (code, evaluationId) => actionsDe(code).filter(a => a.type === 'evaluation' && a.evaluation === evaluationId).at(-1) ?? null;

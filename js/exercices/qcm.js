@@ -1,6 +1,7 @@
 // QCM (choix multiple) : une ou plusieurs bonnes réponses par question. Une question est juste si le choix est exact.
 import { h, vider } from '../dom.js';
 import { melanger } from './outils.js';
+import { boutonQuestion } from './reformuler.js';
 
 let compteur = 0;
 
@@ -9,7 +10,8 @@ export function creer(zone, donnees) {
   const blocs = questions.map((q, n) => h('fieldset', { class: 'ex-qcm' },
     h('legend', {}, h('span', { class: 'numero' }, n + 1), q.question, q.plusieurs ? h('span', { class: 'indice' }, ' (plusieurs réponses)') : null),
     q.ordre.map(i => h('label', { class: 'choix', 'data-i': i },
-      h('input', { type: q.plusieurs ? 'checkbox' : 'radio', name: q.nom, value: i }), h('span', {}, q.choix[i])))));
+      h('input', { type: q.plusieurs ? 'checkbox' : 'radio', name: q.nom, value: i }), h('span', {}, q.choix[i]))),
+    boutonQuestion(q.question, q.question.includes('_____') ? 'trou' : 'question', q)));
   vider(zone, blocs);
 
   return {

@@ -69,11 +69,13 @@
         },
         {
           "titre": "Convention de stage",
-          "detail": "Le contrat entre le lycée, l'entreprise et toi."
+          "detail": "Le contrat entre le lycée, l'entreprise et toi.",
+          "a_rendre": true
         },
         {
           "titre": "Fiche de suivi de stage",
-          "detail": "À faire remplir par ton maître de stage."
+          "detail": "À faire remplir par ton maître de stage.",
+          "a_rendre": true
         },
         {
           "titre": "Liste des EPI",

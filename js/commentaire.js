@@ -38,6 +38,18 @@ function versFirestore(v) {
   return { stringValue: String(v ?? '') };
 }
 
+// Prévenir le professeur par mail (08/12/2026, docs/ALERTE PAR MAIL.md). Seulement si contenu/en-ligne.json a une adresse
+// « alerte ». Ne part QUE le genre (bug ou idée) et la page du cours : ni code, ni texte, ni image, ni son. L'adresse
+// mail du professeur n'est pas dans le site. Si ça échoue, le commentaire est quand même bien envoyé.
+export function messageAlerte(genre, adressePage) {
+  const page = /^#\/(cours|batiment)\/[\w-]{1,60}/.exec(String(adressePage ?? ''))?.[0] ?? '';
+  return JSON.stringify({ genre: genre === 'idee' ? 'idee' : 'bug', page });
+}
+function prevenirParMail(reglage, genre, adressePage) {
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(reglage.alerte ?? '')) return;
+  fetch(reglage.alerte, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: messageAlerte(genre, adressePage) }).catch(() => {});
+}
+
 export async function ouvrirCommentaire() {
   if (document.querySelector('dialog.dialogue-commentaire')) return;
   const image = await prendreImage();                       // AVANT d'ouvrir la fenêtre : on voit la page, pas la fenêtre
@@ -102,6 +114,7 @@ export async function ouvrirCommentaire() {
       const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(r.projet)}/databases/(default)/documents/classes/${encodeURIComponent(classe)}/commentaires?documentId=${encodeURIComponent(id)}&key=${encodeURIComponent(r.cle)}`;
       const rep = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: Object.fromEntries(Object.entries(doc).map(([k, v]) => [k, versFirestore(v)])) }) });
       if (!rep.ok) throw new Error(rep.status === 403 || rep.status === 400 ? 'Le commentaire a été refusé (trop gros ?). Essaie sans l\'image.' : 'L\'envoi n\'a pas marché : réessaie.');
+      prevenirParMail(r, doc.genre, doc.page);
       etat.textContent = 'Merci ! Ton commentaire est envoyé à ton professeur. ✅';
       setTimeout(() => fenetre.open && fenetre.close(), 1800);
     } catch (e) { etat.textContent = e.message; envoyer.disabled = false; }

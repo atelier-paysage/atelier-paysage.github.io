@@ -1,7 +1,8 @@
 // Le classement du terrain de pétanque, façon « Elo » des échecs.
 // Chaque élève commence à 1000 points dans chaque classement (MP1, MP2, MP3, MP4, reconnaissance des végétaux).
 // Après une partie, le gagnant prend des points au perdant : beaucoup s'il bat plus fort que lui, peu s'il bat
-// plus faible. Tout est recalculé à partir du journal des parties : rien n'est stocké à part.
+// plus faible. Tout est recalculé à partir de la liste des parties : rien n'est stocké à part. Cette liste est celle
+// de toute la classe (jeux/classement-commun.js, idée 177) ; sans elle, celle de cet ordinateur.
 import * as D from '../donnees.js';
 
 export const DEPART = 1000;
@@ -40,10 +41,12 @@ export function apresPartieMulti(points, scores) {
 
 // Le classement d'une catégorie : [{ code, points, parties, victoires, defaites, egalites }], du meilleur au moins bon.
 // À plusieurs : le premier compte une victoire, le dernier une défaite, les autres (et les ex æquo en tête) une égalité.
-export function classement(categorie, codes) {
+export function classement(categorie, codes, toutes = D.toutesLesParties()) {
   const ligne = c => ({ code: c, points: DEPART, parties: 0, victoires: 0, defaites: 0, egalites: 0 });
   const lignes = new Map(codes.map(c => [c, ligne(c)]));
-  const parties = D.toutesLesParties().filter(p => p.categorie === categorie).sort((a, b) => a.date.localeCompare(b.date));
+  // Toujours dans le même ordre (date, puis numéro) : chaque ordinateur trouve exactement les mêmes points.
+  const parties = toutes.filter(p => p.categorie === categorie)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id)));
   for (const p of parties) {
     const joueurs = p.joueurs.map(c => lignes.get(c) ?? lignes.set(c, ligne(c)).get(c));
     const deltas = apresPartieMulti(joueurs.map(j => j.points), p.scores);
@@ -59,4 +62,4 @@ export function classement(categorie, codes) {
   return [...lignes.values()].sort((x, y) => y.points - x.points || y.parties - x.parties);
 }
 
-export const pointsDe = (categorie, code, codes) => classement(categorie, codes).find(l => l.code === code)?.points ?? DEPART;
+export const pointsDe = (categorie, code, codes, toutes) => classement(categorie, codes, toutes).find(l => l.code === code)?.points ?? DEPART;

@@ -350,3 +350,34 @@ body.consultation .entete { border-bottom: 3px solid #4a6b8a; }
 .icone-milieu { font-size: 1.4rem; }
 .etat-atelier[data-genre="ok"] { background: var(--vert-clair); border-color: var(--vert); }
 .etat-atelier[data-genre="alerte"] { font-weight: 700; }
+
+/* ——— Banque de questions (idée 84, 09/12/2026) : vrai ou faux justifié, ordre, refus, questions des jeux ——— */
+.ex-vf.avec-justif { flex-wrap: wrap; }
+.justif-vf { width: 100%; min-height: 2.6em; margin-top: 6px; font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--trait); background: var(--surface); color: var(--texte); box-sizing: border-box; }
+.champ-case label { display: flex; align-items: center; gap: 8px; font-weight: normal; }
+.rang-exercice { align-self: center; min-width: 2.6em; }
+.bouton-ordre { min-width: 2.2em; }
+.bouton-refuser { color: var(--alerte); }
+.panneau-jeux { margin-top: 24px; }
+.liste-questions-jeu, .liste-paires-jeu { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.question-jeu, .paire-jeu { background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+.paire-jeu:not(.formulaire-question-jeu) { grid-template-columns: auto auto auto 1fr; align-items: center; column-gap: 6px; }
+.paire-jeu:not(.formulaire-question-jeu) .actions-valide { grid-column: 1 / -1; }
+.entete-question-jeu { display: flex; gap: 8px; align-items: baseline; }
+.choix-question-jeu { margin: 0; padding-left: 1.8em; }
+.choix-question-jeu .bonne-reponse { color: var(--vert); font-weight: bold; }
+.formulaire-question-jeu input[type="text"] { width: 100%; box-sizing: border-box; padding: 6px 8px; font: inherit; }
+.ligne-choix-jeu { display: grid; grid-template-columns: 3.2em 1fr; align-items: center; gap: 6px; }
+.refusees-jeu { margin: 6px 0 12px; }
+.refusees-jeu li { margin: 4px 0; }
+@media (max-width: 600px) { .paire-jeu:not(.formulaire-question-jeu) { grid-template-columns: auto 1fr; } }
+
+/* ——— « Je ne comprends pas la question » : la question dite autrement, selon l'adaptation de l'élève (09/12/2026) ——— */
+.ligne-aide-question { flex-basis: 100%; width: 100%; margin-top: 4px; }
+.bouton-question { font-size: .9rem; }
+.carte-aide-question { margin-top: 6px; padding: 8px 12px; border-radius: 8px; background: var(--ciel-clair); border-left: 4px solid var(--ciel); color: var(--texte); }
+.carte-aide-question p { margin: 4px 0; }
+.carte-aide-question.aide-imagee p { font-size: 1.15rem; line-height: 1.5; }
+.boutons-aide-question { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.ligne-aide-question .lien { background: none; border: 0; padding: 0; color: var(--vert); text-decoration: underline; cursor: pointer; font: inherit; }
+.ligne-aide-question .bouton-question { font-size: .9rem; }

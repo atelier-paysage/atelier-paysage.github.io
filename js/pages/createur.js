@@ -16,6 +16,9 @@ export async function afficher(main) {
   const capacite = h('input', { id: 'c-capacite', type: 'text', placeholder: 'Ex. : C5.2', size: 8 });
   const mode = h('select', { id: 'c-mode' }, h('option', { value: 'liste' }, 'L\'élève choisit le mot dans une liste'), h('option', { value: 'saisie' }, 'L\'élève écrit le mot'));
   const champMode = champ('c-mode', 'Trous', mode);
+  // Vrai ou faux justifié (idée 84, 09/12/2026) : l'élève explique aussi pourquoi.
+  const justifier = h('input', { id: 'c-justifier', type: 'checkbox' });
+  const champJustifier = h('div', { class: 'champ champ-case' }, h('label', { for: 'c-justifier' }, justifier, ' L\'élève doit justifier (écrire pourquoi)'));
   const texte = h('textarea', { id: 'c-texte', rows: 10, spellcheck: 'true' });
   const regle = h('p', { class: 'regle' });
   const erreurs = h('ul', { class: 'erreurs', role: 'alert' });
@@ -44,6 +47,7 @@ export async function afficher(main) {
     regle.textContent = AIDE[cle].regle;
     texte.placeholder = AIDE[cle].exemple;
     champMode.hidden = cle !== 'trous';
+    champJustifier.hidden = cle !== 'vraifaux';
     // L'exemple remplace le texte seulement s'il est vide ou s'il s'agit encore d'un autre exemple (jamais le travail d'Anthony).
     const estUnExemple = Object.values(AIDE).some(a => a.exemple === texte.value);
     if (avecExemple && (!texte.value.trim() || estUnExemple)) texte.value = AIDE[cle].exemple;
@@ -51,7 +55,7 @@ export async function afficher(main) {
   }
 
   function exerciceCourant() {
-    const { donnees, erreurs: errs } = texteVersDonnees(type, texte.value, { mode: mode.value });
+    const { donnees, erreurs: errs } = texteVersDonnees(type, texte.value, { mode: mode.value, justifier: justifier.checked });
     const ex = { id: identifiant(titre.value), type, titre: titre.value.trim() || 'Sans titre', consigne: consigne.value.trim(), ...(capacite.value.trim() ? { capacite: capacite.value.trim() } : {}), donnees };
     return { ex, errs };
   }
@@ -69,6 +73,7 @@ export async function afficher(main) {
   }
   [titre, consigne, capacite, texte].forEach(x => x.addEventListener('input', rafraichir));
   mode.addEventListener('change', rafraichir);
+  justifier.addEventListener('change', rafraichir);
 
   const enregistrer = () => {
     const { ex, errs } = exerciceCourant();
@@ -95,7 +100,7 @@ export async function afficher(main) {
         champ('c-titre', 'Titre', titre),
         champ('c-consigne', 'Consigne', consigne),
         champ('c-capacite', 'Capacité du référentiel (facultatif)', capacite),
-        champMode,
+        champMode, champJustifier,
         champ('c-texte', 'L\'exercice', texte),
         regle, erreurs,
         h('div', { class: 'actions-createur' },
@@ -116,6 +121,7 @@ export async function afficher(main) {
       choisirType(e.type, false);
       titre.value = e.titre ?? ''; consigne.value = e.consigne ?? ''; capacite.value = e.capacite ?? '';
       if (e.type === 'trous') mode.value = e.donnees.mode ?? 'liste';
+      if (e.type === 'vraifaux') justifier.checked = !!e.donnees.justifier;
       texte.value = donneesVersTexte(e.type, e.donnees);
     } else {
       choisirType(e.type, true);
@@ -129,7 +135,7 @@ export async function afficher(main) {
     main.querySelector('.actions-createur').prepend(h('button', { class: 'bouton principal', type: 'button', onclick: () => {
       const { ex, errs } = exerciceCourant();
       if (errs.length) { sortie.textContent = 'Corrigez d\'abord les points en rouge.'; return; }
-      D.validerExercice(brouillon.coursId, { ...ex, id: e.id ?? `${brouillon.coursId}-prof-${Date.now().toString(36)}`, partie: e.partie, ...place });
+      D.validerExercice(brouillon.coursId, { ...ex, id: e.id ?? `${brouillon.coursId}-prof-${Date.now().toString(36)}`, partie: e.partie, ...place, ...(e.ordre != null ? { ordre: e.ordre } : {}) });
       location.hash = `#/proposer/${brouillon.coursId}/${e.partie}`;
     } }, `✓ Valider pour la partie ${e.partie + 1}${e.apres != null ? ' (au milieu)' : ''}`));
   }

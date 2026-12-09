@@ -18,6 +18,7 @@ import { champsACompleter } from '../cours/completer.js';
 import { cacherReponses, retirerFichesPapier } from '../cours/reponses-cachees.js';
 import { activerLearningApps } from '../cours/learningapps.js';
 import { cleProf, reessayerExercicesProf, nombreEnAttente } from '../exercices-prof.js';
+import { panneauQuestionsJeux } from './banque-jeux-prof.js';
 
 // La version du cours affichée au professeur (Complété par défaut : tout est écrit, pour vérifier les notions).
 let niveau = 'complete';
@@ -80,7 +81,11 @@ export async function afficher(main, [coursId, partieVisee]) {
     h('div', { class: 'carte barre-cours' },
       h('label', { for: 'p-module' }, '1. Module'), choixModule,
       h('label', { for: 'p-cours' }, '2. Cours'), choixCours,
-      h('button', { class: 'bouton secondaire', type: 'button', onclick: telecharger }, 'Télécharger les exercices validés')),
+      h('button', { class: 'bouton secondaire', type: 'button', onclick: telecharger }, 'Télécharger les exercices validés'),
+      h('a', { class: 'bouton secondaire', href: `#/proposer/${c.id}`, onclick: e => { e.preventDefault(); document.getElementById('questions-des-jeux')?.scrollIntoView({ behavior: 'smooth' }); } }, '🎲 Questions des jeux'),
+      D.nbPropositionsRefusees(c.id) ? h('button', { class: 'bouton secondaire', type: 'button', onclick: () => {
+        if (confirm(`Remettre les ${D.nbPropositionsRefusees(c.id)} proposition(s) refusée(s) de ce cours ?`)) { D.remettreLesPropositions(c.id); afficher(main, [c.id]); }
+      } }, `↩ Propositions refusées (${D.nbPropositionsRefusees(c.id)})`) : null),
     etatAtelier(),
     h('article', { class: ['cours-anthony', `niveau-${niveau}`, 'cours-verification'] },
       h('div', { class: 'g-entete-web' }, h('span', { class: 'g-titre-cours' }, `${c.mp ? `${c.mp} – ` : ''}${c.titreCourt ?? c.titre}`), h('span', {}, c.diplome ?? '')),
@@ -91,7 +96,8 @@ export async function afficher(main, [coursId, partieVisee]) {
         h('ol', {}, c.parties.map((_, n) => h('li', {},
           h('a', { href: `#/proposer/${c.id}`, onclick: aller(n) }, titreDe(n)),
           nbValides(n) ? h('span', { class: 'doux petit' }, ` · ${nbValides(n)} exercice${nbValides(n) > 1 ? 's' : ''} validé${nbValides(n) > 1 ? 's' : ''}`) : null)))),
-      sections));
+      sections),
+    await panneauQuestionsJeux(c));
 
   // Mêmes finitions que la page élève (mots à compléter, réponses cachées, schémas de secours, LearningApps).
   for (const img of main.querySelectorAll('img[data-secours]')) {
@@ -149,9 +155,14 @@ function listeValides({ c, valides, niveau }, filtre, titre) {
   const boite = h('div', { class: 'valides-partie' });
   const rendre = () => {
     const mes = valides().filter(filtre);
+    // Flèches ↑ ↓ : remettre les exercices de cet endroit dans l'ordre (idée 84) ; l'élève les fait dans cet ordre.
+    const fleche = (i, sens) => h('button', { type: 'button', class: 'bouton secondaire petit bouton-ordre', disabled: i + sens < 0 || i + sens >= mes.length,
+      'aria-label': sens < 0 ? 'Monter cet exercice' : 'Descendre cet exercice', title: sens < 0 ? 'Monter' : 'Descendre',
+      onclick: () => { D.deplacerExercice(c.id, mes, i, sens); rendre(); } }, sens < 0 ? '↑' : '↓');
     vider(boite, mes.length ? [h('h4', {}, `✓ ${titre} (${mes.length})`),
-      mes.map(x => h('div', { class: 'ligne-valide' }, essai(x, niveau),
+      mes.map((x, i) => h('div', { class: 'ligne-valide' }, essai(x, niveau),
         h('div', { class: 'actions-valide' },
+          mes.length > 1 ? [h('span', { class: 'rang-exercice doux petit' }, `n° ${i + 1}`), fleche(i, -1), fleche(i, 1)] : null,
           h('button', { type: 'button', class: 'bouton secondaire petit', onclick: () => ouvrirEditeur(c, x) }, '✎ Modifier'),
           h('button', { type: 'button', class: 'bouton secondaire petit', onclick: () => { if (confirm(`Retirer « ${x.titre} » du cours ?`)) { D.retirerExercice(c.id, x.id); rendre(); } } }, 'Retirer'))))] : null);
   };
@@ -162,7 +173,9 @@ function listeValides({ c, valides, niveau }, filtre, titre) {
 // Une proposition automatique pour un endroit : Valider · Une autre proposition · Modifier · Demander à Claude.
 // coursPourProps : le cours dont la partie n ne contient que le texte concerné (toute la partie, ou le texte au-dessus).
 function zoneProposition({ c, niveau }, n, coursPourProps, place, apresValidation) {
-  const props = proposer(coursPourProps, n);
+  // Les propositions refusées (« ✕ Refuser », idée 84) ne reviennent plus.
+  const idIci = ex => ({ ...ex, partie: n, apres: place.apres ?? null });
+  const props = proposer(coursPourProps, n).filter(p => !D.propositionRefusee(c.id, idIci(p.exercice)));
   let rang = 0;
   const zone = h('div', { class: 'proposition' });
   const message = h('p', { class: 'message-proposition', role: 'status' });
@@ -213,6 +226,15 @@ function zoneProposition({ c, niveau }, n, coursPourProps, place, apresValidatio
       if (!props.length) actions.querySelectorAll('[data-besoin-prop]').forEach(b => { b.disabled = true; });
     } }, '✓ Valider') : null,
     props.length > 1 ? h('button', { class: 'bouton secondaire', type: 'button', 'data-besoin-prop': '', onclick: () => { rang = (rang + 1) % props.length; message.textContent = ''; rendre(); } }, '↻ Une autre proposition') : null,
+    props.length ? h('button', { class: 'bouton secondaire bouton-refuser', type: 'button', 'data-besoin-prop': '', onclick: () => {
+      const ex = exerciceCourant();
+      D.refuserProposition(c.id, idIci(props[rang].exercice));
+      message.textContent = `✕ « ${ex.titre} » refusé : cette proposition ne reviendra plus.`;
+      props.splice(rang, 1);
+      if (rang >= props.length) rang = 0;
+      rendre();
+      if (!props.length) actions.querySelectorAll('[data-besoin-prop]').forEach(b => { b.disabled = true; });
+    } }, '✕ Refuser') : null,
     props.length ? h('button', { class: 'bouton secondaire', type: 'button', 'data-besoin-prop': '', onclick: () => ouvrirEditeur(c, exerciceCourant()) }, '✎ Modifier') : null,
     boutonMesQuestions(c, { partie: n, ...place }),
     h('button', { class: 'bouton secondaire', type: 'button', onclick: ouvrirDemande }, 'Demander à Claude'));

@@ -8,7 +8,7 @@ export const AIDE = {
   qcm:      { exemple: 'Quels EPI je porte pour planter ?\n+ Des gants\n+ Des chaussures de sécurité\n- Un bonnet\n\nQuelle taille pour la fosse ?\n- La taille de la motte\n+ Deux fois la motte', regle: 'La question sur une ligne, puis les réponses : + bonne réponse, - mauvaise réponse. Une ligne vide entre deux questions.' },
   ordre:    { exemple: 'Creuser la fosse\nPlacer la motte\nReboucher et tasser\nArroser (plombage)', regle: 'Une étape par ligne, dans le BON ordre. Le site les mélangera.' },
   groupes:  { exemple: '# Pour creuser\nBêche\nPelle\n\n# Pour arroser\nArrosoir\nTuyau', regle: 'Le nom de chaque boîte commence par # ; en dessous, un élément par ligne.' },
-  vraifaux: { exemple: 'V On trempe la motte avant de planter. | Une motte humide reprend mieux.\nF Le collet est enterré profond. | Il arrive au niveau du sol.', regle: 'V (vrai) ou F (faux), la phrase, puis | et l\'explication (facultative).' },
+  vraifaux: { exemple: 'V On trempe la motte avant de planter. | Une motte humide reprend mieux.\nF Le collet est enterré profond. | Il arrive au niveau du sol.', regle: 'V (vrai) ou F (faux), la phrase, puis | et l\'explication (facultative). Case « L\'élève doit justifier » cochée : l\'élève écrit pourquoi, et l\'explication après | devient obligatoire (elle lui est montrée ensuite).' },
   ouverte:  { exemple: 'Quelles erreurs ton collègue a-t-il faites ?\n- collet / niveau du sol\n- cuvette\n- arrosage / plombage', regle: 'La question sur la première ligne, puis une idée attendue par ligne (- mot / autre mot). Tu relis toujours la réponse.' },
 };
 
@@ -69,7 +69,8 @@ export function texteVersDonnees(type, texte, options = {}) {
       return { texte: phrase, vrai: m[1].toUpperCase() === 'V', ...(explication ? { explication } : {}) };
     }).filter(Boolean);
     if (!affirmations.length) erreurs.push('Aucune phrase.');
-    donnees = { affirmations };
+    if (options.justifier && affirmations.some(a => !a.explication)) erreurs.push('Vrai ou faux justifié : écrivez après | l\'explication attendue pour chaque phrase (elle s\'affiche à l\'élève après sa réponse).');
+    donnees = { affirmations, ...(options.justifier ? { justifier: true } : {}) };
   } else if (type === 'ouverte') {
     const [question, ...reste] = nonVides(texte);
     const motsCles = reste.map(l => l.replace(/^-\s*/, '').split('/').map(m => m.trim()).filter(Boolean)).filter(m => m.length);
