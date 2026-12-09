@@ -1,0 +1,99 @@
+{
+ "id": "a590-arbre-2-les-arbres-du-lycee-c1",
+ "type": "qcm",
+ "titre": "Les végétaux à connaître",
+ "consigne": "Coche la bonne réponse à chaque question.",
+ "partie": 0,
+ "donnees": {
+  "questions": [
+   {
+    "question": "Quel est le nom latin de « Frêne commun » ?",
+    "choix": [
+     "Fraxinus excelsior",
+     "Juglans regia",
+     "Magnolia × soulangeana"
+    ],
+    "bonnes": [
+     0
+    ]
+   },
+   {
+    "question": "À quelle famille appartient « Noyer » ?",
+    "choix": [
+     "ALTINGIACEAE",
+     "JUGLANDACEAE",
+     "ROSACEAE"
+    ],
+    "bonnes": [
+     1
+    ]
+   },
+   {
+    "question": "Quel est le nom latin de « Copalme d'AmériqueLiquidambar » ?",
+    "choix": [
+     "Magnolia grandiflora",
+     "Prunus cerasifera 'Nigra'",
+     "Liquidambar styraciflua"
+    ],
+    "bonnes": [
+     2
+    ]
+   },
+   {
+    "question": "À quelle famille appartient « Magnolia à grandes fleurs » ?",
+    "choix": [
+     "MAGNOLIACEAE",
+     "PLATANACEAE",
+     "MALVACEAE"
+    ],
+    "bonnes": [
+     0
+    ]
+   },
+   {
+    "question": "Quel est le nom latin de « Magnolia de Soulange » ?",
+    "choix": [
+     "Platanus × acerifolia",
+     "Magnolia × soulangeana",
+     "Tilia platyphyllos"
+    ],
+    "bonnes": [
+     1
+    ]
+   },
+   {
+    "question": "À quelle famille appartient « Platane commun » ?",
+    "choix": [
+     "SALICACEAE",
+     "JUGLANDACEAE",
+     "PLATANACEAE"
+    ],
+    "bonnes": [
+     2
+    ]
+   },
+   {
+    "question": "Quel est le nom latin de « Prunier à fleurs » ?",
+    "choix": [
+     "Prunus cerasifera 'Nigra'",
+     "Salix alba",
+     "Juglans regia"
+    ],
+    "bonnes": [
+     0
+    ]
+   },
+   {
+    "question": "À quelle famille appartient « Saule blanc » ?",
+    "choix": [
+     "OLEACEAE",
+     "SALICACEAE",
+     "MAGNOLIACEAE"
+    ],
+    "bonnes": [
+     1
+    ]
+   }
+  ]
+ }
+}

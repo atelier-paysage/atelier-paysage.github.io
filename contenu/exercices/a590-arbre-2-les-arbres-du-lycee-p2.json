@@ -1,0 +1,47 @@
+{
+ "id": "a590-arbre-2-les-arbres-du-lycee-p2",
+ "type": "paires",
+ "titre": "Nom et famille",
+ "consigne": "Relie chaque végétal à sa famille.",
+ "partie": 1,
+ "donnees": {
+  "paires": [
+   [
+    "Frêne commun",
+    "OLEACEAE"
+   ],
+   [
+    "Noyer",
+    "JUGLANDACEAE"
+   ],
+   [
+    "Copalme d'AmériqueLiquidambar",
+    "ALTINGIACEAE"
+   ],
+   [
+    "Magnolia à grandes fleurs",
+    "MAGNOLIACEAE"
+   ],
+   [
+    "Magnolia de Soulange",
+    "MAGNOLIACEAE"
+   ],
+   [
+    "Platane commun",
+    "PLATANACEAE"
+   ],
+   [
+    "Prunier à fleurs",
+    "ROSACEAE"
+   ],
+   [
+    "Saule blanc",
+    "SALICACEAE"
+   ],
+   [
+    "Tilleul à grandes feuilles",
+    "MALVACEAE"
+   ]
+  ]
+ }
+}

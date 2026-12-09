@@ -1,0 +1,47 @@
+{
+ "id": "a590-arbre-2-les-arbres-du-lycee-p1",
+ "type": "paires",
+ "titre": "Nom et nom latin",
+ "consigne": "Relie chaque végétal à son nom latin.",
+ "partie": 1,
+ "donnees": {
+  "paires": [
+   [
+    "Frêne commun",
+    "Fraxinus excelsior"
+   ],
+   [
+    "Noyer",
+    "Juglans regia"
+   ],
+   [
+    "Copalme d'AmériqueLiquidambar",
+    "Liquidambar styraciflua"
+   ],
+   [
+    "Magnolia à grandes fleurs",
+    "Magnolia grandiflora"
+   ],
+   [
+    "Magnolia de Soulange",
+    "Magnolia × soulangeana"
+   ],
+   [
+    "Platane commun",
+    "Platanus × acerifolia"
+   ],
+   [
+    "Prunier à fleurs",
+    "Prunus cerasifera 'Nigra'"
+   ],
+   [
+    "Saule blanc",
+    "Salix alba"
+   ],
+   [
+    "Tilleul à grandes feuilles",
+    "Tilia platyphyllos"
+   ]
+  ]
+ }
+}

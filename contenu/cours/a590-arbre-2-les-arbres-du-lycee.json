@@ -1,0 +1,168 @@
+{
+ "_lisez_moi": "Exporté de l'Atelier Paysage le 09/12/2026 (cours PowerPoint PPT-F164C684). Ne pas modifier ici : modifier le PowerPoint, puis le remettre en ligne.",
+ "id": "a590-arbre-2-les-arbres-du-lycee",
+ "titre": "Arbre 2 : Les arbres du lycée",
+ "titreCourt": "Arbre 2 : Les arbres du lycée",
+ "code": "PPT-F164C684",
+ "diplome": "",
+ "mp": "VEG",
+ "module": "Reconnaissance des végétaux",
+ "duree": "",
+ "objectif": "",
+ "capacites": [],
+ "blocs": [
+  {
+   "type": "grand_titre",
+   "texte": "ARBRE 2 : LES ARBRES DU LYCÉE"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "objectifs",
+   "titre": "Objectif :",
+   "html": "<p>Reconnaître les 9 végétaux de la liste « Les arbres du lycée » : leur nom, leur nom latin et leur famille.</p>"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "Les végétaux à connaître"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "1. Frêne commun"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/1937.jpg",
+   "alt": "Frêne commun",
+   "html": "<p><b>Nom latin :</b> <i>Fraxinus excelsior</i></p><p><b>Famille :</b> OLEACEAE</p><p><b>Dimension :</b> 20 - 30 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Europe</p><p><b>Pour le reconnaître :</b> Pour le genre : bourgeon terminal triangulaire et noir.</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2754.jpg\" alt=\"Frêne commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2751.jpg\" alt=\"Frêne commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2753.jpg\" alt=\"Frêne commun : feuille\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "2. Noyer"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/1943.jpeg",
+   "alt": "Noyer",
+   "html": "<p><b>Nom latin :</b> <i>Juglans regia</i></p><p><b>Famille :</b> JUGLANDACEAE</p><p><b>Dimension :</b> 30m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Perse</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1939.jpeg\" alt=\"Noyer : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2760.jpg\" alt=\"Noyer : fleur\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2759.jpg\" alt=\"Noyer : fruit\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "3. Copalme d'AmériqueLiquidambar"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/1944.jpeg",
+   "alt": "Copalme d'AmériqueLiquidambar",
+   "html": "<p><b>Nom latin :</b> <i>Liquidambar styraciflua</i></p><p><b>Famille :</b> ALTINGIACEAE</p><p><b>Dimension :</b> 30 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Sud-est des Etats-Unis, Mexique</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2765.jpg\" alt=\"Copalme d'AmériqueLiquidambar : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1948.jpeg\" alt=\"Copalme d'AmériqueLiquidambar : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1947.jpeg\" alt=\"Copalme d'AmériqueLiquidambar : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "4. Magnolia à grandes fleurs"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/1949.jpeg",
+   "alt": "Magnolia à grandes fleurs",
+   "html": "<p><b>Nom latin :</b> <i>Magnolia grandiflora</i></p><p><b>Famille :</b> MAGNOLIACEAE</p><p><b>Dimension :</b> 19 m</p><p><b>Feuillage :</b> persistant</p><p><b>Origine :</b> Amérique du Nord</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1951.jpeg\" alt=\"Magnolia à grandes fleurs : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2769.jpg\" alt=\"Magnolia à grandes fleurs : feuille\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1954.jpeg\" alt=\"Magnolia à grandes fleurs : feuille\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "5. Magnolia de Soulange"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/1958.jpeg",
+   "alt": "Magnolia de Soulange",
+   "html": "<p><b>Nom latin :</b> <i>Magnolia × soulangeana</i></p><p><b>Famille :</b> MAGNOLIACEAE</p><p><b>Dimension :</b> 8 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Amérique du Nord</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2775.jpg\" alt=\"Magnolia de Soulange : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2773.jpg\" alt=\"Magnolia de Soulange : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1957.jpeg\" alt=\"Magnolia de Soulange : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "6. Platane commun"
+  },
+  {
+   "type": "document_image",
+   "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/8674.jpg",
+   "alt": "Platane commun",
+   "taille": "grande"
+  },
+  {
+   "type": "texte",
+   "html": "<p><b>Nom latin :</b> <i>Platanus × acerifolia</i></p><p><b>Famille :</b> PLATANACEAE</p><p><b>Dimension :</b> 30 - 35 m</p><p><b>Origine :</b> Hybride</p>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "7. Prunier à fleurs"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/1965.png",
+   "alt": "Prunier à fleurs",
+   "html": "<p><b>Nom latin :</b> <i>Prunus cerasifera 'Nigra'</i></p><p><b>Famille :</b> ROSACEAE</p><p><b>Dimension :</b> 5-8m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Création ou sélection horticole</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1964.jpeg\" alt=\"Prunier à fleurs : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1968.jpg\" alt=\"Prunier à fleurs : feuille\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/5761.jpg\" alt=\"Prunier à fleurs : rameau\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "8. Saule blanc"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/1970.png",
+   "alt": "Saule blanc",
+   "html": "<p><b>Nom latin :</b> <i>Salix alba</i></p><p><b>Famille :</b> SALICACEAE</p><p><b>Dimension :</b> 25 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Europe, Asie</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2783.jpg\" alt=\"Saule blanc : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2781.jpg\" alt=\"Saule blanc : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2785.jpg\" alt=\"Saule blanc : rameau\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "9. Tilleul à grandes feuilles"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/1973.jpg",
+   "alt": "Tilleul à grandes feuilles",
+   "html": "<p><b>Nom latin :</b> <i>Tilia platyphyllos</i></p><p><b>Famille :</b> MALVACEAE</p><p><b>Dimension :</b> 10 - 40m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Europe, Ouest de l'Asie</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/5763.jpg\" alt=\"Tilleul à grandes feuilles : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1972.jpg\" alt=\"Tilleul à grandes feuilles : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1974.jpg\" alt=\"Tilleul à grandes feuilles : feuille\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "controle",
+   "exercice": "a590-arbre-2-les-arbres-du-lycee-c1"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "Entraînement"
+  },
+  {
+   "type": "texte",
+   "html": "<p>Les exercices du cours, à faire directement ici :</p><h3>Exercice 1</h3><p><a href=\"https://learningapps.org/view27166425\" target=\"_blank\" rel=\"noopener\">Exercice 1 en ligne</a></p><h3>Exercice 2</h3><p><a href=\"https://learningapps.org/view27166362\" target=\"_blank\" rel=\"noopener\">Exercice 2 en ligne</a></p><h3>Exercice 3</h3><p><a href=\"https://learningapps.org/view27166247\" target=\"_blank\" rel=\"noopener\">Exercice 3 en ligne</a></p><h3>Kahoot</h3><p><a href=\"https://create.kahoot.it/solo?quizId=90c27821-13cf-465a-bbd9-33cf4cbe6267&amp;gameMode=flashcards\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-flex;align-items:center;gap:10px;background:#46178f;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.2)\"><span aria-hidden=\"true\" style=\"background:#fff;color:#46178f;border-radius:6px;padding:2px 8px;font-weight:900;font-size:1.1em\">K!</span>S’entraîner sur Kahoot ↗</a></p>"
+  }
+ ],
+ "exercices": [
+  "a590-arbre-2-les-arbres-du-lycee-p1",
+  "a590-arbre-2-les-arbres-du-lycee-p2"
+ ],
+ "powerpoint": true,
+ "mp_choisi": "VEG"
+}
