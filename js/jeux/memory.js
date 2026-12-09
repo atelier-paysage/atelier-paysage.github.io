@@ -4,6 +4,9 @@
 //  - au dos : le motif du module (memory-dos.js) et un repère en bas au centre : A, B, C… à gauche, 1, 2, 3… à droite ;
 //  - après deux cartes : « La paire est-elle juste ? Oui / Non » — Oui et juste : +3 points, on rejoue ;
 //    Oui mais fausse : −1 point, au suivant ; Non : rien, au suivant (règles : memory-regles.js, copie de l'Atelier) ;
+//  - SEUL (entraînement, demande d'Anthony du 09/12/2026) : pas de « La paire est-elle juste ? ». Une vraie paire reste
+//    découverte (+3) ; sinon les deux cartes restent ouvertes le temps de les lire (3 à 8 secondes selon la longueur du
+//    texte), puis se retournent seules — ou tout de suite si l'élève clique sur une autre carte ;
 //  - avant chaque tour, en grand au milieu : « Au tour de … », avec les scores ;
 //  - les cartes sont les plus grandes possible, sans déborder ; bouton « Plein écran ».
 // Table de jeu (27/11/2026) : même ordinateur, ou chacun sur le sien. Coups : { type: 'carte', k } et
@@ -22,6 +25,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   const nb = choisies.length;
   let cartes = [], elements = [], ouvertes = [], etape = 0, coups = 0, trouvees = 0, finie = false, enQuestion = false, pret = false;
   const enAttente = [];
+  let fermerPaire = null;   // seul : referme la paire fausse encore ouverte (au bout du temps de lecture, ou au clic suivant)
   table.surCoup(c => (pret ? appliquer(c) : enAttente.push(c)));   // les coups arrivés pendant le chargement des photos
 
   const qui = () => auTourDe(partie);
@@ -63,6 +67,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   }
 
   function cliquer(k) {
+    if (fermerPaire && pret && !bloque) fermerPaire();   // seul : on a lu, on continue sans attendre
     if (!pret || finie || bloque || enQuestion || !aMoi()) return;
     const c = cartes[k];
     if (c.trouvee || ouvertes.includes(k)) return;
@@ -81,6 +86,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
       ouvertes.push(c.k);
       if (ouvertes.length < 2) return;
       coups++; enQuestion = true;
+      if (seul) return jugerSeul();
       dessinerBandeau();
       setTimeout(question, 700);   // le temps de voir les deux cartes
     } else if (c.type === 'reponse' && enQuestion) {
@@ -101,9 +107,21 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
         calque.querySelector('.principal')?.focus();
       } else {
         paire.forEach(j => { elements[j].classList.remove('ouverte'); elements[j].setAttribute('aria-label', 'Carte cachée'); });
-        annonce(c.dit ? 'Paire fausse : −1 point.' : null, 'faux');
+        annonce(c.dit ? 'Paire fausse : −1 point.' : seul ? 'Pas une paire. Retiens bien où sont les cartes !' : null, 'faux');
       }
     }
+  }
+
+  // Seul : la paire est jugée sans question. Juste : elle reste découverte. Fausse : le temps de lire, puis elle se retourne.
+  function jugerSeul() {
+    const [a, b] = ouvertes.map(j => cartes[j]);
+    const coup = dit => ({ type: 'reponse', dit, joueur: indexDe(qui()), etape });
+    if (a.paire === b.paire) { dessinerBandeau('Bravo, c’est une paire !'); const r = coup(true); setTimeout(() => appliquer(r), 900); return; }
+    dessinerBandeau('Pas une paire : lis bien les deux cartes…');
+    const lettres = [a, b].reduce((n, x) => n + String(x.texte ?? x.titre ?? '').length + String(x.latin ?? '').length, 0);
+    const r = coup(false);
+    const minuterie = setTimeout(() => fermerPaire?.(), Math.min(8000, 3000 + 40 * lettres));
+    fermerPaire = () => { clearTimeout(minuterie); fermerPaire = null; appliquer(r); };
   }
 
   // « La paire est-elle juste ? » : seul le joueur dont c'est le tour répond (les autres voient la question).

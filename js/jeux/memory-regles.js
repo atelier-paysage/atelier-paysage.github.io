@@ -12,9 +12,26 @@ export const POINTS_JUSTE = 3, POINTS_FAUX = -1;
 const melanger = (t, hasard) => { const a = [...t]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(hasard() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const nomEleve = e => [e.prenom, e.nom].filter(Boolean).join(' ');
 
+// Pendant la partie (demande d'Anthony, 09/12/2026) : le prénom et la 1re lettre du nom (« Léa M. ») ; si deux élèves ont le même
+// prénom et la même 1re lettre, on ajoute des lettres jusqu'à les distinguer (« Léa Ma. » / « Léa Mo. »). Rend une Map id → nom court.
+export function nomsCourts(eleves) {
+  const prenom = e => (e.prenom ?? '').trim(), nom = e => (e.nom ?? '').trim();
+  const court = (e, k) => { const n = nom(e); return !prenom(e) ? n : n ? `${prenom(e)} ${n.slice(0, k)}${k < n.length ? '.' : ''}` : prenom(e); };
+  const k = new Map(eleves.map(e => [e.id, 1]));
+  for (let tour = 0; tour < 30; tour++) {
+    const vus = new Map();
+    for (const e of eleves) { const c = court(e, k.get(e.id)).toLowerCase(); vus.set(c, [...(vus.get(c) ?? []), e]); }
+    const doublons = [...vus.values()].filter(g => g.length > 1 && g.some(e => k.get(e.id) < nom(e).length));
+    if (!doublons.length) break;
+    doublons.flat().forEach(e => k.set(e.id, k.get(e.id) + 1));
+  }
+  return new Map(eleves.map(e => [e.id, court(e, k.get(e.id)) || nomEleve(e)]));
+}
+
 // eleves : [{ id, prenom, nom }] (les présents) ; mode : 'equipes' | 'individuel'.
 export function creerPartie({ mode = 'equipes', nbEquipes = 2, eleves = [], hasard = Math.random } = {}) {
-  const joueurs = eleves.map(e => ({ id: e.id, nom: nomEleve(e), score: 0 }));
+  const courts = nomsCourts(eleves);
+  const joueurs = eleves.map(e => ({ id: e.id, nom: courts.get(e.id), score: 0 }));
   if (mode === 'individuel') {
     if (!joueurs.length) throw new Error('Cochez au moins un élève.');
     return { mode, joueurs, equipes: null, tour: 0, rang: [0] };
