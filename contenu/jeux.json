@@ -64,7 +64,7 @@
         { "question": "Quand vaut-il mieux arroser en été ?", "choix": ["Tôt le matin ou le soir", "À midi en plein soleil", "Jamais"], "bonne": 0 },
         { "question": "Un binage vaut…", "choix": ["deux arrosages", "une tonte", "un désherbage chimique"], "bonne": 0 }
       ] },
-    { "id": "RV", "nom": "Reconnaissance des végétaux", "icone": "🌿",
+    { "id": "RV", "nom": "Reconnaissance des végétaux", "icone": "🌿", "batiments": ["VEG"],
       "paires": [
         ["Buis", "Buxus sempervirens"],
         ["Laurier-cerise", "Prunus laurocerasus"],

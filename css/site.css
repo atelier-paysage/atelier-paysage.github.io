@@ -428,3 +428,12 @@ a.tuile-prof:hover, a.tuile-prof:focus-visible { border-color: var(--vert); tran
 .texte-modif .rep { color: #c0392b; font-weight: 700; }
 .champ-titre-modif { font: inherit; font-size: 1.1rem; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--trait); }
 .aide-modif { border-left: 4px solid var(--vert); }
+
+/* ——— Choisir son pseudo (09/12/2026) ——— */
+.page-pseudo { max-width: 720px; margin: 20px auto; display: grid; gap: 12px; }
+.grille-pseudos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.choix-pseudo { font: inherit; font-weight: 700; padding: 12px 10px; border-radius: 12px; cursor: pointer; color: var(--texte);
+  background: var(--surface); border: 2px solid var(--trait); }
+.choix-pseudo:hover { border-color: var(--vert); }
+.choix-pseudo[aria-checked="true"] { background: var(--vert); border-color: var(--vert); color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+.page-pseudo .bouton.secondaire { justify-self: start; }

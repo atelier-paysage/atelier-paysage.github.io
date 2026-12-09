@@ -14,9 +14,11 @@
 import { h, vider } from '../dom.js';
 import * as D from '../donnees.js';
 import { creerTable } from './table.js';
-import { creerPartie, auTourDe, repondre, classement, disposition, repereCarte } from './memory-regles.js';
+import { creerPartie, auTourDe, repondre, disposition, repereCarte } from './memory-regles.js';
 import { construireCartes, photosVegetaux, titresZones } from './memory-cartes.js';
 import { dosDuModule } from './memory-dos.js';
+import { confettis, lignesScores, tableauScores, top3 } from './memory-fete.js';
+import { nomAffiche } from '../pseudo.js';
 
 export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = null, table = creerTable({ joueurs }) }) {
   const choisies = table.melanger(paquet.paires).slice(0, nbPaires);
@@ -25,13 +27,15 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   const nb = choisies.length;
   let cartes = [], elements = [], ouvertes = [], etape = 0, coups = 0, trouvees = 0, finie = false, enQuestion = false, pret = false;
   const enAttente = [];
+  let dernier = null;   // { avant, cle } : le dernier score qui a changé (pour animer le tableau des scores)
   let fermerPaire = null;   // seul : referme la paire fausse encore ouverte (au bout du temps de lecture, ou au clic suivant)
   table.surCoup(c => (pret ? appliquer(c) : enAttente.push(c)));   // les coups arrivés pendant le chargement des photos
 
+  const moiNom = table.moi ? nomAffiche(table.moi) : null;   // les joueurs arrivent avec leur pseudo (petanque.js)
   const qui = () => auTourDe(partie);
   const indexDe = q => q.eleve?.id ?? 0;
   const aMoi = () => table.peutJouer(indexDe(qui()));
-  const nomTour = () => { const q = qui(); return table.enLigne && q.titre === table.moi ? 'toi' : q.titre; };
+  const nomTour = () => { const q = qui(); return table.enLigne && q.titre === moiNom ? 'toi' : q.titre; };
 
   const conteneur = h('div', { class: 'mem-jeu' });
   const bandeau = h('div', { class: 'mem-bandeau', role: 'status', 'aria-live': 'polite' });
@@ -40,13 +44,15 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   const montrer = (contenu, enBas = false) => { vider(calque, contenu); calque.classList.toggle('bas', enBas); calque.hidden = false; bloque = !enBas; };
   const cacher = () => { calque.hidden = true; bloque = false; };
 
-  const scores = () => h('ol', { class: 'mem-scores' }, classement(partie).eleves.map(j => h('li', { class: j.nom === table.moi ? 'moi' : null }, `${j.nom} : ${j.score} pt`)));
+  // Le tableau des scores, comme dans l'Atelier : celui qui vient de marquer voit ses points monter et sa ligne remonter.
+  const scores = () => { const d = dernier; dernier = null; const apres = lignesScores(partie.joueurs); return tableauScores(d?.avant ?? apres, apres, d?.cle ?? null, moiNom); };
   const pleinEcran = () => (document.fullscreenElement ? document.exitFullscreen() : conteneur.requestFullscreen?.())?.catch?.(() => {});
   function dessinerBandeau(message = '') {
     vider(bandeau,
       h('span', { class: 'mem-compte' }, `${trouvees} / ${nb} paires · ${coups} coup${coups > 1 ? 's' : ''}`),
       seul ? h('span', { class: 'mem-joueur actif' }, `${partie.joueurs[0].score} pt`)
-        : partie.joueurs.map((j, i) => h('span', { class: ['mem-joueur', i === indexDe(qui()) && 'actif'] }, `${j.nom}${table.enLigne && j.nom === table.moi ? ' (toi)' : ''} : ${j.score}`)),
+        : partie.joueurs.map((j, i) => h('span', { class: ['mem-joueur', i === indexDe(qui()) && 'actif'] }, `${j.nom}${table.enLigne && j.nom === moiNom ? ' (toi)' : ''} : ${j.score}`)),
+      !seul && partie.joueurs.length >= 3 ? top3(partie.joueurs) : null,
       message ? h('span', { class: 'mem-message' }, message) : null,
       h('span', { class: 'mem-vide' }),
       h('button', { type: 'button', class: 'bouton secondaire petit', onclick: pleinEcran }, '⛶ Plein écran'));
@@ -93,17 +99,19 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
       etape++;
       const [a, b] = ouvertes.map(j => cartes[j]);
       const avant = qui().titre;
+      dernier = { avant: lignesScores(partie.joueurs), cle: `j:${indexDe(qui())}` };
       const r = repondre(partie, { dit: !!c.dit, juste: a.paire === b.paire });
       const paire = ouvertes;
       ouvertes = []; enQuestion = false;
       if (r.trouvee) {
         paire.forEach(j => { cartes[j].trouvee = true; elements[j].classList.remove('ouverte'); elements[j].classList.add('trouvee'); });
         trouvees++;
+        confettis(conteneur);
         if (trouvees === nb) return terminer();
         if (seul) { annonce('Paire juste : +3 points !'); return; }
         dessinerBandeau();
-        montrer(h('div', { class: 'mem-annonce' }, h('div', { class: 'mem-resultat juste' }, 'Paire juste : +3 points !'),
-          h('div', {}, nomTour() === 'toi' ? 'Tu rejoues.' : `${avant} rejoue.`), h('button', { type: 'button', class: 'bouton principal', onclick: cacher }, 'Continuer')));
+        montrer(h('div', { class: 'mem-annonce' }, h('div', { class: 'mem-resultat juste bravo' }, '🎉 Paire juste : +3 points !'),
+          h('div', {}, nomTour() === 'toi' ? 'Tu rejoues.' : `${avant} rejoue.`), scores(), h('button', { type: 'button', class: 'bouton principal', onclick: cacher }, 'Continuer')));
         calque.querySelector('.principal')?.focus();
       } else {
         paire.forEach(j => { elements[j].classList.remove('ouverte'); elements[j].setAttribute('aria-label', 'Carte cachée'); });
@@ -174,8 +182,8 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
       }
     }
     vider(conteneur, bandeau, h('div', { class: 'mem-zones' },
-      h('section', { class: 'mem-zone identification' }, h('h3', {}, titres.gauche), grilleG),
-      h('section', { class: 'mem-zone photo' }, h('h3', {}, titres.droite), grilleD)), calque);
+      h('section', { class: 'mem-zone identification' }, h('h3', {}, h('span', { class: 'mem-titre-zone' }, titres.gauche)), grilleG),
+      h('section', { class: 'mem-zone photo' }, h('h3', {}, h('span', { class: 'mem-titre-zone' }, titres.droite)), grilleD)), calque);
     observateur.observe(grilleG); observateur.observe(grilleD);
     ajuster();
     pret = true;

@@ -18,7 +18,8 @@ export async function afficher(main) {
   const envoyer = async e => {
     e.preventDefault();
     const r = await D.connecter(champ.value, champMdp.value);
-    if (r.code) { location.hash = '#/'; return; }
+    // Les pseudos de la classe d'abord : sans pseudo, l'élève le choisit tout de suite (app.js → page « pseudo »).
+    if (r.code) { await import('../pseudo.js').then(m => m.chargerPseudos()).catch(() => null); location.hash = '#/'; return; }
     if (r.erreur === 'code') { erreur.textContent = 'Ce code n\'existe pas. Vérifie-le sur ta carte, ou demande à ton professeur.'; champ.focus(); champ.select(); }
     else { erreur.textContent = 'Le mot de passe n\'est pas le bon. Attention aux majuscules et aux minuscules ! En cas d\'oubli, demande à ton professeur.'; champMdp.focus(); champMdp.select(); }
   };

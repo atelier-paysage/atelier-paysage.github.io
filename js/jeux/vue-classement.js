@@ -7,6 +7,7 @@
 import { h, vider } from '../dom.js';
 import * as J from '../jeu/regles.js';
 import { classement, classementTournoi, partiesDuTournoi, champions, debutTournoi, finTournoi, niveau, DEPART } from './elo.js';
+import { nomAffiche } from '../pseudo.js';
 
 const dateCourte = iso => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 const medaille = (i, l) => (l.parties ? ['🥇', '🥈', '🥉'][i] : null) ?? i + 1;
@@ -21,7 +22,7 @@ export function dessinerClassement(zone, etat, redessiner) {
   const onglet = (actif, texte, clic) => h('button', { type: 'button', class: ['onglet', actif && 'actif'], 'aria-pressed': actif ? 'true' : 'false', onclick: clic }, texte);
   const nbParties = tournoi ? partiesDuTournoi(parties, debut).length : parties.filter(p => p.categorie === cat.id).length;
   const derniers = champions(codes, parties).at(-1);
-  const toi = c => (c === moi ? `${c} (toi)` : c);
+  const toi = c => (c === moi ? `${nomAffiche(c)} (toi)` : nomAffiche(c));   // le pseudo, jamais le prénom
 
   const tableau = tournoi
     ? h('table', { class: 'classement' },

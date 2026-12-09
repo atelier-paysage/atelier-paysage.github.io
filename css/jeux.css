@@ -363,3 +363,49 @@ main:has(.bloc-jeux), main:has(.reglages-jeu) { max-width: 1100px; }
 .bilan-jeux .carte { margin-top: 14px; }
 .bilan-jeux .classement td, .bilan-jeux .classement th { white-space: nowrap; }
 .bilan-jeux .carte:has(.classement) { overflow-x: auto; }
+
+/* ——— Memory : la même ambiance que dans l'Atelier (idée 159 de l'Atelier, reprise sur le site le 09/12/2026) ———
+   fond en dégradé qui bouge doucement, zones en verre dépoli, grands titres en pastille, bandeau blanc, top 3 doré,
+   confettis et tableau des scores animé (memory-fete.js). Les cartes elles-mêmes ne changent pas. */
+@keyframes mem-fond { 0% { background-position: 0% 30%; } 100% { background-position: 100% 70%; } }
+.mem-jeu { background: linear-gradient(125deg, #ff9a8b 0%, #ff6a88 22%, #c86dd7 45%, #5b8cff 70%, #2ec5b6 100%); background-size: 300% 300%;
+  animation: mem-fond 24s ease-in-out infinite alternate; overflow: hidden; }
+html[data-calme="oui"] .mem-jeu { animation: none; background-position: 40% 50%; }
+html[data-nuit="oui"] .mem-jeu { filter: brightness(.82) saturate(.9); }
+.mem-bandeau { background: rgba(255,255,255,.9); border-radius: 14px; padding: 6px 12px; padding-right: 44px; box-shadow: 0 4px 14px rgba(40, 20, 80, .2); }
+.mem-jeu:fullscreen .mem-bandeau { padding-right: 12px; }
+.mem-zone { background: rgba(255,255,255,.28); backdrop-filter: blur(2px); box-shadow: 0 6px 22px rgba(40, 20, 80, .25); }
+.mem-zone h3 { margin: 0 0 6px; text-align: center; }
+.mem-titre-zone { display: inline-block; padding: 4px 22px; border-radius: 999px; color: #fff; font-weight: 800; font-size: clamp(1rem, 2vw, 1.6rem);
+  letter-spacing: .02em; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+.mem-zone.identification .mem-titre-zone { background: linear-gradient(135deg, #2f7a45, #1e4d2b); }
+.mem-zone.photo .mem-titre-zone { background: linear-gradient(135deg, #b0304a, #7b1e2b); }
+.mem-calque { background: rgba(35, 20, 60, .55); }
+.mem-top3 { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 3px 10px; border-radius: 12px;
+  background: linear-gradient(135deg, #fff3c4, #ffd166); border: 2px solid #e0a800; font-size: .9rem; }
+.mem-top3 .titre { font-weight: 800; color: #8a5a00; }
+.mem-confettis { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.mem-confettis i { position: absolute; display: block; }
+.mem-resultat.bravo { font-size: 1.9rem; animation: mem-bravo .6s ease-out; }
+@keyframes mem-bravo { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+html[data-calme="oui"] .mem-resultat.bravo { animation: none; }
+.mem-tableau { position: relative; width: min(460px, 100%); margin: 4px auto; }
+.mem-ligne { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--h) - 4px); display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  background: #f4f1fa; border-radius: 10px; transition: transform .45s ease, background .3s, box-shadow .3s; box-sizing: border-box; }
+.mem-ligne.podium { background: #fff7d6; }
+.mem-ligne.moi .nom { text-decoration: underline; text-underline-offset: 3px; }
+.mem-ligne .rang { width: 2em; text-align: center; font-weight: 800; color: #6a5a8a; }
+.mem-ligne .nom { flex: 1; text-align: left; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mem-ligne .pts { font-weight: 800; min-width: 3.5em; text-align: right; }
+.mem-ligne.marque { z-index: 2; }
+.mem-ligne.marque.monte { background: #d8f8dc; box-shadow: 0 0 0 3px #3fbf5a, 0 6px 18px rgba(0,0,0,.25); }
+.mem-ligne.marque.descend { background: #fde0e0; box-shadow: 0 0 0 3px #e05555; }
+.mem-ligne .pts.saut { animation: mem-saut .35s ease-out; }
+@keyframes mem-saut { 40% { transform: scale(1.5); color: #1d8a34; } }
+.mem-ligne.descend .pts.saut { animation-name: mem-saut-bas; }
+@keyframes mem-saut-bas { 40% { transform: scale(1.4); color: #c62828; } }
+@media (max-width: 700px) {
+  .mem-titre-zone { padding: 2px 14px; font-size: 1rem; }
+  .mem-bandeau { padding: 4px 8px; padding-right: 40px; }
+  .mem-top3 { display: none; }   /* sur téléphone : les scores sont déjà à côté des prénoms */
+}

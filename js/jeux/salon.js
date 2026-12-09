@@ -3,6 +3,7 @@
 // « Rejoindre ». Quand tout le monde est là, celui qui a créé la partie la lance : tous les ordinateurs démarrent.
 import { h, vider } from '../dom.js';
 import * as C from '../en-commun.js';
+import { nomAffiche } from '../pseudo.js';
 
 let suivi = null;                                  // le salon suivi (un seul à la fois)
 const arreter = () => { suivi?.(); suivi = null; };
@@ -42,13 +43,13 @@ function salleAttente(main, code, { moi, deux = false, lancer, retour }) {
   suivi = C.suivreSalon(code, s => {
     if (!s || s.etat === 'annule') { arreter(); vider(main, h('section', { class: 'carte' }, h('h2', {}, 'La partie a été annulée.'), h('button', { type: 'button', class: 'bouton secondaire', onclick: retour }, 'Retour'))); return; }
     if (s.etat === 'jeu') { arreter(); lancer({ ...s, code }); return; }
-    vider(liste, s.joueurs.map(j => h('li', { class: j === moi ? 'moi' : null }, `${j}${j === moi ? ' (toi)' : ''}${j === s.hote ? ' · a créé la partie' : ''}`)));
+    vider(liste, s.joueurs.map(j => h('li', { class: j === moi ? 'moi' : null }, `${nomAffiche(j)}${j === moi ? ' (toi)' : ''}${j === s.hote ? ' · a créé la partie' : ''}`)));
     const hote = s.hote === moi;
     boutonLancer.hidden = !hote;
     boutonLancer.disabled = s.joueurs.length < 2;
     message.textContent = s.joueurs.length < 2 ? 'On attend au moins un camarade…'
       : deux && s.joueurs.length > 2 ? 'Ce jeu se joue à deux : seuls les 2 premiers joueurs joueront.'
-      : hote ? 'Tout le monde est là ? Lance la partie !' : `On attend que ${s.hote} lance la partie…`;
+      : hote ? 'Tout le monde est là ? Lance la partie !' : `On attend que ${nomAffiche(s.hote)} lance la partie…`;
   });
 }
 

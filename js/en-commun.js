@@ -269,3 +269,33 @@ export async function lireParties() {
   } catch { return null; }
   return liste;
 }
+
+// ——— 5. Les PSEUDOS des élèves (demande d'Anthony du 09/12/2026) ———
+// Sur le site, les camarades se voient par leur pseudo (jamais leur prénom). Le pseudo est CHOISI dans une liste de mots
+// du jardin (aucun texte libre : rien de moqueur, rien qui trahit l'identité). Dossier commun : code → pseudo.
+export async function rangerPseudo(code, pseudo) {
+  const b = await base();
+  if (!b || !code || !pseudo) return false;
+  try {
+    const rep = await fetch(`${b.racine}/pseudos/${encodeURIComponent(code)}?key=${encodeURIComponent(b.cle)}`,
+      { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(champs({ pseudo: String(pseudo), date: new Date().toISOString() })) });
+    return rep.ok;
+  } catch { return false; }
+}
+// { code: pseudo } de toute la classe (null si le dossier commun n'est pas joignable).
+export async function lirePseudos() {
+  const b = await base();
+  if (!b) return null;
+  const table = {};
+  let page = '';
+  try {
+    do {
+      const rep = await fetch(`${b.racine}/pseudos?pageSize=300&key=${encodeURIComponent(b.cle)}${page ? `&pageToken=${encodeURIComponent(page)}` : ''}`, { cache: 'no-store' });
+      if (!rep.ok) return null;
+      const corps = await rep.json();
+      for (const doc of corps.documents ?? []) { const code = decodeURIComponent(String(doc.name).split('/').pop()); const o = objet(doc); if (o.pseudo) table[code] = String(o.pseudo); }
+      page = corps.nextPageToken ?? '';
+    } while (page);
+  } catch { return null; }
+  return table;
+}

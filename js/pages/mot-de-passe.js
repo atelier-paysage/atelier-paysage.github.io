@@ -4,6 +4,7 @@
 // Le mot de passe imprimé sur la carte (« mot de passe initial ») ne marche plus après le changement.
 import { h, vider } from '../dom.js';
 import * as D from '../donnees.js';
+import { pseudoDuCode } from '../pseudo.js';
 
 const FORME = /^[A-Za-z0-9]{5}[0-9]{4}$/;
 
@@ -53,7 +54,7 @@ export async function afficher(main) {
     h('a', { class: 'retour', href: '#/progression' }, '← Ma progression'),
     h('section', { class: 'connexion' },
       h('h1', {}, '🔑 Changer mon mot de passe'),
-      h('p', { class: 'doux' }, `Ton code : ${code}${eleve?.prenom ? ` · ${eleve.prenom}` : ''}`),
+      h('p', { class: 'doux' }, `Ton code : ${code}${pseudoDuCode(code) ? ` · ton pseudo : ${pseudoDuCode(code)}` : ''} `, h('a', { class: 'lien', href: '#/pseudo' }, pseudoDuCode(code) ? 'Changer de pseudo' : 'Choisir un pseudo')),
       h('form', { class: 'carte formulaire-code', onsubmit: envoyer }, ...blocAncien, ...blocNouveau, ...blocEncore, voir, message, bouton),
       h('p', { class: 'doux petit' }, 'Mot de passe oublié ? Demande à ton professeur : il peut t’en donner un nouveau et imprimer une nouvelle carte.')));
   ancien.focus();

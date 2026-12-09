@@ -14,7 +14,8 @@ import * as D from '../donnees.js';
 import * as J from '../jeu/regles.js';
 import { dessinerBatiment } from '../jeu/batiments.js';
 import { annoncer } from '../jeu/annonce.js';
-import { categories, paquetDeChapitres } from '../jeux/paquet.js';
+import { categories, paquetDeChapitres, estDuModule } from '../jeux/paquet.js';
+import { nomAffiche, chargerPseudos } from '../pseudo.js';
 import { apresPartieMulti, pointsDe } from '../jeux/elo.js';
 import { dessinerClassement as vueClassement } from '../jeux/vue-classement.js';
 import { rateesDeLaPartie, reussiesDeLaPartie, questionsARevoir, MAX_REVISION } from '../jeux/ratees.js';
@@ -43,6 +44,8 @@ let memo = { categorie: 'RV', choixClassement: null, chapitres: [], jeu: 'memory
 
 export async function afficher(main, params = []) {
   const moi = D.codeConnecte();
+  await chargerPseudos();   // les camarades se voient par leur pseudo, jamais par leur prénom (09/12/2026)
+  const noms = liste => liste.map(nomAffiche).join(', ');
   const cats = await categories();
   const tous = (await D.classe()).eleves;
   const codes = tous.map(e => e.code);
@@ -68,7 +71,7 @@ export async function afficher(main, params = []) {
       return [...coursSite.filter(c => c.mp).map(c => ({ id: c.id, titre: c.titreCourt ?? c.titre, groupe: c.mp })),
         ...themes.map(t => ({ id: `theme:${t.id}`, titre: t.nom, groupe: 'Cartes du professeur' }))];
     }
-    return coursSite.filter(c => c.mp === cat.id).map(c => ({ id: c.id, titre: c.titreCourt ?? c.titre, groupe: cat.id }));
+    return coursSite.filter(c => estDuModule(c, cat)).map(c => ({ id: c.id, titre: c.titreCourt ?? c.titre, groupe: cat.id }));
   }
 
   // Rejoindre la partie en ligne d'un camarade (4 lettres) : sur l'accueil et dans les réglages « chacun sur son ordinateur ».
@@ -267,7 +270,7 @@ export async function afficher(main, params = []) {
           h('div', { class: 'ligne-ajout' }, champCode, champMdp, h('button', { type: 'button', class: 'bouton secondaire', onclick: ajouter, disabled: memo.autres.length >= MAX_JOUEURS - 1 }, '+ Ajouter')),
           h('ul', { class: 'liste-joueurs', 'aria-label': 'Les joueurs' },
             h('li', { class: 'moi' }, `${moi} (toi, déjà connecté)`),
-            memo.autres.map(c => h('li', {}, `✅ ${c}`, h('button', { type: 'button', class: 'retirer-joueur', 'aria-label': `Retirer ${c}`, onclick: () => { memo.autres = memo.autres.filter(x => x !== c); quiJoue(); } }, '✕')))),
+            memo.autres.map(c => h('li', {}, `✅ ${nomAffiche(c)}`, h('button', { type: 'button', class: 'retirer-joueur', 'aria-label': `Retirer ${nomAffiche(c)}`, onclick: () => { memo.autres = memo.autres.filter(x => x !== c); quiJoue(); } }, '✕')))),
           h('span', { class: 'doux petit' }, `${memo.autres.length + 1} joueur${memo.autres.length ? 's' : ''} sur ${MAX_JOUEURS} · chacun son tour sur cet écran. La partie compte pour chaque joueur (badges, feuilles).`)),
         erreur ? h('p', { class: 'erreur', role: 'alert' }, erreur) : null,
         h('button', { type: 'button', class: 'bouton principal large', onclick: lancer }, `${jeu.icone} Lancer la partie`)));
@@ -300,7 +303,7 @@ export async function afficher(main, params = []) {
         h('ol', { class: 'liste-regles' }, jeu.regles.map(r => h('li', {}, r))),
         memo.mode === 'coop' && aDesNiveaux(memo.jeu) ? h('p', { class: 'objectif-coop' }, `🤝 ${texteObjectif(memo.jeu, enLigne?.niveau ?? memo.niveau).replace(/\.$/, '')} (niveau ${NIVEAUX_COOP.find(n => n.cle === (enLigne?.niveau ?? memo.niveau))?.nom ?? 'Moyen'}). La partie ne compte pas pour le classement.`) : null,
         h('p', { class: 'doux' }, joueurs.length > 1
-          ? `${joueurs.length} joueurs : ${joueurs.join(', ')}. ${enLigne ? 'Chacun joue sur son ordinateur.' : 'Vous jouez sur le même écran, chacun son tour — passez-vous la souris ou la tablette.'}`
+          ? `${joueurs.length} joueurs : ${noms(joueurs)}. ${enLigne ? 'Chacun joue sur son ordinateur.' : 'Vous jouez sur le même écran, chacun son tour — passez-vous la souris ou la tablette.'}`
           : memo.mode === 'coop' ? 'Tu joues seul contre le jeu : atteins l’objectif !' : 'Tu joues seul : c’est un entraînement, il ne compte pas pour le classement.'),
         h('div', { class: 'actions-village' },
           voixDisponible() ? h('button', { type: 'button', class: 'bouton secondaire', onclick: () => lireTexte(texteOral) }, '🔊 Écouter les règles') : null,
@@ -324,7 +327,7 @@ export async function afficher(main, params = []) {
     vider(main,
       h('button', { type: 'button', class: 'retour lien', onclick: () => { table.fermer(); accueil(); } }, '← Quitter la partie'),
       h('h1', {}, `${jeu.icone} ${jeu.nom}${jeu.sansChapitre ? '' : ` · ${r.titre}`}`),
-      enLigne ? h('p', { class: 'doux petit' }, `🌐 Partie en ligne ${r.code} · ${joueurs.join(', ')}`) : null,
+      enLigne ? h('p', { class: 'doux petit' }, `🌐 Partie en ligne ${r.code} · ${noms(joueurs)}`) : null,
       zone);
     const coop = r.mode === 'coop';
     if (r.jeu === 'memory' && r.paquet.paires.length < 3) { vider(zone, h('p', { class: 'carte doux' }, 'Pas encore assez de cartes dans ces chapitres.')); return; }
@@ -332,7 +335,7 @@ export async function afficher(main, params = []) {
     const contexte = { paires: Math.min(options.nbPaires ?? 0, r.paquet.paires.length), questions: (options.parJoueur ?? 5) * joueurs.length };
     const idPartie = enLigne ? `partie-${r.code}-${r.graine}` : null;
     const finir = (scores, infos = {}) => { table.fermer(); (coop ? resultatCoop : resultat)(r, cat, joueurs, scores, infos, contexte, idPartie); };
-    jeu.module.jouer(zone, { paquet: r.paquet, joueurs, table, ...options, ...(coop ? optionsDuNiveau(r.jeu, r.niveau) : {}), coop, solo: r.mode === 'solo', categorie: cat.id, chapitres: r.chapitres, fin: finir });
+    jeu.module.jouer(zone, { paquet: r.paquet, joueurs: joueurs.map(nomAffiche), table, ...options, ...(coop ? optionsDuNiveau(r.jeu, r.niveau) : {}), coop, solo: r.mode === 'solo', categorie: cat.id, chapitres: r.chapitres, fin: finir });
     table.demarrer();
   }
 
@@ -343,7 +346,7 @@ export async function afficher(main, params = []) {
     r.revision ? (questionsARevoir(moi).length ? h('button', { type: 'button', class: 'bouton principal', onclick: () => revoir() }, '🔁 Revoir les questions qui restent') : null)
       : r.code ? null : h('button', { type: 'button', class: 'bouton principal', onclick: async () => partie({ ...r, graine: Math.floor(Math.random() * 2 ** 31) }) }, '🔁 Rejouer'),
     r.code && r.hote === moi ? h('button', { type: 'button', class: 'bouton principal', onclick: () => salon.rejouer(r.code).catch(() => null) }, '🔁 Rejouer (même partie en ligne)') : null,
-    r.code && r.hote !== moi ? h('p', { class: 'doux petit' }, `Pour rejouer, ${r.hote} relance la partie.`) : null,
+    r.code && r.hote !== moi ? h('p', { class: 'doux petit' }, `Pour rejouer, ${nomAffiche(r.hote)} relance la partie.`) : null,
     h('button', { type: 'button', class: 'bouton secondaire', onclick: () => { salon.arreterAttente(); accueil(); } }, 'Choisir un autre jeu'),
     h('a', { class: 'bouton secondaire', href: '#/', onclick: () => salon.arreterAttente() }, 'Retour au village'));
   // En ligne : quand l'hôte relance, tous les ordinateurs repartent ensemble.
@@ -361,7 +364,7 @@ export async function afficher(main, params = []) {
       h('h2', {}, gagne ? (joueurs.length > 1 ? 'Bravo l’équipe : objectif atteint !' : 'Bravo : objectif atteint !') : 'Pas cette fois… mais on y était presque !'),
       h('p', {}, texteObjectif(r.jeu, r.niveau) || (JEUX[r.jeu].objectif ?? '')),
       infos.detail ? h('p', { class: 'score-final' }, infos.detail) : null,
-      joueurs.length > 1 ? h('p', { class: 'doux' }, `Merci à ${joueurs.join(', ')} : vous avez joué ensemble. ${gagne ? 'Chacun gagne des feuilles pour sa forêt.' : 'On réessaie ? Chaque partie fait progresser.'}`) : null,
+      joueurs.length > 1 ? h('p', { class: 'doux' }, `Merci à ${noms(joueurs)} : vous avez joué ensemble. ${gagne ? 'Chacun gagne des feuilles pour sa forêt.' : 'On réessaie ? Chaque partie fait progresser.'}`) : null,
       h('p', { class: 'doux petit' }, 'Partie en équipe : elle ne compte pas pour le classement.'),
       blocRatees(suivi, joueurs),
       boutonsFin(r)));
@@ -382,14 +385,14 @@ export async function afficher(main, params = []) {
       if (gain > 0) setTimeout(() => annoncer(`+${gain} 🍃 pour ta forêt !`), 400);
       const ordre = joueurs.map((j, i) => i).sort((a, b) => scores[b] - scores[a]);
       const max = scores[ordre[0]], premiers = ordre.filter(i => scores[i] === max);
-      const titre = premiers.length > 1 ? `Égalité en tête : ${premiers.map(i => joueurs[i]).join(', ')} !` : `${joueurs[premiers[0]]} gagne ! 🏆`;
+      const titre = premiers.length > 1 ? `Égalité en tête : ${noms(premiers.map(i => joueurs[i]))} !` : `${nomAffiche(joueurs[premiers[0]])} gagne ! 🏆`;
       const medaille = rg => ['🥇', '🥈', '🥉'][rg] ?? `${rg + 1}.`;
       bilan = [h('h2', {}, titre), infos.detail ? h('p', { class: 'score-final' }, infos.detail) : null,
         h('table', { class: 'classement resultat-groupe' },
           h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, 'Joueur'), h('th', {}, r.jeu === 'course' ? 'Case' : 'Score'), h('th', {}, 'Points'))),
           h('tbody', {}, ordre.map(i => h('tr', { class: joueurs[i] === moi ? 'moi' : null },
             h('td', {}, medaille(scores.filter(s => s > scores[i]).length)),
-            h('td', { class: 'code' }, joueurs[i]), h('td', {}, scores[i]),
+            h('td', { class: 'code' }, nomAffiche(joueurs[i])), h('td', {}, scores[i]),
             h('td', {}, `${avantPts[i]} → ${avantPts[i] + deltas[i]} (${deltas[i] >= 0 ? '+' : ''}${deltas[i]})`)))))];
     } else {
       if (r.revision) {

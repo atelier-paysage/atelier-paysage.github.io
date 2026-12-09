@@ -5,6 +5,7 @@ import { appliquerAffichage, installerAffichage } from './affichage.js';
 import { PAGES_EN_ATTENTE, surCetOrdinateur } from './en-attente.js';
 import { barreRegard, installerRegard } from './regard.js';
 import { preparerVoix, arreterLecture } from './cours/voix.js';
+import { pseudoDuCode, nomAffiche } from './pseudo.js';
 
 appliquerAffichage();          // taille, police, mode nuit, mode calme : avant le premier affichage
 
@@ -31,6 +32,7 @@ const PAGES = {
   connexion:    { module: () => import('./pages/connexion.js') },
   carte:        { module: () => import('./pages/carte.js') },
   'mot-de-passe': { module: () => import('./pages/mot-de-passe.js'), eleve: true, nav: 'progression' },
+  pseudo:       { module: () => import('./pages/pseudo.js'),      eleve: true,  nav: 'progression' },
   prof:         { module: () => import('./pages/prof.js'),        nav: 'prof' },
   creer:        { module: () => import('./pages/createur.js'),    nav: 'prof' },
   proposer:     { module: () => import('./pages/propositions.js'), nav: 'prof' },
@@ -52,7 +54,7 @@ function dessinerEntete(nav, surLeVillage = false) {
     code && nav && nav !== 'prof' ? h('nav', { class: 'nav', 'aria-label': 'Navigation' },
       lien('cours', '#/', 'Mon village'), lien('progression', '#/progression', 'Ma progression'),
       D.profRegarde() ? barreRegard(code) : [
-        h('a', { class: 'code-eleve', href: '#/mot-de-passe', title: 'Ton code · changer ton mot de passe' }, code),
+        h('a', { class: 'code-eleve', href: '#/mot-de-passe', title: 'Ton code et ton pseudo · changer ton mot de passe' }, pseudoDuCode(code) ? `${nomAffiche(code)} · ${code}` : code),
         h('a', { class: 'nav-lien', href: '#/connexion', onclick: () => D.deconnecter() }, 'Quitter')], commentaire) : null,
     nav === 'prof' ? h('nav', { class: 'nav' }, h('span', { class: 'code-eleve prof' }, 'Professeur'), h('a', { class: 'nav-lien', href: '#/', onclick: () => D.ouvrirModeProf() }, '👁 Voir le site, tout débloqué'), h('a', { class: 'nav-lien', href: '#/demandes' }, '⛈️ Documents demandés'), h('a', { class: 'nav-lien', href: '#/connexion', onclick: () => { try { sessionStorage.removeItem('site.prof'); } catch { /* rien */ } if (D.codeConnecte() === D.CODE_PROF) D.deconnecter(); } }, 'Fermer l\'espace professeur')) : null);
 }
@@ -70,6 +72,8 @@ async function router() {
   if (page.nav === 'prof' && D.regard()) D.fermerRegard();
   document.body.classList.toggle('consultation', D.lectureSeule());
   if (page.eleve && !D.codeConnecte()) { if (nom !== 'connexion') history.replaceState(null, '', '#/connexion'); page = PAGES.connexion; }
+  // Pas encore de pseudo (demande d'Anthony, 09/12/2026) : on le choisit d'abord (pas pour le professeur ni en consultation).
+  else if (page.eleve && nom !== 'pseudo' && D.codeConnecte() !== D.CODE_PROF && !D.lectureSeule() && !pseudoDuCode(D.codeConnecte())) { history.replaceState(null, '', '#/pseudo'); page = PAGES.pseudo; }
   dessinerEntete(page.nav, page === PAGES['']);
   document.body.classList.remove('immersif');          // seul le village le remet (plein écran)
   main.classList.remove('entree-zoom'); void main.offsetWidth;

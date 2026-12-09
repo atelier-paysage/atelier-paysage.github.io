@@ -6,7 +6,13 @@ import { appliquerChoix } from './banque-jeux.js';
 export const categories = async () => (await D.lireJSON('jeux.json')).categories;
 
 // Les cours d'un module (pour choisir un cours précis à réviser).
-export const coursDuModule = async categorieId => (await D.tousLesCours()).filter(c => c.mp === categorieId);
+// Un cours est dans un module de jeux si son bâtiment porte le même nom, ou fait partie de « batiments » du module
+// (« RV », Reconnaissance des végétaux, rassemble les cours du bâtiment « VEG » : correction du 09/12/2026).
+export const estDuModule = (c, cat) => !!c?.mp && (c.mp === cat?.id || (cat?.batiments ?? []).includes(c.mp));
+export const coursDuModule = async categorieId => {
+  const cat = (await categories()).find(x => x.id === categorieId) ?? { id: categorieId };
+  return (await D.tousLesCours()).filter(c => estDuModule(c, cat));
+};
 
 // Tous les exercices d'un cours : ceux de la liste, les contrôles de fin de partie et l'entraînement à l'évaluation.
 const exercicesDu = c => [...new Set([...(c.exercices ?? []), ...(c.blocs ?? []).filter(b => b.type === 'controle' && b.exercice).map(b => b.exercice),
