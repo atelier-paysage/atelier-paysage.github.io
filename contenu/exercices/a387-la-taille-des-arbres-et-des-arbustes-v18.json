@@ -1,0 +1,12 @@
+{
+ "id": "a387-la-taille-des-arbres-et-des-arbustes-v18",
+ "evaluation": true,
+ "titre": "Comment appelle-t-on ce type de taille ?",
+ "type": "ouverte",
+ "consigne": "Comment appelle-t-on ce type de taille ?",
+ "donnees": {
+  "question": "Comment appelle-t-on ce type de taille ?",
+  "lignes": 3,
+  "motsCles": []
+ }
+}

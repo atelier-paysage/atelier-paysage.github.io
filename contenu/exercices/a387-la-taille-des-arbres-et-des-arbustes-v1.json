@@ -1,0 +1,12 @@
+{
+ "id": "a387-la-taille-des-arbres-et-des-arbustes-v1",
+ "evaluation": true,
+ "titre": "Qu’est-ce que la taille de végétaux ?",
+ "type": "ouverte",
+ "consigne": "Qu’est-ce que la taille de végétaux ?",
+ "donnees": {
+  "question": "Qu’est-ce que la taille de végétaux ?",
+  "lignes": 3,
+  "motsCles": []
+ }
+}

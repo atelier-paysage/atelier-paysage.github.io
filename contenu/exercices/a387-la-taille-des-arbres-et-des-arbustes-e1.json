@@ -1,0 +1,20 @@
+{
+ "id": "a387-la-taille-des-arbres-et-des-arbustes-e1",
+ "evaluation": true,
+ "type": "trous",
+ "titre": "Les notions à retenir",
+ "consigne": "Complétez les phrases suivantes.",
+ "donnees": {
+  "mode": "saisie",
+  "texte": "Pour pouvoir entretenir toute cette nouvelle végétation, il est important de connaître certaines techniques très courantes comme : *la taille* . La taille compose la majeure partie des activités d’entretien que vous serez amenés à réaliser (avec la *tonte* ). Cette part d’entretien est donc à prendre très au sérieux car elle est très attendue par les clients. Donc l’intervention de l’homme n’est pas *obligatoire* . Cependant, l’élimination du *bois mort* ou la gestion des *maladies* requièrent énormément d’ *énergie* au végétal."
+ },
+ "niveaux": {
+  "simplifie": {
+   "consigne": "Complétez les phrases : choisissez le bon mot.",
+   "donnees": {
+    "mode": "liste",
+    "texte": "Pour pouvoir entretenir toute cette nouvelle végétation, il est important de connaître certaines techniques très courantes comme : *la taille* . La taille compose la majeure partie des activités d’entretien que vous serez amenés à réaliser (avec la *tonte* ). Cette part d’entretien est donc à prendre très au sérieux car elle est très attendue par les clients. Donc l’intervention de l’homme n’est pas *obligatoire* . Cependant, l’élimination du *bois mort* ou la gestion des *maladies* requièrent énormément d’ *énergie* au végétal."
+   }
+  }
+ }
+}

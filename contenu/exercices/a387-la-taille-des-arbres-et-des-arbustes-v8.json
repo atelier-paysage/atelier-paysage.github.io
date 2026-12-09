@@ -1,0 +1,12 @@
+{
+ "id": "a387-la-taille-des-arbres-et-des-arbustes-v8",
+ "evaluation": true,
+ "titre": "Comment se nomment-ils ?",
+ "type": "ouverte",
+ "consigne": "Comment se nomment-ils ?",
+ "donnees": {
+  "question": "Comment se nomment-ils ?",
+  "lignes": 3,
+  "motsCles": []
+ }
+}

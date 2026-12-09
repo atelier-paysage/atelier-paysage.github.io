@@ -1,0 +1,12 @@
+{
+ "id": "a387-la-taille-des-arbres-et-des-arbustes-v9",
+ "evaluation": true,
+ "titre": "A quoi servent-ils pour la plante ?",
+ "type": "ouverte",
+ "consigne": "A quoi servent-ils pour la plante ?",
+ "donnees": {
+  "question": "A quoi servent-ils pour la plante ?",
+  "lignes": 3,
+  "motsCles": []
+ }
+}

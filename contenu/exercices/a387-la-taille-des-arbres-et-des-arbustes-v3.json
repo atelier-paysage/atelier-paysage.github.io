@@ -1,0 +1,12 @@
+{
+ "id": "a387-la-taille-des-arbres-et-des-arbustes-v3",
+ "evaluation": true,
+ "titre": "Expliquez les raisons de la taille dans les situations suiva",
+ "type": "ouverte",
+ "consigne": "Expliquez les raisons de la taille dans les situations suivantes.",
+ "donnees": {
+  "question": "Expliquez les raisons de la taille dans les situations suivantes.",
+  "lignes": 4,
+  "motsCles": []
+ }
+}

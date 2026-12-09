@@ -1,0 +1,26 @@
+{
+ "id": "a387-la-taille-des-arbres-et-des-arbustes-e4",
+ "evaluation": true,
+ "type": "qcm",
+ "titre": "Sécurité",
+ "consigne": "Cochez les équipements de protection (EPI) à porter.",
+ "donnees": {
+  "questions": [
+   {
+    "question": "Sur ce chantier, je porte…",
+    "choix": [
+     "Des gants",
+     "Des lunettes de protection",
+     "Des chaussures de sécurité",
+     "Des tongs",
+     "Un short"
+    ],
+    "bonnes": [
+     0,
+     1,
+     2
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "a387-la-taille-des-arbres-et-des-arbustes-v7",
+ "evaluation": true,
+ "titre": "Nommez les différentes parties de la plante",
+ "type": "ouverte",
+ "consigne": "Nommez les différentes parties de la plante",
+ "donnees": {
+  "question": "Nommez les différentes parties de la plante",
+  "lignes": 3,
+  "motsCles": []
+ }
+}

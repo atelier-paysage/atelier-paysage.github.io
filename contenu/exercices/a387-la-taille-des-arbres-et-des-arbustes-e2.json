@@ -1,0 +1,25 @@
+{
+ "id": "a387-la-taille-des-arbres-et-des-arbustes-e2",
+ "evaluation": true,
+ "type": "ouverte",
+ "titre": "Expliquer",
+ "consigne": "Expliquez : Que taille-t-on ?",
+ "donnees": {
+  "question": "Que taille-t-on ?",
+  "lignes": 4,
+  "motsCles": [
+   [
+    "la taille"
+   ],
+   [
+    "tonte"
+   ],
+   [
+    "obligatoire"
+   ],
+   [
+    "bois mort"
+   ]
+  ]
+ }
+}

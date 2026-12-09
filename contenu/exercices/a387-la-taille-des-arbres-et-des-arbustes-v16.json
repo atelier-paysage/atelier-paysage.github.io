@@ -1,0 +1,12 @@
+{
+ "id": "a387-la-taille-des-arbres-et-des-arbustes-v16",
+ "evaluation": true,
+ "titre": "Bonus",
+ "type": "ouverte",
+ "consigne": "Bonus",
+ "donnees": {
+  "question": "Bonus",
+  "lignes": 3,
+  "motsCles": []
+ }
+}

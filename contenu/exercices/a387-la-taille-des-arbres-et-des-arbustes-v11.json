@@ -1,0 +1,54 @@
+{
+ "id": "a387-la-taille-des-arbres-et-des-arbustes-v11",
+ "evaluation": true,
+ "titre": "Nommez le port de ces végétaux",
+ "type": "images",
+ "consigne": "Nommez le port de ces végétaux",
+ "donnees": {
+  "mode": "saisie",
+  "images": [
+   {
+    "image": "contenu/images/a387-la-taille-des-arbres-et-des-arbustes/5483.png",
+    "reponse": "Pyramidal"
+   },
+   {
+    "image": "contenu/images/a387-la-taille-des-arbres-et-des-arbustes/5490.png",
+    "reponse": "Pleureur"
+   },
+   {
+    "image": "contenu/images/a387-la-taille-des-arbres-et-des-arbustes/5489.png",
+    "reponse": "Boule"
+   },
+   {
+    "image": "contenu/images/a387-la-taille-des-arbres-et-des-arbustes/8104.png",
+    "reponse": "Fastigié"
+   }
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "consigne": "Nommez le port de ces végétaux Choisissez le bon nom.",
+   "donnees": {
+    "mode": "liste",
+    "images": [
+     {
+      "image": "contenu/images/a387-la-taille-des-arbres-et-des-arbustes/5483.png",
+      "reponse": "Pyramidal"
+     },
+     {
+      "image": "contenu/images/a387-la-taille-des-arbres-et-des-arbustes/5490.png",
+      "reponse": "Pleureur"
+     },
+     {
+      "image": "contenu/images/a387-la-taille-des-arbres-et-des-arbustes/5489.png",
+      "reponse": "Boule"
+     },
+     {
+      "image": "contenu/images/a387-la-taille-des-arbres-et-des-arbustes/8104.png",
+      "reponse": "Fastigié"
+     }
+    ]
+   }
+  }
+ }
+}
