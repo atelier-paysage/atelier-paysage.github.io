@@ -62,6 +62,13 @@ let cleReponses = '';
 const infos = h('div', { class: 'doux' }, 'Connexion…');
 const reps = h('div', { class: 'reponses' });
 const alerte = h('section', { class: 'carte alerte', hidden: true });
+// Memory de l'Atelier (09/12/2026) : passer à la suite et valider la paire d'ici. Seule l'étape passe par Internet (pas de nom).
+const MEM_TEXTE = { annonce: 'Touchez « Suite » pour continuer.', question: 'La paire est-elle juste ?', jeu: 'Les élèves retournent deux cartes.', fin: 'Partie terminée.' };
+const memTexte = h('p', { class: 'doux petit' });
+const memOui = h('button', { class: 'bouton memory-oui', onclick: () => action('memory', 'oui') }, '✓ C’est ça');
+const memNon = h('button', { class: 'bouton memory-non', onclick: () => action('memory', 'non') }, '✗ C’est pas ça');
+const memSuite = h('button', { class: 'bouton principal large', onclick: () => action('memory', 'suite') }, '▶ Suite');
+const memCarte = h('section', { class: 'carte memory', hidden: true }, h('h2', {}, '🃏 Memory'), memTexte, h('div', { class: 'grille-2' }, memOui, memNon), memSuite);
 
 function ligneOutil(nom, outil, ouvrirOutil, autres = []) {
   return h('div', { class: 'ligne-outil' }, h('span', {}, nom),
@@ -80,6 +87,9 @@ function dessinerEtat() {
   if (probleme) vider(alerte, h('h2', {}, probleme[0]), h('p', { class: 'petit' }, probleme[1]));
   $('#etat-connexion').textContent = probleme ? '○ pas relié' : '● relié';
   const p = etat;
+  const m = p?.memory;
+  memCarte.hidden = !m;
+  if (m) { memTexte.textContent = MEM_TEXTE[m.etape] ?? ''; memOui.disabled = memNon.disabled = m.etape !== 'question'; memSuite.disabled = m.etape !== 'annonce'; }
   vider(infos, p?.titre ? [h('strong', {}, p.titre), p.index != null ? ` — page ${p.index + 1} / ${p.total}` : '']
     : p?.ouverte ? 'Tableau projeté sans cours : les outils ci-dessous marchent.'
       : p ? 'Aucun cours projeté pour l\'instant. Dans l\'Atelier, ouvrez un cours puis « Projeter ».' : '—');
@@ -92,7 +102,7 @@ function dessinerEtat() {
 }
 
 function telecommande() {
-  vider(ecran, alerte,
+  vider(ecran, alerte, memCarte,
     h('section', { class: 'carte' }, infos),
     h('div', { class: 'fleches' }, h('button', { class: 'bouton', onclick: () => action('precedente') }, '◀'), h('button', { class: 'bouton principal', onclick: () => action('suivante') }, '▶')),
     h('section', { class: 'carte' }, h('h2', {}, 'Montrer une réponse'), h('p', { class: 'doux petit' }, 'Touchez un mot pour le dévoiler au tableau, dans l\'ordre que vous voulez.'), reps),

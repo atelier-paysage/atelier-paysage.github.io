@@ -62,3 +62,10 @@ video { width: 100%; border-radius: 14px; background: #111; aspect-ratio: 3 / 4;
 /* Télécommande par Internet */
 body { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 .bouton:disabled { opacity: .5; }
+
+/* Memory (09/12/2026) : C'est ça (vert) / C'est pas ça (rouge) / Suite, en grand */
+.carte.memory { border: 3px solid #8338ec; }
+.carte.memory .bouton { font-size: 22px; padding: 18px 8px; }
+.bouton.memory-oui { background: #2f9e44; color: #fff; border-color: #2f9e44; }
+.bouton.memory-non { background: #d6336c; color: #fff; border-color: #d6336c; }
+.carte.memory .bouton:disabled { opacity: .35; }
