@@ -1,0 +1,87 @@
+/* Le site sur téléphone, tenu en PORTRAIT comme en PAYSAGE (idée 154, 09/12/2026).
+   « Petit écran » = moins de 700 px de large (téléphone en portrait) OU moins de 500 px de haut (téléphone tourné).
+   Chargé en dernier : ces règles passent avant celles des autres fichiers. */
+
+/* ——— Partout : rien ne doit élargir la page (une ligne de pointillés « …… » rendait un cours 3 fois trop large) ——— */
+.cours-anthony .b-titre > *, .cours-anthony .enc > *, .cours-anthony .b-image-texte > *, .g-entete-web > * { min-width: 0; }
+/* Les cases où l'on tape un mot (36 caractères de large) ne dépassent plus de l'écran. */
+.mot-a-completer { max-width: 100%; }
+.mot-a-completer .case-mot { max-width: 100%; box-sizing: border-box; }
+.cours-anthony .b-titre h2, .cours-anthony .b-titre h3, .cours-anthony .b-titre h4 { overflow-wrap: anywhere; }
+
+/* Le bouton ⚙️ « Mes réglages » n'existe que sur petit écran. */
+.bouton-affichage.reglages { display: none; }
+
+@media (max-width: 700px), (max-height: 500px) {
+  /* Filet de sécurité : la page ne devient jamais plus large que l'écran (sinon le téléphone la rétrécit toute). */
+  html, body { overflow-x: clip; }
+
+  /* En-tête plus compact, qui part avec la page quand on fait défiler (il ne garde plus un tiers de l'écran). */
+  body:not(.immersif) .entete { position: static; padding: 6px 10px; gap: 4px 8px; }
+  body:not(.immersif) .entete .marque span { display: none; }
+  body:not(.immersif) .entete .nav { gap: 2px 4px; }
+  .nav-lien { padding: 6px 8px; font-size: .92rem; }
+  .bouton-commentaire-entete { padding: 4px 10px; }
+  main { padding: 10px 10px 40px; }
+
+  /* En haut du cours : « Aide » et « Commentaire » passent au-dessus du titre au lieu de le recouvrir. */
+  .bouton-aide-cours { float: none; display: inline-flex; margin: 0 6px 8px 0; }
+  .g-entete-web { flex-wrap: wrap; gap: 2px 12px; }
+
+  /* Les boutons ronds (🎵 🧘 🌙 Aa 📖) cachaient le bord droit du texte : rangés derrière un seul ⚙️, en bas à droite. */
+  .bouton-affichage.reglages { display: block; }
+  .boutons-affichage > .bouton-affichage:not(.reglages), .bouton-musique { display: none; }
+  body.reglages-ouverts .boutons-affichage > .bouton-affichage, body.reglages-ouverts .bouton-musique { display: block; }
+  .boutons-affichage { top: auto; bottom: 12px; right: 10px; flex-direction: column-reverse; }
+  .bouton-affichage, .bouton-musique { width: 38px; height: 38px; }
+  .bouton-musique { top: auto; right: 10px; bottom: calc(12px + 5 * 38px + 5 * 6px); }
+  .bouton-affichage.reglages { background: #2e4a1e; color: #fff; font-size: 1.05rem; }
+  body.reglages-ouverts .bouton-affichage.reglages { box-shadow: 0 0 0 3px #b9d29a; }
+  body.mode-focus .boutons-affichage { top: auto; }
+
+  /* Dans le village (plein écran, barre en bas) : la colonne reste en haut à droite, comme avant. */
+  body.immersif .boutons-affichage { top: 106px; bottom: auto; flex-direction: column; }
+  body.immersif .bouton-musique { top: 62px; bottom: auto; }
+  /* La barre du bas ne dépasse plus de l'écran : si elle est trop large, on la fait glisser du doigt. */
+  .hud-bas { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .hud-bas .bouton-rond { flex: none; }
+  .bouton-rond .texte { white-space: nowrap; }
+  /* Le bandeau du bilan laisse la place des boutons ronds (sa croix ✕ était cachée dessous). */
+  .alerte-bilan { left: calc(50% - 25px); width: min(560px, calc(100% - 66px)); }
+
+  /* Les fenêtres de réglages tiennent toujours dans l'écran (et défilent si besoin). */
+  .panneau-affichage, .panneau-lecture, .panneau-musique { top: 8px; bottom: auto; left: auto; right: 56px; width: min(320px, calc(100vw - 66px)); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow: auto; overscroll-behavior: contain; }
+
+  /* La visite guidée : la bulle ne dépasse jamais de l'écran (Suivant et Passer toujours visibles). */
+  .visite-bulle { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow: auto; overscroll-behavior: contain; }
+}
+
+/* ——— Téléphone tourné (paysage, peu de hauteur) ——— */
+@media (max-height: 500px) {
+  .visite-bulle { padding: 10px 14px 8px; font-size: .98rem; }
+  .bordure-batiment { display: none; }
+
+  /* Le village : tout se fait plus petit pour qu'on voie encore la forêt entre le haut et la barre du bas. */
+  .titre-village { display: none; }
+  .hud-haut { top: 8px; left: 8px; right: 220px; gap: 6px; }
+  .compteur { padding: 3px 9px 3px 4px; }
+  .compteur .icone { width: 26px; height: 26px; font-size: .95rem; }
+  .compteur .gros { font-size: 1rem; }
+  .texte-sante .petit { display: none; }
+  .hud-bas { gap: 2px; padding: 4px 6px; bottom: 6px; border-radius: 20px; }
+  .bouton-rond { min-width: 0; padding: 2px 4px; }
+  .bouton-rond .icone { width: 32px; height: 32px; font-size: 1rem; }
+  .bouton-rond .texte { font-size: .66rem; white-space: nowrap; }
+  .bouton-rond .badge { top: 0; right: 2px; min-width: 17px; height: 17px; font-size: .68rem; }
+  .commandes-vue { right: 8px; bottom: 70px; gap: 4px; }
+  .commandes-vue button { width: 34px; height: 34px; font-size: 1.05rem; }
+  .alerte-bilan { top: 62px; width: min(480px, calc(100% - 150px)); font-size: .9rem; }
+  .alerte-bilan .lien-bilan { padding: 6px 4px 6px 10px; gap: 8px; }
+  .alerte-bilan .icone { font-size: 1.3rem; }
+  .panneau { bottom: 66px; max-height: calc(100dvh - 80px); }
+
+  /* Le bouton ⚙️ du village : sous l'en-tête, et ses boutons se déplient vers la GAUCHE (les boutons du zoom sont dessous). */
+  body.immersif .boutons-affichage { top: 60px; right: 8px; flex-direction: row-reverse; }
+  body.immersif .bouton-musique { top: 60px; right: calc(8px + 5 * 38px + 5 * 6px); }
+}
+@media (max-width: 760px) { .bordure-batiment { display: none; } }

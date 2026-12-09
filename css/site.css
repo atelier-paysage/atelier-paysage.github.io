@@ -18,7 +18,7 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--fond); color: var(--texte); font: 17px/1.55 Arial, "Helvetica Neue", Helvetica, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 17px/1.55 Arial, "Helvetica Neue", Helvetica, sans-serif; min-height: 100vh; overflow-wrap: break-word; display: flex; flex-direction: column; }
 main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 16px 16px 48px; outline: none; }
 h1 { font-size: 1.6rem; line-height: 1.2; margin: .3em 0 .5em; }
 h2 { font-size: 1.25rem; line-height: 1.25; margin: 1.4em 0 .6em; }

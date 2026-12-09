@@ -57,7 +57,9 @@ function dessinerEntete(nav, surLeVillage = false) {
     nav === 'prof' ? h('nav', { class: 'nav' }, h('span', { class: 'code-eleve prof' }, 'Professeur'), h('a', { class: 'nav-lien', href: '#/', onclick: () => D.ouvrirModeProf() }, '👁 Voir le site, tout débloqué'), h('a', { class: 'nav-lien', href: '#/demandes' }, '⛈️ Documents demandés'), h('a', { class: 'nav-lien', href: '#/connexion', onclick: () => { try { sessionStorage.removeItem('site.prof'); } catch { /* rien */ } if (D.codeConnecte() === D.CODE_PROF) D.deconnecter(); } }, 'Fermer l\'espace professeur')) : null);
 }
 
+let navigation = 0;
 async function router() {
+  const numero = ++navigation;
   const [nom = '', ...params] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   let page = PAGES[nom] ?? PAGES[''];
   // Boîte à outils pas publiée (à retravailler) : en ligne, son adresse ramène au village.
@@ -83,6 +85,9 @@ async function router() {
     const m = await page.module();
     await m.afficher(main, params);
     if (!location.hash.includes('evaluation')) scrollTo(0, 0);
+    // Le village bloque le défilement (plein écran) : si l'élève est déjà reparti ailleurs pendant qu'il se dessinait,
+    // on enlève ce blocage : seule la page qui montre vraiment le village le garde (idée 154).
+    if (numero === navigation) document.body.classList.toggle('immersif', !!main.querySelector('.scene'));
   } catch (e) {
     console.error(e);
     vider(main, h('section', { class: 'carte' }, h('h1', {}, 'Oups'), h('p', {}, 'Cette page n\'a pas pu s\'afficher.'), h('p', { class: 'doux petit' }, e.message), h('a', { class: 'bouton secondaire', href: '#/' }, 'Revenir à l\'accueil')));

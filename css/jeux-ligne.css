@@ -1,3 +1,5 @@
+/* Le site sur téléphone (portrait et paysage, idée 154) : chargé ici, dans le dernier fichier de style, pour passer après les autres. */
+@import url("telephone.css");
 /* Terrain de pétanque, 27/11/2026 : chapitres, jeu en ligne, pions, plateau du Horti'Jardi Poursuit, mot de passe. */
 .choix-chapitres { border: 1px solid var(--trait); border-radius: 12px; padding: 10px 14px; margin: 12px 0; background: var(--surface-2); }
 .choix-chapitres legend { font-weight: 700; padding: 0 6px; color: var(--texte); }

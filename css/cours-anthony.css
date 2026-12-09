@@ -288,3 +288,12 @@ html[data-nuit="oui"] .voix-en-lecture { background: #3d3720; box-shadow: 0 0 0 
 .cours-anthony img.img-centre { display: block; float: none; margin: .4rem auto; }
 .cours-anthony img.hb-gauche { display: block; margin: .4rem auto .4rem 0; } .cours-anthony img.hb-droite { display: block; margin: .4rem 0 .4rem auto; }
 .cours-anthony img.hab-derriere, .cours-anthony img.hab-devant { position: absolute; float: none; margin: 0; }
+
+/* ——— Fonctions Word de l'éditeur, lot 1 (09/12/2026, comme dans l'Atelier : app/shared/impression-css.js) :
+   styles de tableau (zébré, léger, bord extérieur) et lettrine. Sans cela, le site les affichait comme du texte simple. ——— */
+.cours-anthony table.tab-zebre tr:nth-child(even) td { background: #eef6e0; }
+.cours-anthony table.tab-leger td, .cours-anthony table.tab-leger th { border: 0; border-bottom: 1px solid #b9c99a; }
+.cours-anthony table.tab-leger th { background: none; border-bottom: 2px solid var(--accent); }
+.cours-anthony table.tab-exterieur { border: 2px solid #7f9a55; }
+.cours-anthony table.tab-exterieur td, .cours-anthony table.tab-exterieur th { border: 0; }
+.cours-anthony p.lettrine::first-letter { float: left; font-size: 3.1em; line-height: .82; margin: .06em .08em 0 0; font-weight: 700; color: var(--accent); }

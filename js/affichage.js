@@ -90,7 +90,16 @@ export function installerAffichage() {
   panneau.querySelector('.reglage-gras').addEventListener('change', e => { changerAffichage({ gras: e.target.checked }); maj(); });
   panneau.querySelector('.reglage-police').addEventListener('change', e => { changerAffichage({ police: e.target.value }); maj(); });
   document.addEventListener('click', e => { if (!panneau.hidden && !panneau.contains(e.target) && e.target !== texte) panneau.hidden = true; });
-  boite.append(calme, nuit, texte);
+  // Sur téléphone (petit écran, portrait ou paysage), les boutons ronds cachaient le bord droit du texte : ils sont
+  // rangés derrière un seul bouton ⚙️ qui les déplie (le CSS ne montre ⚙️ que sur petit écran) (idée 154, 09/12/2026).
+  const reglages = bouton('reglages', 'Mes réglages : musique, mode calme, mode nuit, texte, aides à la lecture');
+  reglages.textContent = '⚙️'; reglages.setAttribute('aria-expanded', 'false');
+  reglages.addEventListener('click', () => {
+    const ouvert = document.body.classList.toggle('reglages-ouverts');
+    reglages.setAttribute('aria-expanded', String(ouvert));
+    if (!ouvert) document.querySelectorAll('.panneau-affichage, .panneau-lecture, .panneau-musique').forEach(p => { p.hidden = true; });
+  });
+  boite.append(reglages, calme, nuit, texte);
   document.body.append(boite, panneau);
   installerLecture(boite);
   addEventListener('site:affichage', maj);
