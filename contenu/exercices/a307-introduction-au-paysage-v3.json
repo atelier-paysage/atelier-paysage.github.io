@@ -1,0 +1,12 @@
+{
+ "id": "a307-introduction-au-paysage-v3",
+ "evaluation": true,
+ "titre": "Indiquer si les activités suivantes sont des activités de ja",
+ "type": "ouverte",
+ "consigne": "Indiquer si les activités suivantes sont des activités de jardinier ou de paysagiste.",
+ "donnees": {
+  "question": "Indiquer si les activités suivantes sont des activités de jardinier ou de paysagiste.",
+  "lignes": 3,
+  "motsCles": []
+ }
+}

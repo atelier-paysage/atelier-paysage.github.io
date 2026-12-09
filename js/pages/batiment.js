@@ -7,6 +7,7 @@ import { bilanCours } from './calculs.js';
 import { annoncer } from '../jeu/annonce.js';
 import { bordures } from '../jeu/bordures.js';
 import { deposerDocument } from '../depot-document.js';
+import { rangerParParties, dansPartieCachee } from './parties-documents.js';
 
 // La zone « Déposer mon document » sous un document à rendre (idée 179).
 function zoneDepot(doc, code, rafraichir) {
@@ -34,6 +35,39 @@ function zoneDepot(doc, code, rafraichir) {
     h('div', { class: 'ligne-depot' }, bouton, choisir), barre, etat);
 }
 
+// Les documents rangés dans les parties créées par le professeur (09/12/2026) : un cadre par partie, avec son titre,
+// son icône et sa couleur ; un sommaire quand il y a au moins 3 parties. « Onglets » si le bâtiment le demande.
+function partiesDocuments(b, docs, ligneDe, demandes) {
+  const groupes = rangerParParties(b, docs);
+  if (!b.parties?.length) return h('div', { class: 'liste-documents' }, (groupes[0]?.documents ?? []).map(ligneDe));
+  const aDemande = g => g.documents.some(d => demandes.some(x => x.document === d.titre));
+  const nb = n => `${n} document${n > 1 ? 's' : ''}`;
+  const cadre = g => h('details', { class: ['partie-documents', `teinte-${g.teinte}`], id: `partie-${g.id}`, open: true },
+    h('summary', {},
+      h('span', { class: 'icone-partie', 'aria-hidden': 'true' }, g.icone),
+      h('span', { class: 'titre-partie' }, h('strong', {}, g.titre), g.detail ? h('span', { class: 'petit' }, g.detail) : null),
+      aDemande(g) ? h('span', { class: 'pastille-partie demande', title: 'Un document est demandé' }, '⛈️') : null,
+      h('span', { class: 'pastille-partie' }, nb(g.documents.length))),
+    h('div', { class: 'liste-documents' }, g.documents.map(ligneDe)));
+  if (b.affichageParties === 'onglets' && groupes.length > 1) {
+    let choisi = (groupes.find(aDemande) ?? groupes[0]).id;
+    const zone = h('div', { class: 'zone-onglet' });
+    const barre = h('div', { class: 'onglets-parties', role: 'tablist' });
+    const montrer = () => {
+      vider(barre, groupes.map(g => h('button', { type: 'button', role: 'tab', class: ['onglet-partie', `teinte-${g.teinte}`], 'aria-selected': String(g.id === choisi), onclick: () => { choisi = g.id; montrer(); } },
+        h('span', { 'aria-hidden': 'true' }, g.icone), ` ${g.titre} `, h('span', { class: 'nb' }, g.documents.length), aDemande(g) ? ' ⛈️' : '')));
+      vider(zone, cadre(groupes.find(g => g.id === choisi)));
+    };
+    montrer();
+    return h('div', { class: 'parties-onglets' }, barre, zone);
+  }
+  return h('div', { class: 'parties-documents' },
+    groupes.length >= 3 ? h('nav', { class: 'sommaire-parties', 'aria-label': 'Les parties' }, groupes.map(g =>
+      h('a', { href: `#partie-${g.id}`, class: `teinte-${g.teinte}`, onclick: e => { e.preventDefault(); document.getElementById(`partie-${g.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+        h('span', { 'aria-hidden': 'true' }, g.icone), ` ${g.titre}`))) : null,
+    groupes.map(cadre));
+}
+
 export async function afficher(main, [id]) {
   const village = await D.village();
   const b = village.batiments.find(x => x.id === id);
@@ -42,7 +76,7 @@ export async function afficher(main, [id]) {
   const illustration = h('div', { class: 'illustration-batiment', html: `<svg viewBox="-110 -${dessin.hauteur + 30} 220 ${dessin.hauteur + 110}" aria-hidden="true">${dessin.svg}</svg>` });
 
   let sectionDocs = null, sectionCours = null;
-  const documents = (b.documents ?? []).filter(doc => D.visiblePour(doc));
+  const documents = (b.documents ?? []).filter(doc => D.visiblePour(doc) && !dansPartieCachee(b, doc));
   if (documents.length || (b.documents && !b.documents.length)) {
     // Un document demandé par le professeur est mis en avant ; l'ouvrir le marque « lu » et calme la tempête.
     const code = D.codeConnecte();
@@ -58,7 +92,7 @@ export async function afficher(main, [id]) {
       demandes.length ? h('p', { class: 'bandeau-demande', role: 'alert' }, demandes.some(d => d.rendre)
         ? '⛈️ Ton professeur te demande de lui rendre un document. Dépose-le (photo ou PDF) pour calmer la tempête sur le village.'
         : '⛈️ Ton professeur te demande un document. Ouvre-le pour calmer la tempête sur le village.') : null,
-      h('div', { class: 'liste-documents' }, docs.map(doc => {
+      partiesDocuments(b, docs, doc => {
         const demande = demandes.find(d => d.document === doc.titre);
         const vu = D.actionsDe(code).some(a => a.type === 'document-vu' && a.document === doc.titre);
         const ligne = h('button', { type: 'button', class: ['ligne-document', 'carte', demande && 'demande'], onclick: () => ouvrir(doc) },
@@ -67,7 +101,7 @@ export async function afficher(main, [id]) {
           h('span', { class: ['score', demande ? 'moyen' : vu ? 'bien' : 'vide'] }, demande ? (demande.rendre ? 'À déposer' : 'Demandé · Ouvrir') : vu ? '✓ Lu' : doc.fichier ? 'Ouvrir' : 'Voir'));
         // Un document à rendre (idée 179) : l'élève peut le déposer (photo ou PDF), son professeur le reçoit.
         return doc.a_rendre || demande?.rendre ? h('div', { class: 'document-a-rendre' }, ligne, zoneDepot(doc, code, () => afficher(main, [id]))) : ligne;
-      })));
+      }, demandes));
   }
   const cours = (await D.tousLesCours()).filter(c => c.mp === b.id);
   if (cours.length || !b.documents) {

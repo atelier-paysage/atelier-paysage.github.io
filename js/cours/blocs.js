@@ -86,7 +86,10 @@ export function rendreBloc(b, ctx = {}) {
 // Le bloc tel qu'il doit être lu au niveau choisi (même principe que app/shared/niveaux.js de l'Atelier) :
 // un bloc peut avoir « niveaux: { simplifie: {...}, image: {...} } » qui remplace certains de ses champs,
 // et « seulement: ['simplifie', …] » pour n'apparaître qu'à certains niveaux.
-export function blocPourNiveau(b, niveau) {
+// « masque_site » (idée 184) : bloc caché SUR LE SITE par le professeur — montré seulement sur la page « Vérifier un cours »
+// (masques: true), grisé ; il reste dans le cours de l'Atelier (en classe, à l'impression).
+export function blocPourNiveau(b, niveau, { masques = false } = {}) {
+  if (b.masque_site && !masques) return null;
   if (b.seulement && !b.seulement.includes(niveau)) return null;
   const variante = niveau === 'image' ? (b.niveaux?.image ?? b.niveaux?.simplifie) : b.niveaux?.[niveau];
   if (variante?.cache) return null;                // { cache: true } : ce bloc n'existe pas à ce niveau

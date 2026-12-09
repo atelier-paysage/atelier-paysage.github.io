@@ -365,3 +365,36 @@ button.ligne-document { width: 100%; font: inherit; text-align: left; cursor: po
   .scene.en-tempete::before, .orage-nuages, .orage-pluie, .orage-brume { animation: none; }
   .orage-eclair, .orage-flash { display: none; }
 }
+
+/* ——— Parties des documents du secrétariat (créées par le professeur dans l'Atelier, 09/12/2026) ——— */
+.parties-documents { display: grid; gap: 14px; }
+.partie-documents { --t: #4f7f3f; border: 2px solid color-mix(in srgb, var(--t) 45%, transparent); border-radius: 14px; background: var(--surface); overflow: hidden; scroll-margin-top: 70px; }
+.partie-documents > summary { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; list-style: none;
+  background: color-mix(in srgb, var(--t) 16%, var(--surface)); border-left: 8px solid var(--t); }
+.partie-documents > summary::-webkit-details-marker { display: none; }
+.partie-documents > summary::after { content: '▾'; margin-left: 4px; color: var(--t); transition: transform .2s; }
+.partie-documents:not([open]) > summary::after { transform: rotate(-90deg); }
+.partie-documents .icone-partie { font-size: 1.6rem; line-height: 1; }
+.partie-documents .titre-partie { flex: 1; display: grid; min-width: 0; }
+.partie-documents .titre-partie strong { font-size: 1.1rem; color: var(--texte); overflow-wrap: anywhere; }
+.pastille-partie { font-size: .8rem; padding: 2px 8px; border-radius: 999px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--t) 50%, transparent); white-space: nowrap; }
+.pastille-partie.demande { border-color: #d0343c; }
+.partie-documents > .liste-documents { padding: 10px; }
+.teinte-vert { --t: #4f7f3f; } .teinte-bleu { --t: #3a6f9a; } .teinte-ocre { --t: #b7832a; }
+.teinte-violet { --t: #7a5a9e; } .teinte-rose { --t: #b0546f; } .teinte-gris { --t: #7a7f86; }
+.sommaire-parties { display: flex; flex-wrap: wrap; gap: 8px; }
+.sommaire-parties a { --t: #4f7f3f; padding: 6px 12px; border-radius: 999px; text-decoration: none; color: var(--texte); font-weight: 600;
+  background: color-mix(in srgb, var(--t) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--t) 50%, transparent); }
+.onglets-parties { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.onglet-partie { --t: #4f7f3f; flex: none; font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 12px; cursor: pointer; color: var(--texte);
+  background: var(--surface); border: 2px solid color-mix(in srgb, var(--t) 40%, transparent); border-bottom-width: 4px; }
+.onglet-partie[aria-selected=true] { background: color-mix(in srgb, var(--t) 20%, var(--surface)); border-color: var(--t); }
+.onglet-partie .nb { font-size: .8rem; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--t) 25%, transparent); }
+@media (max-width: 560px) {
+  .partie-documents > summary { flex-wrap: wrap; }
+  .partie-documents .titre-partie { flex-basis: calc(100% - 60px); }
+  .partie-documents > summary .pastille-partie { margin-left: 46px; }
+  .partie-documents > .liste-documents { padding: 8px 6px; }
+  .sommaire-parties { gap: 6px; }
+  .sommaire-parties a, .onglet-partie { font-size: .85rem; padding: 4px 10px; }
+}

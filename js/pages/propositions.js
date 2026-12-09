@@ -19,14 +19,20 @@ import { cacherReponses, retirerFichesPapier } from '../cours/reponses-cachees.j
 import { activerLearningApps } from '../cours/learningapps.js';
 import { cleProf, reessayerExercicesProf, nombreEnAttente } from '../exercices-prof.js';
 import { panneauQuestionsJeux } from './banque-jeux-prof.js';
+import { barreBloc } from '../cours/modifier-bloc.js';
+import { blocsAvecModifs, modifsEnCours, reessayerCoursProf } from '../cours-prof.js';
 
 // La version du cours affichée au professeur (Complété par défaut : tout est écrit, pour vérifier les notions).
 let niveau = 'complete';
 
 export async function afficher(main, [coursId, partieVisee]) {
   const liste = await D.tousLesCours();
-  const c = liste.find(x => x.id === coursId) ?? liste[0];
-  if (!c) { vider(main, h('p', {}, 'Aucun cours sur le site pour l\'instant.')); return; }
+  const trouve = liste.find(x => x.id === coursId) ?? liste[0];
+  if (!trouve) { vider(main, h('p', {}, 'Aucun cours sur le site pour l\'instant.')); return; }
+  // Les modifications faites ici (idée 184) et pas encore revenues de l'Atelier : déjà visibles pour le professeur.
+  const c = trouve.blocs ? { ...trouve, blocs: blocsAvecModifs(trouve) } : trouve;
+  reessayerCoursProf().catch(() => 0);
+  const avecSource = (c.blocs ?? []).some(b => b.src != null);
   // Choix en deux temps (demande d'Anthony, 04/12/2026) : d'abord le module (bâtiments du village), puis le cours.
   const batiments = (await D.village().catch(() => null))?.batiments ?? [];
   const nomModule = mp => { const b = batiments.find(x => x.code === mp); return mp ? (b ? `${mp} – ${b.titre}` : mp) : 'Sans module'; };
@@ -47,7 +53,7 @@ export async function afficher(main, [coursId, partieVisee]) {
   // Les parties telles que l'élève les lit (cours de l'éditeur de l'Atelier = « blocs » ; ancien format = html déjà prêt).
   const decoupe = c.blocs ? decouper(c.blocs) : null;
   let numeroImage = 0;
-  const rendre = blocs => blocs.map(b => blocPourNiveau(b, niveau)).filter(Boolean)
+  const rendre = blocs => blocs.map(b => blocPourNiveau(b, niveau, { masques: true })).filter(Boolean)
     .map(b => rendreBloc(b, { numero: b.type === 'image_texte' ? ++numeroImage : 0, niveau })).join('');
   const titreDe = n => decoupe ? ((blocPourNiveau(decoupe.parties[n].titreBloc, niveau) ?? decoupe.parties[n].titreBloc).texte) : c.parties[n].titre;
   const nbValides = n => valides().filter(x => x.partie === n).length;
@@ -59,11 +65,24 @@ export async function afficher(main, [coursId, partieVisee]) {
     const p = decoupe.parties[n];
     const places = exercicesDuMilieu(valides(), n, p.blocs);
     const titre = rendreBloc(blocPourNiveau(p.titreBloc, niveau) ?? p.titreBloc, { numeroTitre: `${n + 1}.` });
-    if (!p.blocs.length) return h('div', { class: 'feuille-web', html: titre });
-    return h('div', { class: 'texte-partie' }, p.blocs.map((b, i) => [
-      h('div', { class: 'feuille-web', html: (i ? '' : titre) + rendre([b]) }),
+    if (!avecSource) {
+      if (!p.blocs.length) return h('div', { class: 'feuille-web', html: titre });
+      return h('div', { class: 'texte-partie' }, p.blocs.map((b, i) => [
+        h('div', { class: 'feuille-web', html: (i ? '' : titre) + rendre([b]) }),
+        i < p.blocs.length - 1 ? pointInsertion(outils, n, p.blocs, i, places) : null]));
+    }
+    // Idée 184 : au-dessus de chaque bloc, « ✏️ Modifier » et « 🙈 Cacher sur le site » (le titre aussi).
+    return h('div', { class: 'texte-partie' }, blocModifiable(p.titreBloc, titre), p.blocs.map((b, i) => [
+      blocModifiable(b, rendre([b])),
       i < p.blocs.length - 1 ? pointInsertion(outils, n, p.blocs, i, places) : null]));
   };
+  // Un bloc avec sa barre de modification (cours renvoyé par l'Atelier avec le numéro de ses blocs).
+  const blocModifiable = (b, html) => {
+    const feuille = h('div', { class: 'feuille-web', html });
+    const cache = b.masque_site === true;
+    return h('div', { class: ['bloc-verif', cache && 'bloc-masque-site'] }, barreBloc(b, feuille, { c, rafraichir: () => afficher(main, [c.id, partieDe(b)]) }), feuille);
+  };
+  const partieDe = b => decoupe?.parties.findIndex(p => p.titreBloc === b || p.blocs.includes(b));
 
   const sections = [];
   for (let n = 0; n < c.parties.length; n++) {
@@ -75,8 +94,11 @@ export async function afficher(main, [coursId, partieVisee]) {
   const aller = n => e => { e.preventDefault(); document.getElementById(`partie-${n}`)?.scrollIntoView({ behavior: 'smooth' }); };
 
   vider(main,
-    h('a', { class: 'retour', href: '#/prof' }, '← Espace professeur'),
+    h('a', { class: 'retour', href: c.mp ? `#/prof/module/${encodeURIComponent(c.mp)}` : '#/prof' }, c.mp ? `← Les cours du module ${c.mp}` : '← Espace professeur'),
     h('h1', {}, 'Vérifier un cours et ses exercices'),
+    c.blocs ? h('p', { class: avecSource ? 'carte aide-modif' : 'bandeau-maquette' }, avecSource
+      ? `✏️ Au-dessus de chaque bloc : « Modifier » (corriger le texte, passer un passage en réponse, cacher un tableau sur le site) et « Cacher sur le site ». Tout part dans l'éditeur de l'Atelier.${modifsEnCours(c) ? ` ${modifsEnCours(c)} modification(s) faite(s) ici, en route vers l'Atelier : elles seront sur le site des élèves après la prochaine mise en ligne du cours.` : ''}`
+      : '✏️ Pour pouvoir modifier ce cours ici, renvoyez-le une fois sur le site depuis l\'Atelier (la nouvelle version de l\'Atelier ajoute le numéro de chaque bloc).') : null,
     h('p', { class: 'doux' }, 'Le cours s\'affiche comme pour l\'élève, sans verrou. Sous chaque partie : le contrôle que voient les élèves, les exercices déjà validés, et une proposition tirée du texte, à essayer puis valider ou modifier. Une partie trop longue ? Touchez « ＋ Ajouter un exercice ici » entre deux paragraphes. Pour vos propres questions : « ✍️ J\'écris mes questions ».'),
     h('div', { class: 'carte barre-cours' },
       h('label', { for: 'p-module' }, '1. Module'), choixModule,
@@ -90,7 +112,8 @@ export async function afficher(main, [coursId, partieVisee]) {
     h('article', { class: ['cours-anthony', `niveau-${niveau}`, 'cours-verification'] },
       h('div', { class: 'g-entete-web' }, h('span', { class: 'g-titre-cours' }, `${c.mp ? `${c.mp} – ` : ''}${c.titreCourt ?? c.titre}`), h('span', {}, c.diplome ?? '')),
       selecteurNiveau(niveau, nv => { niveau = nv; afficher(main, [c.id]); }),
-      decoupe ? h('div', { class: 'feuille-web', html: rendre(decoupe.intro) }) : null,
+      decoupe && !avecSource ? h('div', { class: 'feuille-web', html: rendre(decoupe.intro) }) : null,
+      decoupe && avecSource ? decoupe.intro.map(b => blocModifiable(b, rendre([b]))) : null,
       h('nav', { class: 'sommaire-anthony', 'aria-label': 'Sommaire du cours' },
         h('strong', {}, 'Sommaire'),
         h('ol', {}, c.parties.map((_, n) => h('li', {},

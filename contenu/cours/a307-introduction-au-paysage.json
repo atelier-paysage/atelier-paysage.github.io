@@ -1,0 +1,180 @@
+{
+ "_lisez_moi": "Exporté de l'Atelier Paysage le 09/12/2026 (cours COURS-281). Ne pas modifier ici : modifier dans l'éditeur, puis exporter à nouveau.",
+ "id": "a307-introduction-au-paysage",
+ "titre": "Introduction au Paysage",
+ "titreCourt": "Introduction au Paysage",
+ "code": "COURS-281",
+ "diplome": "CAPa Jardinier Paysagiste",
+ "mp": "MP3",
+ "module": "Création-Techno pro",
+ "duree": "",
+ "objectif": "",
+ "capacites": [],
+ "blocs": [
+  {
+   "type": "titre",
+   "texte": "Introduction au paysage",
+   "niveau": "3",
+   "auto": false,
+   "taille": 18,
+   "majuscules": true,
+   "trait": true
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "objectifs",
+   "titre": "Objectifs du chapitre :",
+   "html": "<ul class=\"fleches\"><li>Découvrir le métier de Jardinier Paysagiste pour entreprendre sa formation dans le milieu</li></ul>",
+   "lien": ""
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt\">Bienvenue en CAPa Jardinier Paysagiste. Vous avez fait le choix d’une formation professionnelle agricole de Jardinier Paysagiste.</p><p style=\"margin-bottom: 0pt\"><span style=\"display: block; position: relative; height: 0mm\" class=\"ancres\"><img src=\"contenu/images/a307-introduction-au-paysage/829.jpeg\" alt=\"\" style=\"position: absolute; left: -5.7mm; top: 4.9mm; width: 47.9mm; height: 41.6mm; z-index: 0\"></span><br></p><p style=\"margin-bottom: 0pt; margin-left: 49.0001mm\">Votre <b>Certificat d’Aptitude Professionnelle Agricole</b> (CAPa) vous offre donc la possibilité de vous préparer à intégrer un métier en lien direct avec l’environnement, la nature, les végétaux et le développement durable.</p><p style=\"margin-bottom: 0pt; margin-left: 49.0001mm\"><br></p><p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt\">Durant les 2 ans de la formation, nous verrons donc les techniques d’aménagement paysager, d’entretien des espaces verts, la biologie végétale, l’agronomie, la reconnaissance des végétaux ainsi que les techniques d’entretien des machines. </p><p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt\">Un maximum d’activités pratiques en extérieur sont prévues afin d’acquérir une <b>autonomie</b> en condition de travail et un <b>savoir-faire</b> spécialisé.</p><p style=\"text-align: center; margin-bottom: 0pt\"><img src=\"contenu/images/a307-introduction-au-paysage/830.jpeg\" alt=\"\" style=\"width: 141.5mm; height: 56.6mm\"></p><p style=\"margin-bottom: 0pt\"><span style=\"color: #7030A0\"><b>Questionnement&nbsp;: Qu’</b></span><span style=\"color: #7030A0\"><b>est-ce</b></span><span style=\"color: #7030A0\"><b> qu’un Jardinier paysagiste&nbsp;?</b></span></p>",
+   "niveaux": {
+    "simplifie": {
+     "html": "<p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt\">Bienvenue en CAPa Jardinier Paysagiste.</p><p style=\"margin-bottom: 0pt\">Vous avez fait le choix d’une formation professionnelle agricole de Jardinier Paysagiste.</p><p style=\"margin-bottom: 0pt\"><span style=\"display: block; position: relative; height: 0mm\" class=\"ancres\"><img src=\"contenu/images/a307-introduction-au-paysage/829.jpeg\" alt=\"\" style=\"position: absolute; left: -5.7mm; top: 4.9mm; width: 47.9mm; height: 41.6mm; z-index: 0\"></span><br></p><p style=\"margin-bottom: 0pt; margin-left: 49.0001mm\">Votre Certificat d’Aptitude Professionnelle Agricole vous offre donc la possibilité de vous préparer à intégrer un métier en lien direct avec l’environnement, la nature, les végétaux et le développement durable.</p><p style=\"margin-bottom: 0pt; margin-left: 49.0001mm\"><br></p><p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt\">Pendant les 2 ans de la formation, nous verrons donc les techniques d’aménagement paysager, d’entretien des espaces verts, la biologie végétale, l’agronomie, la reconnaissance des végétaux et les techniques d’entretien des machines.</p><p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt\">Un maximum d’activités pratiques en extérieur sont prévues pour acquérir une autonomie en condition de travail et un savoir-faire spécialisé.</p><p style=\"text-align: center; margin-bottom: 0pt\"><img src=\"contenu/images/a307-introduction-au-paysage/830.jpeg\" alt=\"\" style=\"width: 141.5mm; height: 56.6mm\"></p><p style=\"margin-bottom: 0pt\"><span style=\"color: #7030A0\"><b>Questionnement&nbsp;: Qu’</b></span><span style=\"color: #7030A0\"><b>est-ce</b></span><span style=\"color: #7030A0\"><b> qu’un Jardinier paysagiste&nbsp;?</b></span></p>"
+    },
+    "image": {
+     "html": "<p style=\"margin-bottom: 0pt\"><br></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🧑‍🌾</span><span class=\"picto-mot\">Jardinier</span></span><span class=\"picto-texte\">Bienvenue en CAPa Jardinier Paysagiste.</span></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🤔</span><span class=\"picto-mot\">choix</span></span><span class=\"picto-texte\">Vous avez fait le choix d’une formation professionnelle agricole de Jardinier Paysagiste.</span></p><p style=\"margin-bottom: 0pt\"><span style=\"display: block; position: relative; height: 0mm\" class=\"ancres\"><img src=\"contenu/images/a307-introduction-au-paysage/829.jpeg\" alt=\"\" style=\"position: absolute; left: -5.7mm; top: 4.9mm; width: 47.9mm; height: 41.6mm; z-index: 0\"></span><br></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🧑‍🌾</span><span class=\"picto-mot\">Professionnelle</span></span><span class=\"picto-texte\">Votre Certificat d’Aptitude Professionnelle Agricole vous offre donc la possibilité de vous préparer à intégrer un métier en lien direct avec l’environnement, la nature, les végétaux et le développement durable.</span></p><p style=\"margin-bottom: 0pt; margin-left: 49.0001mm\"><br></p><p style=\"margin-bottom: 0pt\"><br></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🏞️</span><span class=\"picto-mot\">aménagement</span></span><span class=\"picto-texte\">Pendant les 2 ans de la formation, nous verrons donc les techniques d’aménagement paysager, d’entretien des espaces verts, la biologie végétale, l’agronomie, la reconnaissance des végétaux et les techniques d’entretien des machines.</span></p><p style=\"margin-bottom: 0pt\"><br></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">💪</span><span class=\"picto-mot\">travail</span></span><span class=\"picto-texte\">Un maximum d’activités pratiques en extérieur sont prévues pour acquérir une autonomie en condition de travail et un savoir-faire spécialisé.</span></p><p style=\"text-align: center; margin-bottom: 0pt\"><img src=\"contenu/images/a307-introduction-au-paysage/830.jpeg\" alt=\"\" style=\"width: 141.5mm; height: 56.6mm\"></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">❓</span><span class=\"picto-mot\">Questionnement</span></span><span class=\"picto-texte\">Questionnement : Qu’est-ce qu’un Jardinier paysagiste ?</span></p>"
+    }
+   }
+  },
+  {
+   "type": "texte",
+   "html": "<p></p>"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "Mais qu’Est-ce qu’un jardinier paysagiste ?"
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"margin-top: 12pt; margin-bottom: 0pt\">Avant de débuter la formation, il faut avoir une idée de ce que peut être un jardinier paysagiste.</p><p style=\"margin-bottom: 0pt\">Le métier de Jardinier / Paysagiste est en réalité composé de 2 fonctions bien différentes :</p>",
+   "niveaux": {
+    "simplifie": {
+     "html": "<p style=\"margin-top: 12pt; margin-bottom: 0pt\">Avant de débuter la formation, il faut avoir une idée de ce que peut être un jardinier paysagiste.</p><p style=\"margin-bottom: 0pt\">Le métier de Jardinier / Paysagiste est en réalité composé de 2 fonctions bien différentes :</p>"
+    },
+    "image": {
+     "html": "<p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🧑‍🌾</span><span class=\"picto-mot\">jardinier</span></span><span class=\"picto-texte\">Avant de débuter la formation, il faut avoir une idée de ce que peut être un jardinier paysagiste.</span></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🧑‍🌾</span><span class=\"picto-mot\">Jardinier</span></span><span class=\"picto-texte\">Le métier de Jardinier / Paysagiste est en réalité composé de 2 fonctions bien différentes :</span></p>"
+    }
+   }
+  },
+  {
+   "type": "titre",
+   "texte": "Le jardinier",
+   "niveau": "2",
+   "auto": true,
+   "taille": 18,
+   "majuscules": true,
+   "trait": true
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt\"><span style=\"display: block; position: relative; height: 0mm\" class=\"ancres\"><img src=\"contenu/images/a307-introduction-au-paysage/5120.png\" alt=\"\" style=\"position: absolute; left: 138.1mm; top: 31.6mm; width: 47.1mm; height: 45mm; z-index: 0\"></span><span style=\"position: relative; z-index: 1\">Le&nbsp;<b>jardinier</b>&nbsp;(ou la <b>jardinière</b>)&nbsp;est&nbsp;un professionnel de l'environnement qui met ses connaissances théoriques et pratiques au service de la nature. Il a pour objectif de veiller à la santé et à la beauté des espaces verts, des parcs et jardins ou encore des terrains de sport.</span></p><p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt; margin-right: 49.5mm\">Son métier consiste donc en l’entretien des espaces verts. </p><p style=\"margin-bottom: 0pt; margin-right: 51mm\">Il pourra donc effectuer régulièrement des travaux de <b>tonte, de tailles, de paillage, </b>…</p><p style=\"margin-bottom: 0pt\"><br></p>",
+   "niveaux": {
+    "simplifie": {
+     "html": "<p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt\"><img src=\"contenu/images/a307-introduction-au-paysage/5120.png\" alt=\"\" style=\"position: absolute; left: 138.1mm; top: 31.6mm; width: 47.1mm; height: 45mm; z-index: 0\">Le jardinier est un professionnel de l'environnement qui met ses connaissances théoriques et pratiques au service de la nature.</p><p style=\"margin-bottom: 0pt\">Il a pour objectif de veiller à la santé et à la beauté des espaces verts, des parcs et jardins ou encore des terrains de sport.</p><p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt; margin-right: 49.5mm\">Son métier consiste donc en l’entretien des espaces verts.</p><p style=\"margin-bottom: 0pt; margin-right: 51mm\">Il pourra donc faire souvent des travaux de tonte, de tailles, de paillage, …</p><p style=\"margin-bottom: 0pt\"><br></p>"
+    },
+    "image": {
+     "html": "<p style=\"margin-bottom: 0pt\"><br></p><p><img src=\"contenu/images/a307-introduction-au-paysage/5120.png\" alt=\"\" style=\"position: absolute; left: 138.1mm; top: 31.6mm; width: 47.1mm; height: 45mm; z-index: 0\"></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🌍</span><span class=\"picto-mot\">environnement</span></span><span class=\"picto-texte\">Le jardinier est un professionnel de l'environnement qui met ses connaissances théoriques et pratiques au service de la nature.</span></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🏞️</span><span class=\"picto-mot\">espaces verts</span></span><span class=\"picto-texte\">Il a pour objectif de veiller à la santé et à la beauté des espaces verts, des parcs et jardins ou encore des terrains de sport.</span></p><p style=\"margin-bottom: 0pt\"><br></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🏞️</span><span class=\"picto-mot\">espaces verts</span></span><span class=\"picto-texte\">Son métier consiste donc en l’entretien des espaces verts.</span></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🟫</span><span class=\"picto-mot\">paillage</span></span><span class=\"picto-texte\">Il pourra donc faire souvent des travaux de tonte, de tailles, de paillage, …</span></p><p style=\"margin-bottom: 0pt\"><br></p>"
+    }
+   }
+  },
+  {
+   "type": "titre",
+   "texte": "Le Paysagiste",
+   "niveau": "2",
+   "auto": true,
+   "taille": 18,
+   "majuscules": true,
+   "trait": true
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"margin-bottom: 0pt\"><span style=\"display: block; position: relative; height: 0mm\" class=\"ancres\"><img src=\"contenu/images/a307-introduction-au-paysage/8201.png\" alt=\"\" style=\"position: absolute; left: -6.7mm; top: 4.2mm; width: 78.8mm; height: 40mm; z-index: 0\"></span><br></p><p style=\"margin-bottom: 0pt; margin-left: 75mm\"><b>Le paysagiste</b> est avant tout un professionnel de la création d’espaces verts qui propose des projets d’aménagement paysager pour les clients et les espaces verts publics. </p>",
+   "niveaux": {
+    "simplifie": {
+     "html": "<p style=\"margin-bottom: 0pt\"><span style=\"display: block; position: relative; height: 0mm\" class=\"ancres\"><img src=\"contenu/images/a307-introduction-au-paysage/8201.png\" alt=\"\" style=\"position: absolute; left: -6.7mm; top: 4.2mm; width: 78.8mm; height: 40mm; z-index: 0\"></span><br></p><p style=\"margin-bottom: 0pt; margin-left: 75mm\">Le paysagiste est avant tout un professionnel de la création d’espaces verts qui propose des projets d’aménagement paysager pour les clients et les espaces verts publics.</p>"
+    },
+    "image": {
+     "html": "<p style=\"margin-bottom: 0pt\"><span style=\"display: block; position: relative; height: 0mm\" class=\"ancres\"><img src=\"contenu/images/a307-introduction-au-paysage/8201.png\" alt=\"\" style=\"position: absolute; left: -6.7mm; top: 4.2mm; width: 78.8mm; height: 40mm; z-index: 0\"></span><br></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🏞️</span><span class=\"picto-mot\">aménagement</span></span><span class=\"picto-texte\">Le paysagiste est avant tout un professionnel de la création d’espaces verts qui propose des projets d’aménagement paysager pour les clients et les espaces verts publics.</span></p>"
+    }
+   }
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"margin-bottom: 0pt\"><a href=\"https://www.paysagistes.pro/services/\" target=\"_blank\">Le métier de paysagiste</a> englobe à la fois : </p><ul><li>la <b>conception des projets</b> à destination des particuliers ou/et des collectivités, </li><li>la <b>gestion des c</b><b>hantier</b><b>s</b> </li><li>la <b>réalisation des travaux</b> dans les règles de l’art. </li></ul><p style=\"margin-bottom: 0pt\"><br></p>",
+   "niveaux": {
+    "simplifie": {
+     "html": "<p style=\"margin-bottom: 0pt\"><a href=\"https://www.paysagistes.pro/services/\" target=\"_blank\">Le métier de paysagiste</a> englobe à la fois : </p><ul><li>La conception des projets à destination des particuliers ou/et des collectivités,</li><li>la <b>gestion des c</b><b>hantier</b><b>s</b> </li><li>La réalisation des travaux dans les règles de l’art.</li></ul><p style=\"margin-bottom: 0pt\"><br></p>"
+    },
+    "image": {
+     "html": "<p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🧑‍🌾</span><span class=\"picto-mot\">paysagiste</span></span><span class=\"picto-texte\">Le métier de paysagiste englobe à la fois :</span></p><ul><li><span class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🏙️</span><span class=\"picto-mot\">collectivités</span></span><span class=\"picto-texte\">La conception des projets à destination des particuliers ou/et des collectivités,</span></span></li><li><span class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🚧</span><span class=\"picto-mot\">chantiers</span></span><span class=\"picto-texte\">La gestion des chantiers</span></span></li><li><span class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🚧</span><span class=\"picto-mot\">travaux</span></span><span class=\"picto-texte\">La réalisation des travaux dans les règles de l’art.</span></span></li></ul><p style=\"margin-bottom: 0pt\"><br></p>"
+    }
+   }
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "video",
+   "titre": "Arrêt vidéo !",
+   "html": "",
+   "lien": "https://youtu.be/p37rp42VdzI"
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"margin-bottom: 0pt\"><br></p><p style=\"text-align: center; margin-bottom: 0pt\">Mais concrètement, quelle activité est pour quel métier&nbsp;?</p><div class=\"cadres\"><div class=\"encadre-simple\"><p>Jardinier </p></div><div class=\"encadre-simple\"><p style=\"text-align: center\">Paysagiste</p></div></div><p style=\"text-align: center; margin-bottom: 0pt\"><br></p><p style=\"text-align: center; margin-bottom: 0pt\"><br></p><div class=\"cadres\"><div class=\"encadre-simple\"><p>Tailler des plantes</p></div><div class=\"encadre-simple\"><p>Planter des végétaux</p></div><div class=\"encadre-simple\"><p>Tondre</p></div><div class=\"encadre-simple\"><p>Pailler le sol</p></div><div class=\"encadre-simple\"><p>Poser du dallage</p></div><div class=\"encadre-simple\"><p>Construire des murs</p></div><div class=\"encadre-simple\"><p>Arroser les plantes</p></div><div class=\"encadre-simple\"><p>Ramasser les feuilles</p></div><div class=\"encadre-simple\"><p>Faucher les plantes</p></div><div class=\"encadre-simple\"><p>Fertiliser les sols</p></div><div class=\"encadre-simple\"><p>Construire une terrasse en bois</p></div><div class=\"encadre-simple\"><p>Ramasser les déchets<img src=\"contenu/images/a307-introduction-au-paysage/843.png\" alt=\"\" style=\"width: 13mm; height: 13mm\"></p></div><div class=\"encadre-simple\"><p>Désherber</p></div></div><p style=\"text-align: center; margin-bottom: 0pt; line-height: 2.5\"><br></p>",
+   "niveaux": {
+    "image": {
+     "html": "<p style=\"margin-bottom: 0pt\"><br></p><p class=\"picto-texte\">Mais concrètement, quelle activité est pour quel métier ?</p><div class=\"cadres\"><div class=\"encadre-simple\"><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🧑‍🌾</span><span class=\"picto-mot\">Jardinier</span></span><span class=\"picto-texte\">Jardinier</span></p></div><div class=\"encadre-simple\"><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🧑‍🌾</span><span class=\"picto-mot\">Paysagiste</span></span><span class=\"picto-texte\">Paysagiste</span></p></div></div><p style=\"text-align: center; margin-bottom: 0pt\"><br></p><p style=\"text-align: center; margin-bottom: 0pt\"><br></p><div class=\"cadres\"><div class=\"encadre-simple\"><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🌱</span><span class=\"picto-mot\">plantes</span></span><span class=\"picto-texte\">Tailler des plantes</span></p></div><div class=\"encadre-simple\"><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🌿</span><span class=\"picto-mot\">végétaux</span></span><span class=\"picto-texte\">Planter des végétaux</span></p></div><div class=\"encadre-simple\"><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🌾</span><span class=\"picto-mot\">Tondre</span></span><span class=\"picto-texte\">Tondre</span></p></div><div class=\"encadre-simple\"><p class=\"picto-texte\">Pailler le sol</p></div><div class=\"encadre-simple\"><p class=\"picto-texte\">Poser du dallage</p></div><div class=\"encadre-simple\"><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🧱</span><span class=\"picto-mot\">murs</span></span><span class=\"picto-texte\">Construire des murs</span></p></div><div class=\"encadre-simple\"><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🌱</span><span class=\"picto-mot\">plantes</span></span><span class=\"picto-texte\">Arroser les plantes</span></p></div><div class=\"encadre-simple\"><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🍃</span><span class=\"picto-mot\">feuilles</span></span><span class=\"picto-texte\">Ramasser les feuilles</span></p></div><div class=\"encadre-simple\"><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🌱</span><span class=\"picto-mot\">plantes</span></span><span class=\"picto-texte\">Faucher les plantes</span></p></div><div class=\"encadre-simple\"><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🧪</span><span class=\"picto-mot\">Fertiliser</span></span><span class=\"picto-texte\">Fertiliser les sols</span></p></div><div class=\"encadre-simple\"><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🏡</span><span class=\"picto-mot\">terrasse</span></span><span class=\"picto-texte\">Construire une terrasse en bois</span></p></div><div class=\"encadre-simple\"><p><img src=\"contenu/images/a307-introduction-au-paysage/843.png\" alt=\"\" style=\"width: 13mm; height: 13mm\"></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🗑️</span><span class=\"picto-mot\">déchets</span></span><span class=\"picto-texte\">Ramasser les déchets</span></p></div><div class=\"encadre-simple\"><p class=\"picto-texte\">Désherber</p></div></div><p style=\"text-align: center; margin-bottom: 0pt; line-height: 2.5\"><br></p>"
+    }
+   }
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"margin-bottom: 0pt\">Le métier de Jardinier Paysagiste est donc un métier polyvalent mettant en œuvre des compétences multiples au service des professionnels, des particuliers et du public.</p><p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt\">Mais ce métier est avant tout un métier de passion vous permettra je l’espère de vous épanouir dans un milieu professionnel qui vous tiens à cœur.</p><p style=\"margin-bottom: 0pt\"><br></p>",
+   "niveaux": {
+    "image": {
+     "html": "<p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🏡</span><span class=\"picto-mot\">particuliers</span></span><span class=\"picto-texte\">Le métier de Jardinier Paysagiste est donc un métier polyvalent mettant en œuvre des compétences multiples au service des professionnels, des particuliers et du public.</span></p><p style=\"margin-bottom: 0pt\"><br></p><p class=\"picto-ligne\"><span class=\"picto-case\"><span class=\"picto-signe\">🧑‍🌾</span><span class=\"picto-mot\">professionnel</span></span><span class=\"picto-texte\">Mais ce métier est avant tout un métier de passion vous permettra je l’espère de vous épanouir dans un milieu professionnel qui vous tiens à cœur.</span></p><p style=\"margin-bottom: 0pt\"><br></p>"
+    }
+   }
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "exercice",
+   "titre": "Exercice en ligne !",
+   "html": "",
+   "lien": "https://learningapps.org/view36552677"
+  },
+  {
+   "type": "texte",
+   "html": "<p style=\"margin-bottom: 0pt\"><br></p><p style=\"margin-bottom: 0pt\"><br></p><p style=\"text-align: center; margin-bottom: 0pt\"><img src=\"contenu/images/a307-introduction-au-paysage/845.jpeg\" alt=\"\" style=\"width: 174.6mm; height: 87.4mm\"></p>"
+  }
+ ],
+ "exercices": [],
+ "mp_choisi": "MP3",
+ "entrainement_evaluation": {
+  "accroche": "",
+  "questions": [
+   {
+    "contexte": "",
+    "exercice": "a307-introduction-au-paysage-v1",
+    "points": 1,
+    "horsNote": true
+   },
+   {
+    "contexte": "",
+    "exercice": "a307-introduction-au-paysage-v2",
+    "points": 1,
+    "horsNote": true
+   },
+   {
+    "contexte": "",
+    "exercice": "a307-introduction-au-paysage-v3",
+    "points": 3,
+    "horsNote": true
+   }
+  ],
+  "source": "EVAL-025"
+ }
+}

@@ -410,3 +410,21 @@ a.tuile-prof:hover, a.tuile-prof:focus-visible { border-color: var(--vert); tran
 .puce-filtre[aria-pressed="true"] { border-color: var(--vert); background: var(--vert-clair); color: var(--vert-fonce); font-weight: 700; }
 .puce-filtre[aria-pressed="true"]::before { content: '✓ '; }
 @media (max-width: 760px) { .deux-tuiles { grid-template-columns: 1fr; } .ligne-filtre { grid-template-columns: 1fr; } }
+
+/* ——— Modifier un cours depuis le site (idée 184, 09/12/2026) : « caché sur le site », barre au-dessus de chaque bloc ——— */
+.cours-anthony .masque-site { display: none !important; }
+.cours-verification .masque-site, .texte-modif .masque-site { display: revert !important; opacity: .45; outline: 2px dashed #b5541b; outline-offset: 2px; }
+.bloc-verif { position: relative; }
+.bloc-verif .barre-modif { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 2px; padding: 4px 6px; border-radius: 10px; background: var(--surface-2); }
+.bloc-verif .barre-modif .bouton.petit { padding: 3px 10px; font-size: .85rem; }
+.bloc-masque-site > .feuille-web { opacity: .45; outline: 2px dashed #b5541b; outline-offset: 2px; }
+.etiquette-masque { font-size: .82rem; font-weight: 700; color: #b5541b; }
+.message-modif { font-size: .85rem; }
+.message-modif.ok { color: var(--vert-fonce); }
+.message-modif.attention { color: #8a5a00; }
+.zone-modif { border: 3px solid var(--vert); border-radius: 12px; padding: 10px; background: var(--surface); display: grid; gap: 8px; }
+.outils-modif, .actions-modif { display: flex; flex-wrap: wrap; gap: 6px; }
+.texte-modif { min-height: 80px; padding: 10px; border: 1px dashed var(--trait); border-radius: 8px; background: #fff; color: #1f2a1f; }
+.texte-modif .rep { color: #c0392b; font-weight: 700; }
+.champ-titre-modif { font: inherit; font-size: 1.1rem; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--trait); }
+.aide-modif { border-left: 4px solid var(--vert); }
