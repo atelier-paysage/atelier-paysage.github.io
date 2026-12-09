@@ -11,9 +11,11 @@ export function jouer(zone, { paquet, joueurs, parJoueur = 5, fin, table = creer
   const ordres = questions.map(q => table.melanger(q.choix.map((texte, i) => ({ texte, bonne: i === q.bonne }))));
   const scores = joueurs.map(() => 0);
   let n = 0, reponses = [], retour = null, suivant = null;
+  // reponses : chaque question posée, qui y a répondu et si c'était juste (questions ratées revues, idée 192).
+  const resultats = [];
 
   function poser() {
-    if (n >= questions.length) { fin(scores, {}); return; }
+    if (n >= questions.length) { fin(scores, { reponses: resultats }); return; }
     const q = questions[n], qui = n % joueurs.length, ordre = ordres[n], moiDeJouer = table.peutJouer(qui);
     retour = h('p', { class: 'retour-question', role: 'status', 'aria-live': 'polite' });
     suivant = h('button', { type: 'button', class: 'bouton principal', hidden: true, onclick: () => table.coup({ type: 'suivant', q: n }) }, n + 1 < questions.length ? 'Question suivante →' : 'Voir le résultat');
@@ -35,6 +37,7 @@ export function jouer(zone, { paquet, joueurs, parJoueur = 5, fin, table = creer
     if (c.type === 'reponse' && !reponses[0]?.classList.contains('repondu')) {
       for (const b of reponses) { b.disabled = true; b.classList.add('repondu'); }
       ordre.forEach((o, i) => { if (o.bonne) reponses[i].classList.add('bonne'); });
+      resultats.push({ qui, q, juste: !!ordre[c.i]?.bonne });
       if (ordre[c.i]?.bonne) { scores[qui]++; retour.textContent = 'Bonne réponse ! 🎯'; }
       else { reponses[c.i]?.classList.add('fausse'); retour.textContent = 'Raté… la bonne réponse est en vert.'; }
       if (q.explication) retour.append(h('span', { class: 'doux petit' }, ` ${q.explication}`));

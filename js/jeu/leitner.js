@@ -6,7 +6,11 @@
 //     Boîte 1 : tous les jours · 2 : tous les 3 jours · 3 : chaque semaine · 4 : toutes les 2 semaines · 5 : chaque mois.
 //   - Au plus 10 nouvelles cartes par jour (on ne noie pas l'élève) ; une séance = 10 cartes environ (5 minutes).
 //   - Tout est rejoué depuis le journal (actions « leitner » : { carte, cours, juste, boite }) : rien d'autre à garder.
+//   - Les QUESTIONS RATÉES AU TERRAIN DE PÉTANQUE (idée 194, 09/12/2026, demande d'Anthony) entrent aussi dans la boîte :
+//     en boîte 1, à revoir tout de suite (hors des 10 nouvelles par jour). Une carte déjà dans la boîte et ratée ensuite
+//     dans un jeu redescend en boîte 1, comme pour toute erreur.
 import * as D from '../donnees.js';
+import { rateesPourLaBoite } from '../jeux/ratees.js';
 
 export const INTERVALLES = { 1: 1, 2: 3, 3: 7, 4: 15, 5: 30 };       // jours avant de revoir la carte
 export const NOMS_BOITES = { 1: 'tous les jours', 2: 'tous les 3 jours', 3: 'chaque semaine', 4: 'toutes les 2 semaines', 5: 'chaque mois' };
@@ -58,7 +62,7 @@ export function etats(code) {
   const res = new Map();
   for (const a of D.actionsDe(code)) {
     if (a.type !== 'leitner') continue;
-    res.set(a.carte, { boite: a.boite, jour: jourDe(a.date), vue: (res.get(a.carte)?.vue ?? 0) + 1 });
+    res.set(a.carte, { boite: a.boite, jour: jourDe(a.date), date: String(a.date), vue: (res.get(a.carte)?.vue ?? 0) + 1 });
   }
   return res;
 }
@@ -73,23 +77,38 @@ export async function maBoite(code) {
   let placesNouvelles = Math.max(0, NOUVELLES_PAR_JOUR - nouvellesDuJour.size);
   const cartes = [];
   const dejaVu = new Set();
-  for (const c of tous) for (const carte of await cartesDuCours(c)) {
-    carte.id = empreinte(`${carte.cours}|${carte.question}`);
-    if (dejaVu.has(carte.id)) continue;
-    dejaVu.add(carte.id);
-    const e = vues.get(carte.id);
+  const ratees = rateesPourLaBoite(code);
+  // Les cartes des questions ratées aux jeux qui ne sont pas déjà des cartes d'un cours commencé.
+  const depuisLesJeux = async () => {
+    const textes = new Set(cartes.map(c => c.question));
+    return [...ratees.values()].filter(r => !textes.has(r.question)).map(r => {
+      const vf = r.choix.length === 2 && r.choix.includes('Vrai') && r.choix.includes('Faux');
+      return { question: r.question, reponse: r.choix[r.bonne], autres: r.choix.filter((_, i) => i !== r.bonne), vraiFaux: vf, explication: r.explication ?? undefined,
+        cours: 'jeux', coursTitre: '🎯 Question ratée au terrain de pétanque', id: empreinte(`jeux|${r.question}`) };
+    });
+  };
+  const ranger = carte => {
+    const e = vues.get(carte.id), r = ratees.get(carte.question);
+    // Ratée dans un jeu après sa dernière révision (ou jamais révisée) : boîte 1, à revoir tout de suite.
+    if (r && (!e || r.date > e.date)) { Object.assign(carte, { boite: 1, dans: 0, aRevoir: true, depuisJeu: true }); cartes.push(carte); return; }
     if (e) {
       carte.boite = e.boite;
       carte.dans = Math.max(0, e.jour + INTERVALLES[e.boite] - auj);         // dans combien de jours elle revient
       carte.aRevoir = carte.dans === 0;
     } else {
-      carte.boite = 0;                                                       // pas encore entrée dans la boîte
-      carte.nouvelle = true;
+      carte.boite = 0; carte.nouvelle = true;
       carte.aRevoir = placesNouvelles > 0;
       if (carte.aRevoir) placesNouvelles--;
     }
     cartes.push(carte);
+  };
+  for (const c of tous) for (const carte of await cartesDuCours(c)) {
+    carte.id = empreinte(`${carte.cours}|${carte.question}`);
+    if (dejaVu.has(carte.id)) continue;
+    dejaVu.add(carte.id);
+    ranger(carte);
   }
+  for (const carte of await depuisLesJeux()) if (!dejaVu.has(carte.id)) { dejaVu.add(carte.id); ranger(carte); }
   return cartes;
 }
 

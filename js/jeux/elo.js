@@ -63,3 +63,56 @@ export function classement(categorie, codes, toutes = D.toutesLesParties()) {
 }
 
 export const pointsDe = (categorie, code, codes, toutes) => classement(categorie, codes, toutes).find(l => l.code === code)?.points ?? DEPART;
+
+// ——— Le TOURNOI DES 2 SEMAINES (idée 193, 09/12/2026, demandes d'Anthony) ———
+// Un seul classement pour TOUS les modules, sur 2 semaines (du lundi au dimanche de la semaine suivante) ; ensuite tout
+// le monde repart à 1000 points. On ne fait que GAGNER des points : le gain est celui du classement (battre un joueur
+// mieux classé rapporte beaucoup), mais le perdant ne perd rien. Le ou les premiers d'un tournoi terminé (plus de
+// 1000 points) gagnent le badge « Champion du tournoi » (podium, jeu/badges.js).
+const PREMIER_TOURNOI = '2026-12-07';           // le lundi où commence le premier tournoi ; ensuite tous les 14 jours
+const jourNum = iso => Math.round(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000);
+const isoDe = n => new Date(n * 86400000).toISOString().slice(0, 10);
+// Le lundi de la semaine d'une date, en « AAAA-MM-JJ » (heure de l'ordinateur).
+export function lundiDe(date = new Date()) {
+  const d = new Date(date); d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+// Le premier jour (lundi) du tournoi qui contient cette date, et son dernier jour (dimanche, 13 jours après).
+export function debutTournoi(date = new Date()) {
+  const n = jourNum(lundiDe(date)), ref = jourNum(PREMIER_TOURNOI);
+  return isoDe(ref + Math.floor((n - ref) / 14) * 14);
+}
+export const finTournoi = debut => isoDe(jourNum(debut) + 13);
+
+// Le classement d'un tournoi : [{ code, points, parties, victoires }], du meilleur au moins bon.
+export function classementTournoi(codes, toutes, debut = debutTournoi()) {
+  const lignes = new Map(codes.map(c => [c, { code: c, points: DEPART, parties: 0, victoires: 0 }]));
+  const parties = toutes.filter(p => debutTournoi(p.date) === debut)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id)));
+  for (const p of parties) {
+    const joueurs = p.joueurs.map(c => lignes.get(c) ?? lignes.set(c, { code: c, points: DEPART, parties: 0, victoires: 0 }).get(c));
+    const deltas = apresPartieMulti(joueurs.map(j => j.points), p.scores);
+    const max = Math.max(...p.scores), premiers = p.scores.filter(x => x === max).length;
+    joueurs.forEach((j, i) => {
+      j.points += Math.max(0, deltas[i]);        // jamais de points perdus
+      j.parties++;
+      if (p.scores[i] === max && premiers === 1) j.victoires++;
+    });
+  }
+  return [...lignes.values()].sort((x, y) => y.points - x.points || y.victoires - x.victoires || y.parties - x.parties);
+}
+export const partiesDuTournoi = (toutes, debut = debutTournoi()) => toutes.filter(p => debutTournoi(p.date) === debut);
+
+// Les champions des tournois TERMINÉS : [{ debut, fin, codes }], du plus ancien au plus récent.
+export function champions(codes, toutes, aujourdhui = new Date()) {
+  const enCours = debutTournoi(aujourdhui);
+  const debuts = [...new Set(toutes.map(p => debutTournoi(p.date)))].filter(d => d < enCours).sort();
+  const liste = [];
+  for (const debut of debuts) {
+    const lignes = classementTournoi(codes, toutes, debut).filter(l => l.parties > 0);
+    const max = Math.max(...lignes.map(l => l.points));
+    if (max > DEPART) liste.push({ debut, fin: finTournoi(debut), codes: lignes.filter(l => l.points === max).map(l => l.code) });
+  }
+  return liste;
+}

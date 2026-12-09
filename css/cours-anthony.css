@@ -297,3 +297,19 @@ html[data-nuit="oui"] .voix-en-lecture { background: #3d3720; box-shadow: 0 0 0 
 .cours-anthony table.tab-exterieur { border: 2px solid #7f9a55; }
 .cours-anthony table.tab-exterieur td, .cours-anthony table.tab-exterieur th { border: 0; }
 .cours-anthony p.lettrine::first-letter { float: left; font-size: 3.1em; line-height: .82; margin: .06em .08em 0 0; font-weight: 700; color: var(--accent); }
+
+/* ——— Deux colonnes (idée 189) : comme dans l'Atelier ; sur téléphone, les colonnes s'empilent ——— */
+.b-deux-colonnes { display: grid; grid-template-columns: var(--l, 50%) 1fr; margin: 8px 0; }
+.b-deux-colonnes .dc-col { padding: 4px 14px; min-width: 0; overflow-wrap: anywhere; }
+.b-deux-colonnes .dc-col:first-child { padding-left: 0; }
+.b-deux-colonnes .dc-col p { margin: 0 0 8px; }
+.b-deux-colonnes .dc-col img { max-width: 100%; height: auto; }
+.b-deux-colonnes.avec-trait .dc-col + .dc-col { border-left: 1px solid #7f7f7f; }
+.b-deux-colonnes.avec-cadre { border: 1px solid #7f7f7f; border-radius: 4px; }
+.b-deux-colonnes.avec-cadre .dc-col:first-child { padding-left: 14px; }
+@media (max-width: 560px) {
+  .b-deux-colonnes { grid-template-columns: 1fr; }
+  .b-deux-colonnes .dc-col, .b-deux-colonnes .dc-col:first-child { padding: 6px 10px; }
+  .b-deux-colonnes:not(.avec-cadre) .dc-col { padding-left: 0; padding-right: 0; }
+  .b-deux-colonnes.avec-trait .dc-col + .dc-col { border-left: 0; border-top: 1px solid #7f7f7f; }
+}

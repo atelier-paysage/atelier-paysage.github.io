@@ -22,6 +22,7 @@ const ICONES = { entreprise: '🏢', atelier: '🔧', chantier: '🚧', hangar: 
 export async function afficher(main, [sousPage, id] = []) {
   if (sousPage === 'progression') return (await import('./prof-progression.js')).afficher(main);
   if (sousPage === 'module') return afficherModule(main, id);
+  if (sousPage === 'jeux') return (await import('./prof-jeux.js')).afficher(main);   // idée 191 (séance « terrain de pétanque »)
   const classe = await D.classe();
   preparerTravailClasse(classe).catch(() => null);   // le vrai travail se lit pendant qu'on regarde l'accueil
   const village = await D.village().catch(() => ({ batiments: [] }));
@@ -61,6 +62,7 @@ export async function afficher(main, [sousPage, id] = []) {
 
     section('📊 Suivre la classe', null, h('div', { class: 'tuiles-prof' },
       tuile({ href: '#/prof/progression', icone: '📊', titre: 'La progression de la classe', detail: 'Le tableau des résultats, avec des filtres par élève et par chapitre' }),
+      tuile({ href: '#/prof/jeux', icone: '🎯', titre: 'Les jeux de la classe', detail: 'Qui a joué, à quoi, et les questions souvent ratées' }),
       tuile({ href: '#/proposer', icone: '📖', titre: 'Vérifier un cours', detail: 'Le cours comme l\'élève le voit, et ses exercices' }),
       tuile({ href: '#/creer', icone: '✍️', titre: 'Créer un exercice' }),
       tuile({ href: '#/stop-verifie', icone: '🛑', titre: 'Questions « Stop, vérifie ! »', detail: 'À garder ou à retirer' }),

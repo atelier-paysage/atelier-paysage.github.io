@@ -15,7 +15,10 @@ import * as J from '../jeu/regles.js';
 import { dessinerBatiment } from '../jeu/batiments.js';
 import { annoncer } from '../jeu/annonce.js';
 import { categories, paquetDeChapitres } from '../jeux/paquet.js';
-import { classement, niveau, apresPartieMulti, pointsDe, DEPART } from '../jeux/elo.js';
+import { apresPartieMulti, pointsDe } from '../jeux/elo.js';
+import { dessinerClassement as vueClassement } from '../jeux/vue-classement.js';
+import { rateesDeLaPartie, reussiesDeLaPartie, questionsARevoir, MAX_REVISION } from '../jeux/ratees.js';
+import { NIVEAUX_COOP, aDesNiveaux, texteObjectif, optionsDuNiveau, objectifAtteint } from '../jeux/objectifs.js';
 import { JEUX } from '../jeux/liste-jeux.js';
 import { creerTable } from '../jeux/table.js';
 import { partiesDeLaClasse, partagerPartie } from '../jeux/classement-commun.js';
@@ -30,12 +33,13 @@ const VISITE_JEUX = [
   { icone: '🃏', titre: 'Choisis ton jeu', cible: '.tuiles-jeux', texte: 'Clique sur la tuile d’un jeu : Memory, duel, pendu, mot juste, course du jardinier, Qui est-ce, Horti’Jardi Poursuit ou la haie avant l’orage.' },
   { icone: '🤝', titre: 'Ensemble, contre ou seul', texte: 'Ensuite, choisis : Ensemble (toute l’équipe contre le jeu, sans classement), Les uns contre les autres (la partie compte pour le classement) ou Seul (pour t’entraîner).' },
   { icone: '💻', titre: 'Où jouez-vous ?', texte: 'Sur cet ordinateur : chaque camarade tape son code et son mot de passe. Chacun sur son ordinateur : l’un crée la partie, les autres la rejoignent avec ses 4 lettres.' },
-  { icone: '🏆', titre: 'Le classement', cible: '.bloc-classement', texte: 'Tout en bas : le classement de toute la classe, module par module. Battre un joueur mieux classé rapporte beaucoup de points. Ta ligne est en couleur.' },
+  { icone: '🏆', titre: 'Le classement', cible: '.bloc-classement', texte: 'Tout en bas : le tournoi de 2 semaines (tous les modules, on ne perd jamais de points, le premier gagne un badge) et le classement de chaque module depuis le début. Ta ligne est en couleur.' },
   { icone: '🍃', titre: 'Des feuilles pour ta forêt', texte: `Chaque partie en groupe rapporte ${J.FEUILLES_PAR_PARTIE} feuilles à chacun, ${J.PARTIES_PAR_JOUR} parties par jour au plus — même si tu as joué sur l’ordinateur d’un camarade.` },
 ];
 
 // Derniers choix (gardés pendant la visite). mode : coop | groupe | solo | null (pas encore choisi) ; ou : ici | enligne | null.
-let memo = { categorie: 'RV', classementCat: null, chapitres: [], jeu: 'memory', mode: null, ou: null, autres: [] };
+// niveau : objectif des jeux « Ensemble » (facile | moyen | difficile, idée 190).
+let memo = { categorie: 'RV', choixClassement: null, chapitres: [], jeu: 'memory', mode: null, ou: null, niveau: 'moyen', autres: [] };
 
 export async function afficher(main, params = []) {
   const moi = D.codeConnecte();
@@ -76,12 +80,46 @@ export async function afficher(main, params = []) {
     return h('div', { class: 'rejoindre-salon' }, h('span', {}, '🌐 Rejoindre la partie d’un camarade :'), champ, h('button', { type: 'button', class: 'bouton secondaire', onclick: rejoindre }, 'Rejoindre'));
   }
 
+  // ——— Les questions ratées (idée 192) : reposées en duel, seul ———
+  function blocRevoir() {
+    const n = questionsARevoir(moi).length;
+    return h('div', { class: 'bloc-revoir' },
+      n ? h('button', { type: 'button', class: 'bouton secondaire', onclick: () => revoir() }, `🔁 Revoir mes questions ratées (${n})`)
+        : h('span', { class: 'doux petit' }, '🔁 Aucune question ratée à revoir pour l’instant : bravo !'),
+      n ? h('span', { class: 'doux petit' }, `${Math.min(n, MAX_REVISION)} question${Math.min(n, MAX_REVISION) > 1 ? 's' : ''} à la fois, seul. Une question réussie sort de la liste.`) : null);
+  }
+  function revoir() {
+    const liste = questionsARevoir(moi).slice(0, MAX_REVISION);
+    if (!liste.length) return accueil();
+    partie({ jeu: 'duel', mode: 'solo', revision: true, categorie: cats[0]?.id, chapitres: [], titre: 'Mes questions ratées', joueurs: [moi],
+      graine: Math.floor(Math.random() * 2 ** 31), paquet: { paires: [], questions: liste.map(({ question, choix, bonne, explication }) => ({ question, choix, bonne, explication })) } });
+  }
+  // Ce qu'on range avec la partie : les questions ratées (et celles enfin réussies) de chaque joueur.
+  // En ligne (id), chaque ordinateur ne note que son propre élève.
+  function suiviQuestions(infos, joueurs, id) {
+    const seulement = id ? moi : null;
+    const ratees = rateesDeLaPartie(infos.reponses, joueurs, seulement), reussies = reussiesDeLaPartie(infos.reponses, joueurs, seulement);
+    return { ...(ratees.length ? { ratees } : {}), ...(reussies.length ? { reussies } : {}) };
+  }
+  // Après la partie : les questions ratées, avec la bonne réponse, pour apprendre.
+  function blocRatees(suivi, joueurs) {
+    const liste = suivi.ratees ?? [];
+    if (!liste.length) return null;
+    return h('details', { class: 'questions-ratees', open: liste.length <= 4 },
+      h('summary', {}, `📋 Les questions ratées (${liste.length}) : à revoir`),
+      h('ul', {}, liste.map(q => h('li', {},
+        joueurs.length > 1 ? h('span', { class: 'code' }, `${q.c} · `) : null,
+        h('strong', {}, q.question), h('br'), h('span', { class: 'bonne-reponse' }, `✅ ${q.choix[q.bonne]}`),
+        q.explication ? h('span', { class: 'doux petit' }, ` — ${q.explication}`) : null))),
+      h('p', { class: 'doux petit' }, 'Elles t’attendent dans « 🔁 Revoir mes questions ratées » (terrain de pétanque) et dans ta boîte à réviser 🗃️ (boîte 1, dès ta prochaine séance).'));
+  }
+
   const entete = () => [
     h('a', { class: 'retour', href: '#/' }, '← Retour au village'),
     h('button', { type: 'button', class: 'bouton-aide-cours', onclick: () => lancerVisite('jeux', moi, VISITE_JEUX) }, '❓ Aide'),
     h('header', { class: ['entete-batiment', 'style-petanque'] }, illustration(),
       h('div', {}, h('p', { class: 'module' }, 'Jeux · Le terrain de pétanque'), h('h1', {}, 'Réviser ensemble'),
-        h('p', {}, 'Défie tes camarades (jusqu’à 8), gagne des points dans le classement du module et des feuilles pour ta forêt.')))];
+        h('p', {}, 'Défie tes camarades (jusqu’à 8), gagne des points dans le tournoi et des feuilles pour ta forêt.')))];
 
   // ——— L'accueil : l'encadré, les tuiles des jeux, le classement tout en bas ———
   function accueil(erreur = '') {
@@ -96,6 +134,7 @@ export async function afficher(main, params = []) {
             j.coopSeul ? h('span', { class: 'etiquette-coop' }, '🤝 jeu d’équipe') : null,
             j.deux ? h('span', { class: 'etiquette-coop' }, '👥 à deux') : null,
             j.enLigne ? h('span', { class: 'etiquette-coop' }, '🌐 en ligne possible') : null)))),
+        blocRevoir(),
         enLigneOk ? blocRejoindre(m => accueil(typeof m === 'string' ? m : '')) : null,
         erreur ? h('p', { class: 'erreur', role: 'alert' }, erreur) : null),
       zoneClassement);
@@ -104,30 +143,10 @@ export async function afficher(main, params = []) {
     visiteSiPremiereFois('jeux', moi, VISITE_JEUX);
   }
 
+  // Le classement (tournoi des 2 semaines, tous modules, ou depuis le début par module) : jeux/vue-classement.js.
   function dessinerClassement(zone) {
-    const cat = cats.find(c => c.id === memo.classementCat) ?? cats.find(c => c.id === memo.categorie) ?? cats[0];
-    const lignes = classement(cat.id, codesClassement, parties);
-    vider(zone,
-      h('h2', {}, '🏆 Le classement'),
-      h('nav', { class: 'onglets-categories', 'aria-label': 'Classement de quel module ?' }, cats.map(c => h('button', { type: 'button', class: ['onglet', c.id === cat.id && 'actif'],
-        'aria-pressed': c.id === cat.id ? 'true' : 'false', onclick: () => { memo.classementCat = c.id; dessinerClassement(zone); } }, nomModule(c)))),
-      communLu === null ? h('p', { class: 'doux petit' }, '⏳ Je récupère les parties de toute la classe…')
-        : communLu ? h('p', { class: 'doux petit' }, `✅ Classement de toute la classe · ${parties.filter(p => p.categorie === cat.id).length} partie(s) dans ce module.`)
-          : h('p', { class: 'doux petit avertissement-classement' }, '⚠️ Seulement les parties jouées sur cet ordinateur : le classement de toute la classe n’a pas pu être lu (pas d’Internet ?). Rien n’est perdu : les parties sont gardées et partiront plus tard.'),
-      h('table', { class: 'classement' },
-        h('thead', {}, h('tr', {}, h('th', {}, '#'), h('th', {}, 'Élève'), h('th', {}, 'Points'), h('th', {}, 'Niveau'), h('th', { title: 'Victoires – égalités – défaites' }, 'V-N-D'))),
-        h('tbody', {}, lignes.map((l, i) => {
-          const nv = niveau(l.points);
-          return h('tr', { class: l.code === moi ? 'moi' : null },
-            h('td', {}, i === 0 && l.parties ? '🥇' : i === 1 && l.parties ? '🥈' : i === 2 && l.parties ? '🥉' : i + 1),
-            h('td', { class: 'code' }, l.code === moi ? `${l.code} (toi)` : l.code),
-            h('td', { class: 'points' }, l.points),
-            h('td', {}, `${nv.icone} ${nv.nom}`),
-            h('td', { class: 'doux' }, `${l.victoires}-${l.egalites}-${l.defaites}`));
-        }))),
-      h('details', { class: 'petit' }, h('summary', {}, 'Comment marchent les points ?'),
-        h('p', {}, `Tout le monde commence à ${DEPART} points. Seules les parties « Les uns contre les autres » comptent (pas « Ensemble », pas « Seul »). À la fin d'une partie, chaque joueur est comparé à chacun des autres : battre un joueur mieux classé rapporte beaucoup de points, battre un joueur moins bien classé en rapporte peu. C'est le système « Elo » des échecs.`),
-        h('p', {}, `Chaque partie en groupe rapporte aussi +${J.FEUILLES_PAR_PARTIE} 🍃 à chacun pour sa forêt (${J.PARTIES_PAR_JOUR} parties par jour au plus).`)));
+    vueClassement(zone, { cats, codes: codesClassement, moi, parties, communLu,
+      choix: memo.choixClassement ??= { categorie: memo.categorie, periode: 'tournoi' } }, () => dessinerClassement(zone));
   }
 
   // ——— Les réglages d'un jeu : comment, où, quoi réviser ———
@@ -184,8 +203,12 @@ export async function afficher(main, params = []) {
         h('h2', {}, '1. Comment jouez-vous ?'),
         h('div', { class: 'gros-choix-ligne modes', role: 'radiogroup', 'aria-label': 'Comment jouez-vous ?' },
           jeu.sansCoop ? null : gros(memo.mode === 'coop', '🤝', 'Ensemble', 'Toute l’équipe contre le jeu. Ne compte pas pour le classement.', () => choisirMode('coop')),
-          jeu.coopSeul ? null : gros(memo.mode === 'groupe', '👥', jeu.deux ? 'À deux' : 'Les uns contre les autres', 'Compte pour le classement du module.', () => choisirMode('groupe')),
+          jeu.coopSeul ? null : gros(memo.mode === 'groupe', '👥', jeu.deux ? 'À deux' : 'Les uns contre les autres', 'Compte pour le tournoi et le classement du module.', () => choisirMode('groupe')),
           gros(memo.mode === 'solo', '🙋', 'Seul', jeu.deux ? 'Contre l’ordinateur.' : 'Pour t’entraîner. Ne compte pas pour le classement.', () => choisirMode('solo'))),
+        memo.mode === 'coop' && aDesNiveaux(memo.jeu) ? [
+          h('h3', { class: 'titre-niveau' }, '🎯 Le niveau de l’objectif d’équipe'),
+          h('div', { class: 'gros-choix-ligne niveaux-coop', role: 'radiogroup', 'aria-label': 'Niveau de l’objectif' },
+            NIVEAUX_COOP.map(n => gros(memo.niveau === n.cle, n.icone, n.nom, texteObjectif(memo.jeu, n.cle).replace('Ensemble : ', ''), () => { memo.niveau = n.cle; reglerJeu(); })))] : null,
         memo.mode && memo.mode !== 'solo' ? [
           h('h2', {}, '2. Où jouez-vous ?'),
           h('div', { class: 'gros-choix-ligne ou-jouer', role: 'radiogroup', 'aria-label': 'Où jouez-vous ?' },
@@ -258,7 +281,7 @@ export async function afficher(main, params = []) {
     const proposes = await chapitresProposes(cat);
     const titres = memo.chapitres.map(id => proposes.find(p => p.id === id)?.titre ?? id);
     const cartes = jeu.sansChapitre ? { paires: [], questions: [] } : await paquetDeChapitres(cat.id, memo.chapitres.filter(id => !id.startsWith('theme:')));
-    return { jeu: memo.jeu, mode: memo.mode, categorie: cat.id, chapitres: memo.chapitres, titre: titres.join(' · ') || cat.nom,
+    return { jeu: memo.jeu, mode: memo.mode, niveau: memo.niveau, categorie: cat.id, chapitres: memo.chapitres, titre: titres.join(' · ') || cat.nom,
       graine: Math.floor(Math.random() * 2 ** 31), paquet: alleger(cartes) };
   }
   // Une partie en ligne garde un paquet de taille raisonnable (Firebase : 1 Mo par document au plus).
@@ -275,7 +298,7 @@ export async function afficher(main, params = []) {
         h('p', { class: 'icone-regles', 'aria-hidden': 'true' }, jeu.icone),
         h('h1', {}, `Comment on joue ? · ${jeu.nom}`),
         h('ol', { class: 'liste-regles' }, jeu.regles.map(r => h('li', {}, r))),
-        memo.mode === 'coop' && jeu.objectif ? h('p', { class: 'objectif-coop' }, `🤝 ${jeu.objectif} La partie ne compte pas pour le classement.`) : null,
+        memo.mode === 'coop' && aDesNiveaux(memo.jeu) ? h('p', { class: 'objectif-coop' }, `🤝 ${texteObjectif(memo.jeu, enLigne?.niveau ?? memo.niveau).replace(/\.$/, '')} (niveau ${NIVEAUX_COOP.find(n => n.cle === (enLigne?.niveau ?? memo.niveau))?.nom ?? 'Moyen'}). La partie ne compte pas pour le classement.`) : null,
         h('p', { class: 'doux' }, joueurs.length > 1
           ? `${joueurs.length} joueurs : ${joueurs.join(', ')}. ${enLigne ? 'Chacun joue sur son ordinateur.' : 'Vous jouez sur le même écran, chacun son tour — passez-vous la souris ou la tablette.'}`
           : memo.mode === 'coop' ? 'Tu joues seul contre le jeu : atteins l’objectif !' : 'Tu joues seul : c’est un entraînement, il ne compte pas pour le classement.'),
@@ -285,7 +308,7 @@ export async function afficher(main, params = []) {
     main.querySelector('.regles-jeu .principal')?.focus();
   }
   function explicationEnLigne(s) {
-    memo.jeu = s.jeu; memo.mode = s.mode;
+    memo.jeu = s.jeu; memo.mode = s.mode; memo.niveau = s.niveau ?? 'moyen';
     const cat = cats.find(c => c.id === s.categorie) ?? cats[0];
     explication(cat, s.joueurs, s);
   }
@@ -305,31 +328,20 @@ export async function afficher(main, params = []) {
       zone);
     const coop = r.mode === 'coop';
     if (r.jeu === 'memory' && r.paquet.paires.length < 3) { vider(zone, h('p', { class: 'carte doux' }, 'Pas encore assez de cartes dans ces chapitres.')); return; }
-    const options = r.jeu === 'memory' ? { nbPaires: joueurs.length > 4 ? 10 : joueurs.length > 2 ? 8 : 6 } : r.jeu === 'duel' ? { parJoueur: joueurs.length > 4 ? 3 : joueurs.length > 2 ? 4 : 5 } : {};
+    const options = r.jeu === 'memory' ? { nbPaires: joueurs.length > 4 ? 10 : joueurs.length > 2 ? 8 : 6 } : r.jeu === 'duel' ? { parJoueur: r.revision ? r.paquet.questions.length : joueurs.length > 4 ? 3 : joueurs.length > 2 ? 4 : 5 } : {};
     const contexte = { paires: Math.min(options.nbPaires ?? 0, r.paquet.paires.length), questions: (options.parJoueur ?? 5) * joueurs.length };
     const idPartie = enLigne ? `partie-${r.code}-${r.graine}` : null;
     const finir = (scores, infos = {}) => { table.fermer(); (coop ? resultatCoop : resultat)(r, cat, joueurs, scores, infos, contexte, idPartie); };
-    jeu.module.jouer(zone, { paquet: r.paquet, joueurs, table, ...options, coop, solo: r.mode === 'solo', categorie: cat.id, chapitres: r.chapitres, fin: finir });
+    jeu.module.jouer(zone, { paquet: r.paquet, joueurs, table, ...options, ...(coop ? optionsDuNiveau(r.jeu, r.niveau) : {}), coop, solo: r.mode === 'solo', categorie: cat.id, chapitres: r.chapitres, fin: finir });
     table.demarrer();
   }
 
-  function objectifAtteint(r, scores, infos, ctx) {
-    if (typeof infos.gagne === 'boolean') return infos.gagne;
-    const total = scores.reduce((a, b) => a + b, 0);
-    switch (r.jeu) {
-      case 'memory': return infos.coups <= Math.ceil(ctx.paires * 2.5);
-      case 'duel': return total >= 0.7 * ctx.questions;
-      case 'pendu': return infos.trouves >= Math.ceil((infos.total ?? 1) * 2 / 3);
-      case 'motjuste': return total >= 0.6 * (infos.max ?? 1);
-      case 'course': return total / scores.length >= 20;
-      default: return false;
-    }
-  }
   // La partie est notée pour CHAQUE joueur : sur cet ordinateur (journal) et dans l'espace en ligne de chacun.
   // En ligne, chaque ordinateur note la partie de son élève, avec le même numéro (jamais comptée deux fois).
   const noter = (action, joueurs, id) => D.noterAction(id ? { ...action, id } : action, { codes: id ? [moi] : joueurs });
   const boutonsFin = r => h('div', { class: 'actions-village' },
-    r.code ? null : h('button', { type: 'button', class: 'bouton principal', onclick: async () => partie({ ...r, graine: Math.floor(Math.random() * 2 ** 31) }) }, '🔁 Rejouer'),
+    r.revision ? (questionsARevoir(moi).length ? h('button', { type: 'button', class: 'bouton principal', onclick: () => revoir() }, '🔁 Revoir les questions qui restent') : null)
+      : r.code ? null : h('button', { type: 'button', class: 'bouton principal', onclick: async () => partie({ ...r, graine: Math.floor(Math.random() * 2 ** 31) }) }, '🔁 Rejouer'),
     r.code && r.hote === moi ? h('button', { type: 'button', class: 'bouton principal', onclick: () => salon.rejouer(r.code).catch(() => null) }, '🔁 Rejouer (même partie en ligne)') : null,
     r.code && r.hote !== moi ? h('p', { class: 'doux petit' }, `Pour rejouer, ${r.hote} relance la partie.`) : null,
     h('button', { type: 'button', class: 'bouton secondaire', onclick: () => { salon.arreterAttente(); accueil(); } }, 'Choisir un autre jeu'),
@@ -338,29 +350,32 @@ export async function afficher(main, params = []) {
   const attendreRelance = r => { if (r.code) salon.attendreRelance(r.code, r.graine, s => partie({ ...s, code: r.code })); };
 
   function resultatCoop(r, cat, joueurs, scores, infos, ctx, id) {
-    const gagne = objectifAtteint(r, scores, infos, ctx);
+    const gagne = objectifAtteint(r.jeu, r.niveau, scores, infos, ctx);
     const avant = J.feuillesGagnees(moi);
-    noter({ type: 'partie-coop', jeu: r.jeu, categorie: cat.id, joueurs, gagne, score: scores.reduce((a, b) => a + b, 0) }, joueurs, id);
+    const suivi = suiviQuestions(infos, joueurs, id);
+    noter({ type: 'partie-coop', jeu: r.jeu, niveau: r.niveau ?? 'moyen', categorie: cat.id, joueurs, gagne, score: scores.reduce((a, b) => a + b, 0), ...suivi }, joueurs, id);
     const gain = J.feuillesGagnees(moi) - avant;
     if (gain > 0) setTimeout(() => annoncer(`+${gain} 🍃 pour ta forêt !`), 400);
     vider(main, h('section', { class: ['carte', 'resultat-partie', 'resultat-coop', gagne ? 'gagne' : 'perdu'] },
       h('p', { class: 'icone-regles', 'aria-hidden': 'true' }, gagne ? '🏆' : '🌱'),
       h('h2', {}, gagne ? (joueurs.length > 1 ? 'Bravo l’équipe : objectif atteint !' : 'Bravo : objectif atteint !') : 'Pas cette fois… mais on y était presque !'),
-      h('p', {}, JEUX[r.jeu].objectif ?? ''),
+      h('p', {}, texteObjectif(r.jeu, r.niveau) || (JEUX[r.jeu].objectif ?? '')),
       infos.detail ? h('p', { class: 'score-final' }, infos.detail) : null,
       joueurs.length > 1 ? h('p', { class: 'doux' }, `Merci à ${joueurs.join(', ')} : vous avez joué ensemble. ${gagne ? 'Chacun gagne des feuilles pour sa forêt.' : 'On réessaie ? Chaque partie fait progresser.'}`) : null,
       h('p', { class: 'doux petit' }, 'Partie en équipe : elle ne compte pas pour le classement.'),
+      blocRatees(suivi, joueurs),
       boutonsFin(r)));
     attendreRelance(r);
   }
 
   function resultat(r, cat, joueurs, scores, infos, ctx, id) {
     let bilan;
+    const suivi = suiviQuestions(infos, joueurs, id);
     if (joueurs.length >= 2) {
       const avantPts = joueurs.map(c => pointsDe(cat.id, c, codes, parties));
       const deltas = apresPartieMulti(avantPts, scores);
       const avant = J.feuillesGagnees(moi);
-      const entree = noter({ type: 'partie', jeu: r.jeu, categorie: cat.id, joueurs, scores }, joueurs, id);
+      const entree = noter({ type: 'partie', jeu: r.jeu, categorie: cat.id, joueurs, scores, ...suivi }, joueurs, id);
       // Le classement commun de la classe (idée 177) : la partie y est rangée tout de suite (sinon au prochain passage).
       if (!entree.bloquee) { partagerPartie(entree, codes); parties = [...parties.filter(p => p.id !== entree.id), entree]; }
       const gain = J.feuillesGagnees(moi) - avant;
@@ -377,12 +392,21 @@ export async function afficher(main, params = []) {
             h('td', { class: 'code' }, joueurs[i]), h('td', {}, scores[i]),
             h('td', {}, `${avantPts[i]} → ${avantPts[i] + deltas[i]} (${deltas[i] >= 0 ? '+' : ''}${deltas[i]})`)))))];
     } else {
-      D.noterAction({ type: 'entrainement', jeu: r.jeu, categorie: cat.id, score: scores[0], coups: infos.coups ?? null });
+      if (r.revision) {
+        D.noterAction({ type: 'revision-jeux', jeu: 'duel', score: scores[0], sur: r.paquet.questions.length, ...suivi });
+        const restent = questionsARevoir(moi).length;
+        bilan = [h('h2', {}, scores[0] === r.paquet.questions.length ? 'Bravo : toutes retenues ! 🎉' : 'Révision terminée'),
+          h('p', { class: 'score-final' }, `${scores[0]} question${scores[0] > 1 ? 's' : ''} réussie${scores[0] > 1 ? 's' : ''} sur ${r.paquet.questions.length}`),
+          h('p', { class: 'doux' }, restent ? `Il reste ${restent} question${restent > 1 ? 's' : ''} à revoir : ${restent > 1 ? 'elles reviendront' : 'elle reviendra'}.` : 'Plus aucune question à revoir.')];
+        vider(main, h('section', { class: 'carte resultat-partie' }, bilan, blocRatees(suivi, joueurs), boutonsFin(r)));
+        return;
+      }
+      D.noterAction({ type: 'entrainement', jeu: r.jeu, categorie: cat.id, score: scores[0], coups: infos.coups ?? null, ...suivi });
       const texte = infos.detail ?? (r.jeu === 'memory' ? `Toutes les paires en ${infos.coups} coups` : r.jeu === 'course' ? `Arrivé à la case ${scores[0]}` : `${scores[0]} point${scores[0] > 1 ? 's' : ''}`);
       bilan = [h('h2', {}, 'Bravo, entraînement terminé !'), h('p', { class: 'score-final' }, texte),
         h('p', { class: 'doux' }, 'L\'entraînement ne compte pas pour le classement : défie tes camarades pour gagner des points.')];
     }
-    vider(main, h('section', { class: 'carte resultat-partie' }, bilan, boutonsFin(r)));
+    vider(main, h('section', { class: 'carte resultat-partie' }, bilan, blocRatees(suivi, joueurs), boutonsFin(r)));
     attendreRelance(r);
   }
 

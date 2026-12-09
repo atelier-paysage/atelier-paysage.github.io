@@ -4,6 +4,8 @@
 // (on compte ce qui a été fait, pas ce qui reste aujourd'hui dans le jardin).
 import * as D from '../donnees.js';
 import { estVegetal } from './regles.js';
+import { champions } from '../jeux/elo.js';
+import { partiesDeLaClasse } from '../jeux/classement-commun.js';
 
 export const NIVEAUX = [
   { cle: 'bronze', nom: 'Bronze', couleur: '#c07a3e', clair: '#f0c99e' },
@@ -42,7 +44,22 @@ export const FAMILLES = [
     compter: ({ parties, coop }) => parties.length + coop.length },
   { cle: 'equipe', icone: '🤝', nom: 'Esprit d’équipe', quoi: 'parties gagnées en coopération', paliers: [1, 3, 10, 25, 50],
     compter: ({ coop }) => coop.filter(p => p.gagne).length },
+  // Idée 193 (09/12/2026, demandes d'Anthony) : le premier du TOURNOI DES 2 SEMAINES (tous les modules, terrain de
+  // pétanque). Une victoire par tournoi terminé ; dessin à part : un podium (voir medaille()).
+  { cle: 'champion', icone: '🏆', dessin: 'podium', nom: 'Champion du tournoi', quoi: 'tournois de 2 semaines gagnés au terrain de pétanque', paliers: [1, 2, 4, 6, 10],
+    compter: ({ titres }) => titres },
 ];
+
+// Combien de fois l'élève a fini premier d'un tournoi de 2 semaines (parties de toute la classe, gardées 1 minute).
+let memoChampions = null;
+async function titresDe(code) {
+  if (!memoChampions || Date.now() - memoChampions.le > 60000) {
+    const codes = ((await D.classe()).eleves ?? []).map(e => e.code);
+    const { parties } = await partiesDeLaClasse(codes).catch(() => ({ parties: D.toutesLesParties() }));
+    memoChampions = { le: Date.now(), liste: champions(codes, parties) };
+  }
+  return memoChampions.liste.filter(c => c.codes.includes(code)).length;
+}
 
 // Le niveau atteint pour un nombre : -1 (pas encore), 0 (bronze) … 4 (diamant), et le prochain palier.
 export function niveauPour(famille, n) {
@@ -57,7 +74,7 @@ export async function badgesDe(code) {
   const actions = D.actionsDe(code);
   const cours = await D.tousLesCours();
   const parties = D.partiesDe(code);
-  const contexte = { actions, cours, parties, coop: D.partiesCoopDe(code) };
+  const contexte = { actions, cours, parties, coop: D.partiesCoopDe(code), titres: await titresDe(code).catch(() => 0) };
   return FAMILLES.map(f => ({ ...f, ...niveauPour(f, f.compter(contexte)) }));
 }
 
@@ -86,5 +103,18 @@ export function medaille(badge, taille = 72) {
     <path d="M30 4 L42 30 L50 26 L58 30 L70 4 Z" fill="${gris ? '#d9d4ca' : '#3f6b35'}" opacity=".85"/>
     <circle cx="50" cy="54" r="34" fill="${c}"/><circle cx="50" cy="54" r="27" fill="${cl}"/>
     ${facettes}
-    <text x="50" y="64" text-anchor="middle" font-size="28" ${gris ? 'opacity=".45"' : ''}>${badge.icone}</text>${etoiles}</svg>`;
+    ${badge.dessin === 'podium' ? podium(gris ? '#b9b3a8' : c) : `<text x="50" y="64" text-anchor="middle" font-size="28" ${gris ? 'opacity=".45"' : ''}>${badge.icone}</text>`}${etoiles}</svg>`;
+}
+
+// Le PODIUM du badge « Champion de la semaine » : 3 marches (2 – 1 – 3), une étoile au-dessus de la plus haute.
+function podium(c) {
+  return `<g aria-hidden="true">
+    <path d="M50 30 L52.6 35.4 L58.5 36 L54 40 L55.4 45.8 L50 42.8 L44.6 45.8 L46 40 L41.5 36 L47.4 35.4 Z" fill="${c}" stroke="#fff" stroke-width="1"/>
+    <rect x="40" y="48" width="20" height="22" rx="1.5" fill="${c}"/>
+    <rect x="25" y="56" width="15" height="14" rx="1.5" fill="${c}" opacity=".8"/>
+    <rect x="60" y="61" width="15" height="9" rx="1.5" fill="${c}" opacity=".65"/>
+    <text x="50" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+    <text x="32.5" y="67" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">2</text>
+    <text x="67.5" y="68.5" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">3</text>
+    <rect x="22" y="70" width="56" height="2.5" rx="1" fill="${c}"/></g>`;
 }

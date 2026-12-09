@@ -349,3 +349,17 @@ main:has(.bloc-jeux), main:has(.reglages-jeu) { max-width: 1100px; }
 .gros-choix:disabled { opacity: .5; cursor: not-allowed; }
 .consigne-choix { margin: 14px 0 0; font-weight: 700; }
 .reglages-jeu > .bouton.large, .reglages-jeu .en-ligne-actions { margin-top: 16px; }
+
+/* Idées 190 à 193 (09/12/2026) : niveaux des objectifs, questions ratées, tournoi de la semaine, bilan pour le professeur. */
+.titre-niveau { font-size: 1rem; margin: 14px 0 6px; }
+.niveaux-coop .gros-choix { padding: 10px; }
+.bloc-revoir { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.questions-ratees { margin: 14px 0; padding: 10px 14px; border-radius: 12px; background: var(--surface-2); text-align: left; }
+.questions-ratees summary { font-weight: 700; cursor: pointer; }
+.questions-ratees ul, .liste-ratees-prof { margin: 8px 0; padding-left: 20px; display: grid; gap: 8px; }
+.bonne-reponse { color: var(--vert); font-weight: 700; }
+.periodes-classement { margin-top: 0; }
+.champions-semaine { margin: 8px 0; padding: 8px 12px; border-radius: 10px; background: var(--soleil-clair); font-weight: 700; }
+.bilan-jeux .carte { margin-top: 14px; }
+.bilan-jeux .classement td, .bilan-jeux .classement th { white-space: nowrap; }
+.bilan-jeux .carte:has(.classement) { overflow-x: auto; }

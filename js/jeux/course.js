@@ -107,7 +107,9 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
   });
   const aQui = () => (table.enLigne ? (table.peutJouer(qui) ? 'À toi de jouer' : `${joueurs[qui]} joue…`) : `À ${joueurs[qui]} de jouer`);
 
-  function finPartie() { if (finie) return; finie = true; fin(positions.slice(), {}); }
+  // reponses : chaque question posée, qui y a répondu et si c'était juste (questions ratées revues, idée 192).
+  const resultats = [];
+  function finPartie() { if (finie) return; finie = true; fin(positions.slice(), { reponses: resultats }); }
   function suivantJoueur(rejouer = false) {
     if (!rejouer) { qui = (qui + 1) % joueurs.length; if (qui === 0) tour++; }
     if (tour > TOURS_MAX) { finPartie(); return; }
@@ -150,6 +152,7 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
         boutons.forEach(b => { b.disabled = true; });
         ordre.forEach((x, i) => { if (x.bonne) boutons[i].classList.add('bonne'); });
         if (!o.bonne) boutons[c.i].classList.add('fausse');
+        resultats.push({ qui, q: qu, juste: !!o.bonne });
         await reponse(o.bonne);
       });
     }

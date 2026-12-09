@@ -14,7 +14,7 @@ import { creerTable } from './table.js';
 import { questionsDuChapitre } from './paquet.js';
 import { FORMES, COULEURS, pionSvg, hexDe } from './pions.js';
 
-const PARTS = 3, SERIE_MAX = 3, CASES = 20, QUESTIONS_COOP = 40, TOURS_MAX = 25;
+const PARTS = 3, SERIE_MAX = 3, CASES = 20, QUESTIONS_COOP_MOYEN = 40, TOURS_MAX = 25;   // en équipe : nombre de questions selon le niveau (jeux/objectifs.js, idée 190)
 const TEINTES = ['#2e7d32', '#1565c0', '#c62828', '#f9a825', '#6a1b9a', '#00838f'];
 
 // Le camembert : un secteur par chapitre, coupé en 3 morceaux (remplis selon le nombre de bonnes réponses).
@@ -43,7 +43,7 @@ function positions() {
 }
 const POS = positions();
 
-export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], table = creerTable({ joueurs }) }) {
+export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], questionsCoop: QUESTIONS_COOP = QUESTIONS_COOP_MOYEN, table = creerTable({ joueurs }) }) {
   // ——— Les chapitres et leurs questions ———
   const { themes: cartesPapier } = await D.lireJSON('trivial.json').catch(() => ({ themes: [] }));
   const cours = await D.tousLesCours();
@@ -147,7 +147,10 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     }
   }
 
+  // reponses : chaque question posée, qui y a répondu et si c'était juste (questions ratées revues, idée 192).
+  const resultats = [];
   function apresReponse(juste) {
+    if (question.q.choix) resultats.push({ qui, q: question.q, juste: !!juste });
     const t = question.t, cam = camembertDe(qui), avant = cam[t.id] ?? 0;
     question.repondue = true;
     if (juste) { cam[t.id] = Math.min(PARTS, avant + 1); serie++; }
@@ -167,8 +170,8 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     termine = true;
     const parts = i => themes.reduce((a, t) => a + Math.min(PARTS, camembertDe(i)[t.id] ?? 0), 0);
     const total = themes.length * PARTS;
-    if (coop) { fin(joueurs.map(() => parts(0)), { gagne: plein(0), detail: `${parts(0)} morceaux sur ${total}` }); return; }
-    fin(joueurs.map((_, i) => parts(i)), { detail: joueurs.map((j, i) => `${j} : ${parts(i)}/${total}`).join(' · ') });
+    if (coop) { fin(joueurs.map(() => parts(0)), { gagne: plein(0), reponses: resultats, detail: `${parts(0)} morceaux sur ${total}` }); return; }
+    fin(joueurs.map((_, i) => parts(i)), { reponses: resultats, detail: joueurs.map((j, i) => `${j} : ${parts(i)}/${total}`).join(' · ') });
   }
 
   table.surCoup(c => {

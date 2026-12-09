@@ -3,7 +3,7 @@
 // de son modèle Word). Un cours exporté de l'Atelier pourra donc s'afficher tel quel sur le site.
 //
 // Blocs reconnus : grand_titre, titre (niveau 1 = grande partie), texte, image_texte, encadre_modele,
-// document_image, tableau, je_retiens, mode_operatoire, materiel, securite, saut_page, controle (voir page-cours.js).
+// document_image, deux_colonnes, tableau, je_retiens, mode_operatoire, materiel, securite, saut_page, controle (voir page-cours.js).
 // Blocs de la version Imagée (en plus de l'éditeur) : pictos, sequence, faire, correspondance (voir docs/ADAPTER LES COURS.md).
 // Le texte riche (champ html) est écrit par le professeur : il est affiché tel quel.
 
@@ -47,6 +47,9 @@ export function encadre({ genre, titre, html = '', lien = '' }) {
 // Un pictogramme avec son mot (icône dessinée, ou image du cours).
 const picto = x => `<figure class="picto">${x.image ? `<img src="${e(x.image)}" alt="">` : `<span class="picto-icone">${icone(x.icone)}</span>`}<figcaption class="picto-mot">${ligne(x.texte ?? '')}</figcaption></figure>`;
 
+// Le partage gauche / droite en % (de 15 à 85), comme dans l'Atelier ; sinon la valeur par défaut.
+export const partage = (v, defaut) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.min(85, Math.max(15, Math.round(n))) : defaut; };
+
 const liste = (titre, items, classe = '') => (items?.length ? `<div class="${classe}"><div class="sous-etiquette">${e(titre)}</div><ul>${items.map(x => `<li>${ligne(x)}</li>`).join('')}</ul></div>` : '');
 
 // Un bloc → HTML. ctx = { numero (pour l'alternance des images), niveau }.
@@ -60,8 +63,10 @@ export function rendreBloc(b, ctx = {}) {
     case 'texte': return `<div class="b-texte">${b.html ?? ''}</div>`;
     case 'image_texte': {
       const cote = b.cote === 'droite' || (b.cote !== 'gauche' && ctx.numero % 2 === 0) ? 'droite' : 'gauche';
-      return `<div class="b-image-texte cote-${cote}" style="--l:${Number(b.largeur) || 40}%"><figure class="it-image"><img src="${e(b.image)}"${b.secours ? ` data-secours="${e(b.secours)}"` : ""} alt="${e(b.alt ?? b.legende ?? '')}">${b.legende ? `<figcaption>${ligne(b.legende)}</figcaption>` : ''}</figure><div class="it-texte">${b.html ?? ''}</div></div>`;
+      return `<div class="b-image-texte cote-${cote}" style="--l:${partage(b.largeur, 40)}%"><figure class="it-image"><img src="${e(b.image)}"${b.secours ? ` data-secours="${e(b.secours)}"` : ""} alt="${e(b.alt ?? b.legende ?? '')}">${b.legende ? `<figcaption>${ligne(b.legende)}</figcaption>` : ''}</figure><div class="it-texte">${b.html ?? ''}</div></div>`;
     }
+    // Deux colonnes (idée 189) : html à gauche, html2 à droite ; largeur = part de la gauche ; trait, cadre.
+    case 'deux_colonnes': return `<div class="b-deux-colonnes${b.trait !== false ? ' avec-trait' : ''}${b.cadre ? ' avec-cadre' : ''}" style="--l:${partage(b.largeur, 50)}%"><div class="dc-col">${b.html ?? ''}</div><div class="dc-col">${b.html2 ?? ''}</div></div>`;
     case 'encadre_modele': return encadre(b);
     case 'document_image': return `<figure class="b-image taille-${e(b.taille ?? 'moyenne')}">${b.titre ? `<div class="sous-etiquette">${ligne(b.titre)}</div>` : ''}<img src="${e(b.image)}"${b.secours ? ` data-secours="${e(b.secours)}"` : ""} alt="${e(b.alt ?? b.legende ?? '')}">${b.legende ? `<figcaption>${ligne(b.legende)}</figcaption>` : ''}${b.source ? `<div class="source">${e(b.source)}</div>` : ''}</figure>`;
     case 'tableau': {
