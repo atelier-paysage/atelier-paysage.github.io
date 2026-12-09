@@ -381,3 +381,32 @@ body.consultation .entete { border-bottom: 3px solid #4a6b8a; }
 .boutons-aide-question { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
 .ligne-aide-question .lien { background: none; border: 0; padding: 0; color: var(--vert); text-decoration: underline; cursor: pointer; font: inherit; }
 .ligne-aide-question .bouton-question { font-size: .9rem; }
+
+/* ——— Espace professeur en tuiles (idée 183, 09/12/2026) et progression de la classe avec filtres (idée 185) ——— */
+main:has(.accueil-prof), main:has(.filtres-prof) { max-width: 1100px; }
+.section-prof { margin: 22px 0; }
+.section-prof > h2 { margin: 0 0 4px; }
+.section-prof > p { margin: 0 0 10px; }
+.deux-tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+.deux-tuiles > .carte { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.deux-tuiles > .carte h2 { margin: 0; }
+.deux-tuiles > .carte .bouton { align-self: flex-start; margin-top: auto; }
+.deux-tuiles .ligne-espace-eleve { display: grid; grid-template-columns: 1fr; }
+.deux-tuiles .ligne-espace-eleve .bouton { justify-self: start; }
+.tuiles-prof { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.tuile-prof { display: grid; justify-items: center; align-content: start; text-align: center; gap: 6px; padding: 16px 12px 14px; border-radius: 18px;
+  border: 2px solid var(--trait); background: var(--surface); color: var(--texte); text-decoration: none; transition: transform .12s, border-color .12s, box-shadow .12s; }
+a.tuile-prof:hover, a.tuile-prof:focus-visible { border-color: var(--vert); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(40, 80, 30, .15); }
+.tuile-prof .icone { font-size: 2.3rem; line-height: 1; }
+.tuile-prof strong { font-size: 1.05rem; }
+.tuile-cours .actions-tuile { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
+.filtres-prof h2 { margin-top: 0; }
+.ligne-filtre { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--trait); }
+.ligne-filtre > strong { padding-top: 6px; }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.groupe-filtre { margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--vert-clair); display: grid; gap: 6px; justify-items: start; }
+.puce-filtre { font: inherit; font-size: .92rem; cursor: pointer; padding: 5px 12px; border-radius: 999px; border: 2px solid var(--trait); background: var(--surface); color: var(--texte); }
+.puce-filtre:hover { border-color: var(--vert); }
+.puce-filtre[aria-pressed="true"] { border-color: var(--vert); background: var(--vert-clair); color: var(--vert-fonce); font-weight: 700; }
+.puce-filtre[aria-pressed="true"]::before { content: '✓ '; }
+@media (max-width: 760px) { .deux-tuiles { grid-template-columns: 1fr; } .ligne-filtre { grid-template-columns: 1fr; } }

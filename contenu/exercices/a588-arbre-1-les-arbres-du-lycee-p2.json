@@ -1,0 +1,47 @@
+{
+ "id": "a588-arbre-1-les-arbres-du-lycee-p2",
+ "type": "paires",
+ "titre": "Nom et famille",
+ "consigne": "Relie chaque végétal à sa famille.",
+ "partie": 1,
+ "donnees": {
+  "paires": [
+   [
+    "Erable plane rouge/Érable de Norvège",
+    "SAPINDACEAE"
+   ],
+   [
+    "Erable plane 'Drummondii'",
+    "SAPINDACEAE"
+   ],
+   [
+    "Bouleau commun ; Bouleau blanc",
+    "BETULACEAE"
+   ],
+   [
+    "Charme commun",
+    "BETULACEAE"
+   ],
+   [
+    "Caltapa commun",
+    "BIGNONIACEAE"
+   ],
+   [
+    "Paulownia",
+    "PAULOWNIACEAE"
+   ],
+   [
+    "Peuplier noir d'Italie",
+    "SALICACEAE"
+   ],
+   [
+    "Robinier faux acacia",
+    "FABACEAE"
+   ],
+   [
+    "Sophora du Japon",
+    "FABACEAE"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "id": "a588-arbre-1-les-arbres-du-lycee-c1",
+ "type": "qcm",
+ "titre": "Les végétaux à connaître",
+ "consigne": "Coche la bonne réponse à chaque question.",
+ "partie": 0,
+ "donnees": {
+  "questions": [
+   {
+    "question": "Quel est le nom latin de « Erable plane rouge/Érable de Norvège » ?",
+    "choix": [
+     "Acer platanoides 'Crimson King'",
+     "Acer platanoides 'Drummondii'",
+     "Catalpa bignonioides"
+    ],
+    "bonnes": [
+     0
+    ]
+   },
+   {
+    "question": "À quelle famille appartient « Erable plane 'Drummondii' » ?",
+    "choix": [
+     "BIGNONIACEAE",
+     "SAPINDACEAE",
+     "FABACEAE"
+    ],
+    "bonnes": [
+     1
+    ]
+   },
+   {
+    "question": "Quel est le nom latin de « Bouleau commun ; Bouleau blanc » ?",
+    "choix": [
+     "Carpinus betulus",
+     "Populus nigra 'Italica'",
+     "Betula pendula"
+    ],
+    "bonnes": [
+     2
+    ]
+   },
+   {
+    "question": "À quelle famille appartient « Charme commun » ?",
+    "choix": [
+     "BETULACEAE",
+     "SALICACEAE",
+     "BIGNONIACEAE"
+    ],
+    "bonnes": [
+     0
+    ]
+   },
+   {
+    "question": "Quel est le nom latin de « Caltapa commun » ?",
+    "choix": [
+     "Paulownia tomentosa",
+     "Catalpa bignonioides",
+     "Styphnolobium japonicum / Sophora japonica"
+    ],
+    "bonnes": [
+     1
+    ]
+   },
+   {
+    "question": "À quelle famille appartient « Paulownia » ?",
+    "choix": [
+     "SAPINDACEAE",
+     "SALICACEAE",
+     "PAULOWNIACEAE"
+    ],
+    "bonnes": [
+     2
+    ]
+   },
+   {
+    "question": "Quel est le nom latin de « Peuplier noir d'Italie » ?",
+    "choix": [
+     "Populus nigra 'Italica'",
+     "Robinia pseudoacacia",
+     "Acer platanoides 'Drummondii'"
+    ],
+    "bonnes": [
+     0
+    ]
+   },
+   {
+    "question": "À quelle famille appartient « Robinier faux acacia » ?",
+    "choix": [
+     "BIGNONIACEAE",
+     "FABACEAE",
+     "SAPINDACEAE"
+    ],
+    "bonnes": [
+     1
+    ]
+   }
+  ]
+ }
+}

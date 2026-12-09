@@ -1,0 +1,47 @@
+{
+ "id": "a588-arbre-1-les-arbres-du-lycee-p1",
+ "type": "paires",
+ "titre": "Nom et nom latin",
+ "consigne": "Relie chaque végétal à son nom latin.",
+ "partie": 1,
+ "donnees": {
+  "paires": [
+   [
+    "Erable plane rouge/Érable de Norvège",
+    "Acer platanoides 'Crimson King'"
+   ],
+   [
+    "Erable plane 'Drummondii'",
+    "Acer platanoides 'Drummondii'"
+   ],
+   [
+    "Bouleau commun ; Bouleau blanc",
+    "Betula pendula"
+   ],
+   [
+    "Charme commun",
+    "Carpinus betulus"
+   ],
+   [
+    "Caltapa commun",
+    "Catalpa bignonioides"
+   ],
+   [
+    "Paulownia",
+    "Paulownia tomentosa"
+   ],
+   [
+    "Peuplier noir d'Italie",
+    "Populus nigra 'Italica'"
+   ],
+   [
+    "Robinier faux acacia",
+    "Robinia pseudoacacia"
+   ],
+   [
+    "Sophora du Japon",
+    "Styphnolobium japonicum / Sophora japonica"
+   ]
+  ]
+ }
+}

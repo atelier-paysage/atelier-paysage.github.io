@@ -38,6 +38,22 @@ export async function lireTravailClasse(classe, outils) {
   };
 }
 
+// Le travail lu, gardé pour toutes les pages de l'espace professeur (#/prof/…), oublié dès qu'on en sort.
+let travail = null;
+if (typeof addEventListener !== 'undefined') addEventListener('hashchange', () => {
+  if (!location.hash.startsWith('#/prof')) { travail = null; import('../donnees.js').then(D => D.montrerJournalClasse(null)); }
+});
+export const travailLu = () => travail;
+// Classe réelle (préparée par l'Atelier) : lit le travail en ligne une fois (ou à nouveau avec forcer), et le donne au
+// journal pour tous les calculs (tableau, compétences, compte rendu). Classe d'essai : seulement cet ordinateur.
+export async function preparerTravailClasse(classe, { forcer = false, attente = null } = {}) {
+  const D = await import('../donnees.js');
+  if (!(classe.eleves ?? []).some(e => e.espace_prof)) { D.montrerJournalClasse(null); return null; }
+  if (!travail || forcer) { attente?.(); travail = await chargerTravailClasse(classe).catch(() => null); }
+  D.montrerJournalClasse(travail?.actions ?? null);
+  return travail;
+}
+
 // Dans le navigateur : avec les vrais outils (clé du professeur, lecture Firebase).
 export async function chargerTravailClasse(classe) {
   const D = await import('../donnees.js');

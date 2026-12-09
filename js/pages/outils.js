@@ -6,7 +6,7 @@ import { PAGES_EN_ATTENTE, surCetOrdinateur } from '../en-attente.js';
 import * as D from '../donnees.js';
 import { bilanFait, FEUILLES_BILAN } from '../bilan.js';
 
-const OUTILS = [
+export const OUTILS = [
   ['plante-du-jour', '🌼', 'La plante du jour', 'Une photo de végétal par jour : retrouve son nom, et son nom latin.'],
   ['bilan-semaine', '🪞', 'Mon bilan de la semaine', `Humeur, forces, objectif : un petit bilan privé. +${FEUILLES_BILAN} 🍃 chaque semaine.`],
   ['calendrier-jardin', '📅', 'Calendrier du jardin', 'Ce qu’on fait au jardin chaque mois : taille, plantation, entretien.'],

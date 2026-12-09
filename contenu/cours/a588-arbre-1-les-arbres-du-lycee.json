@@ -1,0 +1,166 @@
+{
+ "_lisez_moi": "Exporté de l'Atelier Paysage le 09/12/2026 (cours PowerPoint PPT-120520F3). Ne pas modifier ici : modifier le PowerPoint, puis le remettre en ligne.",
+ "id": "a588-arbre-1-les-arbres-du-lycee",
+ "titre": "Arbre 1 : Les arbres du lycée",
+ "titreCourt": "Arbre 1 : Les arbres du lycée",
+ "code": "PPT-120520F3",
+ "diplome": "",
+ "mp": "VEG",
+ "module": "Reconnaissance des végétaux",
+ "duree": "",
+ "objectif": "",
+ "capacites": [],
+ "blocs": [
+  {
+   "type": "grand_titre",
+   "texte": "ARBRE 1 : LES ARBRES DU LYCÉE"
+  },
+  {
+   "type": "encadre_modele",
+   "genre": "objectifs",
+   "titre": "Objectif :",
+   "html": "<p>Reconnaître les 9 végétaux de la liste « Les arbres du lycée » : leur nom, leur nom latin et leur famille.</p>"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "Les végétaux à connaître"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "1. Erable plane rouge/Érable de Norvège"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a588-arbre-1-les-arbres-du-lycee/1902.jpeg",
+   "alt": "Erable plane rouge/Érable de Norvège",
+   "html": "<p><b>Nom latin :</b> <i>Acer platanoides 'Crimson King'</i></p><p><b>Famille :</b> SAPINDACEAE</p><p><b>Dimension :</b> 20 à 25 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Création ou sélection horticole</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2714.jpg\" alt=\"Erable plane rouge/Érable de Norvège : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2711.jpg\" alt=\"Erable plane rouge/Érable de Norvège : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/1901.jpeg\" alt=\"Erable plane rouge/Érable de Norvège : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "2. Erable plane 'Drummondii'"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a588-arbre-1-les-arbres-du-lycee/1907.jpeg",
+   "alt": "Erable plane 'Drummondii'",
+   "html": "<p><b>Nom latin :</b> <i>Acer platanoides 'Drummondii'</i></p><p><b>Famille :</b> SAPINDACEAE</p><p><b>Dimension :</b> 20 à 25 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Création ou sélection horticole</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2720.jpg\" alt=\"Erable plane 'Drummondii' : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2718.jpg\" alt=\"Erable plane 'Drummondii' : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2717.jpg\" alt=\"Erable plane 'Drummondii' : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "3. Bouleau commun ; Bouleau blanc"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a588-arbre-1-les-arbres-du-lycee/1911.jpeg",
+   "alt": "Bouleau commun ; Bouleau blanc",
+   "html": "<p><b>Nom latin :</b> <i>Betula pendula</i></p><p><b>Famille :</b> BETULACEAE</p><p><b>Dimension :</b> 20 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Europe, Nord de l'Asie, Sibérie</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2722.jpg\" alt=\"Bouleau commun ; Bouleau blanc : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2721.jpg\" alt=\"Bouleau commun ; Bouleau blanc : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/1910.jpeg\" alt=\"Bouleau commun ; Bouleau blanc : rameau\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "4. Charme commun"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a588-arbre-1-les-arbres-du-lycee/1916.jpeg",
+   "alt": "Charme commun",
+   "html": "<p><b>Nom latin :</b> <i>Carpinus betulus</i></p><p><b>Famille :</b> BETULACEAE</p><p><b>Dimension :</b> Dimension : 15 à 25 m</p><p><b>Feuillage :</b> marcescent</p><p><b>Origine :</b> Europe central</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2730.jpg\" alt=\"Charme commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/1915.jpeg\" alt=\"Charme commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2728.jpg\" alt=\"Charme commun : feuille\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "5. Caltapa commun"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a588-arbre-1-les-arbres-du-lycee/1920.jpeg",
+   "alt": "Caltapa commun",
+   "html": "<p><b>Nom latin :</b> <i>Catalpa bignonioides</i></p><p><b>Famille :</b> BIGNONIACEAE</p><p><b>Dimension :</b> 10 à 15 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Est de l'Amérique du Nord</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2733.jpg\" alt=\"Caltapa commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2731.jpg\" alt=\"Caltapa commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/1917.jpeg\" alt=\"Caltapa commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "6. Paulownia"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a588-arbre-1-les-arbres-du-lycee/1921.jpeg",
+   "alt": "Paulownia",
+   "html": "<p><b>Nom latin :</b> <i>Paulownia tomentosa</i></p><p><b>Famille :</b> PAULOWNIACEAE</p><p><b>Dimension :</b> 10 -20 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Centre Asie</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2740.jpg\" alt=\"Paulownia : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2739.jpg\" alt=\"Paulownia : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/1924.jpeg\" alt=\"Paulownia : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "7. Peuplier noir d'Italie"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a588-arbre-1-les-arbres-du-lycee/1925.jpeg",
+   "alt": "Peuplier noir d'Italie",
+   "html": "<p><b>Nom latin :</b> <i>Populus nigra 'Italica'</i></p><p><b>Famille :</b> SALICACEAE</p><p><b>Dimension :</b> 30 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Europe</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2745.jpg\" alt=\"Peuplier noir d'Italie : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2744.jpg\" alt=\"Peuplier noir d'Italie : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2743.jpg\" alt=\"Peuplier noir d'Italie : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "8. Robinier faux acacia"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a588-arbre-1-les-arbres-du-lycee/1931.jpeg",
+   "alt": "Robinier faux acacia",
+   "html": "<p><b>Nom latin :</b> <i>Robinia pseudoacacia</i></p><p><b>Famille :</b> FABACEAE</p><p><b>Dimension :</b> Dimension : 20 à 25 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Etat-Unis</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2746.jpg\" alt=\"Robinier faux acacia : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2749.jpg\" alt=\"Robinier faux acacia : rameau\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/1932.jpeg\" alt=\"Robinier faux acacia : rameau\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "titre",
+   "niveau": "2",
+   "texte": "9. Sophora du Japon"
+  },
+  {
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a588-arbre-1-les-arbres-du-lycee/1935.jpeg",
+   "alt": "Sophora du Japon",
+   "html": "<p><b>Nom latin :</b> <i>Styphnolobium japonicum / Sophora japonica</i></p><p><b>Famille :</b> FABACEAE</p><p><b>Dimension :</b> 6-25 m</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/1933.jpeg\" alt=\"Sophora du Japon : fleur\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/1934.jpeg\" alt=\"Sophora du Japon : fruit\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+  },
+  {
+   "type": "controle",
+   "exercice": "a588-arbre-1-les-arbres-du-lycee-c1"
+  },
+  {
+   "type": "titre",
+   "niveau": "1",
+   "texte": "Entraînement"
+  },
+  {
+   "type": "texte",
+   "html": "<p>Les exercices du cours, à faire directement ici :</p><h3>Exercice 1</h3><p><a href=\"https://learningapps.org/view27002494\" target=\"_blank\" rel=\"noopener\">Exercice 1 en ligne</a></p><h3>Exercice 2</h3><p><a href=\"https://learningapps.org/view27002535\" target=\"_blank\" rel=\"noopener\">Exercice 2 en ligne</a></p><h3>Exercice 3</h3><p><a href=\"https://learningapps.org/view27002421\" target=\"_blank\" rel=\"noopener\">Exercice 3 en ligne</a></p><h3>Kahoot</h3><p><a href=\"https://create.kahoot.it/solo?quizId=89992a68-4f12-4b45-acd8-9663917c0aad&amp;gameMode=flashcards\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-flex;align-items:center;gap:10px;background:#46178f;color:#fff;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.2)\"><span aria-hidden=\"true\" style=\"background:#fff;color:#46178f;border-radius:6px;padding:2px 8px;font-weight:900;font-size:1.1em\">K!</span>S’entraîner sur Kahoot ↗</a></p>"
+  }
+ ],
+ "exercices": [
+  "a588-arbre-1-les-arbres-du-lycee-p1",
+  "a588-arbre-1-les-arbres-du-lycee-p2"
+ ],
+ "powerpoint": true,
+ "mp_choisi": "VEG"
+}
