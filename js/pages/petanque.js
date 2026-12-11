@@ -14,7 +14,8 @@ import * as D from '../donnees.js';
 import * as J from '../jeu/regles.js';
 import { dessinerBatiment } from '../jeu/batiments.js';
 import { annoncer } from '../jeu/annonce.js';
-import { categories, paquetDeChapitres, estDuModule } from '../jeux/paquet.js';
+import { categories, paquetDeChapitres, estDuModule, coursDuModule } from '../jeux/paquet.js';
+import { chargerCarnet, pairesAvecPhoto } from '../jeux/photos-vegetaux.js';
 import { nomAffiche, chargerPseudos } from '../pseudo.js';
 import { apresPartieMulti, pointsDe } from '../jeux/elo.js';
 import { dessinerClassement as vueClassement } from '../jeux/vue-classement.js';
@@ -284,6 +285,8 @@ export async function afficher(main, params = []) {
     const proposes = await chapitresProposes(cat);
     const titres = memo.chapitres.map(id => proposes.find(p => p.id === id)?.titre ?? id);
     const cartes = jeu.sansChapitre ? { paires: [], questions: [] } : await paquetDeChapitres(cat.id, memo.chapitres.filter(id => !id.startsWith('theme:')));
+    // Memory des végétaux : une photo d'un côté, le nom français + le nom latin de l'autre (idée 200).
+    if (memo.jeu === 'memory' && cat.id === 'RV') cartes.paires = pairesAvecPhoto(cartes.paires, await chargerCarnet(await coursDuModule('RV')));
     return { jeu: memo.jeu, mode: memo.mode, niveau: memo.niveau, categorie: cat.id, chapitres: memo.chapitres, titre: titres.join(' · ') || cat.nom,
       graine: Math.floor(Math.random() * 2 ** 31), paquet: alleger(cartes) };
   }
