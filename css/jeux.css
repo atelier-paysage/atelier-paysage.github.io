@@ -412,3 +412,28 @@ html[data-calme="oui"] .mem-resultat.bravo { animation: none; }
 
 /* Idée 201 : le message d'égalité en fin de partie (pétanque). */
 .message-egalite { margin: .5rem 0 1rem; padding: .6rem .9rem; border-radius: 10px; background: #eef6ff; border: 1px solid #b8d4f0; font-weight: 600; }
+
+/* Idée 202 (11/12/2026) : à qui le tour au Memory. Chaque joueur a sa couleur (petit rond) ; le joueur du tour a une
+   pastille colorée qui brille et sautille ; tout le tour de la fenêtre de jeu prend sa couleur et pulse doucement. */
+.mem-point { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: 6px; background: var(--couleur-joueur, #1e4d2b); vertical-align: middle; }
+.mem-joueur.mem-tour { background: var(--couleur-joueur); color: #fff; border-color: #fff; box-shadow: 0 0 0 2px var(--couleur-joueur); }
+/* L'étiquette du tour, au milieu, entre les titres des deux zones. */
+.mem-zones { position: relative; }
+.mem-badge-tour { position: absolute; top: 4px; left: 50%; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 5px 16px;
+  border-radius: 14px; border: 2px solid #fff; background: var(--couleur-joueur); color: #fff; text-align: center; line-height: 1.15; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 0 0 3px var(--couleur-joueur), 0 0 18px 5px var(--couleur-joueur); transform: translateX(-50%);
+  animation: mem-badge-saute 1.4s ease-in-out infinite, mem-tour-brille 1.4s ease-in-out infinite; }
+.mem-badge-tour b { font-size: clamp(.9rem, 1.6vw, 1.15rem); }
+.mem-badge-tour span { font-size: .85rem; opacity: .95; }
+@keyframes mem-badge-saute { 0%, 100% { transform: translateX(-50%) translateY(0) scale(1); } 50% { transform: translateX(-50%) translateY(-4px) scale(1.06); } }
+/* Téléphone en hauteur (zones l'une sous l'autre) : l'étiquette se met entre les deux zones. */
+@media (max-width: 600px) and (orientation: portrait) { .mem-badge-tour { top: 50%; transform: translate(-50%, -50%); animation: mem-tour-brille 1.4s ease-in-out infinite; } }
+.mem-joueur.mem-tour .mem-point { background: #fff; }
+.mem-jeu.mem-a-plusieurs { box-shadow: inset 0 0 0 7px var(--couleur-tour), inset 0 0 28px 10px var(--couleur-tour); transition: box-shadow .5s;
+  animation: mem-fond 24s ease-in-out infinite alternate, mem-cadre-pulse 1.8s ease-in-out infinite; }
+@keyframes mem-tour-saute { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.06); } }
+@keyframes mem-tour-brille { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
+@keyframes mem-cadre-pulse { 0%, 100% { box-shadow: inset 0 0 0 7px var(--couleur-tour), inset 0 0 18px 6px var(--couleur-tour); }
+  50% { box-shadow: inset 0 0 0 9px var(--couleur-tour), inset 0 0 36px 14px var(--couleur-tour); } }
+html[data-calme="oui"] .mem-badge-tour { animation: none; }
+html[data-calme="oui"] .mem-jeu.mem-a-plusieurs { animation: none; }

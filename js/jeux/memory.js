@@ -47,11 +47,32 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   // Le tableau des scores, comme dans l'Atelier : celui qui vient de marquer voit ses points monter et sa ligne remonter.
   const scores = () => { const d = dernier; dernier = null; const apres = lignesScores(partie.joueurs); return tableauScores(d?.avant ?? apres, apres, d?.cle ?? null, moiNom); };
   const pleinEcran = () => (document.fullscreenElement ? document.exitFullscreen() : conteneur.requestFullscreen?.())?.catch?.(() => {});
+  // Idée 202 (11/12/2026, demande d'Anthony) : à plusieurs, chaque joueur a SA couleur ; celui dont c'est le tour a une
+  // pastille qui brille et bouge (« 🎯 À toi de jouer ! ») et tout le tour de la fenêtre de jeu prend sa couleur.
+  const COULEURS = ['#e63946', '#1d4ed8', '#f59e0b', '#059669', '#7c3aed', '#db2777', '#0891b2', '#65a30d'];
+  const couleurDe = i => COULEURS[i % COULEURS.length];
+  // La pastille de chaque joueur dans le bandeau (celle du joueur du tour est à sa couleur).
+  const pastille = (j, i) => {
+    const actif = i === indexDe(qui()), toi = table.enLigne && j.nom === moiNom;
+    return h('span', { class: ['mem-joueur', actif && 'actif', actif && 'mem-tour'], style: `--couleur-joueur:${couleurDe(i)}` },
+      h('i', { class: 'mem-point', 'aria-hidden': 'true' }), `${j.nom}${toi ? ' (toi)' : ''} : ${j.score}`);
+  };
+  // L'étiquette « 🎯 À toi de jouer ! » qui sautille, ENTRE les titres « Identification » et « Photos » (demande
+  // d'Anthony, 11/12/2026 : pas par-dessus le texte du bandeau).
+  const badgeTour = h('div', { class: 'mem-badge-tour', hidden: true });
+  function dessinerBadgeTour() {
+    if (seul) return;
+    const i = indexDe(qui()), j = partie.joueurs[i], toi = !table.enLigne || j.nom === moiNom;
+    badgeTour.style.setProperty('--couleur-joueur', couleurDe(i));
+    vider(badgeTour, toi ? h('b', {}, '🎯 À toi de jouer !') : h('b', {}, '⏳ Attends ton tour'), h('span', {}, toi && table.enLigne ? 'toi' : j.nom));
+    badgeTour.hidden = false;
+  }
   function dessinerBandeau(message = '') {
+    if (!seul) { conteneur.classList.add('mem-a-plusieurs'); conteneur.style.setProperty('--couleur-tour', couleurDe(indexDe(qui()))); dessinerBadgeTour(); }
     vider(bandeau,
       h('span', { class: 'mem-compte' }, `${trouvees} / ${nb} paires · ${coups} coup${coups > 1 ? 's' : ''}`),
       seul ? h('span', { class: 'mem-joueur actif' }, `${partie.joueurs[0].score} pt`)
-        : partie.joueurs.map((j, i) => h('span', { class: ['mem-joueur', i === indexDe(qui()) && 'actif'] }, `${j.nom}${table.enLigne && j.nom === moiNom ? ' (toi)' : ''} : ${j.score}`)),
+        : partie.joueurs.map(pastille),
       !seul && partie.joueurs.length >= 3 ? top3(partie.joueurs) : null,
       message ? h('span', { class: 'mem-message' }, message) : null,
       h('span', { class: 'mem-vide' }),
@@ -66,7 +87,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
     montrer(h('div', { class: 'mem-annonce' },
       texteHaut ? h('div', { class: ['mem-resultat', classeHaut] }, texteHaut) : null,
       h('div', { class: 'mem-au-tour' }, toi ? 'À toi de jouer !' : 'Au tour de'),
-      toi ? null : h('div', { class: 'mem-qui' }, qui().titre),
+      toi ? null : h('div', { class: 'mem-qui', style: `color:${couleurDe(indexDe(qui()))}` }, qui().titre),
       scores(),
       h('button', { type: 'button', class: 'bouton principal', onclick: cacher }, 'C’est parti !')));
     calque.querySelector('.principal')?.focus();
@@ -183,7 +204,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
     }
     vider(conteneur, bandeau, h('div', { class: 'mem-zones' },
       h('section', { class: 'mem-zone identification' }, h('h3', {}, h('span', { class: 'mem-titre-zone' }, titres.gauche)), grilleG),
-      h('section', { class: 'mem-zone photo' }, h('h3', {}, h('span', { class: 'mem-titre-zone' }, titres.droite)), grilleD)), calque);
+      h('section', { class: 'mem-zone photo' }, h('h3', {}, h('span', { class: 'mem-titre-zone' }, titres.droite)), grilleD), badgeTour), calque);
     observateur.observe(grilleG); observateur.observe(grilleD);
     ajuster();
     pret = true;
