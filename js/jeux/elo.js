@@ -29,10 +29,13 @@ export function apresPartie(a, b, resultat) {
 
 // Points après une partie à plusieurs (jusqu'à 8) : chaque joueur est comparé à chacun des autres, comme autant de
 // petits duels ; les gains sont divisés par le nombre d'adversaires pour qu'une partie à 8 ne compte pas 7 fois plus.
+// ÉGALITÉ (idée 201, 11/12/2026, demande d'Anthony) : deux joueurs au même score (ex. 0 à 0) n'échangent AUCUN point,
+// ni gain ni perte. Une partie où tout le monde est à égalité ne change donc rien.
 export function apresPartieMulti(points, scores) {
   const n = points.length, deltas = points.map(() => 0);
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-    const res = scores[i] > scores[j] ? 1 : scores[i] < scores[j] ? 0 : 0.5;
+    if (scores[i] === scores[j]) continue;                  // égalité : 0 point gagné, 0 point perdu
+    const res = scores[i] > scores[j] ? 1 : 0;
     const d = K * (res - attendu(points[i], points[j])) / (n - 1);
     deltas[i] += d; deltas[j] -= d;
   }

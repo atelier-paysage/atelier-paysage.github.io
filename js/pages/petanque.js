@@ -388,15 +388,19 @@ export async function afficher(main, params = []) {
       if (gain > 0) setTimeout(() => annoncer(`+${gain} 🍃 pour ta forêt !`), 400);
       const ordre = joueurs.map((j, i) => i).sort((a, b) => scores[b] - scores[a]);
       const max = scores[ordre[0]], premiers = ordre.filter(i => scores[i] === max);
-      const titre = premiers.length > 1 ? `Égalité en tête : ${noms(premiers.map(i => joueurs[i]))} !` : `${nomAffiche(joueurs[premiers[0]])} gagne ! 🏆`;
+      // Égalités (idée 201) : un message clair ; entre ex æquo, aucun point n'est gagné ni perdu.
+      const toutEgal = premiers.length === joueurs.length, desEgalites = new Set(scores).size < scores.length;
+      const messageEgalite = toutEgal ? h('p', { class: 'message-egalite' }, `🤝 Égalité parfaite (${scores.join(' à ')}) : personne ne gagne ni ne perd de points.`)
+        : desEgalites ? h('p', { class: 'message-egalite' }, '🤝 Entre joueurs à égalité, aucun point n’est gagné ni perdu.') : null;
+      const titre = toutEgal ? 'Égalité ! 🤝' : premiers.length > 1 ? `Égalité en tête : ${noms(premiers.map(i => joueurs[i]))} !` : `${nomAffiche(joueurs[premiers[0]])} gagne ! 🏆`;
       const medaille = rg => ['🥇', '🥈', '🥉'][rg] ?? `${rg + 1}.`;
-      bilan = [h('h2', {}, titre), infos.detail ? h('p', { class: 'score-final' }, infos.detail) : null,
+      bilan = [h('h2', {}, titre), infos.detail ? h('p', { class: 'score-final' }, infos.detail) : null, messageEgalite,
         h('table', { class: 'classement resultat-groupe' },
           h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, 'Joueur'), h('th', {}, r.jeu === 'course' ? 'Case' : 'Score'), h('th', {}, 'Points'))),
           h('tbody', {}, ordre.map(i => h('tr', { class: joueurs[i] === moi ? 'moi' : null },
             h('td', {}, medaille(scores.filter(s => s > scores[i]).length)),
             h('td', { class: 'code' }, nomAffiche(joueurs[i])), h('td', {}, scores[i]),
-            h('td', {}, `${avantPts[i]} → ${avantPts[i] + deltas[i]} (${deltas[i] >= 0 ? '+' : ''}${deltas[i]})`)))))];
+            h('td', {}, deltas[i] === 0 && toutEgal ? `${avantPts[i]} (= 0, égalité)` : `${avantPts[i]} → ${avantPts[i] + deltas[i]} (${deltas[i] >= 0 ? '+' : ''}${deltas[i]})`)))))];
     } else {
       if (r.revision) {
         D.noterAction({ type: 'revision-jeux', jeu: 'duel', score: scores[0], sur: r.paquet.questions.length, ...suivi });

@@ -409,3 +409,6 @@ html[data-calme="oui"] .mem-resultat.bravo { animation: none; }
   .mem-bandeau { padding: 4px 8px; padding-right: 40px; }
   .mem-top3 { display: none; }   /* sur téléphone : les scores sont déjà à côté des prénoms */
 }
+
+/* Idée 201 : le message d'égalité en fin de partie (pétanque). */
+.message-egalite { margin: .5rem 0 1rem; padding: .6rem .9rem; border-radius: 10px; background: #eef6ff; border: 1px solid #b8d4f0; font-weight: 600; }
