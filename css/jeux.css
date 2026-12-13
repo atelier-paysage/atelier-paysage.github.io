@@ -536,3 +536,12 @@ html[data-calme="oui"] .etape-reglage, html[data-calme="oui"] .bouton-lancer { a
 .etape-reglage .choix-niveau-cartes .niveau-cartes.actif:nth-child(2) { box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--fort) 60%, #fff), 0 0 0 3px #fff, 0 0 0 6px var(--fort); }
 .etape-reglage .choix-niveau-cartes .niveau-cartes.actif:nth-child(3) { box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--fort) 70%, #000), 0 0 0 3px #fff, 0 0 0 6px var(--fort); }
 .etape-reglage .choix-niveau-cartes:has(.actif) .niveau-cartes:not(.actif) { opacity: .85; }
+/* Feu d'artifice par-dessus la page (nouveau record) */
+.mem-confettis.feu-page { position: fixed; z-index: 60; border-radius: 0; }
+/* Memory seul : le compteur de coups en grand en haut, et le record à la fin (Anthony, 13/12/2026). */
+.mem-coups-seul { font-size: 1.25rem; padding: 4px 14px; border-radius: 99px; background: #fff3d6; color: #6b3d00; border: 2px solid #e0a43a; }
+.mem-coups-seul b { font-size: 1.5rem; }
+.record-memory { font-size: 1.2rem; font-weight: 700; padding: 10px 14px; border-radius: 12px; background: #fff3d6; color: #6b3d00; text-align: center; }
+.record-memory.nouveau { background: #ffe08a; box-shadow: 0 0 0 3px #e0a43a; animation: record-brille 1.2s ease-in-out 3; }
+@keyframes record-brille { 50% { transform: scale(1.04); box-shadow: 0 0 0 3px #e0a43a, 0 0 22px #ffd166; } }
+html[data-calme="oui"] .record-memory.nouveau { animation: none; }

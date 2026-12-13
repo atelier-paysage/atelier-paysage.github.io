@@ -25,6 +25,8 @@ import { JEUX } from '../jeux/liste-jeux.js';
 import { creerTable } from '../jeux/table.js';
 import { partiesDeLaClasse, partagerPartie } from '../jeux/classement-commun.js';
 import * as salon from '../jeux/salon.js';
+import { bilanRecord, recordMemory } from '../jeux/record-memory.js';
+import { feuArtifice } from '../jeux/memory-fete.js';
 import { avecNiveauxCartes, choixNiveauCartes, niveauCartes, NIVEAU_CARTES_DEFAUT } from '../jeux/niveaux-cartes.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
 import { lireTexte, arreterLecture, voixDisponible } from '../cours/voix.js';
@@ -476,9 +478,19 @@ export async function afficher(main, params = []) {
         vider(main, h('section', { class: 'carte resultat-partie' }, bilan, blocRatees(suivi, joueurs), boutonsFin(r)));
         return;
       }
-      D.noterAction({ type: 'entrainement', jeu: r.jeu, categorie: cat.id, score: scores[0], coups: infos.coups ?? null, ...suivi });
+      // Memory seul : le record de coups (Anthony, 13/12/2026), à conditions égales (module, paires, niveau des cartes).
+      // Deux records : l'absolu du module (toutes parties confondues) et celui du (des) chapitre(s) joué(s).
+      const records = r.jeu === 'memory' && Number.isFinite(infos.coups) ? (() => {
+        const actions = D.actionsDe(moi), chap = r.chapitres?.length ? r.chapitres : null;
+        const nomModule = cat.id === 'RV' ? 'des végétaux' : `du module ${cat.id}`;
+        return [{ icone: '🏆', ...bilanRecord(infos.coups, recordMemory(actions, { categorie: cat.id }), nomModule) },
+          chap ? { icone: '📖', ...bilanRecord(infos.coups, recordMemory(actions, { categorie: cat.id, chapitres: chap }), chap.length > 1 ? 'de ces chapitres' : `du chapitre « ${r.titre} »`) } : null].filter(Boolean);
+      })() : null;
+      D.noterAction({ type: 'entrainement', jeu: r.jeu, categorie: cat.id, score: scores[0], coups: infos.coups ?? null, ...(records ? { paires: infos.paires ?? null, chapitres: r.chapitres ?? [] } : {}), ...suivi });
+      if (records?.some(x => x.nouveau)) setTimeout(() => feuArtifice(null, 6), 300);
       const texte = infos.detail ?? (r.jeu === 'memory' ? `Toutes les paires en ${infos.coups} coups` : r.jeu === 'course' ? `Arrivé à la case ${scores[0]}` : `${scores[0]} point${scores[0] > 1 ? 's' : ''}`);
       bilan = [h('h2', {}, 'Bravo, entraînement terminé !'), h('p', { class: 'score-final' }, texte),
+        records ? records.map(x => h('p', { class: ['record-memory', x.nouveau && 'nouveau'] }, `${x.icone} ${x.texte}`)) : null,
         h('p', { class: 'doux' }, 'L\'entraînement ne compte pas pour le classement : défie tes camarades pour gagner des points.')];
     }
     vider(main, h('section', { class: 'carte resultat-partie' }, bilan, blocRatees(suivi, joueurs), boutonsFin(r)));

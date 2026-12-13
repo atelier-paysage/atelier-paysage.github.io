@@ -85,3 +85,41 @@ export function top3(joueurs) {
     h('span', { class: 'titre' }, '🏆 Top 3'),
     t.map((x, i) => h('span', { class: 'place' }, x.score > 0 ? `${MEDAILLES[i]} ` : `${i + 1}. `, h('b', {}, x.nom), ` ${x.score}`)));
 }
+
+// Le FEU D'ARTIFICE (Anthony, 13/12/2026) : en partie seule, quand l'élève valide « C'est ça » et que c'est bien la
+// bonne paire ; en plus grand (salves = 6) pour un nouveau record. Des fusées montent du bas puis éclatent en
+// étoiles. Sans conteneur : par-dessus toute la page. En mode calme : rien. court : version rapide (pendant la partie).
+// Renvoie une fonction qui l'arrête tout de suite (l'élève reclique sur une carte).
+export function feuArtifice(conteneur = null, salves = 3, { court = false } = {}) {
+  if (modeCalme() || !Element.prototype.animate) return () => {};
+  const vitesse = court ? 0.6 : 1;
+  const zone = h('div', { class: ['mem-confettis', !conteneur && 'feu-page'], 'aria-hidden': 'true' });
+  (conteneur?.isConnected ? conteneur : document.body).append(zone);
+  const L = zone.clientWidth || innerWidth, H = zone.clientHeight || innerHeight;
+  for (let s = 0; s < salves; s++) {
+    const x = L * (0.18 + Math.random() * 0.64), y = H * (0.18 + Math.random() * 0.3), depart = (s * 380 + Math.random() * 150) * vitesse;
+    const couleur = COULEURS[(s * 3 + Math.floor(Math.random() * 3)) % COULEURS.length], couleur2 = COULEURS[(s * 5 + 2) % COULEURS.length];
+    const fusee = h('i', { style: `left:${x}px;top:${H}px;width:8px;height:22px;border-radius:4px;background:${couleur};box-shadow:0 0 8px ${couleur}` });
+    zone.append(fusee);
+    fusee.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: `translateY(${y - H}px)`, opacity: 1, offset: 0.95 }, { transform: `translateY(${y - H}px)`, opacity: 0 }],
+      { duration: 650 * vitesse, delay: depart, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'forwards' });
+    const n = 56;
+    const eclair = h('i', { style: `left:${x - 60}px;top:${y - 60}px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle, #fff 0%, ${couleur} 35%, transparent 70%);opacity:0` });
+    zone.append(eclair);
+    eclair.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: .95, transform: 'scale(1)', offset: 0.2 }, { opacity: 0, transform: 'scale(1.6)' }], { duration: 700 * vitesse, delay: depart + 620 * vitesse, fill: 'forwards' });
+    for (let i = 0; i < n; i++) {
+      const angle = (i / n) * Math.PI * 2 + Math.random() * 0.15, r = Math.min(L, H) * (0.24 + Math.random() * 0.14);
+      const c = i % 3 === 0 ? couleur2 : couleur;
+      const etoile = h('i', { style: `left:${x}px;top:${y}px;width:11px;height:11px;border-radius:50%;background:${c};box-shadow:0 0 10px 2px ${c};opacity:0` });
+      zone.append(etoile);
+      const dx = Math.cos(angle) * r, dy = Math.sin(angle) * r;
+      etoile.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 1 },
+        { transform: `translate(${dx}px,${dy}px) scale(1)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(${dx * 1.1}px,${dy * 1.1 + r * 0.45}px) scale(.4)`, opacity: 0 },
+      ], { duration: (1300 + Math.random() * 400) * vitesse, delay: depart + 640 * vitesse, easing: 'cubic-bezier(.15,.8,.35,1)', fill: 'forwards' });
+    }
+  }
+  const fin = setTimeout(() => zone.remove(), (salves * 380 + 2600) * vitesse);
+  return () => { clearTimeout(fin); zone.remove(); };
+}

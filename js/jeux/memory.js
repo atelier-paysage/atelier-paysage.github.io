@@ -5,9 +5,11 @@
 //  - après deux cartes : « La paire est-elle juste ? Oui / Non » — Oui et juste : +3 points, on rejoue (pour tous,
 //    quel que soit le niveau des cartes : le niveau ne joue que sur le classement, idée 205) ;
 //    Oui mais fausse : −1 point, au suivant ; Non : rien, au suivant (règles : memory-regles.js, copie de l'Atelier) ;
-//  - SEUL (entraînement, demande d'Anthony du 09/12/2026) : pas de « La paire est-elle juste ? ». Une vraie paire reste
-//    découverte (+3) ; sinon les deux cartes restent ouvertes le temps de les lire (3 à 8 secondes selon la longueur du
-//    texte), puis se retournent seules — ou tout de suite si l'élève clique sur une autre carte ;
+//  - SEUL (entraînement ; nouvelle règle d'Anthony du 13/12/2026) : après deux cartes, « C'est la bonne paire ? »
+//    avec « ✅ C'est ça » / « ❌ Ce n'est pas ça ». Ce n'est pas ça : la paire se referme, sans aucun message (pas de
+//    correction, même si c'était la bonne). C'est ça ET juste : la paire
+//    reste découverte et un FEU D'ARTIFICE part ; c'est ça mais fausse : −1 point, elle se referme. Le nombre de coups
+//    est en grand en haut ; les records (du module, et des chapitres joués) sont donnés à la fin (record-memory.js, dans petanque.js) ;
 //  - avant chaque tour, en grand au milieu : « Au tour de … », avec les scores ;
 //  - les cartes sont les plus grandes possible, sans déborder ; bouton « Plein écran ».
 // Table de jeu (27/11/2026) : même ordinateur, ou chacun sur le sien. Coups : { type: 'carte', k } et
@@ -18,7 +20,7 @@ import { creerTable } from './table.js';
 import { creerPartie, auTourDe, repondre, disposition, repereCarte } from './memory-regles.js';
 import { construireCartes, photosVegetaux, titresZones } from './memory-cartes.js';
 import { dosDuModule } from './memory-dos.js';
-import { confettis, lignesScores, tableauScores, top3 } from './memory-fete.js';
+import { confettis, feuArtifice, lignesScores, tableauScores, top3 } from './memory-fete.js';
 import { nomAffiche } from '../pseudo.js';
 import { niveauCartes, texteCarte } from './niveaux-cartes.js';
 
@@ -32,7 +34,6 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   let cartes = [], elements = [], ouvertes = [], etape = 0, coups = 0, trouvees = 0, finie = false, enQuestion = false, pret = false;
   const enAttente = [];
   let dernier = null;   // { avant, cle } : le dernier score qui a changé (pour animer le tableau des scores)
-  let fermerPaire = null;   // seul : referme la paire fausse encore ouverte (au bout du temps de lecture, ou au clic suivant)
   table.surCoup(c => (pret ? appliquer(c) : enAttente.push(c)));   // les coups arrivés pendant le chargement des photos
 
   const moiNom = table.moi ? nomAffiche(table.moi) : null;   // les joueurs arrivent avec leur pseudo (petanque.js)
@@ -80,7 +81,8 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
     if (niveaux) majFacesNom();
     if (!seul) { conteneur.classList.add('mem-a-plusieurs'); conteneur.style.setProperty('--couleur-tour', couleurDe(indexDe(qui()))); dessinerBadgeTour(); }
     vider(bandeau,
-      h('span', { class: 'mem-compte' }, `${trouvees} / ${nb} paires · ${coups} coup${coups > 1 ? 's' : ''}`),
+      seul ? h('span', { class: 'mem-coups-seul', 'aria-label': `${coups} coups joués` }, '🎯 ', h('b', {}, coups), ` coup${coups > 1 ? 's' : ''}`) : null,
+      h('span', { class: 'mem-compte' }, seul ? `${trouvees} / ${nb} paires` : `${trouvees} / ${nb} paires · ${coups} coup${coups > 1 ? 's' : ''}`),
       seul ? h('span', { class: 'mem-joueur actif' }, `${partie.joueurs[0].score} pt`)
         : partie.joueurs.map(pastille),
       !seul && partie.joueurs.length >= 3 ? top3(partie.joueurs) : null,
@@ -103,8 +105,9 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
     calque.querySelector('.principal')?.focus();
   }
 
+  let arreterFeu = null;   // seul : le feu d'artifice en cours s'arrête dès qu'on reclique sur une carte (Anthony, 13/12/2026)
   function cliquer(k) {
-    if (fermerPaire && pret && !bloque) fermerPaire();   // seul : on a lu, on continue sans attendre
+    arreterFeu?.(); arreterFeu = null;
     if (!pret || finie || bloque || enQuestion || !aMoi()) return;
     const c = cartes[k];
     if (c.trouvee || ouvertes.includes(k)) return;
@@ -123,7 +126,6 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
       ouvertes.push(c.k);
       if (ouvertes.length < 2) return;
       coups++; enQuestion = true;
-      if (seul) return jugerSeul();
       dessinerBandeau();
       setTimeout(question, 700);   // le temps de voir les deux cartes
     } else if (c.type === 'reponse' && enQuestion) {
@@ -137,40 +139,29 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
       if (r.trouvee) {
         paire.forEach(j => { cartes[j].trouvee = true; elements[j].classList.remove('ouverte'); elements[j].classList.add('trouvee'); });
         trouvees++;
-        confettis(conteneur);
+        if (seul) arreterFeu = feuArtifice(conteneur, 2, { court: true }); else confettis(conteneur);
         if (trouvees === nb) return terminer();
-        if (seul) { annonce(`Paire juste : +${r.points} points !`); return; }
+        if (seul) { annonce(`🎆 Bravo, c'est la bonne paire ! +${r.points} points`); return; }
         dessinerBandeau();
         montrer(h('div', { class: 'mem-annonce' }, h('div', { class: 'mem-resultat juste bravo' }, `🎉 Paire juste : +${r.points} points !`),
           h('div', {}, nomTour() === 'toi' ? 'Tu rejoues.' : `${avant} rejoue.`), scores(), h('button', { type: 'button', class: 'bouton principal', onclick: cacher }, 'Continuer')));
         calque.querySelector('.principal')?.focus();
       } else {
         paire.forEach(j => { elements[j].classList.remove('ouverte'); elements[j].setAttribute('aria-label', 'Carte cachée'); });
-        annonce(c.dit ? 'Paire fausse : −1 point.' : seul ? 'Pas une paire. Retiens bien où sont les cartes !' : null, 'faux');
+        // Seul, « Ce n'est pas ça » : la paire se referme SANS message (pas de correction, demande d'Anthony du 13/12/2026).
+        annonce(c.dit ? `${seul ? 'Ce n’est pas la bonne paire' : 'Paire fausse'} : −1 point.` : null, 'faux');
       }
     }
-  }
-
-  // Seul : la paire est jugée sans question. Juste : elle reste découverte. Fausse : le temps de lire, puis elle se retourne.
-  function jugerSeul() {
-    const [a, b] = ouvertes.map(j => cartes[j]);
-    const coup = dit => ({ type: 'reponse', dit, joueur: indexDe(qui()), etape });
-    if (a.paire === b.paire) { dessinerBandeau('Bravo, c’est une paire !'); const r = coup(true); setTimeout(() => appliquer(r), 900); return; }
-    dessinerBandeau('Pas une paire : lis bien les deux cartes…');
-    const lettres = [a, b].reduce((n, x) => n + String(x.texte ?? x.titre ?? '').length + String(x.latin ?? '').length, 0);
-    const r = coup(false);
-    const minuterie = setTimeout(() => fermerPaire?.(), Math.min(8000, 3000 + 40 * lettres));
-    fermerPaire = () => { clearTimeout(minuterie); fermerPaire = null; appliquer(r); };
   }
 
   // « La paire est-elle juste ? » : seul le joueur dont c'est le tour répond (les autres voient la question).
   function question() {
     if (!enQuestion) return;
     const repondreCoup = dit => table.coup({ type: 'reponse', dit, joueur: indexDe(qui()), etape });
-    montrer(h('div', { class: 'mem-question' }, h('div', { class: 'mem-question-texte' }, 'La paire est-elle juste ?'),
+    montrer(h('div', { class: 'mem-question' }, h('div', { class: 'mem-question-texte' }, seul ? 'C’est la bonne paire ?' : 'La paire est-elle juste ?'),
       aMoi() ? h('div', { class: 'mem-boutons' },
-        h('button', { type: 'button', class: 'bouton principal', onclick: () => repondreCoup(true) }, 'Oui'),
-        h('button', { type: 'button', class: 'bouton secondaire', onclick: () => repondreCoup(false) }, 'Non'))
+        h('button', { type: 'button', class: 'bouton principal', onclick: () => repondreCoup(true) }, seul ? '✅ C’est ça' : 'Oui'),
+        h('button', { type: 'button', class: 'bouton secondaire', onclick: () => repondreCoup(false) }, seul ? '❌ Ce n’est pas ça' : 'Non'))
         : h('p', { class: 'doux' }, `${qui().titre} répond…`)), true);   // en bas : on voit encore les deux cartes
   }
 
@@ -180,7 +171,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
     dessinerBandeau('Toutes les paires sont trouvées !');
     if (document.fullscreenElement === conteneur) document.exitFullscreen().catch(() => {});
     const points = partie.joueurs.map(j => j.score);
-    fin(points, { coups, detail: `Toutes les paires en ${coups} coups${seul ? ` · ${points[0]} points` : ''}` });
+    fin(points, { coups, paires: nb, detail: `Toutes les paires en ${coups} coups${seul ? ` · ${points[0]} points` : ''}` });
   }
 
   // La carte du nom selon le niveau affiché ; redessinée quand le tour change (même écran) : idée 205.
