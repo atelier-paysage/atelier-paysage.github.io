@@ -299,3 +299,19 @@ export async function lirePseudos() {
   } catch { return null; }
   return table;
 }
+
+// ——— 6. Le CLASSEMENT CACHÉ du Memory seul (Anthony, 13/12/2026) ———
+// Chaque Memory terminé seul est rangé dans le dossier commun des parties (mêmes règles Firebase, rien à changer) :
+// code, module, nombre de paires, coups, date — jamais de nom. Le site ne montre JAMAIS la liste : il dit seulement à
+// l'élève sa place (« tu es le 4e plus rapide »). Le type 'memory-seul' n'entre pas dans le classement des parties.
+export async function rangerResultatSeul(r) {
+  const b = await base();
+  if (!b || !r?.code) return false;
+  const id = `seul-${r.code}-${Date.now()}`;
+  const propre = { id, type: 'memory-seul', date: new Date().toISOString(), code: r.code, categorie: r.categorie, paires: r.paires, coups: r.coups };
+  try {
+    const rep = await fetch(`${b.racine}/parties?documentId=${encodeURIComponent(id)}&key=${encodeURIComponent(b.cle)}`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(champs({ json: JSON.stringify(propre), date: propre.date })) });
+    return rep.ok || rep.status === 409;
+  } catch { return false; }
+}

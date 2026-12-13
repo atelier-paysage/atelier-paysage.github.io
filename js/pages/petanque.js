@@ -26,6 +26,7 @@ import { creerTable } from '../jeux/table.js';
 import { partiesDeLaClasse, partagerPartie } from '../jeux/classement-commun.js';
 import * as salon from '../jeux/salon.js';
 import { bilanRecord, recordMemory } from '../jeux/record-memory.js';
+import { rangApresPartie, texteRang } from '../jeux/rang-memory.js';
 import { feuArtifice } from '../jeux/memory-fete.js';
 import { avecNiveauxCartes, choixNiveauCartes, niveauCartes, NIVEAU_CARTES_DEFAUT } from '../jeux/niveaux-cartes.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
@@ -514,9 +515,18 @@ export async function afficher(main, params = []) {
       })() : null;
       D.noterAction({ type: 'entrainement', jeu: r.jeu, categorie: cat.id, score: scores[0], coups: infos.coups ?? null, ...(records ? { paires: infos.paires ?? null, chapitres: r.chapitres ?? [] } : {}), ...suivi });
       if (records?.some(x => x.nouveau)) setTimeout(() => feuArtifice(null, 6), 300);
+      // Le classement CACHÉ (Anthony, 13/12/2026) : seulement la place de l'élève, jamais la liste.
+      const zoneRang = records && codesClassement.includes(moi) ? h('p', { class: 'rang-memory doux', role: 'status' }, '⏳ Je compare avec ta classe…') : null;
+      if (zoneRang) {
+        const paires = infos.paires ?? null, quoi = `au Memory ${cat.id === 'RV' ? 'des végétaux' : `du module ${cat.id}`} à ${paires} paire${paires > 1 ? 's' : ''}`;
+        rangApresPartie({ code: moi, coups: infos.coups, categorie: cat.id, paires, codes: codesClassement, partager: !D.estCompteTest(moi) && !D.lectureSeule() })
+          .then(rg => { if (!rg) { zoneRang.remove(); return; } zoneRang.textContent = texteRang(rg, quoi); zoneRang.classList.remove('doux'); if (rg.rang === 1) zoneRang.classList.add('premier'); })
+          .catch(() => zoneRang.remove());
+      }
       const texte = infos.detail ?? (r.jeu === 'memory' ? `Toutes les paires en ${infos.coups} coups` : r.jeu === 'course' ? `Arrivé à la case ${scores[0]}` : `${scores[0]} point${scores[0] > 1 ? 's' : ''}`);
       bilan = [h('h2', {}, 'Bravo, entraînement terminé !'), h('p', { class: 'score-final' }, texte),
         records ? records.map(x => h('p', { class: ['record-memory', x.nouveau && 'nouveau'] }, `${x.icone} ${x.texte}`)) : null,
+        zoneRang,
         h('p', { class: 'doux' }, 'L\'entraînement ne compte pas pour le classement : défie tes camarades pour gagner des points.')];
     }
     vider(main, h('section', { class: 'carte resultat-partie' }, bilan, blocRatees(suivi, joueurs), boutonsFin(r)));
