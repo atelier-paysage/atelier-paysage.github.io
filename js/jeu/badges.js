@@ -44,13 +44,13 @@ export const FAMILLES = [
     compter: ({ parties, coop }) => parties.length + coop.length },
   { cle: 'equipe', icone: '🤝', nom: 'Esprit d’équipe', quoi: 'parties gagnées en coopération', paliers: [1, 3, 10, 25, 50],
     compter: ({ coop }) => coop.filter(p => p.gagne).length },
-  // Idée 193 (09/12/2026, demandes d'Anthony) : le premier du TOURNOI DES 2 SEMAINES (tous les modules, terrain de
+  // Idée 193 (09/12/2026, demandes d'Anthony) : le premier du TOURNOI DU MOIS (2 semaines jusqu'au 13/12/2026) (tous les modules, terrain de
   // pétanque). Une victoire par tournoi terminé ; dessin à part : un podium (voir medaille()).
-  { cle: 'champion', icone: '🏆', dessin: 'podium', nom: 'Champion du tournoi', quoi: 'tournois de 2 semaines gagnés au terrain de pétanque', paliers: [1, 2, 4, 6, 10],
+  { cle: 'champion', icone: '🏆', dessin: 'podium', nom: 'Champion du tournoi', quoi: 'tournois du mois gagnés au terrain de pétanque', paliers: [1, 2, 4, 6, 10],
     compter: ({ titres }) => titres },
 ];
 
-// Combien de fois l'élève a fini premier d'un tournoi de 2 semaines (parties de toute la classe, gardées 1 minute).
+// Combien de fois l'élève a fini premier d'un tournoi du mois (parties de toute la classe, gardées 1 minute).
 let memoChampions = null;
 async function titresDe(code) {
   if (!memoChampions || Date.now() - memoChampions.le > 60000) {

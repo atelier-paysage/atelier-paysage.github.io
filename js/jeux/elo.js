@@ -73,12 +73,11 @@ export function classement(categorie, codes, toutes = D.toutesLesParties()) {
 
 export const pointsDe = (categorie, code, codes, toutes) => classement(categorie, codes, toutes).find(l => l.code === code)?.points ?? DEPART;
 
-// ——— Le TOURNOI DES 2 SEMAINES (idée 193, 09/12/2026, demandes d'Anthony) ———
-// Un seul classement pour TOUS les modules, sur 2 semaines (du lundi au dimanche de la semaine suivante) ; ensuite tout
+// ——— Le TOURNOI DU MOIS (idée 193, 09/12/2026 ; saisons d'1 MOIS au lieu de 2 semaines : Anthony, 13/12/2026) ———
+// Un seul classement pour TOUS les modules, sur un mois du calendrier (du 1er au dernier jour du mois) ; ensuite tout
 // le monde repart à 1000 points. On ne fait que GAGNER des points : le gain est celui du classement (battre un joueur
 // mieux classé rapporte beaucoup), mais le perdant ne perd rien. Le ou les premiers d'un tournoi terminé (plus de
 // 1000 points) gagnent le badge « Champion du tournoi » (podium, jeu/badges.js).
-const PREMIER_TOURNOI = '2026-12-07';           // le lundi où commence le premier tournoi ; ensuite tous les 14 jours
 const jourNum = iso => Math.round(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000);
 const isoDe = n => new Date(n * 86400000).toISOString().slice(0, 10);
 // Le lundi de la semaine d'une date, en « AAAA-MM-JJ » (heure de l'ordinateur).
@@ -87,12 +86,12 @@ export function lundiDe(date = new Date()) {
   d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
-// Le premier jour (lundi) du tournoi qui contient cette date, et son dernier jour (dimanche, 13 jours après).
+// Le premier jour du tournoi (le 1er du mois) qui contient cette date (heure de l'ordinateur), et son dernier jour.
 export function debutTournoi(date = new Date()) {
-  const n = jourNum(lundiDe(date)), ref = jourNum(PREMIER_TOURNOI);
-  return isoDe(ref + Math.floor((n - ref) / 14) * 14);
+  const d = new Date(date);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
 }
-export const finTournoi = debut => isoDe(jourNum(debut) + 13);
+export const finTournoi = debut => isoDe(jourNum(`${+debut.slice(5, 7) === 12 ? +debut.slice(0, 4) + 1 : debut.slice(0, 4)}-${String(+debut.slice(5, 7) % 12 + 1).padStart(2, '0')}-01`) - 1);
 
 // Le classement d'un tournoi : [{ code, points, parties, victoires }], du meilleur au moins bon.
 export function classementTournoi(codes, toutes, debut = debutTournoi()) {

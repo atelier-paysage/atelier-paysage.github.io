@@ -39,7 +39,7 @@ const VISITE_JEUX = [
   { icone: '🃏', titre: 'Choisis ton jeu', cible: '.tuiles-jeux', texte: 'Clique sur la tuile d’un jeu : Memory, duel, pendu, mot juste, course du jardinier, Qui est-ce, Horti’Jardi Poursuit ou la haie avant l’orage.' },
   { icone: '🤝', titre: 'Ensemble, contre ou seul', texte: 'Ensuite, choisis : Ensemble (toute l’équipe contre le jeu, sans classement), Les uns contre les autres (la partie compte pour le classement) ou Seul (pour t’entraîner).' },
   { icone: '💻', titre: 'Où jouez-vous ?', texte: 'Sur cet ordinateur : chaque camarade tape son code et son mot de passe. Chacun sur son ordinateur : l’un crée la partie, les autres la rejoignent avec ses 4 lettres.' },
-  { icone: '🏆', titre: 'Le classement', cible: '.bloc-classement', texte: 'Tout en bas : le tournoi de 2 semaines (tous les modules, on ne perd jamais de points, le premier gagne un badge) et le classement de chaque module depuis le début. Ta ligne est en couleur.' },
+  { icone: '🏆', titre: 'Le classement', cible: '.bloc-classement', texte: 'Tout en bas : le tournoi du mois (tous les modules, on ne perd jamais de points, le premier gagne un badge) et le classement de chaque module depuis le début. Ta ligne est en couleur.' },
   { icone: '🍃', titre: 'Des feuilles pour ta forêt', texte: `Chaque partie en groupe rapporte ${J.FEUILLES_PAR_PARTIE} feuilles à chacun, ${J.PARTIES_PAR_JOUR} parties par jour au plus — même si tu as joué sur l’ordinateur d’un camarade.` },
 ];
 
@@ -157,7 +157,7 @@ export async function afficher(main, params = []) {
     visiteSiPremiereFois('jeux', moi, VISITE_JEUX);
   }
 
-  // Le classement (tournoi des 2 semaines, tous modules, ou depuis le début par module) : jeux/vue-classement.js.
+  // Le classement (tournoi du mois, tous modules, ou depuis le début par module) : jeux/vue-classement.js.
   function dessinerClassement(zone) {
     vueClassement(zone, { cats, codes: codesClassement, moi, parties, communLu,
       choix: memo.choixClassement ??= { categorie: memo.categorie, periode: 'tournoi' } }, () => dessinerClassement(zone));

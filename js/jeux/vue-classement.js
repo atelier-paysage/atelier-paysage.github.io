@@ -42,7 +42,7 @@ export function dessinerClassement(zone, etat, redessiner) {
   vider(zone,
     h('h2', {}, '🏆 Le classement'),
     h('div', { class: 'modes periodes-classement', role: 'group', 'aria-label': 'Quel classement ?' },
-      onglet(tournoi, `🗓️ Le tournoi (du ${dateCourte(debut)} au ${dateCourte(fin)})`, () => { choix.periode = 'tournoi'; redessiner(); }),
+      onglet(tournoi, `🗓️ Le tournoi de ${new Date(`${debut}T12:00:00`).toLocaleDateString('fr-FR', { month: 'long' })} (jusqu’au ${dateCourte(fin)})`, () => { choix.periode = 'tournoi'; redessiner(); }),
       onglet(!tournoi, '📈 Depuis le début, par module', () => { choix.periode = 'tout'; redessiner(); })),
     tournoi ? h('p', { class: 'champions-semaine' }, derniers
       ? `🏆 Champion${derniers.codes.length > 1 ? 's' : ''} du tournoi précédent (${dateCourte(derniers.debut)} – ${dateCourte(derniers.fin)}) : ${derniers.codes.map(c => (c === moi ? `${c} (toi !)` : c)).join(', ')}`
@@ -54,7 +54,7 @@ export function dessinerClassement(zone, etat, redessiner) {
     tableau,
     h('details', { class: 'petit' }, h('summary', {}, 'Comment marchent les points ?'),
       h('p', {}, `Seules les parties « Les uns contre les autres » comptent (pas « Ensemble », pas « Seul »). Tout le monde commence à ${DEPART} points.`),
-      h('p', {}, `🗓️ Le tournoi dure 2 semaines et compte tous les modules. On ne fait que GAGNER des points : battre un joueur mieux classé rapporte beaucoup, battre un joueur moins bien classé en rapporte peu, et perdre ne coûte rien. Au tournoi suivant, tout le monde repart à ${DEPART}. Le premier à la fin (avec plus de ${DEPART} points) gagne le badge « Champion du tournoi » 🏆, avec son podium.`),
+      h('p', {}, `🗓️ Le tournoi dure un mois (du 1er au dernier jour du mois) et compte tous les modules. On ne fait que GAGNER des points : battre un joueur mieux classé rapporte beaucoup, battre un joueur moins bien classé en rapporte peu, et perdre ne coûte rien. Au tournoi suivant, tout le monde repart à ${DEPART}. Le premier à la fin (avec plus de ${DEPART} points) gagne le badge « Champion du tournoi » 🏆, avec son podium.`),
       h('p', {}, '📈 Depuis le début : un classement par module, comme aux échecs (système « Elo ») : on gagne des points en battant un joueur, on en perd en étant battu.'),
       h('p', {}, '🃏 Memory des végétaux : chacun choisit son niveau de cartes. Pendant la partie, tout le monde marque pareil ; ensuite, les points GAGNÉS au classement et au tournoi comptent ×1 en Facile, ×1,5 en Moyen, ×2 en Difficile.'),
       h('p', {}, `Chaque partie en groupe rapporte aussi +${J.FEUILLES_PAR_PARTIE} 🍃 à chacun pour sa forêt (${J.PARTIES_PAR_JOUR} parties par jour au plus).`)));
