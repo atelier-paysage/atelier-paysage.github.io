@@ -141,7 +141,7 @@ export async function afficher(main, params = []) {
       h('section', { class: ['carte', 'bloc-jeux'] },
         h('h2', {}, '🎯 Choisis ton jeu'),
         h('div', { class: 'tuiles-jeux' }, Object.entries(JEUX).map(([cle, j]) => h('button', { type: 'button', class: 'tuile-jeu',
-          onclick: () => { memo.jeu = cle; Object.assign(memo, { etapesVues: 0, niveauxCartes: {}, action: null, mode: null, niveau: null, ou: null, module: null, chapitres: [], listeOuverte: false }); reglerJeu(); } },
+          onclick: () => { memo.jeu = cle; Object.assign(memo, { nbPaires: null, etapesVues: 0, niveauxCartes: {}, action: null, mode: null, niveau: null, ou: null, module: null, chapitres: [], listeOuverte: false }); reglerJeu(); } },
           h('span', { class: 'icone', 'aria-hidden': 'true' }, j.icone), h('strong', {}, j.nom), h('span', { class: 'doux petit' }, j.phrase),
           h('span', { class: 'etiquettes-jeu' },
             j.coopSeul ? h('span', { class: 'etiquette-coop' }, '🤝 jeu d’équipe') : null,
@@ -186,6 +186,7 @@ export async function afficher(main, params = []) {
     const suite = ['action', 'mode', 'ou', 'module', 'chapitres'];
     const changer = (cle, valeur) => {
       memo[cle] = valeur;
+      memo.nbPaires = null;   // le nombre de paires se choisit à nouveau après tout changement
       if (cle === 'action' || cle === 'mode') memo.niveau = null;   // niveau « Ensemble » : jamais présélectionné
       for (const x of suite.slice(suite.indexOf(cle) + 1)) if (x === 'chapitres') memo.chapitres = []; else if (x !== 'module' || avecModule) memo[x] = null;
       if (cle === 'module') memo.categorie = valeur;
@@ -235,7 +236,7 @@ export async function afficher(main, params = []) {
     }
     const moduleOk = modeOk && (!avecModule || memo.module);
     if (moduleOk && !jeu.sansChapitre) {
-      const cocher = (id, oui) => { memo.chapitres = oui ? [...new Set([...memo.chapitres, id])] : memo.chapitres.filter(x => x !== id); memo.listeOuverte = true; reglerJeu(); };
+      const cocher = (id, oui) => { memo.nbPaires = null; memo.chapitres = oui ? [...new Set([...memo.chapitres, id])] : memo.chapitres.filter(x => x !== id); memo.listeOuverte = true; reglerJeu(); };
       const titres = memo.chapitres.map(id => proposes.find(p => p.id === id)?.titre ?? id);
       const groupes = [...new Set(proposes.map(p => p.groupe))];
       const liste = h('details', { class: 'liste-chapitres', open: memo.listeOuverte ? true : null, ontoggle: e => { memo.listeOuverte = e.target.open; } },
@@ -248,7 +249,24 @@ export async function afficher(main, params = []) {
             ` ${p.titre}`)))) : h('p', { class: 'doux' }, 'Pas encore de cours ouvert dans ce module : choisis un autre module.'));
       etapes.push(etape('chapitres', jeu.chapitres ? `Quels chapitres ? (${mini} à ${maxi})` : 'Quels chapitres ?', liste));
     }
-    const chapitresOk = moduleOk && (jeu.sansChapitre || memo.chapitres.length >= mini);
+    const chapitresOkAvant = moduleOk && (jeu.sansChapitre || memo.chapitres.length >= mini);
+    // Memory : COMBIEN DE PAIRES ? de 1 au maximum possible avec les chapitres choisis ; 8 à 10 conseillé ; rien de
+    // présélectionné (Anthony, 13/12/2026).
+    let pairesOk = true;
+    if (chapitresOkAvant && memo.jeu === 'memory') {
+      const max = (await cartesDuChoix(cat)).paires.length;
+      if (memo.nbPaires > max) memo.nbPaires = null;
+      pairesOk = !!memo.nbPaires;
+      const conseil = n => n >= 8 && n <= 10;
+      etapes.push(etape('paires', 'Combien de paires ?', max ? [
+        h('div', { class: 'choix-nombre', role: 'radiogroup', 'aria-label': 'Combien de paires ?' },
+          Array.from({ length: max }, (_, i) => i + 1).map(n => h('button', { type: 'button', role: 'radio', 'aria-checked': memo.nbPaires === n ? 'true' : 'false',
+            class: ['nombre-paires', memo.nbPaires === n && 'actif', conseil(n) && 'conseille'], title: conseil(n) ? 'Conseillé' : null,
+            style: `--teinte:${Math.round(22 + (max > 1 ? (n - 1) / (max - 1) : 0.5) * 78)}%`, onclick: () => { memo.nbPaires = n; reglerJeu(); } }, n))),
+        h('p', { class: 'conseil-paires' }, max >= 8 ? `⭐ Conseillé : entre 8 et ${Math.min(10, max)} paires.` : `⭐ Ces chapitres donnent ${max} paire${max > 1 ? 's' : ''} au plus.`, ` Maximum : ${max}.`)]
+        : h('p', { class: 'doux' }, 'Pas encore de paires dans ces chapitres : choisis-en d’autres.')));
+    }
+    const chapitresOk = chapitresOkAvant && pairesOk;
     if (chapitresOk && avecNiveauxCartes(memo.jeu, cat.id)) {
       etapes.push(memo.ou === 'ici'
         ? etape('niveau', 'Niveau des cartes', h('p', { class: 'niveau-impose' }, '🌱 Facile pour tout le monde : nom français + nom latin (sur un même ordinateur, le niveau ne se choisit pas).'))
@@ -344,15 +362,22 @@ export async function afficher(main, params = []) {
 
 
   // Les réglages d'une partie (les mêmes pour tous les ordinateurs d'une partie en ligne).
-  async function reglagesPartie(cat) {
-    const jeu = JEUX[memo.jeu];
-    const proposes = await chapitresProposes(cat);
-    const titres = memo.chapitres.map(id => proposes.find(p => p.id === id)?.titre ?? id);
-    const cartes = jeu.sansChapitre ? { paires: [], questions: [] } : await paquetDeChapitres(cat.id, memo.chapitres.filter(id => !id.startsWith('theme:')));
+  // Les cartes des chapitres choisis (gardées en mémoire tant que le choix ne change pas).
+  let cartesEnCache = null;
+  async function cartesDuChoix(cat) {
+    const cle = `${memo.jeu}|${cat.id}|${memo.chapitres.join(',')}`;
+    if (cartesEnCache?.cle === cle) return structuredClone(cartesEnCache.cartes);
+    const cartes = JEUX[memo.jeu].sansChapitre ? { paires: [], questions: [] } : await paquetDeChapitres(cat.id, memo.chapitres.filter(id => !id.startsWith('theme:')));
     // Memory des végétaux : une photo d'un côté, le nom français + le nom latin de l'autre (idée 200).
     if (memo.jeu === 'memory' && cat.id === 'RV') cartes.paires = pairesAvecPhoto(cartes.paires, await chargerCarnet(await coursDuModule('RV')));
-    return { jeu: memo.jeu, mode: memo.mode, niveau: memo.niveau, niveauxCartes: { ...memo.niveauxCartes }, categorie: cat.id, chapitres: memo.chapitres, titre: titres.join(' · ') || cat.nom,
-      graine: Math.floor(Math.random() * 2 ** 31), paquet: alleger(cartes) };
+    cartesEnCache = { cle, cartes: alleger(cartes) };
+    return structuredClone(cartesEnCache.cartes);
+  }
+  async function reglagesPartie(cat) {
+    const proposes = await chapitresProposes(cat);
+    const titres = memo.chapitres.map(id => proposes.find(p => p.id === id)?.titre ?? id);
+    return { jeu: memo.jeu, mode: memo.mode, niveau: memo.niveau, niveauxCartes: { ...memo.niveauxCartes }, nbPaires: memo.nbPaires ?? null, categorie: cat.id, chapitres: memo.chapitres, titre: titres.join(' · ') || cat.nom,
+      graine: Math.floor(Math.random() * 2 ** 31), paquet: await cartesDuChoix(cat) };
   }
   // Une partie en ligne garde un paquet de taille raisonnable (Firebase : 1 Mo par document au plus).
   const alleger = p => ({ paires: p.paires.slice(0, 80), questions: p.questions.slice(0, 200).map(({ question, choix, bonne, explication, chapitre }) => ({ question, choix, bonne, explication: explication ?? null, chapitre: chapitre ?? null })) });
@@ -397,8 +422,8 @@ export async function afficher(main, params = []) {
       enLigne ? h('p', { class: 'doux petit' }, `🌐 Partie en ligne ${r.code} · ${noms(joueurs)}`) : null,
       zone);
     const coop = r.mode === 'coop';
-    if (r.jeu === 'memory' && r.paquet.paires.length < 3) { vider(zone, h('p', { class: 'carte doux' }, 'Pas encore assez de cartes dans ces chapitres.')); return; }
-    const options = r.jeu === 'memory' ? { nbPaires: joueurs.length > 4 ? 10 : joueurs.length > 2 ? 8 : 6 } : r.jeu === 'duel' ? { parJoueur: r.revision ? r.paquet.questions.length : joueurs.length > 4 ? 3 : joueurs.length > 2 ? 4 : 5 } : {};
+    if (r.jeu === 'memory' && r.paquet.paires.length < 1) { vider(zone, h('p', { class: 'carte doux' }, 'Pas encore assez de cartes dans ces chapitres.')); return; }
+    const options = r.jeu === 'memory' ? { nbPaires: r.nbPaires ?? (joueurs.length > 4 ? 10 : joueurs.length > 2 ? 8 : 6) } : r.jeu === 'duel' ? { parJoueur: r.revision ? r.paquet.questions.length : joueurs.length > 4 ? 3 : joueurs.length > 2 ? 4 : 5 } : {};
     const contexte = { paires: Math.min(options.nbPaires ?? 0, r.paquet.paires.length), questions: (options.parJoueur ?? 5) * joueurs.length };
     const idPartie = enLigne ? `partie-${r.code}-${r.graine}` : null;
     const finir = (scores, infos = {}) => { table.fermer(); (coop ? resultatCoop : resultat)(r, cat, joueurs, scores, infos, contexte, idPartie); };
@@ -481,10 +506,11 @@ export async function afficher(main, params = []) {
       // Memory seul : le record de coups (Anthony, 13/12/2026), à conditions égales (module, paires, niveau des cartes).
       // Deux records : l'absolu du module (toutes parties confondues) et celui du (des) chapitre(s) joué(s).
       const records = r.jeu === 'memory' && Number.isFinite(infos.coups) ? (() => {
-        const actions = D.actionsDe(moi), chap = r.chapitres?.length ? r.chapitres : null;
-        const nomModule = cat.id === 'RV' ? 'des végétaux' : `du module ${cat.id}`;
-        return [{ icone: '🏆', ...bilanRecord(infos.coups, recordMemory(actions, { categorie: cat.id }), nomModule) },
-          chap ? { icone: '📖', ...bilanRecord(infos.coups, recordMemory(actions, { categorie: cat.id, chapitres: chap }), chap.length > 1 ? 'de ces chapitres' : `du chapitre « ${r.titre} »`) } : null].filter(Boolean);
+        const actions = D.actionsDe(moi), chap = r.chapitres?.length ? r.chapitres : null, paires = infos.paires ?? null;
+        const aPaires = paires ? ` à ${paires} paire${paires > 1 ? 's' : ''}` : '';
+        const nomModule = (cat.id === 'RV' ? 'des végétaux' : `du module ${cat.id}`) + aPaires;
+        return [{ icone: '🏆', ...bilanRecord(infos.coups, recordMemory(actions, { categorie: cat.id, paires }), nomModule) },
+          chap ? { icone: '📖', ...bilanRecord(infos.coups, recordMemory(actions, { categorie: cat.id, chapitres: chap, paires }), (chap.length > 1 ? 'de ces chapitres' : `du chapitre « ${r.titre} »`) + aPaires) } : null].filter(Boolean);
       })() : null;
       D.noterAction({ type: 'entrainement', jeu: r.jeu, categorie: cat.id, score: scores[0], coups: infos.coups ?? null, ...(records ? { paires: infos.paires ?? null, chapitres: r.chapitres ?? [] } : {}), ...suivi });
       if (records?.some(x => x.nouveau)) setTimeout(() => feuArtifice(null, 6), 300);
