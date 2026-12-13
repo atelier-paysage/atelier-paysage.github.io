@@ -4,6 +4,7 @@
 import { h, vider } from '../dom.js';
 import * as C from '../en-commun.js';
 import { nomAffiche } from '../pseudo.js';
+import { avecNiveauxCartes, choixNiveauCartes, niveauCartes } from './niveaux-cartes.js';
 
 let suivi = null;                                  // le salon suivi (un seul à la fois)
 const arreter = () => { suivi?.(); suivi = null; };
@@ -13,11 +14,19 @@ function salleAttente(main, code, { moi, deux = false, lancer, retour }) {
   arreter();
   const liste = h('ul', { class: 'liste-joueurs salon-joueurs', 'aria-live': 'polite' });
   const message = h('p', { class: 'doux', role: 'status' });
+  const zoneNiveau = h('div', { class: 'niveau-salon' });   // Memory des végétaux : MON niveau de cartes (idée 205)
+  let monNiveau = null, niveauDessine = false;   // aucun niveau présélectionné : l'élève clique lui-même (Anthony, 13/12/2026)
+  const choisirNiveau = cle => {
+    monNiveau = cle; dessinerNiveau();
+    C.modifierSalon(code, x => (x.niveauxCartes?.[moi] === cle ? null : (x.niveauxCartes = { ...x.niveauxCartes, [moi]: cle }, x))).catch(() => null);
+  };
+  const dessinerNiveau = () => vider(zoneNiveau, h('h2', {}, monNiveau ? '🃏 Ton niveau de cartes' : '🃏 Choisis ton niveau de cartes'), choixNiveauCartes(monNiveau, choisirNiveau));
   const boutonLancer = h('button', { type: 'button', class: 'bouton principal large', hidden: true, onclick: async () => {
     boutonLancer.disabled = true;
     try {
       await C.modifierSalon(code, s => {
         if (s.joueurs.length < 2) return null;
+        if (avecNiveauxCartes(s.jeu, s.categorie) && s.joueurs.some(j => !s.niveauxCartes?.[j])) return null;
         if (deux && s.joueurs.length > 2) s.joueurs = s.joueurs.slice(0, 2);
         s.etat = 'jeu'; s.coups = []; return s;
       });
@@ -39,15 +48,21 @@ function salleAttente(main, code, { moi, deux = false, lancer, retour }) {
       h('h1', {}, 'Les 4 lettres de la partie'),
       h('p', { class: 'code-salon', 'aria-label': `Code de la partie : ${code.split('').join(' ')}` }, code),
       h('p', {}, 'Tes camarades choisissent « Chacun sur son ordinateur », tapent ces 4 lettres puis « Rejoindre ».'),
-      h('h2', {}, 'Les joueurs'), liste, message, boutonLancer));
+      h('h2', {}, 'Les joueurs'), liste, zoneNiveau, message, boutonLancer));
   suivi = C.suivreSalon(code, s => {
     if (!s || s.etat === 'annule') { arreter(); vider(main, h('section', { class: 'carte' }, h('h2', {}, 'La partie a été annulée.'), h('button', { type: 'button', class: 'bouton secondaire', onclick: retour }, 'Retour'))); return; }
     if (s.etat === 'jeu') { arreter(); lancer({ ...s, code }); return; }
-    vider(liste, s.joueurs.map(j => h('li', { class: j === moi ? 'moi' : null }, `${nomAffiche(j)}${j === moi ? ' (toi)' : ''}${j === s.hote ? ' · a créé la partie' : ''}`)));
+    const niveaux = avecNiveauxCartes(s.jeu, s.categorie);
+    const nv = j => niveauCartes(s.niveauxCartes?.[j]);
+    vider(liste, s.joueurs.map(j => h('li', { class: j === moi ? 'moi' : null }, `${nomAffiche(j)}${j === moi ? ' (toi)' : ''}${j === s.hote ? ' · a créé la partie' : ''}${!niveaux ? '' : s.niveauxCartes?.[j] ? ` · ${nv(j).icone} ${nv(j).nom}` : ' · ⏳ choisit son niveau…'}`)));
+    if (niveaux && !niveauDessine) { niveauDessine = true; monNiveau = s.niveauxCartes?.[moi] ?? null; dessinerNiveau(); }
+    const sansNiveau = niveaux ? s.joueurs.filter(j => !s.niveauxCartes?.[j]) : [];
     const hote = s.hote === moi;
     boutonLancer.hidden = !hote;
-    boutonLancer.disabled = s.joueurs.length < 2;
+    boutonLancer.disabled = s.joueurs.length < 2 || sansNiveau.length > 0;
     message.textContent = s.joueurs.length < 2 ? 'On attend au moins un camarade…'
+      : sansNiveau.includes(moi) ? '👆 Clique sur ton niveau de cartes : la partie ne peut pas commencer avant.'
+      : sansNiveau.length ? `On attend que ${sansNiveau.map(nomAffiche).join(', ')} ${sansNiveau.length > 1 ? 'choisissent leur' : 'choisisse son'} niveau de cartes…`
       : deux && s.joueurs.length > 2 ? 'Ce jeu se joue à deux : seuls les 2 premiers joueurs joueront.'
       : hote ? 'Tout le monde est là ? Lance la partie !' : `On attend que ${nomAffiche(s.hote)} lance la partie…`;
   });
@@ -66,7 +81,9 @@ export async function rejoindre(main, code, options) {
   if (s.etat === 'jeu' && s.joueurs.includes(options.moi)) { options.lancer({ ...s, code }); return; }   // retour dans sa partie
   if (s.etat !== 'attente') throw new Error('Cette partie a déjà commencé : demande à tes camarades d’en créer une nouvelle.');
   if (s.joueurs.length >= 8) throw new Error('Cette partie est complète (8 joueurs).');
-  await C.modifierSalon(code, x => (x.joueurs.includes(options.moi) ? null : (x.joueurs.push(options.moi), x)));
+  // Memory des végétaux : l'élève qui rejoint choisit son niveau dans la salle d'attente (aucun présélectionné).
+  await C.modifierSalon(code, x => (x.joueurs.includes(options.moi) ? null
+    : (x.joueurs.push(options.moi), options.niveauCartes ? (x.niveauxCartes = { ...x.niveauxCartes, [options.moi]: options.niveauCartes }) : null, x)));
   salleAttente(main, code, { ...options, deux: s.jeu === 'quiestce' });
 }
 

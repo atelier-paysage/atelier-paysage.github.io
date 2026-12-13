@@ -42,6 +42,12 @@ export function apresPartieMulti(points, scores) {
   return deltas.map(Math.round);
 }
 
+// Memory des végétaux (idée 205) : les points GAGNÉS sont multipliés selon le niveau des cartes choisi par le joueur
+// (Facile ×1, Moyen ×1,5, Difficile ×2) ; les points perdus ne changent pas. niveaux : un par joueur, ou absent.
+const FOIS = { facile: 1, moyen: 1.5, difficile: 2 };
+export const gainsSelonNiveaux = (deltas, niveaux) => (Array.isArray(niveaux)
+  ? deltas.map((d, i) => (d > 0 ? Math.round(d * (FOIS[niveaux[i]] ?? 1)) : d)) : deltas);
+
 // Le classement d'une catégorie : [{ code, points, parties, victoires, defaites, egalites }], du meilleur au moins bon.
 // À plusieurs : le premier compte une victoire, le dernier une défaite, les autres (et les ex æquo en tête) une égalité.
 export function classement(categorie, codes, toutes = D.toutesLesParties()) {
@@ -52,7 +58,7 @@ export function classement(categorie, codes, toutes = D.toutesLesParties()) {
     .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id)));
   for (const p of parties) {
     const joueurs = p.joueurs.map(c => lignes.get(c) ?? lignes.set(c, ligne(c)).get(c));
-    const deltas = apresPartieMulti(joueurs.map(j => j.points), p.scores);
+    const deltas = gainsSelonNiveaux(apresPartieMulti(joueurs.map(j => j.points), p.scores), p.niveaux);
     const max = Math.max(...p.scores), min = Math.min(...p.scores);
     joueurs.forEach((j, i) => {
       j.points += deltas[i]; j.parties++;
@@ -95,7 +101,7 @@ export function classementTournoi(codes, toutes, debut = debutTournoi()) {
     .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id)));
   for (const p of parties) {
     const joueurs = p.joueurs.map(c => lignes.get(c) ?? lignes.set(c, { code: c, points: DEPART, parties: 0, victoires: 0 }).get(c));
-    const deltas = apresPartieMulti(joueurs.map(j => j.points), p.scores);
+    const deltas = gainsSelonNiveaux(apresPartieMulti(joueurs.map(j => j.points), p.scores), p.niveaux);
     const max = Math.max(...p.scores), premiers = p.scores.filter(x => x === max).length;
     joueurs.forEach((j, i) => {
       j.points += Math.max(0, deltas[i]);        // jamais de points perdus

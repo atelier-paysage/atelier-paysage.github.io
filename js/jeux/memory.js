@@ -2,7 +2,8 @@
 //  - à gauche les identifications (contour vert sapin), à droite les photos ou les définitions (contour bordeaux),
 //    mélangées chacune de leur côté ; on retourne une carte de chaque côté ;
 //  - au dos : le motif du module (memory-dos.js) et un repère en bas au centre : A, B, C… à gauche, 1, 2, 3… à droite ;
-//  - après deux cartes : « La paire est-elle juste ? Oui / Non » — Oui et juste : +3 points, on rejoue ;
+//  - après deux cartes : « La paire est-elle juste ? Oui / Non » — Oui et juste : +3 points, on rejoue (pour tous,
+//    quel que soit le niveau des cartes : le niveau ne joue que sur le classement, idée 205) ;
 //    Oui mais fausse : −1 point, au suivant ; Non : rien, au suivant (règles : memory-regles.js, copie de l'Atelier) ;
 //  - SEUL (entraînement, demande d'Anthony du 09/12/2026) : pas de « La paire est-elle juste ? ». Une vraie paire reste
 //    découverte (+3) ; sinon les deux cartes restent ouvertes le temps de les lire (3 à 8 secondes selon la longueur du
@@ -19,8 +20,11 @@ import { construireCartes, photosVegetaux, titresZones } from './memory-cartes.j
 import { dosDuModule } from './memory-dos.js';
 import { confettis, lignesScores, tableauScores, top3 } from './memory-fete.js';
 import { nomAffiche } from '../pseudo.js';
+import { niveauCartes, texteCarte } from './niveaux-cartes.js';
 
-export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = null, table = creerTable({ joueurs }) }) {
+// niveaux : pour le Memory des végétaux, le niveau des cartes de chaque joueur ('facile' | 'moyen' | 'difficile'), dans
+// l'ordre des joueurs ; null : pas de niveaux (les autres modules).
+export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = null, niveaux = null, table = creerTable({ joueurs }) }) {
   const choisies = table.melanger(paquet.paires).slice(0, nbPaires);
   const partie = creerPartie({ mode: 'individuel', eleves: joueurs.map((j, i) => ({ id: i, prenom: j })) });
   const seul = joueurs.length < 2;
@@ -35,6 +39,9 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   const qui = () => auTourDe(partie);
   const indexDe = q => q.eleve?.id ?? 0;
   const aMoi = () => table.peutJouer(indexDe(qui()));
+  // Le niveau des cartes affiché : en ligne, celui de l'élève de CET ordinateur ; sur le même écran, celui du joueur du tour.
+  const indexMoi = () => Math.max(0, joueurs.indexOf(moiNom));
+  const niveauVu = () => (niveaux ? niveaux[table.enLigne ? indexMoi() : indexDe(qui())] : null);
   const nomTour = () => { const q = qui(); return table.enLigne && q.titre === moiNom ? 'toi' : q.titre; };
 
   const conteneur = h('div', { class: 'mem-jeu' });
@@ -64,10 +71,13 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
     if (seul) return;
     const i = indexDe(qui()), j = partie.joueurs[i], toi = !table.enLigne || j.nom === moiNom;
     badgeTour.style.setProperty('--couleur-joueur', couleurDe(i));
-    vider(badgeTour, toi ? h('b', {}, '🎯 À toi de jouer !') : h('b', {}, '⏳ Attends ton tour'), h('span', {}, toi && table.enLigne ? 'toi' : j.nom));
+    const nv = niveaux ? niveauCartes(niveaux[i]) : null;
+    vider(badgeTour, toi ? h('b', {}, '🎯 À toi de jouer !') : h('b', {}, '⏳ Attends ton tour'),
+      h('span', {}, `${toi && table.enLigne ? 'toi' : j.nom}${nv ? ` · ${nv.icone} ${nv.nom}` : ''}`));
     badgeTour.hidden = false;
   }
   function dessinerBandeau(message = '') {
+    if (niveaux) majFacesNom();
     if (!seul) { conteneur.classList.add('mem-a-plusieurs'); conteneur.style.setProperty('--couleur-tour', couleurDe(indexDe(qui()))); dessinerBadgeTour(); }
     vider(bandeau,
       h('span', { class: 'mem-compte' }, `${trouvees} / ${nb} paires · ${coups} coup${coups > 1 ? 's' : ''}`),
@@ -109,7 +119,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
       const carte = cartes[c.k];
       if (!carte || enQuestion || carte.trouvee || ouvertes.includes(c.k) || (ouvertes.length === 1 && cartes[ouvertes[0]].genre === carte.genre)) return;
       etape++;
-      elements[c.k].classList.add('ouverte'); elements[c.k].setAttribute('aria-label', carte.titre ?? carte.texte ?? carte.alt);
+      elements[c.k].classList.add('ouverte'); elements[c.k].setAttribute('aria-label', carte.genre === 'id' ? (t => t.titre ?? t.latin)(texteCarte(carte, niveauVu() ?? 'facile')) : carte.texte ?? carte.alt);
       ouvertes.push(c.k);
       if (ouvertes.length < 2) return;
       coups++; enQuestion = true;
@@ -129,9 +139,9 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
         trouvees++;
         confettis(conteneur);
         if (trouvees === nb) return terminer();
-        if (seul) { annonce('Paire juste : +3 points !'); return; }
+        if (seul) { annonce(`Paire juste : +${r.points} points !`); return; }
         dessinerBandeau();
-        montrer(h('div', { class: 'mem-annonce' }, h('div', { class: 'mem-resultat juste bravo' }, '🎉 Paire juste : +3 points !'),
+        montrer(h('div', { class: 'mem-annonce' }, h('div', { class: 'mem-resultat juste bravo' }, `🎉 Paire juste : +${r.points} points !`),
           h('div', {}, nomTour() === 'toi' ? 'Tu rejoues.' : `${avant} rejoue.`), scores(), h('button', { type: 'button', class: 'bouton principal', onclick: cacher }, 'Continuer')));
         calque.querySelector('.principal')?.focus();
       } else {
@@ -173,10 +183,15 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
     fin(points, { coups, detail: `Toutes les paires en ${coups} coups${seul ? ` · ${points[0]} points` : ''}` });
   }
 
-  const face = c => (c.image
-    ? h('span', { class: 'mem-face photo' }, h('img', { src: c.image, alt: '' }))
-    : c.genre === 'id' ? h('span', { class: 'mem-face identification' }, h('b', {}, c.titre), c.latin ? h('i', {}, c.latin) : null)
-      : h('span', { class: 'mem-face definition' }, c.texte));
+  // La carte du nom selon le niveau affiché ; redessinée quand le tour change (même écran) : idée 205.
+  const facesNom = [];
+  const remplirNom = (el, c) => { const t = texteCarte(c, niveauVu() ?? 'facile'); vider(el, t.titre ? h('b', {}, t.titre) : null, t.latin ? h(t.titre ? 'i' : 'b', { class: t.titre ? null : 'latin-seul' }, t.latin) : null); };
+  const majFacesNom = () => { for (const [el, c] of facesNom) remplirNom(el, c); };
+  const face = c => {
+    if (c.image) return h('span', { class: 'mem-face photo' }, h('img', { src: c.image, alt: '' }));
+    if (c.genre !== 'id') return h('span', { class: 'mem-face definition' }, c.texte);
+    const el = h('span', { class: 'mem-face identification' }); remplirNom(el, c); facesNom.push([el, c]); return el;
+  };
 
   async function construire() {
     const photos = categorie === 'RV' ? photosVegetaux(await D.lireJSON('qui-est-ce.json').catch(() => null)) : new Map();

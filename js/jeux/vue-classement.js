@@ -56,5 +56,6 @@ export function dessinerClassement(zone, etat, redessiner) {
       h('p', {}, `Seules les parties « Les uns contre les autres » comptent (pas « Ensemble », pas « Seul »). Tout le monde commence à ${DEPART} points.`),
       h('p', {}, `🗓️ Le tournoi dure 2 semaines et compte tous les modules. On ne fait que GAGNER des points : battre un joueur mieux classé rapporte beaucoup, battre un joueur moins bien classé en rapporte peu, et perdre ne coûte rien. Au tournoi suivant, tout le monde repart à ${DEPART}. Le premier à la fin (avec plus de ${DEPART} points) gagne le badge « Champion du tournoi » 🏆, avec son podium.`),
       h('p', {}, '📈 Depuis le début : un classement par module, comme aux échecs (système « Elo ») : on gagne des points en battant un joueur, on en perd en étant battu.'),
+      h('p', {}, '🃏 Memory des végétaux : chacun choisit son niveau de cartes. Pendant la partie, tout le monde marque pareil ; ensuite, les points GAGNÉS au classement et au tournoi comptent ×1 en Facile, ×1,5 en Moyen, ×2 en Difficile.'),
       h('p', {}, `Chaque partie en groupe rapporte aussi +${J.FEUILLES_PAR_PARTIE} 🍃 à chacun pour sa forêt (${J.PARTIES_PAR_JOUR} parties par jour au plus).`)));
 }

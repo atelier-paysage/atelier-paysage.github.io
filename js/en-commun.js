@@ -245,7 +245,7 @@ export async function rangerPartie(p) {
   const b = await base();
   if (!b || !p?.id) return false;
   const propre = { id: p.id, type: 'partie', date: String(p.date ?? ''), code: p.code ?? null, jeu: p.jeu ?? null,
-    categorie: p.categorie, joueurs: p.joueurs, scores: p.scores };
+    categorie: p.categorie, joueurs: p.joueurs, scores: p.scores, ...(Array.isArray(p.niveaux) ? { niveaux: p.niveaux.map(String) } : {}) };
   try {
     const rep = await fetch(`${b.racine}/parties?documentId=${encodeURIComponent(p.id)}&key=${encodeURIComponent(b.cle)}`,
       { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(champs({ json: JSON.stringify(propre), date: propre.date })) });

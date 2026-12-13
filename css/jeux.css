@@ -437,3 +437,102 @@ html[data-calme="oui"] .mem-resultat.bravo { animation: none; }
   50% { box-shadow: inset 0 0 0 9px var(--couleur-tour), inset 0 0 36px 14px var(--couleur-tour); } }
 html[data-calme="oui"] .mem-badge-tour { animation: none; }
 html[data-calme="oui"] .mem-jeu.mem-a-plusieurs { animation: none; }
+
+/* Idée 203 (13/12/2026) : les 3 niveaux des cartes du Memory des végétaux. */
+.choix-niveau-cartes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.niveau-cartes { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 14px; border-radius: 12px; border: 2px solid #c9d8c0; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.niveau-cartes.actif { border-color: #1e4d2b; background: #e6f1df; box-shadow: 0 0 0 2px #1e4d2b inset; }
+.choix-niveau-cartes.petit { display: inline-flex; margin: 0 0 0 10px; gap: 4px; vertical-align: middle; }
+.choix-niveau-cartes.petit .niveau-cartes { padding: 3px 9px; font-size: .85rem; border-radius: 99px; }
+.mem-face.identification .latin-seul { font-style: italic; }
+
+/* Idée 206 (13/12/2026) : les réglages d'un jeu en « escalier coloré » (proposition A choisie par Anthony).
+   Chaque étape a sa couleur (--fort : bordure, numéro, choix fait ; --clair : fond des boutons ; --texte), son numéro
+   et un logo sur chaque bouton. Le choix fait est en couleur pleine. */
+.etape-reglage { --fort: #0F6E56; --clair: #E1F5EE; --texte: #085041; margin: 0 0 14px; padding: 10px 12px 12px; border-radius: 16px; border: 2px solid var(--clair); }
+.etape-reglage.nouvelle { animation: etape-arrive .35s ease-out; }
+.etape-action { --fort: #0F6E56; --clair: #E1F5EE; --texte: #085041; }
+.etape-mode { --fort: #534AB7; --clair: #EEEDFE; --texte: #3C3489; }
+.etape-ou { --fort: #185FA5; --clair: #E6F1FB; --texte: #0C447C; }
+.etape-module { --fort: #3B6D11; --clair: #EAF3DE; --texte: #27500A; }
+.etape-chapitres { --fort: #BA7517; --clair: #FAEEDA; --texte: #633806; }
+.etape-niveau { --fort: #993556; --clair: #FBEAF0; --texte: #72243E; }
+.reglages-jeu .titre-etape { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; color: var(--texte); }
+.numero-etape { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--fort); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
+.etape-reglage .gros-choix { background: var(--clair); color: var(--texte); border-color: var(--fort); }
+.etape-reglage .gros-choix:hover:not(:disabled) { border-color: var(--fort); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+.etape-reglage .gros-choix.actif { background: var(--fort); color: #fff; border-color: var(--fort); box-shadow: 0 0 0 3px var(--clair), 0 0 0 5px var(--fort); }
+.etape-reglage .gros-choix .sous-choix { opacity: .9; }
+.logo-choix { width: 54px; height: 54px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.9rem; line-height: 1;
+  background: #fff; box-shadow: 0 0 0 2px var(--fort); }
+.gros-choix.actif .logo-choix { box-shadow: 0 0 0 2px #fff; }
+.modules-choix { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.liste-chapitres { border: 2px solid var(--fort); border-radius: 12px; background: #fff; overflow: hidden; }
+.liste-chapitres > summary { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; background: var(--clair); color: var(--texte); font-weight: 700; list-style: none; }
+.liste-chapitres > summary::-webkit-details-marker { display: none; }
+.liste-chapitres > summary::after { content: '▾'; margin-left: auto; font-size: 1.2rem; transition: transform .2s; }
+.liste-chapitres[open] > summary::after { transform: rotate(180deg); }
+.logo-liste { font-size: 1.5rem; }
+.liste-chapitres .groupe-chapitres { padding: 6px 14px; }
+.liste-chapitres .case-chapitre { display: flex; gap: 8px; padding: 7px 4px; border-top: 1px solid #f0e6d6; cursor: pointer; }
+.bouton-lancer { animation: etape-arrive .35s ease-out; }
+.page-rejoindre { display: grid; justify-items: center; text-align: center; gap: 10px; --fort: #0F6E56; }
+.logo-choix.grand { width: 84px; height: 84px; font-size: 2.8rem; background: #E1F5EE; }
+.champ-salon.grand { font-size: 2rem; letter-spacing: .4em; text-align: center; width: 9ch; text-transform: uppercase; padding: 8px; }
+@keyframes etape-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html[data-calme="oui"] .etape-reglage, html[data-calme="oui"] .bouton-lancer { animation: none; }
+:root[data-nuit="oui"] .etape-reglage .gros-choix:not(.actif), :root[data-nuit="oui"] .liste-chapitres > summary { filter: brightness(.85); }
+:root[data-nuit="oui"] .liste-chapitres { background: transparent; }
+.etape-reglage .niveau-cartes { border-color: var(--fort); background: var(--clair); color: var(--texte); }
+.etape-reglage .niveau-cartes.actif { background: var(--fort); color: #fff; box-shadow: 0 0 0 3px var(--clair), 0 0 0 5px var(--fort); }
+.etape-reglage .niveau-cartes.actif .doux { color: #fff; }
+.niveau-impose { margin: 4px 0; padding: 8px 12px; border-radius: 10px; background: #EAF3DE; color: #27500A; font-weight: 700; }
+.salle-attente [hidden] { display: none !important; }   /* le bouton « Lancer » reste caché chez les élèves qui n'ont pas créé la partie */
+/* Cases Facile / Moyen / Difficile (Anthony, 13/12/2026) : texte centré, les 3 cases côte à côte et centrées sur la
+   page ; sur un petit écran, les unes sous les autres. */
+.choix-niveau-cartes:not(.petit) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 760px; margin: 8px auto 12px; }
+.choix-niveau-cartes:not(.petit) .niveau-cartes { align-items: center; justify-content: center; text-align: center; gap: 4px; padding: 12px 10px; font-size: 1.05rem; }
+.choix-niveau-cartes:not(.petit) .niveau-cartes .petit { font-weight: 400; }
+.niveau-salon h2 { text-align: center; }
+@media (max-width: 560px) { .choix-niveau-cartes:not(.petit) { grid-template-columns: 1fr; max-width: 360px; } }
+.choix-niveau-cartes:not(.petit) .fois-niveau { font-weight: 700; }
+/* Dégradé dans chaque étape (Anthony, 13/12/2026) : les cases vont du plus clair au plus foncé dans la couleur du
+   numéro (--teinte, posée par petanque.js). La case choisie : double contour + coche ✓ ; une fois un choix fait, les
+   autres cases s'estompent un peu (on peut toujours cliquer dessus pour changer). */
+.etape-module .gros-choix-ligne { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.etape-reglage .degrade .gros-choix, .etape-reglage .degrade .gros-choix.actif { position: relative; background: color-mix(in srgb, var(--fort) var(--teinte, 22%), #fff); color: var(--texte); border-color: var(--fort);
+  transition: opacity .2s, transform .2s, box-shadow .2s; }
+.etape-reglage .degrade .gros-choix.case-foncee { color: #fff; }
+.etape-reglage .degrade .gros-choix.actif { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--fort), 0 6px 16px rgba(0,0,0,.18); transform: translateY(-2px); }
+.etape-reglage .degrade .gros-choix.actif::after { content: '✓'; position: absolute; top: 6px; right: 8px; width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; color: var(--fort); font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--fort); }
+.etape-reglage .degrade.deja-choisi .gros-choix:not(.actif) { opacity: .72; }
+.etape-reglage .degrade.deja-choisi .gros-choix:not(.actif):hover { opacity: .9; }
+.etape-reglage .degrade .gros-choix .logo-choix { box-shadow: 0 0 0 2px var(--fort); }
+/* Le niveau des cartes (étape « Ton niveau de cartes ») suit le même dégradé : Facile clair → Difficile foncé. */
+.etape-reglage .choix-niveau-cartes .niveau-cartes { position: relative; border-color: var(--fort); color: var(--texte); }
+.etape-reglage .choix-niveau-cartes .niveau-cartes:nth-child(1) { background: color-mix(in srgb, var(--fort) 22%, #fff); }
+.etape-reglage .choix-niveau-cartes .niveau-cartes:nth-child(2) { background: color-mix(in srgb, var(--fort) 55%, #fff); color: #fff; }
+.etape-reglage .choix-niveau-cartes .niveau-cartes:nth-child(3) { background: var(--fort); color: #fff; }
+.etape-reglage .choix-niveau-cartes .niveau-cartes:nth-child(n+2) .doux { color: #fff; }
+.etape-reglage .choix-niveau-cartes .niveau-cartes.actif { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--fort); }
+.etape-reglage .choix-niveau-cartes .niveau-cartes.actif::after { content: '✓'; position: absolute; top: 6px; right: 8px; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; color: var(--fort); font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--fort); }
+.etape-reglage .choix-niveau-cartes:has(.actif) .niveau-cartes:not(.actif) { opacity: .72; }
+/* Proposition d'Anthony (13/12/2026) : fond clair et texte foncé pour toutes les cases ; le dégradé se fait sur une
+   bande en BAS de chaque case (clair → foncé) ; seule la case choisie devient foncée avec un texte clair. */
+.etape-reglage .degrade .gros-choix, .etape-reglage .degrade .gros-choix.case-foncee { background: var(--clair); color: var(--texte);
+  box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--fort) var(--teinte, 22%), #fff); padding-bottom: 20px; }
+.etape-reglage .degrade .gros-choix.actif { background: var(--fort); color: #fff;
+  box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--fort) var(--teinte, 22%), #fff), 0 0 0 3px #fff, 0 0 0 6px var(--fort), 0 6px 16px rgba(0,0,0,.18); }
+.etape-reglage .degrade.deja-choisi .gros-choix:not(.actif) { opacity: .85; }
+.etape-reglage .choix-niveau-cartes .niveau-cartes:nth-child(n) { background: var(--clair); color: var(--texte); padding-bottom: 20px; }
+.etape-reglage .choix-niveau-cartes .niveau-cartes:nth-child(n) .doux { color: var(--texte); }
+.etape-reglage .choix-niveau-cartes .niveau-cartes:nth-child(1) { box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--fort) 25%, #fff); }
+.etape-reglage .choix-niveau-cartes .niveau-cartes:nth-child(2) { box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--fort) 60%, #fff); }
+.etape-reglage .choix-niveau-cartes .niveau-cartes:nth-child(3) { box-shadow: inset 0 -10px 0 var(--fort); }
+.etape-reglage .choix-niveau-cartes .niveau-cartes.actif:nth-child(n), .etape-reglage .choix-niveau-cartes .niveau-cartes.actif .doux { background: var(--fort); color: #fff; }
+.etape-reglage .choix-niveau-cartes .niveau-cartes.actif:nth-child(1) { box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--fort) 25%, #fff), 0 0 0 3px #fff, 0 0 0 6px var(--fort); }
+.etape-reglage .choix-niveau-cartes .niveau-cartes.actif:nth-child(2) { box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--fort) 60%, #fff), 0 0 0 3px #fff, 0 0 0 6px var(--fort); }
+.etape-reglage .choix-niveau-cartes .niveau-cartes.actif:nth-child(3) { box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--fort) 70%, #000), 0 0 0 3px #fff, 0 0 0 6px var(--fort); }
+.etape-reglage .choix-niveau-cartes:has(.actif) .niveau-cartes:not(.actif) { opacity: .85; }
