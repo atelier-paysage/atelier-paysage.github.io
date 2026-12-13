@@ -14,7 +14,9 @@ import * as D from '../donnees.js';
 import * as J from '../jeu/regles.js';
 import { dessinerBatiment } from '../jeu/batiments.js';
 import { annoncer } from '../jeu/annonce.js';
-import { categories, paquetDeChapitres, estDuModule, coursDuModule } from '../jeux/paquet.js';
+import { categories, paquetDeChapitres, estDuModule, coursDuModule, questionsDuChapitre } from '../jeux/paquet.js';
+import { assezPour } from '../jeux/seuils.js';
+import { effacerTour } from '../jeux/tour-joueur.js';
 import { chargerCarnet, pairesAvecPhoto } from '../jeux/photos-vegetaux.js';
 import { nomAffiche, chargerPseudos } from '../pseudo.js';
 import { apresPartieMulti, pointsDe, gainsSelonNiveaux } from '../jeux/elo.js';
@@ -69,14 +71,31 @@ export async function afficher(main, params = []) {
 
   // Les chapitres proposés : les cours ouverts du module (Horti’Jardi Poursuit : tous les cours du site + les thèmes
   // des cartes papier d'Anthony).
+  // Seuls les chapitres qui ont ASSEZ de cartes pour ce jeu sont proposés (Anthony, 13/12/2026 ; seuils : jeux/seuils.js).
   async function chapitresProposes(cat) {
     const jeu = JEUX[memo.jeu];
     if (jeu.chapitres) {
       const { themes } = await D.lireJSON('trivial.json').catch(() => ({ themes: [] }));
-      return [...coursSite.filter(c => c.mp).map(c => ({ id: c.id, titre: c.titreCourt ?? c.titre, groupe: c.mp })),
-        ...themes.map(t => ({ id: `theme:${t.id}`, titre: t.nom, groupe: 'Cartes du professeur' }))];
+      const cours = await filtrerAssez(coursSite.filter(c => c.mp), async c => ({ questions: (await questionsDuChapitre(c.id)).length }));
+      return [...cours.map(c => ({ id: c.id, titre: c.titreCourt ?? c.titre, groupe: c.mp })),
+        ...themes.filter(t => assezPour(memo.jeu, { questions: t.questions?.length ?? 0 })).map(t => ({ id: `theme:${t.id}`, titre: t.nom, groupe: 'Cartes du professeur' }))];
     }
-    return coursSite.filter(c => estDuModule(c, cat)).map(c => ({ id: c.id, titre: c.titreCourt ?? c.titre, groupe: cat.id }));
+    const cours = await filtrerAssez(coursSite.filter(c => estDuModule(c, cat)), async c => {
+      const p = await paquetDeChapitres(cat.id, [c.id]);
+      return { paires: memo.jeu === 'memory' && cat.id === 'RV' ? pairesAvecPhoto(p.paires, await chargerCarnet(await coursDuModule('RV'))).length : p.paires.length, questions: p.questions.length };
+    });
+    return cours.map(c => ({ id: c.id, titre: c.titreCourt ?? c.titre, groupe: cat.id }));
+  }
+  // Les comptes sont gardés en mémoire (par jeu et par chapitre) : la liste ne se recalcule pas à chaque clic.
+  const comptes = new Map();
+  async function filtrerAssez(liste, compter) {
+    if (JEUX[memo.jeu].sansChapitre) return liste;
+    const oui = await Promise.all(liste.map(async c => {
+      const cle = `${memo.jeu === 'memory' ? 'memory' : 'q'}|${c.id}`;
+      if (!comptes.has(cle)) comptes.set(cle, await compter(c).catch(() => ({})));
+      return assezPour(memo.jeu, comptes.get(cle));
+    }));
+    return liste.filter((_, i) => oui[i]);
   }
 
   // Rejoindre la partie en ligne d'un camarade (4 lettres) : sur l'accueil et dans les réglages « chacun sur son ordinateur ».
@@ -142,7 +161,7 @@ export async function afficher(main, params = []) {
       h('section', { class: ['carte', 'bloc-jeux'] },
         h('h2', {}, '🎯 Choisis ton jeu'),
         h('div', { class: 'tuiles-jeux' }, Object.entries(JEUX).map(([cle, j]) => h('button', { type: 'button', class: 'tuile-jeu',
-          onclick: () => { memo.jeu = cle; Object.assign(memo, { nbPaires: null, etapesVues: 0, niveauxCartes: {}, action: null, mode: null, niveau: null, ou: null, module: null, chapitres: [], listeOuverte: false }); reglerJeu(); } },
+          onclick: () => { memo.jeu = cle; Object.assign(memo, { nbPaires: null, formule: null, etapesVues: 0, niveauxCartes: {}, action: null, mode: null, niveau: null, ou: null, module: null, chapitres: [], listeOuverte: false }); reglerJeu(); } },
           h('span', { class: 'icone', 'aria-hidden': 'true' }, j.icone), h('strong', {}, j.nom), h('span', { class: 'doux petit' }, j.phrase),
           h('span', { class: 'etiquettes-jeu' },
             j.coopSeul ? h('span', { class: 'etiquette-coop' }, '🤝 jeu d’équipe') : null,
@@ -188,6 +207,7 @@ export async function afficher(main, params = []) {
     const changer = (cle, valeur) => {
       memo[cle] = valeur;
       memo.nbPaires = null;   // le nombre de paires se choisit à nouveau après tout changement
+      memo.formule = null;    // Horti’Jardi : classique ou éclair, à choisir à nouveau
       if (cle === 'action' || cle === 'mode') memo.niveau = null;   // niveau « Ensemble » : jamais présélectionné
       for (const x of suite.slice(suite.indexOf(cle) + 1)) if (x === 'chapitres') memo.chapitres = []; else if (x !== 'module' || avecModule) memo[x] = null;
       if (cle === 'module') memo.categorie = valeur;
@@ -247,7 +267,7 @@ export async function afficher(main, params = []) {
           groupes.length > 1 ? h('p', { class: 'doux petit' }, g) : null,
           proposes.filter(p => p.groupe === g).map(p => h('label', { class: 'case-chapitre' },
             h('input', { type: 'checkbox', checked: memo.chapitres.includes(p.id), disabled: !memo.chapitres.includes(p.id) && memo.chapitres.length >= maxi, onchange: e => cocher(p.id, e.target.checked) }),
-            ` ${p.titre}`)))) : h('p', { class: 'doux' }, 'Pas encore de cours ouvert dans ce module : choisis un autre module.'));
+            ` ${p.titre}`)))) : h('p', { class: 'doux' }, 'Pas encore de chapitre avec assez de questions pour ce jeu dans ce module : choisis un autre module ou un autre jeu.'));
       etapes.push(etape('chapitres', jeu.chapitres ? `Quels chapitres ? (${mini} à ${maxi})` : 'Quels chapitres ?', liste));
     }
     const chapitresOkAvant = moduleOk && (jeu.sansChapitre || memo.chapitres.length >= mini);
@@ -267,7 +287,15 @@ export async function afficher(main, params = []) {
         h('p', { class: 'conseil-paires' }, max >= 8 ? `⭐ Conseillé : entre 8 et ${Math.min(10, max)} paires.` : `⭐ Ces chapitres donnent ${max} paire${max > 1 ? 's' : ''} au plus.`, ` Maximum : ${max}.`)]
         : h('p', { class: 'doux' }, 'Pas encore de paires dans ces chapitres : choisis-en d’autres.')));
     }
-    const chapitresOk = chapitresOkAvant && pairesOk;
+    // Horti’Jardi Poursuit : PARTIE CLASSIQUE (le plateau) ou PARTIE ÉCLAIR (sans plateau) ; rien de présélectionné
+    // (Anthony, 13/12/2026).
+    let formuleOk = true;
+    if (chapitresOkAvant && pairesOk && jeu.formules) {
+      formuleOk = !!memo.formule;
+      etapes.push(etape('paires', 'Quelle partie ?', ligne('Quelle partie ?',
+        ...jeu.formules.map(f => gros(memo.formule === f.cle, f.icone, f.nom, f.sous, () => { memo.formule = f.cle; reglerJeu(); })))));
+    }
+    const chapitresOk = chapitresOkAvant && pairesOk && formuleOk;
     if (chapitresOk && avecNiveauxCartes(memo.jeu, cat.id)) {
       etapes.push(memo.ou === 'ici'
         ? etape('niveau', 'Niveau des cartes', h('p', { class: 'niveau-impose' }, '🌱 Facile pour tout le monde : nom français + nom latin (sur un même ordinateur, le niveau ne se choisit pas).'))
@@ -377,7 +405,7 @@ export async function afficher(main, params = []) {
   async function reglagesPartie(cat) {
     const proposes = await chapitresProposes(cat);
     const titres = memo.chapitres.map(id => proposes.find(p => p.id === id)?.titre ?? id);
-    return { jeu: memo.jeu, mode: memo.mode, niveau: memo.niveau, niveauxCartes: { ...memo.niveauxCartes }, nbPaires: memo.nbPaires ?? null, categorie: cat.id, chapitres: memo.chapitres, titre: titres.join(' · ') || cat.nom,
+    return { jeu: memo.jeu, mode: memo.mode, niveau: memo.niveau, niveauxCartes: { ...memo.niveauxCartes }, nbPaires: memo.nbPaires ?? null, formule: memo.formule ?? null, categorie: cat.id, chapitres: memo.chapitres, titre: titres.join(' · ') || cat.nom,
       graine: Math.floor(Math.random() * 2 ** 31), paquet: await cartesDuChoix(cat) };
   }
   // Une partie en ligne garde un paquet de taille raisonnable (Firebase : 1 Mo par document au plus).
@@ -386,14 +414,15 @@ export async function afficher(main, params = []) {
   // Le petit temps d'explication avant chaque partie : les règles en 4 phrases, à lire (ou écouter) ensemble.
   function explication(cat, joueurs, enLigne) {
     const jeu = JEUX[memo.jeu];
-    const texteOral = `${jeu.nom}. ${jeu.regles.join(' ')}`;
+    const regles = ((enLigne?.formule ?? memo.formule) === 'eclair' && jeu.reglesEclair) || jeu.regles;
+    const texteOral = `${jeu.nom}. ${regles.join(' ')}`;
     const lancer = async () => { arreterLecture(); partie(enLigne ?? { ...(await reglagesPartie(cat)), joueurs }); };
     vider(main,
       h('button', { type: 'button', class: 'retour lien', onclick: () => { arreterLecture(); if (enLigne) accueil(); else reglerJeu(); } }, '← Retour'),
       h('section', { class: 'carte regles-jeu' },
         h('p', { class: 'icone-regles', 'aria-hidden': 'true' }, jeu.icone),
         h('h1', {}, `Comment on joue ? · ${jeu.nom}`),
-        h('ol', { class: 'liste-regles' }, jeu.regles.map(r => h('li', {}, r))),
+        h('ol', { class: 'liste-regles' }, regles.map(r => h('li', {}, r))),
         memo.mode === 'coop' && aDesNiveaux(memo.jeu) ? h('p', { class: 'objectif-coop' }, `🤝 ${texteObjectif(memo.jeu, enLigne?.niveau ?? memo.niveau).replace(/\.$/, '')} (niveau ${NIVEAUX_COOP.find(n => n.cle === (enLigne?.niveau ?? memo.niveau))?.nom ?? 'Moyen'}). La partie ne compte pas pour le classement.`) : null,
         h('p', { class: 'doux' }, joueurs.length > 1
           ? `${joueurs.length} joueurs : ${noms(joueurs)}. ${enLigne ? 'Chacun joue sur son ordinateur.' : 'Vous jouez sur le même écran, chacun son tour — passez-vous la souris ou la tablette.'}`
@@ -404,7 +433,7 @@ export async function afficher(main, params = []) {
     main.querySelector('.regles-jeu .principal')?.focus();
   }
   function explicationEnLigne(s) {
-    memo.jeu = s.jeu; memo.mode = s.mode; memo.niveau = s.niveau ?? 'moyen';
+    memo.jeu = s.jeu; memo.mode = s.mode; memo.niveau = s.niveau ?? 'moyen'; memo.formule = s.formule ?? null;
     const cat = cats.find(c => c.id === s.categorie) ?? cats[0];
     explication(cat, s.joueurs, s);
   }
@@ -419,15 +448,15 @@ export async function afficher(main, params = []) {
     const zone = h('div', { class: 'zone-jeu' });
     vider(main,
       h('button', { type: 'button', class: 'retour lien', onclick: () => { table.fermer(); accueil(); } }, '← Quitter la partie'),
-      h('h1', {}, `${jeu.icone} ${jeu.nom}${jeu.sansChapitre ? '' : ` · ${r.titre}`}`),
+      jeu.titrePropre ? null : h('h1', {}, `${jeu.icone} ${jeu.nom}${jeu.sansChapitre ? '' : ` · ${r.titre}`}`),
       enLigne ? h('p', { class: 'doux petit' }, `🌐 Partie en ligne ${r.code} · ${noms(joueurs)}`) : null,
       zone);
     const coop = r.mode === 'coop';
     if (r.jeu === 'memory' && r.paquet.paires.length < 1) { vider(zone, h('p', { class: 'carte doux' }, 'Pas encore assez de cartes dans ces chapitres.')); return; }
-    const options = r.jeu === 'memory' ? { nbPaires: r.nbPaires ?? (joueurs.length > 4 ? 10 : joueurs.length > 2 ? 8 : 6) } : r.jeu === 'duel' ? { parJoueur: r.revision ? r.paquet.questions.length : joueurs.length > 4 ? 3 : joueurs.length > 2 ? 4 : 5 } : {};
+    const options = r.jeu === 'memory' ? { nbPaires: r.nbPaires ?? (joueurs.length > 4 ? 10 : joueurs.length > 2 ? 8 : 6) } : r.jeu === 'trivial' ? { formule: r.formule ?? 'classique' } : r.jeu === 'duel' ? { parJoueur: r.revision ? r.paquet.questions.length : joueurs.length > 4 ? 3 : joueurs.length > 2 ? 4 : 5 } : {};
     const contexte = { paires: Math.min(options.nbPaires ?? 0, r.paquet.paires.length), questions: (options.parJoueur ?? 5) * joueurs.length };
     const idPartie = enLigne ? `partie-${r.code}-${r.graine}` : null;
-    const finir = (scores, infos = {}) => { table.fermer(); (coop ? resultatCoop : resultat)(r, cat, joueurs, scores, infos, contexte, idPartie); };
+    const finir = (scores, infos = {}) => { table.fermer(); effacerTour(zone); (coop ? resultatCoop : resultat)(r, cat, joueurs, scores, infos, contexte, idPartie); };
     jeu.module.jouer(zone, { paquet: r.paquet, joueurs: joueurs.map(nomAffiche), table, ...options, ...(coop ? optionsDuNiveau(r.jeu, r.niveau) : {}), coop, solo: r.mode === 'solo', categorie: cat.id, chapitres: r.chapitres, fin: finir,
       niveaux: niveauxDeLaPartie(r, joueurs, cat) });
     table.demarrer();

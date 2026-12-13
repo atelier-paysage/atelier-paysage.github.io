@@ -134,7 +134,8 @@ export async function afficher(main, [coursId, partieVisee]) {
     if (niveau === 'standard') champsACompleter(z); else preparerMots(z, niveau);
   }
   // Retour de « Modifier » : on revient à la partie (après que la page a fini de se placer en haut).
-  if (partieVisee != null) setTimeout(() => document.getElementById(`partie-${partieVisee}`)?.scrollIntoView(), 150);
+  // « #/proposer/<cours>/questions » (page « Questions des jeux », idée 214) : on descend aux questions des jeux.
+  if (partieVisee != null) setTimeout(() => document.getElementById(partieVisee === 'questions' ? 'questions-des-jeux' : `partie-${partieVisee}`)?.scrollIntoView(), 150);
 }
 
 // ——— Le cadre « Enregistrement dans l'Atelier » (en haut de la page), mis à jour à chaque envoi ———

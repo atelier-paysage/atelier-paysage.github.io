@@ -17,6 +17,7 @@
 import { h, vider } from '../dom.js';
 import * as D from '../donnees.js';
 import { creerTable } from './table.js';
+import { modele } from './tour-joueur.js';
 import { creerPartie, auTourDe, repondre, disposition, repereCarte } from './memory-regles.js';
 import { construireCartes, photosVegetaux, titresZones } from './memory-cartes.js';
 import { dosDuModule } from './memory-dos.js';
@@ -79,7 +80,11 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   }
   function dessinerBandeau(message = '') {
     if (niveaux) majFacesNom();
-    if (!seul) { conteneur.classList.add('mem-a-plusieurs'); conteneur.style.setProperty('--couleur-tour', couleurDe(indexDe(qui()))); dessinerBadgeTour(); }
+    if (!seul) {
+      conteneur.classList.add('mem-a-plusieurs'); conteneur.style.setProperty('--couleur-tour', couleurDe(indexDe(qui())));
+      for (const [k, v] of Object.entries(modele(couleurDe(indexDe(qui()))))) conteneur.style.setProperty(k, v);   // le terrain aux couleurs du joueur
+      dessinerBadgeTour();
+    }
     vider(bandeau,
       seul ? h('span', { class: 'mem-coups-seul', 'aria-label': `${coups} coups joués` }, '🎯 ', h('b', {}, coups), ` coup${coups > 1 ? 's' : ''}`) : null,
       h('span', { class: 'mem-compte' }, seul ? `${trouvees} / ${nb} paires` : `${trouvees} / ${nb} paires · ${coups} coup${coups > 1 ? 's' : ''}`),

@@ -1,0 +1,195 @@
+/* L'Horti’Jardi Poursuit (13/12/2026, demandes d'Anthony) : un côté élégant, dans l'esprit du plateau papier d'Anthony.
+   Deux thèmes : IVOIRE ET BORDEAUX (par défaut) et VERT ET OR (bouton 🎨). Police du site inchangée (Segoe UI). */
+.hjp { --hjp-fond: #efe6d2; --hjp-feutre: #fbf6e7; --hjp-or: #9b2c3a; --hjp-or-clair: #d9a6ad; --hjp-creme: #fffdf6; --hjp-encre: #2a1c18;
+  --hjp-accent: #9b2c3a; --hjp-logo: #6f1d28; --hjp-vide: #ece3cf; --hjp-coeur: #f3d9dc;
+  --hjp-cadre: linear-gradient(135deg, #b8434f, #6f1d28 50%, #b8434f);
+  --hjp-bouton: linear-gradient(180deg, #b13a49, #7d2230); --hjp-bouton-ombre: #4c121b;
+  --hjp-medaillon: radial-gradient(circle at 35% 30%, #fff, #f3d9dc 60%, #c97b85); --hjp-medaillon-texte: #6f1d28;
+  background: var(--hjp-fond); color: var(--hjp-encre); border-radius: 18px; padding: 14px;
+  /* Le jeu prend plus de place que les pages de texte (plateau lisible) : jusqu'à 1180 px, centré. */
+  width: min(1180px, calc(100vw - 110px)); margin-left: calc(50% - min(590px, (100vw - 110px) / 2)); box-sizing: border-box; }
+.hjp-or { --hjp-fond: #10291b; --hjp-feutre: #173b27; --hjp-or: #c9a44c; --hjp-or-clair: #ecd79a; --hjp-creme: #fbf6e7; --hjp-encre: #1d2a20;
+  --hjp-accent: #8a6a26; --hjp-logo: #e2c478; --hjp-vide: #e6dcc2; --hjp-coeur: #f1dc9c;
+  --hjp-cadre: linear-gradient(135deg, #e9cf7c, #a77d2c 45%, #f0d88a 70%, #8c6420);
+  --hjp-bouton: linear-gradient(180deg, #2f6b45, #1c4a2e); --hjp-bouton-ombre: #0f2d1b;
+  --hjp-medaillon: radial-gradient(circle at 35% 30%, #fffbe9, #f1dc9c 60%, #c9a44c); --hjp-medaillon-texte: #5b3d0a; }
+
+/* —— L'en-tête : le logo d'Anthony (nettoyé), les chapitres en petites cases, les outils —— */
+/* En-tête compact (13/12/2026) : à gauche le titre et le tour, au milieu « À toi… » et les chapitres, à droite les boutons. */
+.hjp-entete { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 18px; align-items: center; margin-bottom: 10px; }
+.hjp-gauche { display: grid; gap: 4px; justify-items: center; width: 170px; }
+.hjp-centre { display: grid; gap: 6px; justify-items: center; }
+.hjp-centre .badge-tour { margin: 0; }
+.hjp-tour-entete { width: 100%; }
+.hjp-tour-entete:empty { display: none; }
+.hjp-tour-entete .hjp-tour { font-size: .8rem; justify-content: center; text-align: center; }
+.hjp-tour-entete .hjp-tour-barre { margin: 4px 0 0; }
+.hjp-or .hjp-tour-entete .hjp-tour { color: var(--hjp-or-clair); }
+.hjp-logo { justify-self: center; width: 150px; aspect-ratio: 666 / 518; background: var(--hjp-logo);
+  -webkit-mask: url(../images/jeux/logo-horti-jardi-poursuit.svg) center / contain no-repeat; mask: url(../images/jeux/logo-horti-jardi-poursuit.svg) center / contain no-repeat; }
+.hjp-chapitres { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.hjp-chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px 4px 4px; border-radius: 8px; background: var(--hjp-creme);
+  border: 1px solid var(--hjp-or); box-shadow: 0 2px 0 rgba(0, 0, 0, .18); font-size: .8rem; font-weight: 600; max-width: 230px; line-height: 1.15; color: #2a2a22; }
+.hjp-chip i { flex: none; width: 20px; height: 20px; border-radius: 5px; background: var(--c); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); }
+.hjp-points { display: inline-flex; gap: 3px; margin-left: 2px; }
+.hjp-points b { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--c); background: transparent; }
+.hjp-points b.plein { background: var(--c); }
+/* Bonne réponse : la case du chapitre grandit, puis reprend sa taille. */
+.hjp-chip.grandit { animation: hjp-grandit 1.1s ease-in-out; }
+@keyframes hjp-grandit { 0% { transform: scale(1); } 35% { transform: scale(1.3); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 45%, transparent), 0 6px 14px rgba(0, 0, 0, .25); } 70% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.hjp-outils { display: flex; flex-direction: column; gap: 6px; justify-self: end; align-self: start; }
+.hjp-outil { font: inherit; font-size: .9rem; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--hjp-or); background: var(--hjp-creme); color: #2a2a22; cursor: pointer; }
+.hjp-outil:hover { box-shadow: 0 0 0 3px color-mix(in srgb, var(--hjp-or) 30%, transparent); }
+
+/* —— La table : plateau à gauche, joueurs à droite —— */
+.hjp-table { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 14px; align-items: start; }
+/* Le plateau garde sa forme mais ne dépasse pas la hauteur de l'écran : tout le jeu se voit sans faire défiler. */
+.hjp-zone-plateau { position: relative; width: 100%; max-width: max(440px, calc((100dvh - 330px) * 11 / 7 + 24px)); justify-self: center; }
+.hjp-cadre { padding: 12px; border-radius: 16px; background: var(--hjp-cadre); box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
+.hjp-plateau { position: relative; aspect-ratio: 11 / 7; border-radius: 8px; background: var(--hjp-feutre);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--hjp-or) 35%, transparent), inset 0 0 40px rgba(0, 0, 0, .18); }
+.hjp-case { position: absolute; border-radius: 5px; display: grid; place-items: center; background: var(--c); color: #fff; font-size: clamp(10px, 1.5vw, 18px);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5), 0 1px 0 rgba(0, 0, 0, .3); }
+.hjp-relance { background: var(--hjp-creme); color: #333; }
+.hjp-raccourci { box-shadow: inset 0 0 0 3px var(--hjp-or-clair), 0 0 0 2px var(--hjp-or), 0 2px 6px rgba(0, 0, 0, .35); text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.hjp-depart { position: absolute; display: grid; place-items: center; text-align: center; border-radius: 50%; background: var(--hjp-medaillon);
+  box-shadow: 0 0 0 4px var(--hjp-feutre), 0 0 0 7px var(--hjp-or), 0 6px 18px rgba(0, 0, 0, .35); }
+.hjp-depart > div { transform: translateY(-22%); }
+.hjp-depart b { display: block; font-size: clamp(11px, 1.6vw, 18px); letter-spacing: .14em; color: var(--hjp-medaillon-texte); }
+.hjp-depart small { display: block; font-size: clamp(9px, 1vw, 12px); color: var(--hjp-medaillon-texte); opacity: .8; letter-spacing: .08em; }
+.hjp-drapeau { font-size: clamp(16px, 2.4vw, 30px); line-height: 1; }
+.hjp-pion { position: absolute; aspect-ratio: 1; z-index: 5; transition: left .24s ease, top .24s ease, opacity .35s, transform .35s; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .4)); }
+.hjp-socle { position: absolute; inset: 4% 4% 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--hjp-or); }
+.hjp-pion.a-toi .hjp-socle { box-shadow: 0 0 0 3px var(--hjp-or), 0 0 10px 3px color-mix(in srgb, var(--hjp-or) 60%, transparent); }
+.hjp-pion svg { position: relative; width: 100%; height: 100%; padding: 16%; }
+.hjp-pion.saute { animation: hjp-saut .26s ease-out; }
+@keyframes hjp-saut { 0% { transform: translateY(0); } 45% { transform: translateY(-60%) scale(1.1); } 85% { transform: scale(1.06, .9); } 100% { transform: none; } }
+.hjp-pion.teleporte { opacity: 0; transform: scale(.2) rotate(180deg); }
+/* Carrefour : les cases possibles brillent, on clique dessus. */
+.hjp-fleche { position: absolute; z-index: 8; border: none; border-radius: 6px; cursor: pointer; font-size: clamp(14px, 2vw, 22px);
+  background: color-mix(in srgb, #fff 35%, transparent); box-shadow: 0 0 0 3px #fff, 0 0 14px 4px #ffe58a; animation: hjp-brille 1s ease-in-out infinite alternate; }
+.hjp-fleche:disabled { cursor: default; }
+@keyframes hjp-brille { to { box-shadow: 0 0 0 3px #fff, 0 0 22px 8px #ffd23f; } }
+.hjp-message-plateau { display: none; }
+
+/* —— La partie éclair (sans plateau) —— */
+.hjp-eclair { background: var(--hjp-feutre); border-radius: 8px; padding: 18px; text-align: center; color: var(--hjp-encre); }
+.hjp-or .hjp-eclair { color: #fbf6e7; }
+.hjp-eclair-titre { font-size: 1.4rem; font-weight: 800; letter-spacing: .04em; color: var(--hjp-accent); margin: 0 0 6px; }
+.hjp-or .hjp-eclair-titre { color: var(--hjp-or-clair); }
+.hjp-faces { list-style: none; padding: 0; margin: 12px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; max-width: 640px; }
+.hjp-faces li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: var(--hjp-creme); color: #2a2a22; text-align: left; font-weight: 600; font-size: .88rem; }
+.hjp-faces b { flex: none; width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; color: #fff; background: var(--c, #8a8170); }
+
+/* —— La carte de la question (par-dessus le plateau sur grand écran) —— */
+.hjp-carte { display: none; }
+.hjp-carte.ouverte { display: block; position: absolute; inset: 4% 7%; z-index: 20; overflow: auto; background: var(--hjp-creme); border-radius: 14px;
+  border: 2px solid var(--hjp-or); box-shadow: 0 16px 40px rgba(0, 0, 0, .4); animation: hjp-carte .35s ease-out; }
+@keyframes hjp-carte { from { transform: translateY(16px) scale(.96); opacity: 0; } }
+.hjp-carte-dedans { padding: 16px 18px; color: #2a2a22; }
+.hjp-carte h3 { margin: 6px 0 10px; font-size: 1.15rem; }
+.hjp-bandeau { margin: -16px -18px 10px; padding: 8px 18px; background: var(--c); color: #fff; font-weight: 700; letter-spacing: .02em; border-radius: 12px 12px 0 0; }
+.hjp-qui-repond { margin: 0; font-weight: 600; color: var(--hjp-accent); }
+.hjp-minuteur { display: flex; align-items: center; gap: 10px; margin: 4px 0 12px; }
+.hjp-sablier { flex: 1; height: 8px; border-radius: 4px; background: #e6dcc2; overflow: hidden; }
+.hjp-sablier i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #2e7d32, #8bc34a); }
+.hjp-minuteur.presse .hjp-sablier i { background: linear-gradient(90deg, #c62828, #ef6c00); }
+.hjp-secondes { font-weight: 700; min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.hjp-minuteur.presse .hjp-secondes { color: #c62828; }
+.hjp-choix-chapitres { display: grid; gap: 8px; }
+.hjp-choix-chapitre { font: inherit; font-weight: 700; text-align: left; padding: 10px 14px; border-radius: 10px; border: none; cursor: pointer; color: #fff; background: var(--c); box-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+.hjp-choix-chapitre:disabled { opacity: .6; cursor: default; }
+.hjp-annonce { text-align: center; padding-top: 30px; }
+
+/* —— Le panneau de droite : le tour, les joueurs, le dé —— */
+.hjp-panneau { background: var(--hjp-creme); border-radius: 14px; padding: 14px; border: 1px solid var(--hjp-or); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); color: #2a2a22; }
+.hjp-tour { margin: 0; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; color: var(--hjp-accent); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.hjp-rattrapage { font-size: .72rem; letter-spacing: 0; text-transform: none; font-weight: 600; opacity: .85; }
+.hjp-tour-barre { height: 6px; border-radius: 3px; background: #e6dcc2; margin: 6px 0 12px; overflow: hidden; }
+.hjp-tour-barre i { display: block; height: 100%; background: var(--hjp-or); transition: width .5s; }
+.hjp-joueurs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hjp-joueur { display: grid; grid-template-columns: 46px 1fr; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 10px; border: 1.5px solid transparent; }
+.hjp-joueur.actif { border-color: var(--hjp-or); background: color-mix(in srgb, var(--hjp-or) 10%, white); box-shadow: 0 2px 8px rgba(0, 0, 0, .1); }
+.hjp-nom { font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hjp-nom small { color: var(--hjp-accent); font-weight: 600; }
+.hjp-avancee { font-size: .8rem; color: #5d5a4f; }
+.hjp-barres { display: flex; gap: 3px; margin-top: 3px; }
+.hjp-barres span { flex: 1; height: 5px; border-radius: 3px; background: #e6dcc2; overflow: hidden; }
+.hjp-barres i { display: block; height: 100%; background: var(--c); transition: width .6s; }
+.hjp-equipe { font-size: .85rem; color: #5d5a4f; padding: 0 8px; }
+.hjp-zone-de { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e3d7b8; text-align: center; }
+.hjp-a-qui { font-weight: 700; margin: 0 0 6px; }
+.hjp-scene { --demi: 32px; width: 64px; height: 64px; margin: 4px auto 10px; perspective: 400px; position: relative; }
+.hjp-de { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(.2, .8, .25, 1); transform: rotateX(-20deg) rotateY(25deg); }
+.hjp-face { position: absolute; inset: 0; background: #fffdf5; border-radius: 13px; border: 2px solid #d8c9a0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 11px; box-shadow: inset 0 0 12px rgba(0, 0, 0, .12); }
+.hjp-face b { width: 12px; height: 12px; border-radius: 50%; background: #1d2a20; place-self: center; }
+.hjp-chiffre { position: absolute; right: -60px; top: 10px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 1.9rem; font-weight: 800; color: #fff;
+  background: var(--hjp-bouton); box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(0, 0, 0, .3); opacity: 0; pointer-events: none; }
+.hjp-chiffre.montre { animation: hjp-pop 1s ease-out forwards; }
+@keyframes hjp-pop { 0% { opacity: 0; transform: scale(.3); } 35% { opacity: 1; transform: scale(1.5); } 100% { opacity: 1; transform: scale(1); } }
+.hjp-bouton-de { font: inherit; font-size: 1.05rem; font-weight: 700; padding: 12px 22px; border-radius: 12px; border: none; cursor: pointer; color: #fff;
+  background: var(--hjp-bouton); box-shadow: 0 3px 0 var(--hjp-bouton-ombre); }
+.hjp-bouton-de:disabled { opacity: .5; cursor: default; }
+.hjp-message { margin: 10px 0 0; min-height: 1.3em; font-weight: 600; }
+
+/* —— Le choix des pions —— */
+.hjp-carte-pions { background: var(--hjp-creme); border-radius: 14px; padding: 18px; border: 1px solid var(--hjp-or); color: #2a2a22; max-width: 980px; margin: 0 auto; }
+.hjp-carte-pions h2 { margin: 0 0 4px; }
+.hjp-famille { margin: 12px 0 5px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--hjp-accent); font-weight: 700; }
+.hjp-grille-pions { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.hjp-bouton-pion { font: inherit; font-size: .78rem; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 4px; border-radius: 12px; border: 1.5px solid #ddd3bb; background: #fff; cursor: pointer; color: #2a2a22; }
+.hjp-bouton-pion.actif { border-color: var(--hjp-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hjp-or) 35%, transparent); }
+.hjp-bouton-pion:disabled { opacity: .3; cursor: default; }
+.hjp-couleurs { display: flex; flex-wrap: wrap; gap: 8px; }
+.hjp-couleurs button { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; background: var(--c); box-shadow: 0 0 0 1.5px #bbb; cursor: pointer; }
+.hjp-couleurs button.actif { box-shadow: 0 0 0 3px var(--hjp-accent); }
+.hjp-couleurs button:disabled { opacity: .2; cursor: default; }
+.hjp-ligne-apercu { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 16px 0 10px; }
+.hjp-apercu { width: 82px; height: 82px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--hjp-or); display: grid; place-items: center; }
+
+/* —— Petit écran (téléphone en hauteur) : un écran à la fois —— */
+@media (max-width: 760px) {
+  .hjp { padding: 10px; border-radius: 12px; width: auto; margin-left: 0; }
+  .hjp-table { grid-template-columns: 1fr; }
+  .hjp-entete { grid-template-columns: 1fr; }
+  .hjp-gauche { justify-self: center; }
+  .hjp-zone-plateau { max-width: none; }
+  .hjp-outils { flex-direction: row; justify-self: center; }
+  .hjp-chip { font-size: .74rem; max-width: 46%; }
+  .hjp-cadre { padding: 6px; }
+  /* 1. Les joueurs et le dé */
+  .hjp[data-phase="tableau"] .hjp-zone-plateau { display: none; }
+  /* 2. Le plateau : le pion avance, les carrefours */
+  .hjp[data-phase="plateau"] .hjp-panneau { display: none; }
+  .hjp[data-phase="plateau"] .hjp-message-plateau { display: block; text-align: center; font-weight: 700; margin: 0 0 8px; color: var(--hjp-accent); }
+  .hjp-or[data-phase="plateau"] .hjp-message-plateau { color: var(--hjp-or-clair); }
+  /* 3. La question, en plein écran */
+  .hjp[data-phase="question"] .hjp-panneau, .hjp[data-phase="question"] .hjp-cadre { display: none; }
+  .hjp-carte.ouverte { position: static; inset: auto; }
+}
+/* Partie éclair : la question s'affiche sous la légende du dé (pas de plateau à recouvrir). */
+.hjp-sans-plateau .hjp-carte.ouverte { position: static; inset: auto; margin-top: 12px; }
+
+/* —— Le niveau de questions (règle 4), choisi avec le pion : rien n'est coché d'avance —— */
+.hjp-niveaux { display: flex; flex-wrap: wrap; gap: 8px; }
+.hjp-niveau { display: grid; gap: 2px; text-align: left; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--hjp-vide); background: var(--hjp-creme); color: var(--hjp-encre); cursor: pointer; font: inherit; }
+.hjp-niveau small { opacity: .75; }
+.hjp-niveau[aria-pressed="true"] { border-color: var(--hjp-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hjp-accent) 25%, transparent); }
+.hjp-niv { font-size: .9em; }
+
+/* —— À plusieurs : le terrain s'habille aux couleurs du joueur du tour (jeux/tour-joueur.js) ; les couleurs des
+   chapitres ne changent pas. 🎨 Apparence : clair, ou sombre et chic. —— */
+.hjp.tour-a-plusieurs { --hjp-or: var(--vert); --hjp-accent: var(--vert); --hjp-logo: var(--vert); --hjp-or-clair: color-mix(in srgb, var(--couleur-tour) 45%, white);
+  --hjp-feutre: var(--surface); --hjp-creme: var(--surface); --hjp-coeur: var(--vert-clair); --hjp-vide: var(--surface-2);
+  --hjp-cadre: linear-gradient(135deg, color-mix(in srgb, var(--couleur-tour) 65%, white), var(--vert) 50%, color-mix(in srgb, var(--couleur-tour) 65%, white));
+  --hjp-bouton: linear-gradient(180deg, color-mix(in srgb, var(--couleur-tour) 85%, white), var(--vert)); --hjp-bouton-ombre: color-mix(in srgb, var(--vert) 55%, black);
+  --hjp-medaillon: radial-gradient(circle at 35% 30%, #fff, var(--vert-clair) 60%, color-mix(in srgb, var(--couleur-tour) 55%, white)); --hjp-medaillon-texte: var(--vert);
+  background: radial-gradient(110% 80% at 0% 0%, var(--t-fond1), transparent 70%), linear-gradient(160deg, var(--t-fond1), var(--t-fond2)); color: var(--t-encre);
+  transition: --t-fond1 .8s ease, --t-fond2 .8s ease; }
+.hjp-or.tour-a-plusieurs { --hjp-logo: color-mix(in srgb, var(--couleur-tour) 40%, white); --hjp-or-clair: color-mix(in srgb, var(--couleur-tour) 40%, white);
+  background: radial-gradient(110% 80% at 0% 0%, color-mix(in srgb, var(--couleur-tour) 40%, #101612), transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--couleur-tour) 30%, #0c120e), color-mix(in srgb, var(--couleur-tour) 14%, #060907)); color: #f4efe2; }
+.hjp.tour-a-plusieurs .hjp-plateau { background: radial-gradient(circle at 50% 50%, var(--surface), var(--surface-2)); }
+.hjp.tour-a-plusieurs .hjp-joueur.actif { border-color: var(--couleur-tour); background: var(--vert-clair); }
+
+.hjp { scroll-margin-top: 64px; }   /* sous la barre du site, quand le jeu se place à l'écran */

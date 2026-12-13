@@ -22,6 +22,7 @@ const ICONES = { entreprise: '🏢', atelier: '🔧', chantier: '🚧', hangar: 
 export async function afficher(main, [sousPage, id] = []) {
   if (sousPage === 'progression') return (await import('./prof-progression.js')).afficher(main);
   if (sousPage === 'module') return afficherModule(main, id);
+  if (sousPage === 'questions') return (await import('./prof-questions.js')).afficher(main);
   if (sousPage === 'jeux') return (await import('./prof-jeux.js')).afficher(main);   // idée 191 (séance « terrain de pétanque »)
   const classe = await D.classe();
   preparerTravailClasse(classe).catch(() => null);   // le vrai travail se lit pendant qu'on regarde l'accueil
@@ -64,9 +65,23 @@ export async function afficher(main, [sousPage, id] = []) {
       tuile({ href: '#/prof/progression', icone: '📊', titre: 'La progression de la classe', detail: 'Le tableau des résultats, avec des filtres par élève et par chapitre' }),
       tuile({ href: '#/prof/jeux', icone: '🎯', titre: 'Les jeux de la classe', detail: 'Qui a joué, à quoi, et les questions souvent ratées' }),
       tuile({ href: '#/proposer', icone: '📖', titre: 'Vérifier un cours', detail: 'Le cours comme l\'élève le voit, et ses exercices' }),
+      tuileQuestions(),
       tuile({ href: '#/creer', icone: '✍️', titre: 'Créer un exercice' }),
       tuile({ href: '#/stop-verifie', icone: '🛑', titre: 'Questions « Stop, vérifie ! »', detail: 'À garder ou à retirer' }),
       tuile({ href: '#/demandes', icone: '⛈️', titre: 'Documents demandés', detail: 'La tempête sur le village' })))));
+}
+
+// « Questions des jeux » (idée 214) : la pastille dit tout de suite s'il manque des cartes (comptées après l'affichage).
+function tuileQuestions() {
+  const pastille = h('span', { class: 'pastille-outil', role: 'status' }, '⏳ comptage…');
+  import('./prof-questions.js').then(async m => {
+    const n = m.chapitresIncomplets(await m.etatQuestions());
+    pastille.textContent = n ? `⚠️ ${n} chapitre${n > 1 ? 's' : ''} à compléter` : '✅ assez pour tous les jeux';
+    pastille.classList.toggle('alerte', !!n);
+  }).catch(() => { pastille.remove(); });
+  const t = tuile({ href: '#/prof/questions', icone: '🎲', titre: 'Questions des jeux', detail: 'Les vérifier, et voir s\'il y en a assez pour chaque jeu' });
+  t.append(pastille);
+  return t;
 }
 
 // Les cours d'un module, en tuiles.

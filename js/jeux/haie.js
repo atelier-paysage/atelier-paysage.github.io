@@ -7,6 +7,7 @@
 // { type: 'suivant', num } ; mêmes questions partout grâce à la graine).
 import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
+import { marquerTour, couleurJoueur } from './tour-joueur.js';
 
 const ARBUSTES = 10, ORAGE_MOYEN = 5;   // ORAGE : erreurs permises, selon le niveau choisi (jeux/objectifs.js, idée 190)
 
@@ -54,11 +55,13 @@ export function jouer(zone, { paquet, joueurs, fin, orage: ORAGE = ORAGE_MOYEN, 
     const boutons = ordre.map((o, i) => h('button', { type: 'button', class: 'reponse-duel', disabled: !aMoi, onclick: () => { if (!repondu) table.coup({ type: 'reponse', num, i }); } }, o.texte));
     courant = { repondre: i => repondre(ordre[i]), repondu: () => repondu };
     vider(zone,
-      h('div', { class: 'statut-jeu' }, h('span', { class: 'joueur a-toi' }, `🌳 ${plantes} / ${ARBUSTES}`), h('span', { class: 'joueur' }, `⛈️ ${orage} / ${ORAGE}`)),
+      h('div', { class: 'statut-jeu' }, h('span', { class: 'joueur a-toi' }, `🌳 ${plantes} / ${ARBUSTES}`), h('span', { class: 'joueur' }, `⛈️ ${orage} / ${ORAGE}`),
+        joueurs.length > 1 ? joueurs.map((j, i) => h('span', { class: ['joueur', 'pastille-joueur', i === qui && 'tour'], style: `--couleur-joueur:${couleurJoueur(i)}` }, j)) : null),
       h('div', { class: 'carte haie' },
         h('div', { class: 'cadre-haie', html: dessinHaie(plantes, orage, ORAGE) }),
         joueurs.length > 1 ? h('p', { class: 'a-qui' }, table.enLigne ? (aMoi ? 'À toi de répondre (pour l’équipe)' : `${joueurs[qui]} répond pour l’équipe…`) : `À ${joueurs[qui]} de répondre (pour l’équipe)`) : null,
         h('h3', {}, qu.question), h('div', { class: 'reponses-duel' }, boutons), retour));
+    marquerTour(zone, { joueurs, qui, table, equipe: true, pastilles: false });
   }
   table.surCoup(c => {
     if (!courant || c.num !== num) return;

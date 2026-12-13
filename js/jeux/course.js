@@ -10,6 +10,7 @@
 // Le premier au portail gagne ; sinon, après 10 tours, le plus avancé gagne. Score = la case atteinte (classement).
 import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
+import { marquerTour, COULEURS_JOUEURS } from './tour-joueur.js';
 
 const CASES = 30, PAR_RANG = 6, TOURS_MAX = 10;
 const MONTEES = { 3: 8, 10: 13, 16: 19, 22: 25 };       // pied de l'échelle → haut
@@ -17,7 +18,7 @@ const DESCENTES = { 14: 9, 20: 15, 26: 21 };            // haut de l'échelle ca
 const SPECIALES = { 5: 'pouce', 18: 'pouce', 23: 'limace', 7: 'defi', 17: 'defi', 24: 'defi', 11: 'piege', 27: 'piege', 4: 'surprise', 12: 'surprise' };
 const ICONES = { pouce: '🌱', limace: '🐌', defi: '⭐', piege: '⚠️', surprise: '❓' };
 const FONDS = { pouce: '#cfe8b8', limace: '#f3d9c8', defi: '#fff0b3', piege: '#f6c9c0', surprise: '#dcd3f2' };
-const COULEURS = ['#d0343c', '#3a6f9a', '#e8b84a', '#5f9a40', '#9b5fc0', '#e8742c', '#2fa39a', '#7a5230'];
+const COULEURS = COULEURS_JOUEURS;   // les couleurs des joueurs, les mêmes dans tous les jeux (jeux/tour-joueur.js)
 const POINTS_DE = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
 const ORIENTATION = { 1: [0, 0], 6: [0, 180], 2: [0, -90], 5: [0, 90], 3: [-90, 0], 4: [90, 0] };   // face → rotation du cube
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -80,7 +81,7 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
     return `<svg class="plateau-course" viewBox="0 0 360 282" role="img" aria-label="Plateau de la course">${s}</svg>`;
   }
   const redessiner = () => { const c = zone.querySelector('.cadre-plateau'); if (c) c.innerHTML = plateau(); const l = zone.querySelector('.legende-course'); if (l) l.replaceWith(legende()); };
-  const legende = () => h('div', { class: 'legende-course' }, joueurs.map((j, i) => h('span', { class: ['joueur', i === qui && 'a-toi'] },
+  const legende = () => h('div', { class: 'legende-course' }, joueurs.map((j, i) => h('span', { class: ['joueur', i === qui && 'a-toi', joueurs.length > 1 && 'pastille-joueur', joueurs.length > 1 && 'sans-point', joueurs.length > 1 && i === qui && 'tour'], style: `--couleur-joueur:${COULEURS[i]}` },
     h('span', { class: 'pion', style: `background:${COULEURS[i]}` }), `${j} : case ${positions[i]}${passeTour[i] ? ' ⛈️' : ''}`)));
 
   // Le pion avance (ou recule) case par case, vite.
@@ -127,6 +128,7 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
     vider(zone, h('div', { class: 'statut-jeu' }, h('span', { class: 'message' }, `Tour ${tour} / ${TOURS_MAX}`)), legende(),
       h('div', { class: 'carte course' }, h('div', { class: 'course-haut' }, h('div', { class: 'cadre-plateau', html: plateau() }), action)),
       h('p', { class: 'legende-cases doux petit' }, '🪜 échelle : on monte · échelle rouge cassée : on glisse · 🌱 +2 · 🐌 −2 · ⭐ défi · ⚠️ piège · ❓ surprise'));
+    marquerTour(zone, { joueurs, qui, table, couleurs: COULEURS, pastilles: false });
     if (passe) {
       vider(action, h('p', { class: 'a-qui' }, passe), h('button', { type: 'button', class: 'bouton principal', disabled: !monTour, onclick: () => jouerCoup('suite') }, 'Joueur suivant →'));
       attendre('suite', () => suivantJoueur());

@@ -12,6 +12,7 @@
 import { h, vider } from '../dom.js';
 import * as D from '../donnees.js';
 import { melanger } from './paquet.js';
+import { marquerTour } from './tour-joueur.js';
 
 const MAX_QUESTIONS_COOP = 6;
 
@@ -48,7 +49,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, categorie = null
       const repond = (carte, cle) => carte.oui.includes(cle);
       const plusDeQuestions = () => coop && posees.length >= MAX_QUESTIONS_COOP;
       const tourSuivant = () => { if (joueurs.length > 1) qui = (qui + 1) % joueurs.length; };
-      const majAQui = () => { aQuiTexte.textContent = finie ? '' : joueurs.length > 1 ? `Au tour de ${joueurs[qui]}${coop ? ' (pour l’équipe)' : ''}` : 'À toi'; };
+      const majAQui = () => { aQuiTexte.textContent = finie ? '' : joueurs.length > 1 ? `Au tour de ${joueurs[qui]}${coop ? ' (pour l’équipe)' : ''}` : 'À toi'; marquerTour(zone, { joueurs, qui, table, equipe: coop, pastilles: !coop }); };
 
       const dessinerStatut = () => vider(statut,
         joueurs.length > 1 && !coop ? joueurs.map((j, i) => h('span', { class: ['joueur', i === qui && 'a-toi'] }, `${j} : ${scores[i]}`)) : h('span', { class: 'joueur a-toi' }, coop ? `Équipe · ${posees.length} / ${MAX_QUESTIONS_COOP} questions` : `Points : ${scores[0]}`),

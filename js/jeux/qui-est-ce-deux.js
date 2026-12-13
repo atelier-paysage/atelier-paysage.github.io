@@ -8,6 +8,7 @@
 import { h, vider } from '../dom.js';
 import { sha256 } from '../en-commun.js';
 import { comprendre } from './qui-est-ce.js';
+import { marquerTour } from './tour-joueur.js';
 
 const MANCHES = 3;
 
@@ -80,6 +81,7 @@ export function jouerADeux(zone, { paquets, joueurs, fin, table, categorie }) {
           h('label', {}, `❓ Ta question pour ${joueurs[autre]} (réponse oui ou non)`),
           h('div', { class: 'ligne-question' }, champ, h('button', { type: 'submit', class: 'bouton principal', disabled: !aMoi }, 'Demander'))),
         h('ul', { class: 'historique-qui' }, historique.map(x => h('li', {}, x)))));
+    marquerTour(zone, { joueurs, qui: enAttente ? 1 - enAttente.joueur : qui, table });   // une question en attente : c'est à l'autre de répondre
   }
 
   function nouvelleManche() {

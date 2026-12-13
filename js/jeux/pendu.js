@@ -9,6 +9,7 @@
 // { type: 'suivant', mot } ; mêmes mots partout grâce à la graine).
 import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
+import { marquerTour } from './tour-joueur.js';
 
 const normal = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
 const ALPHABET = 'AZERTYUIOPQSDFGHJKLMWXCVBN'.split('');      // dans l'ordre du clavier, plus facile à repérer
@@ -78,6 +79,7 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
       else { indice.className = 'pendu-indice'; indice.textContent = `💡 L’indice apparaîtra après ${SEUIL_INDICE} erreurs (encore ${SEUIL_INDICE - erreurs}).`; }
       vider(statut, joueurs.length > 1 ? joueurs.map((j, i) => h('span', { class: ['joueur', i === tour && 'a-toi'] }, `${j} : ${scores[i]}`)) : h('span', { class: 'joueur a-toi' }, `Points : ${scores[0]}`),
         h('span', { class: 'message' }, `Mot ${n + 1} / ${mots.length}`));
+      marquerTour(zone, { joueurs, qui: tour, table });
     };
     const faireTomber = () => arbre.querySelector(`.touffe[data-i="${MAX_ERREURS - erreurs}"]`)?.classList.add('tombe');
     const finir = (trouve) => {
@@ -87,6 +89,7 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
       message.textContent = trouve ? `Bravo ${joueurs[tour]} ! « ${mot} » (+3)` : `Le mot était « ${mot} ».`;
       suivant.hidden = false; if (!table.enLigne || table.peutJouer(tour)) suivant.focus();
       tour = (tour + 1) % joueurs.length;
+      marquerTour(zone, { joueurs, qui: tour, table });
     };
     const jouerLettre = (l, joueur) => {
       if (joueur !== tour || essayees.has(l) || !suivant.hidden) return;

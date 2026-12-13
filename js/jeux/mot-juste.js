@@ -7,6 +7,7 @@
 //   - « Fin de partie » arrête le jeu à tout moment et compte les points (seule façon de finir une partie libre).
 import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
+import { marquerTour } from './tour-joueur.js';
 
 const normal = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[’']/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(le|la|les|l|un|une) /, '');
@@ -61,6 +62,7 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
         deux ? h('p', { class: 'a-qui' }, table.enLigne && !moi ? `${joueurs[qui]} écrit le mot…` : `À ${table.enLigne ? 'toi' : joueurs[qui]} d'écrire le mot`) : null,
         h('h3', {}, def), h('div', { class: 'ligne-mot-juste' }, champ, boutonValider), boutonIndice, retour,
         h('div', { class: 'actions-village' }, h('span', { class: 'suite-mot-juste' }), boutonFin())));
+    marquerTour(zone, { joueurs, qui, table });
     if (moi) champ.focus();
     zone._retour = retour; zone._champ = champ; zone._propre = propre;
   }

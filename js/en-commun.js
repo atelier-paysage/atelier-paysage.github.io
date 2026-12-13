@@ -315,3 +315,18 @@ export async function rangerResultatSeul(r) {
     return rep.ok || rep.status === 409;
   } catch { return false; }
 }
+
+// ——— 7. Le MINUTEUR de l'Horti’Jardi Poursuit (Anthony, 13/12/2026) ———
+// À la fin d'une partie, on range seulement deux nombres (questions posées, réponses hors délai) : ni code, ni nom.
+// Cela permet de prévenir le professeur si beaucoup d'élèves manquent de temps (jeux/hjp-minuteur.js).
+export async function rangerMinuteur({ questions, depasses }) {
+  const b = await base();
+  if (!b || !questions) return false;
+  const id = `minuteur-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
+  const propre = { id, type: 'minuteur', date: new Date().toISOString(), jeu: 'trivial', questions, depasses };
+  try {
+    const rep = await fetch(`${b.racine}/parties?documentId=${encodeURIComponent(id)}&key=${encodeURIComponent(b.cle)}`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(champs({ json: JSON.stringify(propre), date: propre.date })) });
+    return rep.ok;
+  } catch { return false; }
+}

@@ -559,3 +559,55 @@ html[data-calme="oui"] .record-memory.nouveau { animation: none; }
 .rang-memory { font-size: 1.15rem; font-weight: 700; text-align: center; padding: 10px 14px; border-radius: 12px; background: #E6F1FB; color: #0C447C; }
 .rang-memory.doux { background: transparent; font-weight: 400; }
 .rang-memory.premier { background: #ffe08a; color: #6b3d00; box-shadow: 0 0 0 3px #e0a43a; }
+
+/* —— À qui le tour ? Règle de base de tous les jeux à plusieurs (jeux/tour-joueur.js, 13/12/2026) —— */
+.tour-a-plusieurs { position: relative; border-radius: 16px; padding: 12px; box-shadow: inset 0 0 0 6px var(--couleur-tour), inset 0 0 26px 8px var(--couleur-tour);
+  transition: box-shadow .5s; animation: tour-cadre 2.2s ease-in-out infinite; }
+@keyframes tour-cadre { 0%, 100% { box-shadow: inset 0 0 0 6px var(--couleur-tour), inset 0 0 16px 5px var(--couleur-tour); }
+  50% { box-shadow: inset 0 0 0 8px var(--couleur-tour), inset 0 0 32px 12px var(--couleur-tour); } }
+.badge-tour { display: flex; flex-direction: column; align-items: center; width: fit-content; margin: 2px auto 10px; padding: 5px 18px; border-radius: 99px;
+  background: var(--couleur-joueur); color: #fff; box-shadow: 0 3px 12px color-mix(in srgb, var(--couleur-joueur) 55%, transparent); text-align: center;
+  animation: tour-badge 1.4s ease-in-out infinite; }
+.badge-tour b { font-size: 1.1rem; }
+.badge-tour span { font-size: .85rem; opacity: .95; }
+.badge-tour.attente { background: #fff; color: var(--couleur-joueur); border: 2px solid var(--couleur-joueur); animation: none; }
+@keyframes tour-badge { 0%, 100% { transform: translateY(0) scale(1); filter: brightness(1); } 50% { transform: translateY(-3px) scale(1.05); filter: brightness(1.2); } }
+.pastille-joueur { border: 2px solid var(--couleur-joueur) !important; }
+.pastille-joueur::before { content: ''; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--couleur-joueur); margin-right: 6px; vertical-align: middle; }
+.pastille-joueur.tour { background: var(--couleur-joueur) !important; color: #fff !important; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--couleur-joueur); }
+.pastille-joueur.tour::before { background: #fff; }
+.annonce-tour { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(255, 255, 255, .55); border-radius: inherit; cursor: pointer;
+  animation: tour-annonce 1.7s ease forwards; }
+.annonce-tour > div { display: grid; text-align: center; padding: 18px 40px; border-radius: 18px; background: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, .3); border: 4px solid var(--couleur-joueur); }
+.annonce-tour small { font-size: 1.1rem; color: #445; }
+.annonce-tour b { font-size: clamp(2rem, 5vw, 3.4rem); color: var(--couleur-joueur); line-height: 1.1; }
+@keyframes tour-annonce { 0% { opacity: 0; } 12% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
+html[data-calme="oui"] .tour-a-plusieurs, html[data-calme="oui"] .badge-tour, html[data-calme="oui"] .annonce-tour { animation: none; }
+
+.pastille-joueur.sans-point::before { display: none; }
+.legende-course .pastille-joueur { padding: 3px 10px; border-radius: 99px; }
+
+/* —— Le terrain de jeu aux couleurs du joueur du tour (jeux/tour-joueur.js, modele()) : fond en dégradé, cartes nuancées,
+   bordures et boutons assortis ; le passage d'un joueur à l'autre se fait en douceur. —— */
+@property --t-fond1 { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --t-fond2 { syntax: '<color>'; inherits: true; initial-value: transparent; }
+.tour-a-plusieurs { background: radial-gradient(120% 90% at 0% 0%, var(--t-fond1), transparent 70%), linear-gradient(160deg, var(--t-fond1), var(--t-fond2));
+  color: var(--t-encre); transition: --t-fond1 .8s ease, --t-fond2 .8s ease, box-shadow .5s; }
+.tour-a-plusieurs .carte { background: linear-gradient(180deg, var(--surface), var(--surface-2)); border-color: var(--trait); color: var(--texte);
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--couleur-tour) 18%, transparent); transition: background .6s, border-color .6s; }
+.tour-a-plusieurs h3, .tour-a-plusieurs h2 { color: var(--t-encre); }
+.tour-a-plusieurs .a-qui, .tour-a-plusieurs .statut-jeu .message { color: var(--vert); }
+.tour-a-plusieurs .reponse-duel { background: var(--surface); border-color: var(--trait); color: var(--texte); }
+.tour-a-plusieurs .reponse-duel:hover:not(:disabled) { border-color: var(--vert); background: var(--vert-clair); }
+.tour-a-plusieurs .bouton.principal { background: linear-gradient(180deg, color-mix(in srgb, var(--vert) 82%, white), var(--vert)); color: var(--sur-vert);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--vert) 60%, black); border: none; }
+/* Juste et faux gardent leur sens, quelle que soit la couleur du joueur. */
+.tour-a-plusieurs .reponse-duel.bonne { border-color: #4f9a3c; background: #e3f3dc; color: #1f3b16; }
+:root[data-nuit="oui"] .tour-a-plusieurs .reponse-duel.bonne { background: #1f3b1a; color: #dff3d6; }
+/* Le Memory à plusieurs : son grand dégradé prend aussi les couleurs du joueur du tour. */
+.mem-jeu.mem-a-plusieurs { background: radial-gradient(90% 80% at 15% 10%, var(--t-fond1), transparent 70%),
+  linear-gradient(125deg, var(--t-fond2), color-mix(in srgb, var(--couleur-tour) 45%, var(--t-fond2)) 55%, var(--t-fond1)); background-size: 100% 100%;
+  transition: --t-fond1 .8s ease, --t-fond2 .8s ease; }
+
+/* Un bouton caché reste caché (« Question suivante » avant la réponse : la règle .bouton l’affichait quand même). */
+.bouton[hidden] { display: none; }

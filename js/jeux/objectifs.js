@@ -30,7 +30,7 @@ const OBJECTIFS = {
   haie: { v: { facile: 7, moyen: 5, difficile: 3 }, option: 'orage',
     texte: v => `10 arbustes dans la haie avant ${v} erreurs` },
   trivial: { v: { facile: 55, moyen: 40, difficile: 30 }, option: 'questionsCoop',
-    texte: v => `remplissez le camembert de l’équipe (3 bonnes réponses par chapitre) en ${v} questions au plus` },
+    texte: v => `remplissez la rosace de l’équipe (3 bonnes réponses par chapitre) en ${v} questions au plus` },
 };
 
 export const aDesNiveaux = jeu => jeu in OBJECTIFS;

@@ -4,6 +4,7 @@
 // c'est le tour peut répondre ; les autres voient sa réponse s'afficher.
 import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
+import { marquerTour } from './tour-joueur.js';
 
 export function jouer(zone, { paquet, joueurs, parJoueur = 5, fin, table = creerTable({ joueurs }) }) {
   const total = parJoueur * joueurs.length;
@@ -29,6 +30,7 @@ export function jouer(zone, { paquet, joueurs, parJoueur = 5, fin, table = creer
         h('h3', {}, q.question),
         h('div', { class: 'reponses-duel' }, reponses),
         retour, suivant));
+    marquerTour(zone, { joueurs, qui, table });
   }
 
   table.surCoup(c => {
