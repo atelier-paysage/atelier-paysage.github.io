@@ -64,14 +64,17 @@
           "detail": "Les dates de tes périodes en entreprise."
         },
         {
-          "titre": "Convention de stage",
-          "detail": "Le contrat entre le lycée, l'entreprise et toi.",
-          "a_rendre": true
-        },
-        {
           "titre": "Fiche de suivi de stage",
           "detail": "À faire remplir par ton maître de stage.",
           "a_rendre": true
+        }
+      ],
+      "parties": [
+        {
+          "id": "pfmp-stages",
+          "titre": "PFMP (stages)",
+          "visible": true,
+          "icone": "🧑‍🌾"
         }
       ]
     }
