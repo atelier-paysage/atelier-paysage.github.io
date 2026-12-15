@@ -1,0 +1,1246 @@
+{
+ "largeur": 1280,
+ "hauteur": 800,
+ "date": "2026-12-15T09:30:06.306Z",
+ "captures": [
+  {
+   "img": "demo-accueil.jpg",
+   "cle": "accueil",
+   "etape": -1,
+   "point": -1,
+   "bulle": null
+  },
+  {
+   "img": "demo-e00-intro.jpg",
+   "cle": "etape:0",
+   "etape": 0,
+   "point": -1,
+   "kicker": "Étape 1 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 260,
+    "width": 520,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e00-00.jpg",
+   "cle": "page::titre",
+   "etape": 0,
+   "point": 0,
+   "kicker": "Étape 1 sur 13 · 1 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 10,
+    "top": 80.78125,
+    "width": 380,
+    "height": 291.609375
+   }
+  },
+  {
+   "img": "demo-e00-01.jpg",
+   "cle": "page::batiments",
+   "etape": 0,
+   "point": 1,
+   "kicker": "Étape 1 sur 13 · 2 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 10,
+    "top": 381.0625,
+    "width": 380,
+    "height": 267.609375
+   }
+  },
+  {
+   "img": "demo-e00-02.jpg",
+   "cle": "page::alerte",
+   "etape": 0,
+   "point": 2,
+   "kicker": "Étape 1 sur 13 · 3 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 10,
+    "top": 340.109375,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e00-03.jpg",
+   "cle": "page::feuilles",
+   "etape": 0,
+   "point": 3,
+   "kicker": "Étape 1 sur 13 · 4 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 20.59375,
+    "top": 77.390625,
+    "width": 380,
+    "height": 267.609375
+   }
+  },
+  {
+   "img": "demo-e00-04.jpg",
+   "cle": "page::sante",
+   "etape": 0,
+   "point": 4,
+   "kicker": "Étape 1 sur 13 · 5 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 302.390625,
+    "top": 66.828125,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e00-05.jpg",
+   "cle": "page::vitrine",
+   "etape": 0,
+   "point": 5,
+   "kicker": "Étape 1 sur 13 · 6 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 475.625,
+    "top": 77.390625,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e00-06.jpg",
+   "cle": "page::bilan",
+   "etape": 0,
+   "point": 6,
+   "kicker": "Étape 1 sur 13 · 7 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 428,
+    "top": 199.046875,
+    "width": 380,
+    "height": 267.609375
+   }
+  },
+  {
+   "img": "demo-e00-07.jpg",
+   "cle": "page::barre",
+   "etape": 0,
+   "point": 7,
+   "kicker": "Étape 1 sur 13 · 8 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 450,
+    "top": 369.703125,
+    "width": 380,
+    "height": 291.609375
+   }
+  },
+  {
+   "img": "demo-e00-08.jpg",
+   "cle": "page::afaire",
+   "etape": 0,
+   "point": 8,
+   "kicker": "Étape 1 sur 13 · 9 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 241.875,
+    "top": 425.703125,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e00-09.jpg",
+   "cle": "page::aide",
+   "etape": 0,
+   "point": 9,
+   "kicker": "Étape 1 sur 13 · 10 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 637.46875,
+    "top": 425.703125,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e00-10.jpg",
+   "cle": "page::commentaire",
+   "etape": 0,
+   "point": 10,
+   "kicker": "Étape 1 sur 13 · 11 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 719.796875,
+    "top": 449.703125,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e00-11.jpg",
+   "cle": "page::zoom",
+   "etape": 0,
+   "point": 11,
+   "kicker": "Étape 1 sur 13 · 12 / 12",
+   "centre": false,
+   "bulle": {
+    "left": 890,
+    "top": 270.390625,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e01-intro.jpg",
+   "cle": "etape:1",
+   "etape": 1,
+   "point": -1,
+   "kicker": "Étape 2 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 272,
+    "width": 520,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e01-01.jpg",
+   "cle": "page::pepiniere",
+   "etape": 1,
+   "point": 1,
+   "kicker": "Étape 2 sur 13 · 1 / 2",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 351.359375,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e01-02.jpg",
+   "cle": "page::espece",
+   "etape": 1,
+   "point": 2,
+   "kicker": "Étape 2 sur 13 · 2 / 2",
+   "centre": false,
+   "bulle": {
+    "left": 187.875,
+    "top": 91.75,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e02-intro.jpg",
+   "cle": "etape:2",
+   "etape": 2,
+   "point": -1,
+   "kicker": "Étape 3 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 272,
+    "width": 520,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e02-01.jpg",
+   "cle": "page::tempete",
+   "etape": 2,
+   "point": 1,
+   "kicker": "Étape 3 sur 13 · 1 / 7",
+   "centre": false,
+   "bulle": {
+    "left": 450,
+    "top": 205.03125,
+    "width": 380,
+    "height": 291.609375
+   }
+  },
+  {
+   "img": "demo-e02-03.jpg",
+   "cle": "page:batiment/admin:entete",
+   "etape": 2,
+   "point": 3,
+   "kicker": "Étape 3 sur 13 · 2 / 7",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 358.6875,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e02-04.jpg",
+   "cle": "page:batiment/admin:document",
+   "etape": 2,
+   "point": 4,
+   "kicker": "Étape 3 sur 13 · 3 / 7",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 196.421875,
+    "width": 380,
+    "height": 267.609375
+   }
+  },
+  {
+   "img": "demo-e02-06.jpg",
+   "cle": "etape:2:6",
+   "etape": 2,
+   "point": 6,
+   "kicker": "Étape 3 sur 13 · 4 / 7",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 234.234375,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e02-07.jpg",
+   "cle": "page:batiment/admin:a-rendre",
+   "etape": 2,
+   "point": 7,
+   "kicker": "Étape 3 sur 13 · 5 / 7",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 93.390625,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e02-08.jpg",
+   "cle": "page:batiment/admin:deposer",
+   "etape": 2,
+   "point": 8,
+   "kicker": "Étape 3 sur 13 · 6 / 7",
+   "centre": false,
+   "bulle": {
+    "left": 173.828125,
+    "top": 203.359375,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e02-10.jpg",
+   "cle": "etape:2:10",
+   "etape": 2,
+   "point": 10,
+   "kicker": "Étape 3 sur 13 · 7 / 7",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 272,
+    "width": 520,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e03-intro.jpg",
+   "cle": "etape:3",
+   "etape": 3,
+   "point": -1,
+   "kicker": "Étape 4 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 272,
+    "width": 520,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e03-01.jpg",
+   "cle": "page:batiment:entete",
+   "etape": 3,
+   "point": 1,
+   "kicker": "Étape 4 sur 13 · 1 / 4",
+   "centre": false,
+   "bulle": {
+    "left": 450,
+    "top": 340.6875,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e03-02.jpg",
+   "cle": "page:batiment:carte",
+   "etape": 3,
+   "point": 2,
+   "kicker": "Étape 4 sur 13 · 2 / 4",
+   "centre": false,
+   "bulle": {
+    "left": 169.328125,
+    "top": 134.078125,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e03-03.jpg",
+   "cle": "page:batiment:nouveau",
+   "etape": 3,
+   "point": 3,
+   "kicker": "Étape 4 sur 13 · 3 / 4",
+   "centre": false,
+   "bulle": {
+    "left": 236.140625,
+    "top": 452.515625,
+    "width": 380,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e03-04.jpg",
+   "cle": "page:batiment:retour",
+   "etape": 3,
+   "point": 4,
+   "kicker": "Étape 4 sur 13 · 4 / 4",
+   "centre": false,
+   "bulle": {
+    "left": 115.34375,
+    "top": 123.6875,
+    "width": 380,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e04-intro.jpg",
+   "cle": "etape:4",
+   "etape": 4,
+   "point": -1,
+   "kicker": "Étape 5 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 260,
+    "width": 520,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e04-01.jpg",
+   "cle": "page:cours:titre",
+   "etape": 4,
+   "point": 1,
+   "kicker": "Étape 5 sur 13 · 1 / 10",
+   "centre": false,
+   "bulle": {
+    "left": 306.296875,
+    "top": 177.015625,
+    "width": 380,
+    "height": 267.609375
+   }
+  },
+  {
+   "img": "demo-e04-02.jpg",
+   "cle": "page:cours:niveaux",
+   "etape": 4,
+   "point": 2,
+   "kicker": "Étape 5 sur 13 · 2 / 10",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 231.828125,
+    "width": 380,
+    "height": 291.609375
+   }
+  },
+  {
+   "img": "demo-e04-03.jpg",
+   "cle": "page:cours:reglages",
+   "etape": 4,
+   "point": 3,
+   "kicker": "Étape 5 sur 13 · 3 / 10",
+   "centre": false,
+   "bulle": {
+    "left": 890,
+    "top": 302,
+    "width": 380,
+    "height": 315.609375
+   }
+  },
+  {
+   "img": "demo-e04-12.jpg",
+   "cle": "page:cours:aides-lecture",
+   "etape": 4,
+   "point": 12,
+   "kicker": "Étape 5 sur 13 · 4 / 10",
+   "centre": false,
+   "bulle": {
+    "left": 890,
+    "top": 302,
+    "width": 380,
+    "height": 315.609375
+   }
+  },
+  {
+   "img": "demo-e04-22.jpg",
+   "cle": "etape:4:22",
+   "etape": 4,
+   "point": 22,
+   "kicker": "Étape 5 sur 13 · 5 / 10",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 260,
+    "width": 520,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e04-23.jpg",
+   "cle": "page:cours:ecouter",
+   "etape": 4,
+   "point": 23,
+   "kicker": "Étape 5 sur 13 · 6 / 10",
+   "centre": false,
+   "bulle": {
+    "left": 781.9375,
+    "top": 276.640625,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e04-24.jpg",
+   "cle": "page:cours:encadre",
+   "etape": 4,
+   "point": 24,
+   "kicker": "Étape 5 sur 13 · 7 / 10",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 483.125,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e04-25.jpg",
+   "cle": "page:cours:mots",
+   "etape": 4,
+   "point": 25,
+   "kicker": "Étape 5 sur 13 · 8 / 10",
+   "centre": false,
+   "bulle": {
+    "left": 370.859375,
+    "top": 438.203125,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e04-26.jpg",
+   "cle": "page:cours:verifier",
+   "etape": 4,
+   "point": 26,
+   "kicker": "Étape 5 sur 13 · 9 / 10",
+   "centre": false,
+   "bulle": {
+    "left": 149.765625,
+    "top": 438.390625,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e04-27.jpg",
+   "cle": "page:cours:sommaire",
+   "etape": 4,
+   "point": 27,
+   "kicker": "Étape 5 sur 13 · 10 / 10",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 180.78125,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e05-intro.jpg",
+   "cle": "etape:5",
+   "etape": 5,
+   "point": -1,
+   "kicker": "Étape 6 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 272,
+    "width": 520,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e05-00.jpg",
+   "cle": "page:cours:controle",
+   "etape": 5,
+   "point": 0,
+   "kicker": "Étape 6 sur 13 · 1 / 3",
+   "centre": false,
+   "bulle": {
+    "left": 884,
+    "top": 492.390625,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e05-01.jpg",
+   "cle": "page:cours:consigne",
+   "etape": 5,
+   "point": 1,
+   "kicker": "Étape 6 sur 13 · 2 / 3",
+   "centre": false,
+   "bulle": {
+    "left": 193.4375,
+    "top": 316.09375,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e05-02.jpg",
+   "cle": "page:cours:verrou",
+   "etape": 5,
+   "point": 2,
+   "kicker": "Étape 6 sur 13 · 3 / 3",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 453.921875,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e06-intro.jpg",
+   "cle": "etape:6",
+   "etape": 6,
+   "point": -1,
+   "kicker": "Étape 7 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 284,
+    "width": 520,
+    "height": 171.609375
+   }
+  },
+  {
+   "img": "demo-e06-01.jpg",
+   "cle": "page:petanque:entete",
+   "etape": 6,
+   "point": 1,
+   "kicker": "Étape 7 sur 13 · 1 / 6",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 338.6875,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e06-02.jpg",
+   "cle": "page:petanque:jeux",
+   "etape": 6,
+   "point": 2,
+   "kicker": "Étape 7 sur 13 · 2 / 6",
+   "centre": false,
+   "bulle": {
+    "left": 884,
+    "top": 468.390625,
+    "width": 380,
+    "height": 267.609375
+   }
+  },
+  {
+   "img": "demo-e06-03.jpg",
+   "cle": "page:petanque:memory",
+   "etape": 6,
+   "point": 3,
+   "kicker": "Étape 7 sur 13 · 3 / 6",
+   "centre": false,
+   "bulle": {
+    "left": 50.25,
+    "top": 404.328125,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e06-04.jpg",
+   "cle": "page:petanque:revoir",
+   "etape": 6,
+   "point": 4,
+   "kicker": "Étape 7 sur 13 · 4 / 6",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 427.890625,
+    "width": 380,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e06-05.jpg",
+   "cle": "page:petanque:tournoi",
+   "etape": 6,
+   "point": 5,
+   "kicker": "Étape 7 sur 13 · 5 / 6",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 437.65625,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e06-06.jpg",
+   "cle": "page:petanque:classement",
+   "etape": 6,
+   "point": 6,
+   "kicker": "Étape 7 sur 13 · 6 / 6",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 37.171875,
+    "width": 380,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e07-intro.jpg",
+   "cle": "etape:7",
+   "etape": 7,
+   "point": -1,
+   "kicker": "Étape 8 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 260,
+    "width": 520,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e07-01.jpg",
+   "cle": "etape:7:1",
+   "etape": 7,
+   "point": 1,
+   "kicker": "Étape 8 sur 13 · 1 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 450,
+    "top": 449.578125,
+    "width": 380,
+    "height": 267.609375
+   }
+  },
+  {
+   "img": "demo-e07-03.jpg",
+   "cle": "etape:7:3",
+   "etape": 7,
+   "point": 3,
+   "kicker": "Étape 8 sur 13 · 2 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 143.96875,
+    "width": 380,
+    "height": 291.609375
+   }
+  },
+  {
+   "img": "demo-e07-05.jpg",
+   "cle": "etape:7:5",
+   "etape": 7,
+   "point": 5,
+   "kicker": "Étape 8 sur 13 · 3 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 351.625,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e07-07.jpg",
+   "cle": "etape:7:7",
+   "etape": 7,
+   "point": 7,
+   "kicker": "Étape 8 sur 13 · 4 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 209.078125,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e07-12.jpg",
+   "cle": "etape:7:12",
+   "etape": 7,
+   "point": 12,
+   "kicker": "Étape 8 sur 13 · 5 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 173.765625,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e07-13.jpg",
+   "cle": "etape:7:13",
+   "etape": 7,
+   "point": 13,
+   "kicker": "Étape 8 sur 13 · 6 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 245.296875,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e07-15.jpg",
+   "cle": "etape:7:15",
+   "etape": 7,
+   "point": 15,
+   "kicker": "Étape 8 sur 13 · 7 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 174.640625,
+    "width": 380,
+    "height": 291.609375
+   }
+  },
+  {
+   "img": "demo-e07-17.jpg",
+   "cle": "etape:7:17",
+   "etape": 7,
+   "point": 17,
+   "kicker": "Étape 8 sur 13 · 8 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 450,
+    "top": 442.90625,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e07-22.jpg",
+   "cle": "etape:7:22",
+   "etape": 7,
+   "point": 22,
+   "kicker": "Étape 8 sur 13 · 9 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 448.953125,
+    "width": 380,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e07-23.jpg",
+   "cle": "etape:7:23",
+   "etape": 7,
+   "point": 23,
+   "kicker": "Étape 8 sur 13 · 10 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 242.9375,
+    "width": 380,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e07-24.jpg",
+   "cle": "etape:7:24",
+   "etape": 7,
+   "point": 24,
+   "kicker": "Étape 8 sur 13 · 11 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 225.765625,
+    "top": 426.65625,
+    "width": 380,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e07-26.jpg",
+   "cle": "etape:7:26",
+   "etape": 7,
+   "point": 26,
+   "kicker": "Étape 8 sur 13 · 12 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 884,
+    "top": 516.390625,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e07-28.jpg",
+   "cle": "etape:7:28",
+   "etape": 7,
+   "point": 28,
+   "kicker": "Étape 8 sur 13 · 13 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 884,
+    "top": 468.390625,
+    "width": 380,
+    "height": 267.609375
+   }
+  },
+  {
+   "img": "demo-e07-30.jpg",
+   "cle": "etape:7:30",
+   "etape": 7,
+   "point": 30,
+   "kicker": "Étape 8 sur 13 · 14 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 884,
+    "top": 492.390625,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e07-32.jpg",
+   "cle": "etape:7:32",
+   "etape": 7,
+   "point": 32,
+   "kicker": "Étape 8 sur 13 · 15 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 884,
+    "top": 516.390625,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e07-36.jpg",
+   "cle": "etape:7:36",
+   "etape": 7,
+   "point": 36,
+   "kicker": "Étape 8 sur 13 · 16 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 18.34375,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e07-40.jpg",
+   "cle": "etape:7:40",
+   "etape": 7,
+   "point": 40,
+   "kicker": "Étape 8 sur 13 · 17 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 884,
+    "top": 420.390625,
+    "width": 380,
+    "height": 315.609375
+   }
+  },
+  {
+   "img": "demo-e07-47.jpg",
+   "cle": "etape:7:47",
+   "etape": 7,
+   "point": 47,
+   "kicker": "Étape 8 sur 13 · 18 / 18",
+   "centre": false,
+   "bulle": {
+    "left": 884,
+    "top": 468.390625,
+    "width": 380,
+    "height": 267.609375
+   }
+  },
+  {
+   "img": "demo-e08-intro.jpg",
+   "cle": "etape:8",
+   "etape": 8,
+   "point": -1,
+   "kicker": "Étape 9 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 284,
+    "width": 520,
+    "height": 171.609375
+   }
+  },
+  {
+   "img": "demo-e08-01.jpg",
+   "cle": "page:outils:grille",
+   "etape": 8,
+   "point": 1,
+   "kicker": "Étape 9 sur 13 · 1 / 2",
+   "centre": false,
+   "bulle": {
+    "left": 884,
+    "top": 492.390625,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e08-02.jpg",
+   "cle": "page:outils:plante",
+   "etape": 8,
+   "point": 2,
+   "kicker": "Étape 9 sur 13 · 2 / 2",
+   "centre": false,
+   "bulle": {
+    "left": 169.328125,
+    "top": 377.859375,
+    "width": 380,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e09-intro.jpg",
+   "cle": "etape:9",
+   "etape": 9,
+   "point": -1,
+   "kicker": "Étape 10 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 284,
+    "width": 520,
+    "height": 171.609375
+   }
+  },
+  {
+   "img": "demo-e09-01.jpg",
+   "cle": "page:progression:regle",
+   "etape": 9,
+   "point": 1,
+   "kicker": "Étape 10 sur 13 · 1 / 3",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 442.453125,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e09-02.jpg",
+   "cle": "page:progression:carte",
+   "etape": 9,
+   "point": 2,
+   "kicker": "Étape 10 sur 13 · 2 / 3",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 399.109375,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e09-03.jpg",
+   "cle": "page:progression:vitrine",
+   "etape": 9,
+   "point": 3,
+   "kicker": "Étape 10 sur 13 · 3 / 3",
+   "centre": false,
+   "bulle": {
+    "left": 145.609375,
+    "top": 197.0625,
+    "width": 380,
+    "height": 171.609375
+   }
+  },
+  {
+   "img": "demo-e10-intro.jpg",
+   "cle": "etape:10",
+   "etape": 10,
+   "point": -1,
+   "kicker": "Étape 11 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 284,
+    "width": 520,
+    "height": 171.609375
+   }
+  },
+  {
+   "img": "demo-e10-01.jpg",
+   "cle": "page:badges:vitrine",
+   "etape": 10,
+   "point": 1,
+   "kicker": "Étape 11 sur 13 · 1 / 3",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 467.78125,
+    "width": 380,
+    "height": 195.609375
+   }
+  },
+  {
+   "img": "demo-e10-02.jpg",
+   "cle": "page:badges:resume",
+   "etape": 10,
+   "point": 2,
+   "kicker": "Étape 11 sur 13 · 2 / 3",
+   "centre": false,
+   "bulle": {
+    "left": 442.5,
+    "top": 513.109375,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e10-03.jpg",
+   "cle": "page:badges:badge",
+   "etape": 10,
+   "point": 3,
+   "kicker": "Étape 11 sur 13 · 3 / 3",
+   "centre": false,
+   "bulle": {
+    "left": 162.5,
+    "top": 495.125,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e11-intro.jpg",
+   "cle": "etape:11",
+   "etape": 11,
+   "point": -1,
+   "kicker": "Étape 12 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 284,
+    "width": 520,
+    "height": 171.609375
+   }
+  },
+  {
+   "img": "demo-e11-00.jpg",
+   "cle": "page:prof:tableau",
+   "etape": 11,
+   "point": 0,
+   "kicker": "Étape 12 sur 13 · 1 / 4",
+   "centre": false,
+   "bulle": {
+    "left": 450,
+    "top": 490.328125,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e11-01.jpg",
+   "cle": "page:prof:niveau",
+   "etape": 11,
+   "point": 1,
+   "kicker": "Étape 12 sur 13 · 2 / 4",
+   "centre": false,
+   "bulle": {
+    "left": 547.296875,
+    "top": 341.515625,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e11-02.jpg",
+   "cle": "page:prof:attente",
+   "etape": 11,
+   "point": 2,
+   "kicker": "Étape 12 sur 13 · 3 / 4",
+   "centre": false,
+   "bulle": {
+    "left": 788.046875,
+    "top": 341.515625,
+    "width": 380,
+    "height": 219.609375
+   }
+  },
+  {
+   "img": "demo-e11-03.jpg",
+   "cle": "page:prof:questions",
+   "etape": 11,
+   "point": 3,
+   "kicker": "Étape 12 sur 13 · 4 / 4",
+   "centre": false,
+   "bulle": {
+    "left": 450,
+    "top": 234.71875,
+    "width": 380,
+    "height": 243.609375
+   }
+  },
+  {
+   "img": "demo-e12-intro.jpg",
+   "cle": "etape:12",
+   "etape": 12,
+   "point": -1,
+   "kicker": "Étape 13 sur 13",
+   "centre": true,
+   "bulle": {
+    "left": 380,
+    "top": 284,
+    "width": 520,
+    "height": 171.609375
+   }
+  },
+  {
+   "img": "demo-e12-00.jpg",
+   "cle": "page:referentiel:cappei",
+   "etape": 12,
+   "point": 0,
+   "kicker": "Étape 13 sur 13 · 1 / 1",
+   "centre": false,
+   "bulle": {
+    "left": 450,
+    "top": 324.5,
+    "width": 380,
+    "height": 267.609375
+   }
+  }
+ ]
+}

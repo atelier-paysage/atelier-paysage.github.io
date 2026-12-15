@@ -1,0 +1,5 @@
+qrcode-generator 1.4.4 — Kazuhiko Arase — licence MIT (http://www.opensource.org/licenses/mit-license.php)
+Source : paquet npm « qrcode-generator@1.4.4 » (fichier qrcode.js). Seul ajout : les 3 dernières lignes (export ES, UTF-8).
+Utilisé par l'éditeur de cours pour fabriquer les QR codes des encadrés (Arrêt vidéo, Podcast, Exercice en ligne…).
+Copyright (c) 2009 Kazuhiko Arase. Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software, to deal in the Software without restriction (MIT License).

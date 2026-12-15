@@ -11,6 +11,7 @@ import { OUTILS } from './outils.js';
 import { PAGES_EN_ATTENTE, surCetOrdinateur } from '../en-attente.js';
 import { nomChapitre } from './prof-progression.js';
 import { preparerTravailClasse } from './resultats-classe.js';
+import { sectionPresenter } from './demo-presenter.js';
 
 // Une tuile. eleve: true → la page s'ouvre dans le mode professeur (tout débloqué, en consultation).
 const tuile = ({ href, icone, titre, detail = '', eleve = false, pastille = null }) => h('a', { class: 'tuile-prof', href, onclick: eleve ? () => D.ouvrirModeProf() : null },
@@ -41,6 +42,8 @@ export async function afficher(main, [sousPage, id] = []) {
         h('p', { class: 'doux petit' }, 'Vos essais restent sur cet appareil : ils ne vont ni dans l\'Atelier ni dans les résultats de la classe.'),
         h('a', { class: 'bouton principal', href: '#/', onclick: () => D.ouvrirModeProf() }, 'Ouvrir le mode professeur')),
       sectionEspaceEleve(classe, null))),
+
+    sectionPresenter(classe),   // idée 218 : la démonstration du site (ouvrir, partager le lien, modifier les textes)
 
     section('🏡 Les modules', 'Choisissez un module : ses cours apparaissent en tuiles. Ouvrez un cours pour le vérifier et le modifier.',
       h('div', { class: 'tuiles-prof' }, (village.batiments ?? []).map(b => {

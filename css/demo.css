@@ -1,0 +1,100 @@
+/* MODE DÉMO (idée 218) : le guide posé sur le vrai site — pastilles, bulle, halo, barre, accueil, aperçus. */
+.mode-demo .nav-lien[href="#/connexion"] { display: none; }          /* « Quitter » : on reste dans la démonstration */
+
+/* Les pastilles bleues numérotées */
+.demo-calque { position: fixed; inset: 0; pointer-events: none; z-index: 1200; }
+.demo-pastille { position: fixed; pointer-events: auto; width: 28px; height: 28px; padding: 0; border: 2px solid #fff; border-radius: 50% 50% 50% 4px;
+  background: #3a6f9a; color: #fff; font: 800 .8rem "Segoe UI", system-ui, sans-serif; cursor: pointer; display: grid; place-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35); animation: demo-appel 2.4s ease-in-out infinite; transition: transform .15s; }
+.demo-pastille[hidden] { display: none; }
+.demo-pastille:hover, .demo-pastille:focus-visible { transform: scale(1.18); }
+.demo-pastille.vue { background: #3f6b35; animation: none; }
+.demo-pastille.active { background: #c9932b; transform: scale(1.25); animation: none; }
+@keyframes demo-appel { 50% { box-shadow: 0 0 0 7px rgba(58,111,154,.25), 0 2px 8px rgba(0,0,0,.35); } }
+
+/* Le halo autour de l'élément expliqué */
+.demo-halo { position: fixed; z-index: 1190; pointer-events: none; border-radius: 12px; opacity: 0; transition: all .25s ease;
+  box-shadow: 0 0 0 4px #f6d04a, 0 0 0 9999px rgba(15,25,15,.35); }
+.demo-halo.visible { opacity: 1; }
+
+/* La bulle d'explication */
+.demo-bulle { position: fixed; z-index: 1210; width: min(380px, calc(100vw - 20px)); background: #fffdf6; color: #1f2a1f; border: 3px solid #3a6f9a;
+  border-radius: 16px; padding: 12px 16px 12px; box-shadow: 0 14px 40px rgba(0,0,0,.35); font: 1rem/1.5 "Segoe UI", system-ui, sans-serif; animation: demo-entre .2s ease-out; }
+.demo-bulle[hidden] { display: none; }
+.demo-bulle.centre { width: min(520px, calc(100vw - 20px)); border-color: #3f6b35; }
+@keyframes demo-entre { from { opacity: 0; transform: translateY(6px); } }
+.demo-bulle-haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.demo-kicker { font-size: .8rem; font-weight: 700; color: #3a6f9a; text-transform: uppercase; letter-spacing: .04em; }
+.demo-bulle h3 { margin: 4px 0 6px; font-size: 1.15rem; color: #2f5228; }
+.demo-bulle p { margin: 0 0 10px; }
+.demo-bulle-pied { display: flex; gap: 8px; align-items: center; }
+.demo-espace { flex: 1; }
+.demo-ecouter { border: 1.5px solid #3a6f9a; background: #eef5fb; border-radius: 999px; width: 36px; height: 32px; cursor: pointer; font-size: 1rem; }
+
+/* Les boutons du guide */
+.demo-btn { border: 1.5px solid #cfd6c6; background: #fff; color: #1f2a1f; border-radius: 10px; padding: 6px 12px; font: 600 .92rem "Segoe UI", system-ui, sans-serif; cursor: pointer; min-height: 38px; }
+.demo-btn:hover:not(:disabled) { background: #f0ede4; }
+.demo-btn:disabled { opacity: .45; cursor: default; }
+.demo-btn.principal { background: #3f6b35; border-color: #3f6b35; color: #fff; }
+.demo-btn.principal:hover { background: #2f5228; }
+.demo-btn.actif { background: #e1ecf5; border-color: #3a6f9a; }
+.demo-btn.grand { min-height: 48px; padding: 10px 18px; font-size: 1rem; }
+
+/* La barre de la démonstration, en bas à gauche */
+.demo-barre { position: fixed; left: 8px; bottom: 8px; z-index: 1220; display: flex; flex-direction: column; align-items: stretch; gap: 5px; width: 150px;
+  padding: 6px 8px; background: rgba(255,253,246,.97); border: 2px solid #3a6f9a; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2); font: .88rem "Segoe UI", system-ui, sans-serif; color: #1f2a1f; }
+.demo-marque { font-size: 1.2rem; }
+.demo-etat { font-weight: 700; font-size: .8rem; line-height: 1.3; text-align: center; }
+.demo-marque { text-align: center; }
+.demo-barre .demo-btn { min-height: 34px; padding: 4px 10px; font-size: .85rem; }
+.demo-menu { position: absolute; left: calc(100% + 8px); bottom: 0; margin: 0; padding: 6px; list-style: none; width: 330px; max-height: 70vh; overflow-y: auto;
+  background: #fffdf6; border: 2px solid #3a6f9a; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.demo-menu button { width: 100%; text-align: left; border: 0; background: none; padding: 7px 8px; border-radius: 8px; cursor: pointer; font: .92rem "Segoe UI", system-ui, sans-serif; color: #1f2a1f; }
+.demo-menu button:hover { background: #e1ecf5; }
+.demo-menu b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #3a6f9a; color: #fff; font-size: .78rem; margin-right: 4px; }
+
+/* L'accueil de la démonstration */
+.demo-accueil { position: fixed; inset: 0; z-index: 1300; background: rgba(15,25,15,.55); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+.demo-accueil-carte { width: min(680px, 100%); background: #fffdf6; color: #1f2a1f; border-radius: 20px; padding: 26px 30px; box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  border-top: 8px solid #3f6b35; text-align: center; font: 1.02rem/1.6 "Segoe UI", system-ui, sans-serif; animation: demo-entre .35s ease-out; }
+.demo-accueil-carte h1 { margin: 6px 0 2px; font-size: 1.6rem; color: #2f5228; }
+.demo-accueil-carte p { text-align: left; margin: 10px 0; }
+.demo-accueil-carte .doux { text-align: center; color: #5b665a; margin-top: 0; }
+.demo-mots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+.demo-mots span { background: #e3eedb; border: 1px solid #3f6b35; border-radius: 999px; padding: 2px 11px; font-size: .8rem; font-weight: 600; }
+.demo-accueil-boutons { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+
+/* Les aperçus propres à la démonstration (espace professeur fictif, référentiel) */
+.demo-special { position: fixed; inset: 0; z-index: 1150; background: rgba(15,25,15,.45); display: grid; place-items: center; padding: 16px 16px 70px; overflow-y: auto; }
+.demo-special-carte { width: min(900px, 100%); background: #fff; color: #1f2a1f; border-radius: 18px; padding: 22px 26px; box-shadow: 0 20px 60px rgba(0,0,0,.35); font: 1rem/1.5 "Segoe UI", system-ui, sans-serif; }
+.demo-special h2 { margin: 0 0 4px; color: #2f5228; }
+.demo-special .doux { color: #5b665a; margin: 0 0 14px; }
+.demo-prof table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.demo-prof th { text-align: left; padding: 6px 8px; border-bottom: 2px solid #dcd7c9; color: #5b665a; font-size: .8rem; }
+.demo-prof td { padding: 7px 8px; border-bottom: 1px solid #ece8dc; }
+.demo-score { padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+.demo-score.ok { background: #e3eedb; } .demo-score.moyen { background: #f8eed7; } .demo-score.bas { background: #f6e1dc; }
+.demo-prof .questions { margin-top: 16px; padding: 10px 14px; border-radius: 12px; background: #f0ede4; }
+.demo-prof .questions h3 { margin: 0 0 4px; font-size: 1rem; }
+.demo-referentiel .domaine { margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: #f7f5ef; border-left: 5px solid #3f6b35; }
+.demo-referentiel h3 { margin: 0 0 6px; font-size: 1rem; }
+.demo-referentiel ul { margin: 0; padding-left: 18px; }
+.demo-referentiel li { margin: 4px 0; }
+
+@media (prefers-reduced-motion: reduce) { .demo-pastille, .demo-bulle, .demo-halo, .demo-accueil-carte { animation: none; transition: none; } }
+.demo-barre[hidden] { display: none; }
+.demo-etat { white-space: pre-line; }
+
+/* La souris animée qui montre le chemin */
+.demo-souris { position: fixed; left: 0; top: 0; z-index: 1260; pointer-events: none; will-change: transform; }
+.demo-souris[hidden] { display: none; }
+.demo-souris-fleche { position: absolute; left: -6px; top: -4px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+.demo-souris::before { content: ''; position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 3px solid #f6d04a; opacity: 0; transform: scale(.4); }
+.demo-souris.clic::before { animation: demo-clic .45s ease-out; }
+.demo-souris.clic .demo-souris-fleche { transform: scale(.88); }
+@keyframes demo-clic { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.6); } }
+.demo-souris-dire { position: absolute; left: 30px; top: 22px; white-space: nowrap; background: #1f2a1f; color: #fff; font: 700 .9rem "Segoe UI", system-ui, sans-serif;
+  padding: 5px 11px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.demo-souris-dire:empty { display: none; }
+.demo-souris.a-gauche .demo-souris-dire { left: auto; right: 14px; }
+.demo-calque[hidden] { display: none; }

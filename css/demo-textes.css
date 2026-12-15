@@ -1,0 +1,81 @@
+/* MODE DÉMO (idée 218) — « Présenter le site » (carte, partage du lien) et « Les textes de la démonstration ».
+   Chargé par js/pages/demo-presenter.js et js/pages/demo-textes.js (seulement dans l'espace professeur). */
+
+/* — La carte de l'espace professeur — */
+.dp-presenter { display: grid; grid-template-columns: 1fr minmax(220px, 330px); gap: 22px; align-items: center; }
+.dp-presenter h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.dp-presenter p { margin: 0 0 6px; }
+.dp-vignette { width: 100%; border-radius: 10px; border: 1px solid #e3ded0; display: block; }
+.dp-boutons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+.bouton.dp-bleu { background: #3a6f9a; border-color: #3a6f9a; color: #fff; }
+@media (max-width: 760px) { .dp-presenter { grid-template-columns: 1fr; } }
+
+/* — La fenêtre « Partager la démonstration » — */
+.dp-fond { position: fixed; inset: 0; z-index: 2000; background: rgba(15, 25, 15, .45); display: grid; place-items: center; padding: 16px; }
+.dp-carte { width: min(780px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--fond-carte, #fff); color: inherit; border-radius: 20px; padding: 22px 26px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.dp-carte h2 { margin: 0 0 12px; }
+.dp-grille { display: grid; grid-template-columns: 1fr 200px; gap: 22px; align-items: start; }
+.dp-etiquette { display: block; font-weight: 700; font-size: .9rem; margin: 10px 0 6px; }
+.dp-lien { display: flex; gap: 8px; }
+.dp-lien input { flex: 1; min-width: 0; border: 1.5px solid #cfd6c6; border-radius: 10px; padding: 8px 12px; font: .95rem Consolas, monospace; }
+.dp-message { width: 100%; border: 1.5px dashed #cfd6c6; border-radius: 12px; padding: 10px 12px; font: inherit; resize: vertical; }
+.dp-note { background: #e3eedb; color: #1f2a1f; border-radius: 10px; padding: 8px 12px; font-size: .9rem; margin: 12px 0 0; }
+.dp-qr { text-align: center; }
+.dp-qr-image svg { width: 190px; height: 190px; background: #fff; border-radius: 8px; }
+.dp-pied { text-align: right; margin-top: 12px; }
+@media (max-width: 640px) { .dp-grille { grid-template-columns: 1fr; } }
+@media print {
+  body.dp-impression > *:not(.dp-fond) { display: none !important; }
+  body.dp-impression .dp-fond { position: static; background: none; }
+  body.dp-impression .dp-carte { box-shadow: none; }
+  body.dp-impression .dp-boutons, body.dp-impression .dp-pied, body.dp-impression .dp-lien .bouton, body.dp-impression .dp-qr .bouton { display: none !important; }
+}
+
+/* — L'écran des textes — */
+main:has(.demo-textes) { max-width: 1560px; }
+.demo-textes { margin: 0 auto; padding-right: 48px; }   /* à droite : les boutons d’affichage du site */
+.dt-titre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+.dt-titre h1 { margin: 0; }
+.dt-titre p { flex-basis: 100%; margin: 0; }
+.dt-grille { display: grid; grid-template-columns: 290px 1fr; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .dt-grille { grid-template-columns: 1fr; } }
+.dt-liste { background: var(--fond-carte, #fff); border-radius: 14px; box-shadow: 0 1px 5px rgba(0,0,0,.08); overflow: auto; max-height: calc(100vh - 140px); position: sticky; top: 10px; }
+.dt-etape { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #f0ede4; background: none; padding: 8px 12px; font: inherit; font-size: .93rem; color: inherit; cursor: pointer; }
+.dt-etape:hover { background: #f6f3ea; }
+.dt-etape.ouverte { background: #eef5fb; font-weight: 700; }
+.dt-num { width: 24px; height: 24px; border-radius: 50%; background: #3a6f9a; color: #fff; display: grid; place-items: center; font-size: .75rem; font-weight: 800; flex: none; }
+.dt-bulles { list-style: none; margin: 0; padding: 0; }
+.dt-bulle { display: block; width: 100%; text-align: left; border: 0; border-left: 4px solid transparent; background: none; padding: 5px 12px 5px 40px; font: inherit; font-size: .86rem; color: inherit; cursor: pointer; }
+.dt-bulle:hover { background: #f6f3ea; }
+.dt-bulle.choisie { background: #fdf3d2; font-weight: 700; border-left-color: #c9932b; }
+.dt-modif { color: #c9932b; }
+.dt-droite { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.dt-formulaire { display: grid; grid-template-columns: 1fr minmax(280px, 380px); gap: 16px; }
+@media (max-width: 1100px) { .dt-formulaire { grid-template-columns: 1fr; } }
+.dt-form-gauche, .dt-form-droite { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dt-k { font-size: .75rem; font-weight: 800; color: #3a6f9a; letter-spacing: .04em; text-transform: uppercase; }
+.dt-etiquette { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 700; }
+.dt-champ { border: 1.5px solid #cfd6c6; border-radius: 10px; padding: 8px 10px; font: inherit; font-weight: 400; font-size: .95rem; width: 100%; resize: vertical; line-height: 1.45; }
+.dt-compteur { font-size: .8rem; text-align: right; opacity: .8; }
+.dt-compteur.attention { color: #a3541a; opacity: 1; font-weight: 700; }
+.dt-apercu { border: 3px solid #3a6f9a; border-radius: 14px; padding: 8px 12px; background: #fffdf6; color: #1f2a1f; font-size: .88rem; }
+.dt-apercu h3 { margin: 2px 0 4px; font-size: 1rem; color: #2f5228; }
+.dt-apercu p { margin: 0 0 6px; }
+.dt-etat { font-size: .85rem; background: #fdf3d2; color: #1f2a1f; border-radius: 8px; padding: 6px 10px; margin: 0; }
+.dt-etat.doux { background: #f0ede4; }
+.dt-boutons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.dt-message { font-size: .88rem; font-weight: 600; margin: 0; color: #2f5228; }
+.dt-message:empty { display: none; }
+.dt-scene-tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.dt-cadre { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid #e3ded0; background: #ddd; }
+.dt-scene { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.dt-scene img { display: block; width: 100%; height: 100%; }
+/* La bulle, dessinée comme dans la démonstration (css/demo.css), à sa place sur la capture. */
+.dt-bulle-vraie { position: absolute; background: #fffdf6; color: #1f2a1f; border: 3px solid #3a6f9a; border-radius: 16px; padding: 12px 16px; box-shadow: 0 14px 40px rgba(0,0,0,.35); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+.dt-bulle-vraie.centre { border-color: #3f6b35; }
+.dt-bulle-vraie .dt-k { font-size: 12.8px; }
+.dt-bulle-vraie h3 { margin: 4px 0 6px; font-size: 18.4px; color: #2f5228; }
+.dt-bulle-vraie p { margin: 0 0 10px; white-space: pre-line; }
+.dt-faux-pied { display: flex; justify-content: space-between; }
+.dt-faux-pied span { border: 1.5px solid #cfd6c6; border-radius: 10px; padding: 6px 12px; font-weight: 600; font-size: 14.7px; }
+.dt-faux-pied .principal { background: #3f6b35; border-color: #3f6b35; color: #fff; }

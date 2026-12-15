@@ -36,6 +36,7 @@ const PAGES = {
   prof:         { module: () => import('./pages/prof.js'),        nav: 'prof' },
   creer:        { module: () => import('./pages/createur.js'),    nav: 'prof' },
   proposer:     { module: () => import('./pages/propositions.js'), nav: 'prof' },
+  'demo-textes': { module: () => import('./pages/demo-textes.js'), nav: 'prof' },   // idée 218 : les textes de la démonstration
   demandes:     { module: () => import('./pages/demandes.js'),    nav: 'prof' },
   'stop-verifie': { module: () => import('./pages/stop-verifie.js'), nav: 'prof' },
 };

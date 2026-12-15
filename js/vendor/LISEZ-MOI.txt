@@ -3,3 +3,5 @@ Bibliothèques copiées ici (jamais chargées depuis Internet) :
   Source : https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js (téléchargée le 26/11/2026,
   accord d'Anthony). SHA-256 : e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb
   Sert à la capture d'écran jointe aux commentaires des élèves (js/commentaire.js).
+- qrcode-generator-1.4.4/ — version 1.4.4, licence MIT (Kazuhiko Arase). Copié depuis l'Atelier (app/vendor, même fichier)
+  le 15/12/2026 (renommé qrcode.js pour le petit serveur local). Sert au QR code du lien de la démonstration (espace professeur, idée 218).
