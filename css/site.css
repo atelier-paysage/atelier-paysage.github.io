@@ -445,3 +445,39 @@ a.tuile-prof:hover, a.tuile-prof:focus-visible { border-color: var(--vert); tran
 .tableau-questions td.faible { font-size: .85rem; }
 .pastille-outil.alerte { background: var(--soleil-clair); color: #7a4a00; font-weight: 700; }
 .case-filtre { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 4px; cursor: pointer; }
+
+/* ——— Espace professeur : tuiles de couleur et pages dédiées (idée 219, 15/12/2026) ——— */
+.couleur-vert { --c: #4f8a3f; } .couleur-terre { --c: #a8693f; } .couleur-ciel { --c: #3f7fb3; }
+.couleur-violet { --c: #7a5cb8; } .couleur-sarcelle { --c: #2a8a85; } .couleur-soleil { --c: #c9932b; }
+.couleur-rose { --c: #c0567a; } .couleur-ardoise { --c: #5c6f80; } .couleur-brique { --c: #b3412f; }
+.tuiles-accueil { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
+@media (max-width: 760px) { .tuiles-accueil { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .tuiles-accueil { grid-template-columns: 1fr; } }
+.tuile-couleur { border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); border-top: 8px solid var(--c);
+  background: color-mix(in srgb, var(--c) 13%, var(--surface)); padding: 22px 16px 18px; min-height: 170px; }
+.tuile-couleur .icone { font-size: 2.8rem; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 22%, var(--surface)); }
+.tuile-couleur strong { font-size: 1.15rem; color: color-mix(in srgb, var(--c) 75%, var(--texte)); }
+.tuile-couleur .doux { color: var(--texte); opacity: .8; }
+a.tuile-couleur:hover, a.tuile-couleur:focus-visible { border-color: var(--c); box-shadow: 0 8px 20px color-mix(in srgb, var(--c) 30%, transparent); }
+.page-prof .titre-page-prof { border-left: 8px solid var(--c); padding-left: 12px; }
+.page-prof .tuile-prof { border-color: color-mix(in srgb, var(--c) 35%, var(--trait)); background: color-mix(in srgb, var(--c) 6%, var(--surface)); }
+.page-prof a.tuile-prof:hover, .page-prof a.tuile-prof:focus-visible { border-color: var(--c); }
+
+/* ——— Espace professeur : organiser les tuiles et titres de sections (idée 220, 15/12/2026) ——— */
+.entete-accueil-prof { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.boutons-dispo { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.disposition-prof { display: grid; gap: 16px; margin-top: 6px; }
+.disposition-prof .tuiles-accueil { margin-top: 0; }
+.titre-groupe { margin: 14px 0 -4px; font-size: 1.25rem; padding-bottom: 4px; border-bottom: 2px solid var(--trait); }
+.titre-groupe.en-modif { display: flex; gap: 6px; align-items: center; border-bottom-style: dashed; }
+.titre-groupe.en-modif input { flex: 1; font: inherit; font-weight: 700; padding: 4px 8px; border: 2px solid var(--trait); border-radius: 8px; background: var(--surface); color: var(--texte); }
+.en-organisation .ligne-dispo { outline: 2px dashed var(--trait); outline-offset: 6px; border-radius: 18px; min-height: 60px; }
+.en-organisation .tuile-prof { cursor: default; }
+.en-organisation a.tuile-prof:hover { transform: none; }
+.barre-dispo { display: flex; gap: 4px; margin-top: 8px; justify-content: center; flex-wrap: wrap; }
+.fleche-dispo { font: inherit; font-size: 1.05rem; font-weight: 700; min-width: 36px; height: 36px; border-radius: 10px; cursor: pointer;
+  border: 2px solid var(--c, var(--vert)); background: var(--surface); color: var(--texte); }
+.fleche-dispo:hover:not(:disabled) { background: color-mix(in srgb, var(--c, var(--vert)) 20%, var(--surface)); }
+.fleche-dispo:disabled { opacity: .3; cursor: default; }
+.aide-dispo { border-left: 5px solid var(--ciel); }
