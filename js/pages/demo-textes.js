@@ -5,7 +5,8 @@
 // « Enregistrer » : le texte est gardé sur cet ordinateur (la démonstration ouverte ici le montre tout de suite) et part
 // vers l'Atelier comme une action signée { type: 'demo-texte', code: 'PROF', cle, titre, texte, origine, retour, date,
 // signe } (même clé que les cours modifiés, cours-prof.js). L'Atelier l'écrit dans contenu/demo-textes.json et demande
-// à Anthony s'il le met en ligne (Oui / Non / Reporter). Le texte d'origine reste dans parcours.js : on peut y revenir.
+// à Anthony s'il le met en ligne. Depuis l'idée 221 (15/12/2026) : l'Atelier le lit dans la minute et le met en ligne tout
+// seul (ce fichier seulement) : le clic sur « Enregistrer » est l'accord d'Anthony. Le texte d'origine reste dans parcours.js.
 import { h, vider } from '../dom.js';
 import { ETAPES, EXPLICATIONS } from '../demo/parcours.js';
 import { texteDOrigine, clePage } from '../demo/textes.js';
@@ -148,8 +149,8 @@ export async function afficher(main) {
     const ordre = toutes.filter(x => x.etape != null);
     const ici = ordre.indexOf(b);
     const ailleurs = toutes.filter(x => x.cle === b.cle && x !== b).map(x => x.groupe.num);
-    const etat = { origine: 'Texte d’origine.', 'origine-local': `Remis au texte d’origine le ${dateFr(a.date)} : en route vers l’Atelier.`,
-      local: `✏️ Modifié par vous le ${dateFr(a.date)} : en route vers l’Atelier, qui vous demandera de le mettre en ligne.`,
+    const etat = { origine: 'Texte d’origine.', 'origine-local': `Remis au texte d’origine le ${dateFr(a.date)} : en route vers l’Atelier, puis en ligne tout seul.`,
+      local: `✏️ Modifié par vous le ${dateFr(a.date)} : en route vers l’Atelier, qui le met en ligne tout seul (1 à 3 minutes, si l’Atelier est ouvert).`,
       publie: `✏️ Modifié le ${dateFr(a.date)} · en ligne. Le texte d’origine est gardé.` }[a.etat];
 
     const mettreAJour = () => {
@@ -168,7 +169,7 @@ export async function afficher(main) {
       if (!retour && titre.value.trim() === a.titre && texte.value.trim() === a.texte) { message.textContent = 'Rien n’a changé.'; return; }
       const r = await enregistrer(b.cle, titre.value.trim() || o.titre, texte.value.trim() || o.texte, retour);
       loc = lire(LOCAL, {});
-      message.textContent = { envoyee: 'Enregistré ✓ Le texte part vers l’Atelier ; il vous demandera de le mettre en ligne.',
+      message.textContent = { envoyee: 'Enregistré ✓ Le texte part vers l’Atelier, qui le met en ligne tout seul : 1 à 3 minutes si l’Atelier est ouvert, sinon à sa prochaine ouverture.',
         'pas-envoyee': 'Enregistré sur cet ordinateur ✓ Il partira vers l’Atelier dès que possible (pas de connexion pour l’instant).',
         refusee: 'Enregistré sur cet ordinateur, mais l’envoi a été refusé. Reconnectez-vous à l’espace professeur, puis enregistrez de nouveau.',
         'sans-cle': 'Enregistré sur cet ordinateur. Pour l’envoyer à l’Atelier, reconnectez-vous à l’espace professeur, puis enregistrez de nouveau.' }[r] ?? 'Enregistré.';

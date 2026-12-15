@@ -1,4 +1,11 @@
 {
  "explication": "Les textes de la démonstration modifiés par le professeur (écrits par l’Atelier). Vide = les textes d’origine.",
- "textes": {}
+ "textes": {
+  "page::titre": {
+   "titre": "Le village de l’atelier",
+   "texte": "L’accueil de l’élève est un village vu en perspective. Les repères ne bougent jamais : même place, mêmes couleurs, mêmes icônes. \nCette stabilité rassure les élèves qui ont besoin de prévisibilité, par exemple avec un trouble du spectre de l’autisme.",
+   "origine": "Le village de l’atelier",
+   "date": "2026-12-15T10:17:32.955Z"
+  }
+ }
 }
