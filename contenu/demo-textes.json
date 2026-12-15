@@ -6,6 +6,12 @@
    "texte": "L’accueil de l’élève est un village vu en perspective. Les repères ne bougent jamais : même place, mêmes couleurs, mêmes icônes. \nCette stabilité rassure les élèves qui ont besoin de prévisibilité, par exemple avec un trouble du spectre de l’autisme.",
    "origine": "Le village de l’atelier",
    "date": "2026-12-15T10:17:32.955Z"
+  },
+  "page::batiments": {
+   "titre": "Un bâtiment par module",
+   "texte": "Chaque bâtiment est un lieu du métier : l’entreprise (MP1), l’atelier mécanique (MP2), le chantier (MP3), le hangar (MP4), la serre des végétaux. \nLe savoir est rangé dans l’espace : l’élève sait où il va et pourquoi.",
+   "origine": "Un bâtiment par module",
+   "date": "2026-12-15T10:17:49.990Z"
   }
  }
 }
