@@ -37,7 +37,10 @@ export async function bilanCours(code, c) {
     return { ...cap, pct, source, statut: statutCapacite(pct) };
   });
 
-  const parties = (c.parties ?? []).length, totalEx = new Set([...attendus, ...faitsIds]).size;
+  // Les parties : celles du cours, sinon les grandes parties de ses blocs (cours venus de l'Atelier, idée 223).
+  let nParties = (c.parties ?? []).length;
+  if (!nParties) { try { nParties = decouper(c.blocs ?? []).parties.length; } catch { nParties = 0; } }
+  const parties = nParties, totalEx = new Set([...attendus, ...faitsIds]).size;
   const avancement = Math.round(((lues.size + faits.length + (evaluation ? 1 : 0)) / Math.max(1, parties + totalEx + (c.evaluation ? 1 : 0))) * 100);
   return {
     lues: lues.size, parties, faits: faits.length, totalEx, avancement, evaluation, capacites, exercices, meilleurs,

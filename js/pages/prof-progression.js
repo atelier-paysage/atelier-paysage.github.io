@@ -10,12 +10,14 @@ import { etatCompetence } from './reviser.js';
 import { compteRenduProf } from './compte-rendu.js';
 import { motsDePasseEleves } from './mots-de-passe-prof.js';
 import { preparerTravailClasse } from './resultats-classe.js';
+import { blocZoomable } from '../grand-ecran.js';
+import { anneauxClasse, barresChapitres, ficheEleve } from './prof-progression-visuels.js';
 
 // Les mots de passe des élèves, montrés après avoir retapé le mot de passe du professeur (en mémoire seulement).
 let motsVisibles = null;
 addEventListener('hashchange', () => { if (!location.hash.startsWith('#/prof')) motsVisibles = null; });
 
-const MESURES = [['exercices', '✏️ Exercices faits'], ['reussite', '🎯 Réussite'], ['evaluation', '📝 Évaluation'], ['foret', '🌳 Forêt']];
+const MESURES = [['avancement', '📶 Progression'], ['exercices', '✏️ Exercices faits'], ['reussite', '🎯 Réussite'], ['evaluation', '📝 Évaluation'], ['foret', '🌳 Forêt']];
 const CLE_FILTRES = 'site.prof.filtres';
 const lireFiltres = () => { try { return JSON.parse(localStorage.getItem(CLE_FILTRES)) ?? {}; } catch { return {}; } };
 const ecrireFiltres = f => { try { localStorage.setItem(CLE_FILTRES, JSON.stringify(f)); } catch { /* rien */ } };
@@ -45,7 +47,9 @@ export async function afficher(main) {
   })));
   const competences = (await Promise.all(liste.map(async cours => { const exercices = (await Promise.all((cours.exercices ?? []).map(D.exercice))).filter(Boolean); return (cours.capacites ?? []).map(cap => ({ cours, cap, exercices })); }))).flat();
 
-  const filtres = { eleves: null, cours: null, mesures: ['exercices', 'reussite', 'evaluation'], ...lireFiltres() };
+  const filtres = { eleves: null, modules: null, cours: null, mesures: ['avancement', 'exercices', 'reussite', 'evaluation'], ...lireFiltres() };
+  if (filtres.modules) filtres.modules = filtres.modules.filter(id => groupes.some(g => g.id === id));
+  if (!filtres.modules?.length) filtres.modules = null;
   // On oublie ce qui n'existe plus (élève parti, chapitre retiré).
   if (filtres.eleves) filtres.eleves = filtres.eleves.filter(c => classe.eleves.some(e => e.code === c));
   if (filtres.cours) filtres.cours = filtres.cours.filter(id => liste.some(c => c.id === id));
@@ -58,7 +62,8 @@ export async function afficher(main) {
 
   const montrer = async code => {
     const actions = D.actionsDe(code).slice().reverse();
-    vider(detail, await compteRenduProf(code), h('section', { class: 'carte' },
+    const l = lignes.find(x => x.code === code);
+    vider(detail, l ? ficheEleve(l, coursVus(), D.actionsDe(code), nomChapitre) : null, blocZoomable({ class: 'bloc-zoom' }, await compteRenduProf(code)), h('section', { class: 'carte' },
       h('h2', {}, `Journal de ${code}`),
       actions.length ? h('ul', { class: 'journal' }, actions.map(a => h('li', {},
         h('span', { class: 'doux petit' }, new Date(a.date).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })),
@@ -76,6 +81,12 @@ export async function afficher(main) {
     rafraichir();
   };
 
+  // Les modules regardés (tous, ou ceux choisis), et leurs chapitres.
+  const groupesVus = () => groupes.filter(g => !filtres.modules || filtres.modules.includes(g.id));
+
+  // Les chapitres regardés (modules et chapitres choisis).
+  const coursVus = () => groupesVus().flatMap(g => g.cours).filter(c => !filtres.cours || filtres.cours.includes(c.id));
+
   function dessinerFiltres() {
     const coursChoisis = filtres.cours;
     vider(zoneFiltres,
@@ -83,19 +94,14 @@ export async function afficher(main) {
       h('div', { class: 'ligne-filtre' }, h('strong', {}, 'Élèves'),
         h('div', { class: 'puces' }, puce('Tous les élèves', !filtres.eleves, () => { filtres.eleves = null; rafraichir(); }),
           classe.eleves.map(e => puce(e.code, !!filtres.eleves?.includes(e.code), () => basculer('eleves', e.code))))),
+      h('div', { class: 'ligne-filtre' }, h('strong', {}, 'Modules'),
+        h('div', { class: 'puces' }, puce('Tous les modules', !filtres.modules, () => { filtres.modules = null; rafraichir(); }),
+          groupes.map(g => puce(g.nom, !!filtres.modules?.includes(g.id), () => basculer('modules', g.id))))),
       h('div', { class: 'ligne-filtre' }, h('strong', {}, 'Chapitres'),
-        h('div', {}, h('div', { class: 'puces' }, puce('Tous les chapitres', !coursChoisis, () => { filtres.cours = null; rafraichir(); })),
-          groupes.map(g => {
-            const ids = g.cours.map(c => c.id);
-            const toutLeModule = !!coursChoisis && ids.every(id => coursChoisis.includes(id));
-            return h('div', { class: 'groupe-filtre' },
-              puce(`${g.nom}`, toutLeModule, () => {
-                const reste = (coursChoisis ?? []).filter(id => !ids.includes(id));
-                filtres.cours = toutLeModule ? (reste.length ? reste : null) : [...reste, ...ids];
-                rafraichir();
-              }, 'Tout le module'),
-              h('div', { class: 'puces' }, g.cours.map(c => puce(nomChapitre(c), !!coursChoisis?.includes(c.id), () => basculer('cours', c.id)))));
-          }))),
+        h('div', {}, h('div', { class: 'puces' }, puce(filtres.modules ? 'Tous les chapitres de ces modules' : 'Tous les chapitres', !coursChoisis, () => { filtres.cours = null; rafraichir(); })),
+          groupesVus().map(g => h('div', { class: 'groupe-filtre' },
+            h('span', { class: 'nom-groupe-filtre' }, g.nom),
+            h('div', { class: 'puces' }, g.cours.map(c => puce(nomChapitre(c), !!coursChoisis?.includes(c.id), () => basculer('cours', c.id)))))))),
       h('div', { class: 'ligne-filtre' }, h('strong', {}, 'À regarder'),
         h('div', { class: 'puces' }, MESURES.map(([cle, texte]) => puce(texte, filtres.mesures.includes(cle), () => {
           filtres.mesures = filtres.mesures.includes(cle) ? filtres.mesures.filter(m => m !== cle) : [...filtres.mesures, cle];
@@ -106,47 +112,52 @@ export async function afficher(main) {
 
   function dessinerTableaux() {
     const eleves = classe.eleves.filter(e => !filtres.eleves || filtres.eleves.includes(e.code));
-    const cours = liste.filter(c => !filtres.cours || filtres.cours.includes(c.id));
+    const dansModules = groupesVus().flatMap(g => g.cours);
+    const cours = dansModules.filter(c => !filtres.cours || filtres.cours.includes(c.id));
     const m = cle => filtres.mesures.includes(cle);
-    const colonnes = c => (m('exercices') ? 1 : 0) + (m('reussite') ? 1 : 0) + (m('evaluation') && c.evaluation ? 1 : 0);
+    const colonnes = c => (m('avancement') ? 1 : 0) + (m('exercices') ? 1 : 0) + (m('reussite') ? 1 : 0) + (m('evaluation') && c.evaluation ? 1 : 0);
     const coursAffiches = cours.filter(c => colonnes(c) > 0);
     const foret = m('foret');
     const comps = competences.filter(x => cours.includes(x.cours));
+    const lignesVues = eleves.map(e => lignes.find(x => x.code === e.code)).filter(Boolean);
     vider(zoneTableaux,
-      h('h2', {}, `📋 Le tableau (${eleves.length} élève${eleves.length > 1 ? 's' : ''}, ${cours.length} chapitre${cours.length > 1 ? 's' : ''})`),
+      cours.length && lignesVues.length ? h('div', { class: 'visuels-progression' }, anneauxClasse(lignesVues, cours, montrer), barresChapitres(lignesVues, cours, nomChapitre)) : null,
+      blocZoomable({ class: 'bloc-zoom' }, h('h2', {}, `📋 Le tableau (${eleves.length} élève${eleves.length > 1 ? 's' : ''}, ${cours.length} chapitre${cours.length > 1 ? 's' : ''})`),
       !coursAffiches.length && !foret ? h('p', { class: 'doux' }, 'Rien à montrer avec ces choix : allumez « Réussite » ou « Exercices faits ».') :
       h('div', { class: 'defilement' }, h('table', { class: 'tableau-classe' },
         h('thead', {},
           h('tr', {}, h('th', { rowspan: 2 }, 'Code'), motsVisibles ? h('th', { rowspan: 2 }, 'Mot de passe') : null,
+            m('avancement') ? h('th', { rowspan: 2, class: 'col-jauge' }, 'Progression générale') : null,
             foret ? h('th', { colspan: 3 }, 'Forêt') : null,
             coursAffiches.map(c => h('th', { colspan: colonnes(c), title: c.titre }, nomChapitre(c)))),
           h('tr', {}, foret ? [h('th', {}, '🍃'), h('th', {}, '🌳'), h('th', {}, 'Santé')] : null,
-            coursAffiches.map(c => [m('exercices') ? h('th', {}, 'Exercices') : null, m('reussite') ? h('th', {}, 'Réussite') : null, m('evaluation') && c.evaluation ? h('th', {}, 'Évaluation') : null]))),
+            coursAffiches.map(c => [m('avancement') ? h('th', {}, 'Progression') : null, m('exercices') ? h('th', {}, 'Exercices') : null, m('reussite') ? h('th', {}, 'Réussite') : null, m('evaluation') && c.evaluation ? h('th', {}, 'Évaluation') : null]))),
         h('tbody', {}, eleves.map(e => {
           const l = lignes.find(x => x.code === e.code);
           return h('tr', {},
             h('th', {}, h('button', { type: 'button', class: 'lien', onclick: () => montrer(l.code) }, l.code),
               travail?.sources[l.code] === 'appareil' ? h('span', { class: 'doux petit', title: 'Espace en ligne pas joignable : seulement ce qui a été fait sur cet ordinateur' }, ' 💻') : null),
             motsVisibles ? h('td', { class: 'mot-de-passe-eleve' }, motsVisibles.get(l.code) ?? '—') : null,
+            m('avancement') ? h('td', { class: 'col-jauge' }, jauge(moyenneAvancement(l, coursAffiches.length ? coursAffiches : cours), true)) : null,
             foret ? [h('td', {}, l.feuilles), h('td', {}, l.arbres),
               h('td', { class: l.sante.valeur >= 100 ? 'bien' : l.sante.valeur >= 50 ? 'moyen' : 'faible', title: l.sante.texte }, l.sante.retards ? `${l.sante.retards} retard${l.sante.retards > 1 ? 's' : ''}` : 'OK')] : null,
             coursAffiches.map(c => {
               const b = l.bilans.get(c.id);
-              return [m('exercices') ? h('td', {}, `${b.faits} / ${b.totalEx}`) : null,
+              return [m('avancement') ? h('td', {}, jauge(b.avancement)) : null, m('exercices') ? h('td', {}, `${b.faits} / ${b.totalEx}`) : null,
                 m('reussite') ? h('td', { class: b.moyenne == null ? '' : b.moyenne >= 80 ? 'bien' : b.moyenne >= 50 ? 'moyen' : 'faible' }, b.moyenne == null ? '—' : `${b.moyenne} %`) : null,
                 m('evaluation') && c.evaluation ? h('td', {}, b.evaluation ? `${b.evaluation.note} / ${b.evaluation.total}` : '—') : null];
             }));
-        })))),
-      h('p', { class: 'doux petit' }, 'Touchez un code pour voir le compte rendu et tout ce que l\'élève a fait.'),
+        }))))),
+      h('p', { class: 'doux petit' }, 'Touchez un code pour voir le compte rendu et tout ce que l\'élève a fait. La progression compte les parties lues, les exercices faits et l\'évaluation rendue.'),
       zoneMotsDePasse(classe, () => afficher(main)),
-      h('h2', {}, '🎓 Les compétences'),
+      blocZoomable({ class: 'bloc-zoom' }, h('h2', {}, '🎓 Les compétences'),
       comps.length ? h('div', { class: 'defilement' }, h('table', { class: 'tableau-classe tableau-competences' },
         h('thead', {}, h('tr', {}, h('th', {}, 'Code'), comps.map(({ cap }) => h('th', { title: cap.libelle }, cap.code)))),
         h('tbody', {}, eleves.map(e => h('tr', {}, h('th', {}, e.code), comps.map(({ cours: co, cap, exercices }) => {
           const s = etatCompetence(e.code, co, cap, exercices);
           return h('td', { class: s.acquis ? 'bien' : s.pct == null ? '' : s.pct >= 50 ? 'moyen' : 'faible', title: `${cap.libelle} · ${s.statut.texte}` }, s.acquis ? '✓' : s.pct == null ? '—' : `${s.pct} %`);
         })))))) : h('p', { class: 'doux' }, 'Pas de compétence du référentiel dans ces chapitres.'),
-      comps.length ? h('p', { class: 'doux petit' }, '✓ = acquis (80 % au bilan de révision ou à l\'évaluation). Survolez un code pour lire la compétence.') : null);
+      comps.length ? h('p', { class: 'doux petit' }, '✓ = acquis (80 % au bilan de révision ou à l\'évaluation). Survolez un code pour lire la compétence.') : null));
   }
 
   function rafraichir() { ecrireFiltres(filtres); dessinerFiltres(); dessinerTableaux(); }
@@ -169,6 +180,16 @@ export async function afficher(main) {
       } }, 'Effacer les essais de la maquette')));
   rafraichir();
 }
+
+// Une jauge de progression (0 à 100 %) : vide en gris, puis rouge, orange, vert. grande : la colonne générale.
+export function jauge(pct, grande = false) {
+  const v = Math.max(0, Math.min(100, Math.round(pct ?? 0)));
+  const niveau = v >= 80 ? 'bien' : v >= 40 ? 'moyen' : v > 0 ? 'faible' : 'vide';
+  return h('div', { class: ['jg', `jg-${niveau}`, grande && 'jg-grande'], role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(v), title: `${v} % du chapitre` },
+    h('span', { class: 'jg-barre', style: `width:${v}%` }), h('span', { class: 'jg-texte' }, `${v} %`));
+}
+// La progression générale d'un élève : la moyenne de ses chapitres regardés.
+export const moyenneAvancement = (l, cours) => (cours.length ? cours.reduce((s, c) => s + (l.bilans.get(c.id)?.avancement ?? 0), 0) / cours.length : 0);
 
 // D'où viennent les résultats affichés : « lus en ligne à 14:05 pour 8 élèves sur 9 », avec « Actualiser ».
 export function etatTravail(classe, travail, actualiser) {

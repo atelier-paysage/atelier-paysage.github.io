@@ -481,3 +481,51 @@ a.tuile-couleur:hover, a.tuile-couleur:focus-visible { border-color: var(--c); b
 .fleche-dispo:hover:not(:disabled) { background: color-mix(in srgb, var(--c, var(--vert)) 20%, var(--surface)); }
 .fleche-dispo:disabled { opacity: .3; cursor: default; }
 .aide-dispo { border-left: 5px solid var(--ciel); }
+
+/* ——— Progression de la classe : jauges et filtre par module (idée 223, 15/12/2026) ——— */
+.jg { position: relative; min-width: 84px; height: 20px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--trait); overflow: hidden; }
+.jg-grande { min-width: 140px; height: 24px; }
+.jg-barre { position: absolute; inset: 0 auto 0 0; border-radius: 999px; transition: width .4s; }
+.jg-texte { position: relative; display: block; text-align: center; font-size: .8rem; font-weight: 700; line-height: 18px; color: var(--texte); }
+.jg-grande .jg-texte { line-height: 22px; font-size: .88rem; }
+.jg-bien .jg-barre { background: #8cc27a; } .jg-moyen .jg-barre { background: #e8c165; }
+.jg-faible .jg-barre { background: #e79a87; } .jg-vide .jg-texte { color: var(--doux); font-weight: 400; }
+.tableau-classe td.col-jauge, .tableau-classe th.col-jauge { background: color-mix(in srgb, var(--ciel) 8%, var(--surface)); }
+.nom-groupe-filtre { font-weight: 700; font-size: .9rem; color: var(--doux); }
+
+/* ——— Progression : anneaux, barres par chapitre, fiche d'un élève (idée 224, 15/12/2026) ——— */
+.visuels-progression { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.visuel-progression h2, .fiche-eleve-visuelle h2 { margin-top: 0; }
+.anneau-fond { fill: none; stroke: var(--surface-2); }
+.anneau-plein { fill: none; stroke-linecap: round; transition: stroke-dasharray .5s; }
+.anneau-bien .anneau-plein { stroke: #6aa85a; } .anneau-moyen .anneau-plein { stroke: #e0a93a; }
+.anneau-faible .anneau-plein { stroke: #d9765f; } .anneau-vide .anneau-plein { stroke: transparent; }
+.anneau-texte { fill: var(--texte); font-weight: 700; }
+.grille-anneaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: .5rem; }
+.anneau-eleve { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border: 1px solid transparent; border-radius: 12px; background: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .85rem; color: var(--texte); }
+.anneau-eleve:hover, .anneau-eleve:focus-visible { border-color: var(--trait); background: var(--surface-2); }
+.barres-chapitres { display: grid; gap: .45rem; }
+.barre-chapitre { display: grid; grid-template-columns: minmax(110px, 38%) 1fr auto; align-items: center; gap: .6rem; font-size: .88rem; }
+.nom-barre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.piste-barre { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #d9d6cc; }
+.piste-barre i { display: block; height: 100%; }
+.part-termine { background: #6aa85a; } .part-commence { background: #e8b84a; } .part-vide { background: #d9d6cc; }
+.chiffres-barre { font-size: .8rem; color: var(--doux); white-space: nowrap; }
+.legende-barres { color: var(--doux); margin: .6rem 0 0; }
+.puce-legende { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-left: .5rem; vertical-align: middle; }
+.fiche-eleve-corps { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+.fiche-eleve-points { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.point-fort { color: #3f6b35; font-weight: 600; } .point-a-reprendre { color: #9a5a12; font-weight: 600; }
+
+/* ——— Bouton « grand écran » pour présenter un élément (idée 225, 15/12/2026) ——— */
+.zoomable { position: relative; }
+.bouton-grand-ecran { position: absolute; top: .55rem; right: .55rem; z-index: 2; width: 2.1rem; height: 2.1rem; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--trait); border-radius: 8px; background: var(--surface); color: var(--texte); font-size: 1.05rem; line-height: 1; cursor: pointer; }
+.bouton-grand-ecran:hover, .bouton-grand-ecran:focus-visible { border-color: var(--vert); color: var(--vert); }
+.zoomable > h2:first-of-type, .zoomable > .carte:first-of-type h2 { padding-right: 2.6rem; }
+.bloc-zoom { padding-top: .1rem; }
+.zoomable:fullscreen, .zoomable.grand-ecran-secours { background: var(--fond); padding: 2.5rem 3rem; overflow: auto; border-radius: 0; box-sizing: border-box; }
+.zoomable.grand-ecran-secours { position: fixed; inset: 0; z-index: 1000; margin: 0; }
+.zoomable:fullscreen > :not(.bouton-grand-ecran), .zoomable.grand-ecran-secours > :not(.bouton-grand-ecran) { zoom: 1.6; }
+.bloc-zoom:fullscreen > :not(.bouton-grand-ecran), .bloc-zoom.grand-ecran-secours > :not(.bouton-grand-ecran) { zoom: 1.3; }
+.zoomable:fullscreen .bouton-grand-ecran, .zoomable.grand-ecran-secours .bouton-grand-ecran { top: 1rem; right: 1rem; width: 2.8rem; height: 2.8rem; font-size: 1.4rem; }
