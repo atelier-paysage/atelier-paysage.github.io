@@ -67,6 +67,12 @@
           "titre": "Fiche de suivi de stage",
           "detail": "À faire remplir par ton maître de stage.",
           "a_rendre": true
+        },
+        {
+          "titre": "Pré-convention PFMP",
+          "detail": "Document à fournir au maitre de stage pour permettre la création de la convention de stage.",
+          "fichier": "pre-convention-pfmp.pdf",
+          "origine": "15ba36e573965c8d"
         }
       ],
       "parties": [
