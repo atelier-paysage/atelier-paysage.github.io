@@ -58,7 +58,7 @@ function dessinerEntete(nav, surLeVillage = false) {
       D.profRegarde() ? barreRegard(code) : [
         h('a', { class: 'code-eleve', href: '#/mot-de-passe', title: 'Ton code et ton pseudo · changer ton mot de passe' }, pseudoDuCode(code) ? `${nomAffiche(code)} · ${code}` : code),
         h('a', { class: 'nav-lien', href: '#/connexion', onclick: () => D.deconnecter() }, 'Quitter')], commentaire) : null,
-    nav === 'prof' ? h('nav', { class: 'nav' }, h('span', { class: 'code-eleve prof' }, 'Professeur'), h('a', { class: 'nav-lien', href: '#/', onclick: () => D.ouvrirModeProf() }, '👁 Voir le site, tout débloqué'), h('a', { class: 'nav-lien', href: '#/demandes' }, '⛈️ Documents demandés'), h('a', { class: 'nav-lien', href: '#/connexion', onclick: () => { try { sessionStorage.removeItem('site.prof'); } catch { /* rien */ } if (D.codeConnecte() === D.CODE_PROF) D.deconnecter(); } }, 'Fermer l\'espace professeur')) : null);
+    nav === 'prof' ? h('nav', { class: 'nav' }, h('span', { class: 'code-eleve prof' }, 'Professeur'), h('a', { class: 'nav-lien lien-voir-site', href: '#/', title: 'Voir le site, tout débloqué', onclick: () => D.ouvrirModeProf() }, h('span', { class: 'icone-voir-site', 'aria-hidden': 'true' }), 'Voir le site'), h('a', { class: 'nav-lien', href: '#/demandes' }, '⛈️ Documents demandés'), h('a', { class: 'nav-lien', href: '#/connexion', onclick: () => { try { sessionStorage.removeItem('site.prof'); } catch { /* rien */ } if (D.codeConnecte() === D.CODE_PROF) D.deconnecter(); } }, 'Fermer l\'espace professeur')) : null);
 }
 
 let navigation = 0;
