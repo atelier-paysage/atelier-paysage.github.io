@@ -73,7 +73,8 @@
           "detail": "Document à fournir au maitre de stage pour permettre la création de la convention de stage.",
           "fichier": "pre-convention-pfmp.pdf",
           "origine": "15ba36e573965c8d",
-          "partie": "pfmp-stages"
+          "partie": "pfmp-stages",
+          "a_rendre": true
         }
       ],
       "parties": [

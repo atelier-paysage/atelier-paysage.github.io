@@ -117,7 +117,11 @@ function telecommande() {
         ligneOutil('⏳ Minuteur', 'minuteur'),
         ligneOutil('⏱ Chrono', 'chrono', () => action('chrono', 'ouvrir'), [['▶ ⏸', () => action('chrono', 'marche')], ['0', () => action('chrono', 'zero')]]),
         ligneOutil('🗺 Plan de classe', 'plan', () => action('plan')),
-        ligneOutil('🎲 Tirage au sort', 'tirage', () => action('tirage'))),
+        ligneOutil('🎲 Tirage au sort', 'tirage', () => action('tirage')),
+        // Idée 233 (16/12/2026) : les outils ne sont plus sur l'écran projeté, ils se commandent d'ici.
+        ligneOutil('👥 Groupes', 'groupes', null, [2, 3, 4].map(n => [`par ${n}`, () => action('groupes', n)])),
+        ligneOutil('🚦 Bruit', 'feu', null, [['🟢', () => action('feu', 'vert')], ['🟠', () => action('feu', 'orange')], ['🔴', () => action('feu', 'rouge')]]),
+        ligneOutil('🌿 Végétal du jour', 'vegetal', () => action('vegetal', 'montrer'), [['Le nom', () => action('vegetal', 'devoiler')]])),
       h('button', { class: 'bouton large', onclick: () => action('fermerOutil', 'tout') }, '✕ Fermer tous les outils')),
     h('button', { class: 'bouton large', onclick: () => action('fermer') }, '✕ Quitter la projection'),
     h('p', { class: 'doux petit' }, 'Télécommande par Internet : seulement le cours projeté et les outils. Les comptes rendus et les cartes se font avec le téléphone sur le Wi-Fi de l\'ordinateur.'));
