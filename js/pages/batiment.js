@@ -130,6 +130,13 @@ export async function afficher(main, [id]) {
     h('header', { class: ['entete-batiment', `style-${b.style}`] },
       illustration,
       h('div', {}, h('p', { class: 'module' }, `${b.code} · ${b.lieu}`), h('h1', {}, b.titre), h('p', {}, b.accroche ?? ''))),
+    // Idée 228 : au secrétariat, le tableau de suivi de la recherche de stage.
+    b.id === 'admin' ? h('a', { class: 'carte bouton-recherche-stage', href: '#/recherche-stage' },
+      h('span', { class: 'icone-type', 'aria-hidden': 'true' }, '🔎'),
+      h('span', { class: 'quoi' }, h('strong', {}, 'Ma recherche de stage'),
+        h('span', { class: 'doux petit' }, (() => { const n = (D.actionsDe(D.codeConnecte()).filter(a => a.type === 'recherche-stage').at(-1)?.lignes ?? []).length;
+          return n ? `${n} entreprise${n > 1 ? 's' : ''} dans ton tableau` : 'Note chaque entreprise contactée, les démarches et les rendez-vous.'; })())),
+      h('span', { class: 'score vide' }, 'Ouvrir')) : null,
     sectionDocs, sectionCours,
     !sectionDocs && !sectionCours ? h('p', { class: 'carte doux' }, 'Rien pour toi ici pour le moment.') : null);
 }

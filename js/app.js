@@ -28,6 +28,7 @@ const PAGES = {
   'calendrier-jardin': { module: () => import('./pages/calendrier-jardin.js'), eleve: true, nav: 'cours' },
   'bilan-semaine': { module: () => import('./pages/bilan-semaine.js'), eleve: true, nav: 'cours' },
   'plante-du-jour': { module: () => import('./pages/plante-du-jour.js'), eleve: true, nav: 'cours' },
+  'recherche-stage': { module: () => import('./pages/recherche-stage.js'), eleve: true, nav: 'cours' },   // idée 228
   guide:        { module: () => import('./pages/guide.js'), nav: 'cours' },
   connexion:    { module: () => import('./pages/connexion.js') },
   carte:        { module: () => import('./pages/carte.js') },

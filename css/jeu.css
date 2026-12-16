@@ -398,3 +398,35 @@ button.ligne-document { width: 100%; font: inherit; text-align: left; cursor: po
   .sommaire-parties { gap: 6px; }
   .sommaire-parties a, .onglet-partie { font-size: .85rem; padding: 4px 10px; }
 }
+
+/* Idée 228 : « Ma recherche de stage » (secrétariat) — couleurs du tableau Word d'Anthony. */
+.bouton-recherche-stage { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--texte); border: 2px solid #8fb573; }
+.bouton-recherche-stage .quoi { flex: 1; display: grid; }
+.bouton-recherche-stage .icone-type { font-size: 1.6rem; }
+.tableau-recherche-cadre { overflow-x: auto; border-radius: var(--rayon); box-shadow: var(--ombre);
+  width: min(1240px, calc(100vw - 56px)); position: relative; left: 50%; transform: translateX(-50%); }
+.tableau-recherche { width: 100%; min-width: 900px; border-collapse: collapse; background: #fff; color: #1f2a1a; }
+.tableau-recherche th, .tableau-recherche td { border: 1px solid #9db58a; padding: 6px; vertical-align: top; }
+.tableau-recherche th { font-weight: 700; text-align: center; vertical-align: middle; padding: 10px 6px; }
+.tableau-recherche th.col-avant { background: #C5E0B3; }
+.tableau-recherche th.col-apres, .tableau-recherche th.col-refus { background: #DEEAF6; }
+.tableau-recherche tr.ligne-paire td { background: #E2EFD9; }
+.tableau-recherche td.col-refus { background: #F2F2F2; }
+.tableau-recherche tr.ligne-paire td.col-refus { background: #F2F2F2; }
+.tableau-recherche input, .tableau-recherche textarea { width: 100%; box-sizing: border-box; font: inherit; color: #1f2a1a; background: rgba(255,255,255,.7);
+  border: 1px solid transparent; border-radius: 6px; padding: 6px; resize: vertical; min-height: 2.4em; }
+.tableau-recherche input:focus, .tableau-recherche textarea:focus { border-color: #4f7a31; background: #fff; outline: 2px solid #4f7a31; outline-offset: 0; }
+.etat-recherche:empty { display: none; }
+/* Sur téléphone : une carte par entreprise, chaque case avec son titre. */
+@media (max-width: 760px) {
+  .tableau-recherche-cadre { box-shadow: none; overflow: visible; width: auto; left: 0; transform: none; }
+  .tableau-recherche { min-width: 0; background: transparent; }
+  .tableau-recherche thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tableau-recherche, .tableau-recherche tbody, .tableau-recherche tr, .tableau-recherche td { display: block; }
+  .tableau-recherche tr { background: #fff; border: 2px solid #9db58a; border-radius: var(--rayon); margin: 0 0 14px; padding: 8px; }
+  .tableau-recherche tr.ligne-paire { background: #E2EFD9; }
+  .tableau-recherche td, .tableau-recherche tr.ligne-paire td { border: 0; background: transparent; padding: 4px 0; }
+  .tableau-recherche td.col-refus, .tableau-recherche tr.ligne-paire td.col-refus { background: transparent; }
+  .tableau-recherche td::before { content: attr(data-titre); display: block; font-weight: 700; font-size: .9rem; margin-bottom: 2px; }
+  .tableau-recherche input, .tableau-recherche textarea { background: #fff; border-color: #c9d8bd; }
+}
