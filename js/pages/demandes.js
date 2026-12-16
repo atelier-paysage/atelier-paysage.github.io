@@ -3,8 +3,19 @@
 // Idée 179 : la demande peut être « à me rendre » : l'élève DÉPOSE alors le document (photo ou PDF), qui arrive dans
 // l'Atelier (fiche de l'élève + notification) ; la tempête se calme seulement quand il l'a déposé.
 // MAQUETTE : la demande vaut pour toute la classe et reste dans ce navigateur. Plus tard : envoyée depuis l'Atelier.
+// Idée 232 (16/12/2026) : bouton « 📤 Dépôt possible » sur chaque document : les élèves peuvent le déposer à tout moment,
+// sans tempête. Le choix part vers l'Atelier (signé), qui le met en ligne tout seul (depot-possible.js).
 import { h, vider } from '../dom.js';
 import * as D from '../donnees.js';
+import { etatDepot, choisirDepot, renvoyerAttente } from '../depot-possible.js';
+
+let dernierMessage = '';
+const MESSAGES = {
+  envoyee: 'Enregistré ✓ Le choix part vers l’Atelier, qui le met en ligne tout seul : 1 à 3 minutes si l’Atelier est ouvert, sinon à sa prochaine ouverture.',
+  'pas-envoyee': 'Enregistré sur cet ordinateur ✓ Il partira vers l’Atelier dès que possible (pas de connexion pour l’instant).',
+  refusee: 'L’envoi a été refusé. Reconnectez-vous à l’espace professeur, puis cliquez de nouveau.',
+  'sans-cle': 'Pour l’envoyer à l’Atelier, reconnectez-vous à l’espace professeur, puis cliquez de nouveau.',
+};
 
 export async function afficher(main) {
   const village = await D.village();
@@ -13,18 +24,25 @@ export async function afficher(main) {
   const demandes = D.demandesDocuments();
   const message = h('input', { type: 'text', id: 'd-message', placeholder: 'Ex. : à rapporter signé avant vendredi', maxlength: 120 });
   const rendre = h('input', { type: 'checkbox', id: 'd-rendre' });
+  renvoyerAttente();
 
   const ligne = doc => {
     const d = demandes.find(x => x.document === doc.titre);
     const fait = d ? classe.eleves.filter(e => D.actionsDe(e.code).some(a => a.type === (d.rendre ? 'document-depose' : 'document-vu') && a.document === doc.titre && a.date >= d.date)).length : 0;
     const quoi = d?.rendre ? 'déposé' : 'ouvert';
+    const e = etatDepot('admin', doc);
+    const depot = h('button', { type: 'button', class: ['bouton', e.rendre ? 'principal' : 'secondaire'],
+      title: e.rendre ? 'Les élèves peuvent déposer ce document (photo ou PDF) : cliquer pour l’arrêter' : 'Cliquer pour que les élèves puissent déposer ce document (photo ou PDF), à tout moment',
+      onclick: async () => { depot.disabled = true; dernierMessage = MESSAGES[await choisirDepot('admin', doc.titre, !e.rendre)] ?? 'Enregistré.'; afficher(main); } },
+      e.rendre ? '📤 Dépôt possible : oui' : '📤 Dépôt possible : non');
+    const etat = e.enRoute ? ' · ✏️ En route vers l’Atelier : en ligne dans 1 à 3 minutes (si l’Atelier est ouvert).' : e.rendre ? ' · 📤 Les élèves peuvent le déposer.' : '';
     return h('div', { class: ['ligne-document', 'carte', d && 'demande'] },
       h('span', { class: 'icone-type', 'aria-hidden': 'true' }, d ? (d.rendre ? '📤' : '⛈️') : '📄'),
       h('span', { class: 'quoi' }, h('strong', {}, doc.titre),
         h('span', { class: 'doux petit' }, d ? `Demandé le ${new Date(d.date).toLocaleDateString('fr-FR')}${d.rendre ? ' · à rendre' : ''} · ${quoi} par ${fait} élève${fait > 1 ? 's' : ''} sur ${classe.eleves.length}${d.message ? ` · « ${d.message} »` : ''}`
-          : `${doc.detail ?? ''}${doc.a_rendre ? ' · Les élèves peuvent toujours le déposer.' : ''}`)),
-      d ? h('button', { type: 'button', class: 'bouton secondaire', onclick: () => { D.annulerDemande(doc.titre); afficher(main); } }, 'Arrêter la demande')
-        : h('button', { type: 'button', class: 'bouton principal', onclick: () => { D.demanderDocument(doc.titre, message.value.trim(), rendre.checked); afficher(main); } }, '⛈️ Demander'));
+          : `${doc.detail ?? ''}${etat}`)),
+      h('span', { class: 'boutons-document' }, depot, d ? h('button', { type: 'button', class: 'bouton secondaire', onclick: () => { D.annulerDemande(doc.titre); afficher(main); } }, 'Arrêter la demande')
+        : h('button', { type: 'button', class: 'bouton principal', onclick: () => { D.demanderDocument(doc.titre, message.value.trim(), rendre.checked); afficher(main); } }, '⛈️ Demander')));
   };
 
   vider(main,
@@ -34,5 +52,7 @@ export async function afficher(main) {
     h('div', { class: 'champ carte' },
       h('label', { for: 'd-message' }, 'Petit message pour les élèves (facultatif)'), message,
       h('label', { class: 'case-a-cocher' }, rendre, ' À me rendre : l\'élève dépose une photo ou un PDF, je le reçois dans l\'Atelier (et par mail).')),
+    dernierMessage ? h('p', { class: 'carte petit', role: 'status' }, dernierMessage) : null,
     h('div', { class: 'liste-documents' }, docs.map(ligne)));
+  dernierMessage = '';
 }
