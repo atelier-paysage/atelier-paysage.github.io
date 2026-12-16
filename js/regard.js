@@ -23,11 +23,11 @@ export function barreRegard(code) {
   return [
     r ? h('span', { class: 'code-eleve prof', title: r.source === 'en-ligne' ? 'Son travail, lu dans son espace en ligne' : 'Son travail fait sur cet appareil seulement (espace en ligne pas joignable)' },
       `👁 Espace de ${code}${r.source === 'en-ligne' ? '' : ' (cet appareil)'}`)
-      : h('a', { class: 'code-eleve prof', href: '#/prof', title: 'Mode professeur : tout est débloqué · retour à l\'espace professeur' }, '👁 Professeur · tout débloqué'),
+      : null,   // idée 231 : plus de « Professeur · tout débloqué », il faisait la même chose que « ← Retour à l'espace professeur »
     h('button', { type: 'button', class: ['bouton-regard', inter && 'intervention'], 'aria-pressed': String(inter), onclick: basculer,
       title: inter ? 'Revenir en consultation : plus rien ne sera enregistré' : 'Consultation : rien n\'est enregistré. Cliquer pour intervenir (avec confirmation).' },
     inter ? '✏️ Intervention · arrêter' : '🔒 Consultation · intervenir'),
-    h('a', { class: 'nav-lien', href: '#/prof', onclick: () => { if (r) D.fermerRegard(); else D.deconnecter(); } }, r ? 'Revenir à l\'espace professeur' : 'Quitter le mode professeur'),
+    h('a', { class: 'nav-lien', href: '#/prof', onclick: () => { if (r) D.fermerRegard(); else D.deconnecter(); } }, '← Retour à l\'espace professeur'),   // idée 230 : même nom dans les deux cas
   ];
 }
 
