@@ -1,0 +1,23 @@
+{
+ "id": "a146-la-preparation-aux-periodes-de-stages-e2",
+ "evaluation": true,
+ "type": "paires",
+ "titre": "Les mots du métier",
+ "consigne": "Reliez chaque mot à sa définition.",
+ "donnees": {
+  "paires": [
+   [
+    "Site de l’UNEP",
+    "https://www.lesentreprisesdupaysage.fr/localiser-un-paysagiste/"
+   ],
+   [
+    "Contact",
+    "N° de tel : ............ ............ ............ ............ ............"
+   ],
+   [
+    "Nom de l’entreprise",
+    "......................................................................................."
+   ]
+  ]
+ }
+}

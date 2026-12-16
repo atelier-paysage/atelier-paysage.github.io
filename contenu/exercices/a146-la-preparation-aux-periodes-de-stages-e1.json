@@ -1,0 +1,40 @@
+{
+ "id": "a146-la-preparation-aux-periodes-de-stages-e1",
+ "evaluation": true,
+ "type": "ouverte",
+ "titre": "Définir : Site de l’UNEP",
+ "consigne": "Définissez « Site de l’UNEP ».",
+ "donnees": {
+  "question": "Site de l’UNEP, c'est…",
+  "lignes": 3,
+  "motsCles": [
+   [
+    "lesentreprisesdupaysage"
+   ],
+   [
+    "localiser-un-paysagiste"
+   ]
+  ]
+ },
+ "niveaux": {
+  "simplifie": {
+   "type": "qcm",
+   "consigne": "Cochez la définition de « Site de l’UNEP ».",
+   "donnees": {
+    "questions": [
+     {
+      "question": "Site de l’UNEP, c'est…",
+      "choix": [
+       "N° de tel : ............ ............ ............ ............ ............",
+       "https://www.lesentreprisesdupaysage.fr/localiser-un-paysagiste/",
+       "......................................................................................."
+      ],
+      "bonnes": [
+       1
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

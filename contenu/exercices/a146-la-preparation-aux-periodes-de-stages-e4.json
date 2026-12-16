@@ -1,0 +1,25 @@
+{
+ "id": "a146-la-preparation-aux-periodes-de-stages-e4",
+ "evaluation": true,
+ "type": "ouverte",
+ "titre": "Expliquer",
+ "consigne": "Expliquez : Les contacts à établir avec L’ENTREPRISE :.",
+ "donnees": {
+  "question": "Les contacts à établir avec L’ENTREPRISE :",
+  "lignes": 4,
+  "motsCles": [
+   [
+    "pfmp"
+   ],
+   [
+    "recherche d’emploi"
+   ],
+   [
+    "réelles"
+   ],
+   [
+    "secteurs"
+   ]
+  ]
+ }
+}

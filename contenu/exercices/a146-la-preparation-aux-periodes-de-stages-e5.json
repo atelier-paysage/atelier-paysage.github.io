@@ -1,0 +1,28 @@
+{
+ "id": "a146-la-preparation-aux-periodes-de-stages-e5",
+ "evaluation": true,
+ "type": "ouverte",
+ "titre": "Mise en situation",
+ "consigne": "Expliquez au client ce que vous allez faire et pourquoi, avec le vocabulaire du métier.",
+ "donnees": {
+  "question": "Votre réponse au client :",
+  "lignes": 6,
+  "motsCles": [
+   [
+    "pfmp"
+   ],
+   [
+    "recherche d’emploi"
+   ],
+   [
+    "réelles"
+   ],
+   [
+    "secteurs"
+   ],
+   [
+    "d’activités"
+   ]
+  ]
+ }
+}

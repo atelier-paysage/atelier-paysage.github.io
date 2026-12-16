@@ -1,0 +1,20 @@
+{
+ "id": "a146-la-preparation-aux-periodes-de-stages-e3",
+ "evaluation": true,
+ "type": "trous",
+ "titre": "Les notions à retenir",
+ "consigne": "Complétez les phrases suivantes.",
+ "donnees": {
+  "mode": "saisie",
+  "texte": "Au courant des prochains mois, nous réaliserons des jeux de rôle et apporterons des conseils pour se préparer à trouver un lieu de stage et bien se comporter en Période de Formation en Milieu Professionnel ( *PFMP* ) . La recherche d’une PFMP est une initiation à la *recherche d’emploi* . Elle fait appel à des techniques spécifiques. • Placer les élèves dans des situations professionnelles *réelles* , • Faire découvrir un ou plusieurs *secteurs* *d’activités* , un ou plusieurs *métiers* ,"
+ },
+ "niveaux": {
+  "simplifie": {
+   "consigne": "Complétez les phrases : choisissez le bon mot.",
+   "donnees": {
+    "mode": "liste",
+    "texte": "Au courant des prochains mois, nous réaliserons des jeux de rôle et apporterons des conseils pour se préparer à trouver un lieu de stage et bien se comporter en Période de Formation en Milieu Professionnel ( *PFMP* ) . La recherche d’une PFMP est une initiation à la *recherche d’emploi* . Elle fait appel à des techniques spécifiques. • Placer les élèves dans des situations professionnelles *réelles* , • Faire découvrir un ou plusieurs *secteurs* *d’activités* , un ou plusieurs *métiers* ,"
+   }
+  }
+ }
+}
