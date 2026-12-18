@@ -81,7 +81,15 @@ const valideParId = id => Object.values(exercicesValides()).flat().find(x => x.i
 export const sommaire = () => lireJSON('index.json');
 // La VRAIE classe, préparée par l'Atelier (classe-reelle.json, gardée hors de git) ; sinon la classe fictive de la maquette.
 export const classe = async () => lireJSON('classe-reelle.json').catch(async () => lireJSON((await sommaire()).classe));
-export const village = async () => lireJSON((await sommaire()).village ?? 'village.json');
+// En lisant le village, on garde aussi les demandes de documents envoyées par l'Atelier (idée 238) : la tempête en a besoin.
+let demandesDuVillage = [];
+export const village = async () => {
+  const v = await lireJSON((await sommaire()).village ?? 'village.json');
+  demandesDuVillage = (v?.batiments?.find(b => b.id === 'admin')?.demandes ?? [])
+    .filter(d => d && typeof d.document === 'string' && typeof d.date === 'string')
+    .map(d => ({ ...d, atelier: true }));
+  return v;
+};
 // Le cours tel qu'il est écrit, plus les exercices validés (ajoutés à la fin de la liste).
 // Un cours au format de l'éditeur de l'Atelier (« blocs ») reçoit aussi ses « parties » (une par titre de niveau 1),
 // et l'exercice de compréhension de chaque partie est ajouté en tête de la liste des exercices.
@@ -272,19 +280,23 @@ export function meilleursResultats(code) {          // exercice → meilleur pou
 }
 // ——— Documents administratifs demandés par le professeur (la tempête souffle tant qu'ils ne sont pas consultés) ———
 // MAQUETTE : la demande est gardée dans ce navigateur. Plus tard : envoyée par l'Atelier, pour une classe ou un élève.
-export const demandesDocuments = () => lire('site.demandes', []);          // [{ id, document, date, message, rendre }]
+const demandesLocales = () => lire('site.demandes', []);          // [{ id, document, date, message, rendre }] (maquette, espace prof du site)
+// Les demandes qui concernent cet élève : celles de l'Atelier (village.json, idée 238 ; sans « codes » = toute la classe)
+// et celles faites dans ce navigateur. Sans code : toutes (page du professeur).
+export const concerne = (d, code) => !code || !Array.isArray(d.codes) || d.codes.includes(code);
+export const demandesDocuments = code => [...demandesDuVillage.filter(d => concerne(d, code)), ...demandesLocales()];
 // rendre : l'élève doit DÉPOSER le document (photo ou PDF, idée 179) ; sinon il suffit de l'ouvrir.
 export function demanderDocument(document, message = '', rendre = false) {
   const d = { id: numero(), document, date: new Date().toISOString(), message, ...(rendre ? { rendre: true } : {}) };
-  ecrire('site.demandes', [...demandesDocuments().filter(x => x.document !== document), d]);
+  ecrire('site.demandes', [...demandesLocales().filter(x => x.document !== document), d]);
   return d;
 }
-export const annulerDemande = document => ecrire('site.demandes', demandesDocuments().filter(x => x.document !== document));
+export const annulerDemande = document => ecrire('site.demandes', demandesLocales().filter(x => x.document !== document));
 // Les demandes qu'un élève n'a pas encore consultées (une consultation compte si elle est postérieure à la demande).
 // Pour un document à rendre, seul un dépôt calme la tempête.
 export function demandesEnAttente(code) {
   const actions = actionsDe(code);
-  return demandesDocuments().filter(d => !actions.some(v => v.type === (d.rendre ? 'document-depose' : 'document-vu') && v.document === d.document && v.date >= d.date));
+  return demandesDocuments(code).filter(d => !actions.some(v => v.type === (d.rendre ? 'document-depose' : 'document-vu') && v.document === d.document && v.date >= d.date));
 }
 // Les documents déposés par un élève (idée 179), du plus récent au plus ancien.
 export const depotsDe = (code, document) => actionsDe(code).filter(a => a.type === 'document-depose' && a.document === document).reverse();

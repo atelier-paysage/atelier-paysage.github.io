@@ -8,6 +8,7 @@ import { annoncer } from '../jeu/annonce.js';
 import { bordures } from '../jeu/bordures.js';
 import { deposerDocument } from '../depot-document.js';
 import { rangerParParties, dansPartieCachee } from './parties-documents.js';
+import { boutonEcouter, arreterLecture } from '../cours/voix.js';
 
 // La zone « Déposer mon document » sous un document à rendre (idée 179).
 function zoneDepot(doc, code, rafraichir) {
@@ -45,9 +46,9 @@ function partiesDocuments(b, docs, ligneDe, demandes) {
   const cadre = g => h('details', { class: ['partie-documents', `teinte-${g.teinte}`], id: `partie-${g.id}`, open: true },
     h('summary', {},
       h('span', { class: 'icone-partie', 'aria-hidden': 'true' }, g.icone),
-      h('span', { class: 'titre-partie' }, h('strong', {}, g.titre), g.detail ? h('span', { class: 'petit' }, g.detail) : null),
-      aDemande(g) ? h('span', { class: 'pastille-partie demande', title: 'Un document est demandé' }, '⛈️') : null,
-      h('span', { class: 'pastille-partie' }, nb(g.documents.length))),
+      h('span', { class: 'titre-partie' }, h('strong', { class: 'voix-phrase' }, g.titre), g.detail ? h('span', { class: 'petit voix-phrase' }, g.detail) : null),
+      aDemande(g) ? h('span', { class: 'pastille-partie demande voix-sauter', title: 'Un document est demandé' }, '⛈️') : null,
+      h('span', { class: 'pastille-partie voix-sauter' }, nb(g.documents.length))),
     h('div', { class: 'liste-documents' }, g.documents.map(ligneDe)));
   if (b.affichageParties === 'onglets' && groupes.length > 1) {
     let choisi = (groupes.find(aDemande) ?? groupes[0]).id;
@@ -95,10 +96,10 @@ export async function afficher(main, [id]) {
       partiesDocuments(b, docs, doc => {
         const demande = demandes.find(d => d.document === doc.titre);
         const vu = D.actionsDe(code).some(a => a.type === 'document-vu' && a.document === doc.titre);
-        const ligne = h('button', { type: 'button', class: ['ligne-document', 'carte', demande && 'demande'], onclick: () => ouvrir(doc) },
+        const ligne = h('button', { type: 'button', class: ['ligne-document', 'carte', 'voix-lire', demande && 'demande'], onclick: () => ouvrir(doc) },
           h('span', { class: 'icone-type', 'aria-hidden': 'true' }, demande ? '⛈️' : '📄'),
-          h('span', { class: 'quoi' }, h('strong', {}, doc.titre), h('span', { class: 'doux petit' }, demande?.message || doc.detail || '')),
-          h('span', { class: ['score', demande ? 'moyen' : vu ? 'bien' : 'vide'] }, demande ? (demande.rendre ? 'À déposer' : 'Demandé · Ouvrir') : vu ? '✓ Lu' : doc.fichier ? 'Ouvrir' : 'Voir'));
+          h('span', { class: 'quoi' }, h('strong', { class: 'voix-phrase' }, doc.titre), h('span', { class: 'doux petit voix-phrase' }, demande?.message || doc.detail || '')),
+          h('span', { class: ['voix-sauter', 'score', demande ? 'moyen' : vu ? 'bien' : 'vide'] }, demande ? (demande.rendre ? 'À déposer' : 'Demandé · Ouvrir') : vu ? '✓ Lu' : doc.fichier ? 'Ouvrir' : 'Voir'));
         // Un document à rendre (idée 179) : l'élève peut le déposer (photo ou PDF), son professeur le reçoit.
         return doc.a_rendre || demande?.rendre ? h('div', { class: 'document-a-rendre' }, ligne, zoneDepot(doc, code, () => afficher(main, [id]))) : ligne;
       }, demandes));
@@ -124,6 +125,11 @@ export async function afficher(main, [id]) {
       })) : h('p', { class: 'carte doux' }, 'Pas encore de cours dans ce bâtiment. Ton professeur les ajoutera bientôt.'));
   }
 
+  // Idée 237 (17/12/2026) : lecture à voix haute des documents, si le professeur l'a activée pour ce bâtiment (village.json,
+  // "lecture": true). Seulement ce qui est affiché (parties visibles, onglet ouvert) ; même voix et même accord que les cours.
+  arreterLecture();
+  const ecouter = b.lecture === true && sectionDocs ? boutonEcouter(sectionDocs) : null;
+  if (ecouter) sectionDocs.insertBefore(h('div', { class: 'outils-partie' }, ecouter), sectionDocs.children[1] ?? null);
   vider(main,
     h('div', { class: 'bordures', html: bordures(b.style) }),
     h('a', { class: 'retour', href: '#/' }, '← Retour au village'),

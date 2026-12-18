@@ -25,8 +25,9 @@ export async function preparerVoix(code = D.codeConnecte()) {
 
 // Le texte à lire, et où se trouve chaque morceau dans la page (pour surligner le mot lu). On saute les boutons et
 // les cases ; une image est lue par sa description ; un point sépare les paragraphes.
-const EXCLUS = '.masque-site, button, .exercice-milieu, .verifier-mots, .correction-mot, script, style, [aria-hidden="true"]:not(img)';
-const BLOCS = 'p, li, h1, h2, h3, h4, figcaption, .enc-titre, td, th, .picto-mot';
+// .voix-lire : un bouton qu'on lit quand même (titre d'un document) ; .voix-sauter : à ne pas lire ; .voix-phrase : finit une phrase.
+const EXCLUS = '.masque-site, button:not(.voix-lire), .voix-sauter, .exercice-milieu, .verifier-mots, .correction-mot, script, style, [aria-hidden="true"]:not(img)';
+const BLOCS = 'p, li, h1, h2, h3, h4, figcaption, .enc-titre, td, th, .picto-mot, .voix-phrase';
 export function segmentsDe(zone) {
   let texte = '';
   const morceaux = [];                                     // { noeud, debut } : un nœud de texte de la page
