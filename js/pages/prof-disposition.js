@@ -17,6 +17,7 @@ export const DISPOSITION_ORIGINE = [
   { titre: 'Mes cours' }, { tuiles: ['modules', 'creer'] },
   { titre: 'Suivre la classe' }, { tuiles: ['progression', 'jeux-questions', 'demandes'] },
   { titre: 'Les pages des élèves' }, { tuiles: ['reviser', 'outils'] },
+  { titre: 'Ma formation' }, { tuiles: ['formation'] },
 ];
 
 // Met d'accord une disposition avec les tuiles qui existent : les tuiles inconnues disparaissent, les nouvelles

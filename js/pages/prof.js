@@ -32,11 +32,14 @@ const RUBRIQUES = [
   { id: 'creer', href: '#/creer', couleur: 'rose', icone: '✍️', titre: 'Créer un exercice', detail: 'Un nouvel exercice pour un cours' },
   { id: 'demandes', href: '#/demandes', couleur: 'ardoise', icone: '⛈️', titre: 'Documents demandés', detail: 'La tempête sur le village : les documents à rendre' },
   { page: 'presenter', couleur: 'brique', icone: '🧭', titre: 'Présenter le site', detail: 'La démonstration pour des collègues, un inspecteur, des formateurs' },
+  // Idée 235 (17/12/2026) : MA formation (CAPPEI…), protégée par le compte Firebase d'Anthony (pages/ma-formation.js).
+  { id: 'formation', href: '#/prof/formation', couleur: 'encre', icone: '🎓', titre: 'Ma formation', detail: 'Réviser ma formation : révision du jour, exercices, chercheurs, fiches, planning' },
 ];
 for (const r of RUBRIQUES) r.id ??= r.page;
 const rubrique = page => RUBRIQUES.find(r => r.page === page);
 
-export async function afficher(main, [sousPage, id] = []) {
+export async function afficher(main, [sousPage, id, ...suite] = []) {
+  if (sousPage === 'formation') return (await import('./ma-formation.js')).afficher(main, [id, ...suite]);   // idée 235 : sans lire la classe
   if (sousPage === 'progression') return (await import('./prof-progression.js')).afficher(main);
   if (sousPage === 'module') return afficherModule(main, id);
   if (sousPage === 'questions') return (await import('./prof-questions.js')).afficher(main);

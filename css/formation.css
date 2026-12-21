@@ -1,0 +1,108 @@
+/* ——— Ma formation (idée 235, 17/12/2026) : la tuile de l'espace professeur, pensée d'abord pour le téléphone ——— */
+.couleur-encre { --c: #34508f; }
+.ma-formation { max-width: 760px; margin: 0 auto; }
+.ma-formation .ligne-aide-question { display: none; }   /* « Je ne comprends pas la question » : réservé aux élèves */
+.ma-formation .tuiles-prof { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+@media (max-width: 480px) { .ma-formation .tuiles-prof { grid-template-columns: 1fr; } .ma-formation .tuile-prof { padding: 12px 10px; } }
+
+.bandeau-essai { background: var(--soleil-clair); border: 1px dashed var(--soleil); border-radius: 10px; padding: 8px 12px; font-size: .9rem; }
+.connexion-formation { display: grid; gap: 8px; }
+.connexion-formation input[type=email], .connexion-formation input[type=password] { font: inherit; padding: 10px 12px; border: 1px solid var(--trait); border-radius: 10px; min-height: 44px; }
+.connexion-formation label { font-weight: 700; }
+.connexion-formation .case-filtre { font-weight: 400; }
+.pied-formation { margin-top: 18px; text-align: center; }
+
+.etat-envoi { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 4px 0 10px; font-size: .92rem; color: var(--doux); }
+.alerte-texte { color: var(--alerte); }
+
+/* Les 5 boîtes de Leitner */
+.boites-leitner { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0 14px; }
+.boite-leitner { display: grid; justify-items: center; padding: 8px 2px; border-radius: 10px; background: var(--surface); border: 1px solid var(--trait); border-bottom: 5px solid var(--b, var(--trait)); }
+.boite-leitner strong { font-size: 1.25rem; }
+.boite-leitner .petit { font-size: .72rem; color: var(--doux); text-align: center; line-height: 1.1; }
+.boite-1 { --b: #c0563f; } .boite-2 { --b: #d58a36; } .boite-3 { --b: #c9b02b; } .boite-4 { --b: #6f9c3f; } .boite-5 { --b: #2f7a4f; }
+
+/* La révision et les exercices */
+.avancee { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--doux); }
+.avancee progress { flex: 1; height: 8px; accent-color: var(--c); }
+.carte-revision { text-align: center; border-top: 6px solid var(--c); }
+.texte-recto { font-size: 1.35rem; font-weight: 700; margin: 10px 0; }
+.verso { border-top: 1px dashed var(--trait); margin-top: 10px; padding-top: 10px; }
+.texte-verso { font-size: 1.1rem; margin: 0; }
+.consigne-certitude { font-weight: 700; margin: 12px 0 6px; }
+.certitudes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+@media (max-width: 480px) { .certitudes { grid-template-columns: 1fr 1fr; } }
+.bouton.certitude { min-height: 44px; padding: 8px 6px; font-size: .92rem; }
+.bouton.certitude[aria-pressed=true] { background: var(--c); color: #fff; border-color: var(--c); }
+.bouton.certitude:disabled:not([aria-pressed=true]) { opacity: .45; }
+.suite-carte { margin-top: 12px; display: grid; gap: 10px; }
+.boutons-juste { display: flex; flex-wrap: wrap; gap: 8px; }
+.boutons-juste .bouton { flex: 1 1 140px; }
+.retour-carte { font-weight: 700; padding: 8px 12px; border-radius: 10px; margin: 0; }
+.retour-carte.juste { background: var(--vert-clair); color: var(--vert-fonce); }
+.retour-carte.faux { background: var(--alerte-clair); color: var(--alerte); }
+.remediation { border-left: 6px solid var(--soleil); margin: 0; }
+.remediation h3 { margin-top: 0; font-size: 1.05rem; }
+.fin-revision { text-align: center; display: grid; gap: 10px; justify-items: center; }
+.fin-revision ul { text-align: left; }
+.grand { font-size: 1.15rem; font-weight: 700; }
+.carte-exercice { border-top: 6px solid var(--c); }
+.consigne-exercice { font-weight: 700; }
+.ma-formation .ex-ouverte { width: 100%; font: inherit; padding: 8px; border-radius: 10px; border: 1px solid var(--trait); box-sizing: border-box; }
+.reponse-modele { margin: 0; background: var(--ciel-clair); }
+
+/* Sources et compléments */
+.sources-formation { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 6px 0 0; font-size: .86rem; color: var(--doux); }
+.source { background: var(--surface-2); border-radius: 6px; padding: 1px 6px; }
+.note-complement { display: inline-block; font-size: .78rem; font-style: italic; color: var(--doux); border: 1px solid var(--trait); border-radius: 999px; padding: 0 8px; vertical-align: middle; }
+
+/* Les chercheurs */
+.outils-galerie { display: flex; gap: 8px; margin-bottom: 10px; }
+.outils-galerie input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid var(--trait); border-radius: 10px; min-height: 44px; }
+.outils-galerie select { font: inherit; border-radius: 10px; border: 1px solid var(--trait); padding: 0 8px; }
+.galerie-chercheurs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+@media (max-width: 480px) { .galerie-chercheurs { grid-template-columns: 1fr 1fr; } }
+.carte-chercheur { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 12px 8px; border-radius: 14px; background: var(--surface);
+  border: 1px solid var(--trait); border-top: 6px solid var(--c); color: var(--texte); text-decoration: none; box-shadow: var(--ombre); }
+.portrait { width: 84px; height: 104px; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--c) 18%, var(--surface)); display: grid; place-items: center; }
+.portrait.grand { width: 120px; height: 150px; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.initiales { font-size: 1.8rem; font-weight: 800; color: var(--c); letter-spacing: 1px; }
+.entete-chercheur { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.entete-chercheur p { margin: 4px 0; }
+.credit-photo { max-width: 120px; margin: 4px 0 0; font-size: .72rem; }
+.notion-repliee { border-top: 1px solid var(--trait); padding: 8px 0; }
+.notion-repliee summary { font-weight: 700; cursor: pointer; }
+.principes li { margin-bottom: 8px; }
+.niveau-maitrise { font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); }
+.niveau-maitrise.niveau-4 { background: var(--vert-clair); color: var(--vert-fonce); }
+.niveau-maitrise.niveau-3 { background: var(--ciel-clair); color: var(--ciel); }
+
+/* Les fiches */
+.fiche-synthese h2, .fiche-synthese h3 { color: var(--c); margin: 12px 0 6px; }
+.fiche-synthese h2:first-child { margin-top: 0; }
+
+/* Les rendus et le rétro-planning */
+.rendu { border-left: 6px solid var(--c); }
+.rendu h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.rendu-fait { opacity: .7; }
+.date-rendu { font-weight: 700; margin: 0 0 6px; }
+.etapes { padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.etape { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border-left: 5px solid var(--trait); }
+.etape label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.etape input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--c); flex: none; }
+.etape-faite { border-left-color: var(--vert); }
+.etape-faite .titre-etape { text-decoration: line-through; color: var(--doux); }
+.etape-en-retard { border-left-color: var(--alerte); background: var(--alerte-clair); }
+.etape-en-retard .mot-etat { color: var(--alerte); font-weight: 700; }
+.etape-en-cours { border-left-color: var(--soleil); }
+
+/* Le déblocage progressif des chercheurs (idée 235, 18/12/2026) */
+.carte-chercheur.verrouille { opacity: .55; filter: grayscale(1); border-top-color: var(--trait); box-shadow: none; cursor: default; }
+.carte-chercheur.acquis { border-top-color: var(--vert); }
+.etat-chercheur { border-radius: 999px; padding: 1px 8px; background: var(--surface-2); color: var(--doux); }
+.carte-chercheur.acquis .etat-chercheur { background: var(--vert-clair); color: var(--vert-fonce); font-weight: 700; }
+.annonces-formation { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 50; display: grid; gap: 6px; width: min(92vw, 420px); pointer-events: none; }
+.annonce-formation { margin: 0; padding: 12px 16px; border-radius: 12px; background: #34508f; color: #fff; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,.25); text-align: center; animation: annonce-entree .3s ease-out; }
+@keyframes annonce-entree { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .annonce-formation { animation: none; } }
