@@ -1,0 +1,56 @@
+// COPIE de l'Atelier (app/shared/pictos/sol-eau.js) par outils/copier-pictos.mjs : ne pas modifier ici.
+// Idée 289 — Pictogrammes « maison » : SOL, EAU, CLIMAT, SAISONS et PETITE FAUNE (famille brune).
+import { C, S, SF, T, p, sousSol, pousse } from './commun.js';
+const { V, VF, VC, BOIS, BOISC, TERRE, TERREC, TERREF, BLEU, BLEUC, JAUNE, ORANGE, ROUGE, ROSE, BLANC, NOIR, GRIS, ACIER } = C;
+const rayons = (cx, cy, r1, r2, n, couleur, ep = 5) => Array.from({ length: n }, (_, i) => { const a = (2 * Math.PI * i) / n; return `<path d="M${(cx + r1 * Math.cos(a)).toFixed(1)} ${(cy + r1 * Math.sin(a)).toFixed(1)}L${(cx + r2 * Math.cos(a)).toFixed(1)} ${(cy + r2 * Math.sin(a)).toFixed(1)}" stroke="${couleur}" stroke-width="${ep}" stroke-linecap="round"/>`; }).join('');
+const nuage = (dx = 0, dy = 0, fond = BLANC) => `<path transform="translate(${dx} ${dy})" d="M26 54a14 14 0 0 1 2-28 18 18 0 0 1 34-2 14 14 0 0 1 6 30z" fill="${fond}" ${S}/>`;
+const flocon = (cx, cy, r) => `<g stroke="${BLEU}" stroke-width="4" stroke-linecap="round">${[0, 60, 120].map(a => `<path d="M${cx} ${cy - r}V${cy + r}" transform="rotate(${a} ${cx} ${cy})"/>`).join('')}</g>`;
+
+export const SOL_EAU = {
+  sol: p('sol', 'Sol', 'sol|sols|terre|terres|horizon*|sous-sol|humus|argile*|limon*|sableu*',
+    `<path d="M10 38c10-6 20 4 30-2s20 4 30-2 12 2 16 0v46H10z" fill="${TERRE}" ${S}/><path d="M10 58h76" stroke="${TERREC}" stroke-width="4"/><circle cx="26" cy="48" r="3" fill="${TERREC}"/><circle cx="64" cy="70" r="4" fill="#7a7068" ${SF}/><path d="M44 66c4-4 8 0 12-4" fill="none" stroke="#e48aa0" stroke-width="3.5" stroke-linecap="round"/>`),
+  terreau: p('sol', 'Terreau', 'terreau*|substrat*|amendement*|terre vegetale|tourbe*',
+    `<path d="M22 22h52l4 58H18z" fill="#6f8f4e" ${S}/><path d="M22 22l6-8h40l6 8" fill="#58753c" ${S}/><path d="M32 56c4-8 28-8 32 0v10H32z" fill="${TERREF}" ${SF}/><path d="M40 52v-12M40 44c-6-6-12-4-14 0 4 4 10 4 14 0zM40 42c4-6 10-6 12-2-4 4-8 4-12 2z" fill="${VC}" ${SF}/>`),
+  engrais: p('sol', 'Engrais', 'engrais|fertilis*|fumure*|azote|nutriment*|npk|fumier',
+    `<path d="M22 22h52l4 58H18z" fill="${BLANC}" ${S}/><path d="M22 22l6-8h40l6 8" fill="#e6e1d4" ${S}/><path d="M26 34h44v14H26z" fill="${V}" ${SF}/><text x="48" y="45.5" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="${BLANC}">N P K</text>${[32, 44, 56, 64, 38, 52].map((x, i) => `<circle cx="${x}" cy="${60 + (i % 3) * 6}" r="3" fill="${['#7fb0d9', ROSE, JAUNE][i % 3]}" ${SF} stroke-width="1.5"/>`).join('')}`),
+  compost: p('sol', 'Compost', 'compost*|decompos*|lombricompost*|matiere organique',
+    `<path d="M16 38h64l-6 44H22z" fill="${BOISC}" ${S}/><path d="M18 52h60M20 66h56M36 38v44M60 38v44" stroke="${BOIS}" stroke-width="3"/><path d="M22 38c4-12 14-16 26-10 8-6 20-4 26 10z" fill="${TERRE}" ${S}/><path d="M38 26c2-6 8-8 10-4" fill="none" stroke="${V}" stroke-width="4" stroke-linecap="round"/>`),
+  paillage: p('sol', 'Paillage', 'paillage*|paillis|pailler|brf|copeau*|broyat*|couvre-sol|mulch*',
+    `${sousSol(70, 12)}${[[18, 64, 20], [32, 60, -15], [46, 64, 10], [60, 60, -25], [72, 64, 15], [26, 54, 40], [66, 52, -40], [38, 52, 5]].map(([x, y, r]) => `<rect x="${x - 7}" y="${y - 3}" width="14" height="6" rx="2" transform="rotate(${r} ${x} ${y})" fill="${BOISC}" ${SF}/>`).join('')}<path d="M52 46V24M52 32c-8-8-16-6-18 0 6 6 12 6 18 0zM52 28c6-8 14-6 16-2-6 6-12 6-16 2z" fill="${V}" ${S}/>`),
+  pierre: p('sol', 'Pierre', 'pierre*|caillou*|roche*|gravier*|graviers|galet*|mineral*|enrochement*',
+    `<path d="M12 78c0-14 10-22 22-22s20 8 20 22z" fill="#a89f94" ${S}/><path d="M44 78c2-20 14-30 26-30s16 12 14 30z" fill="#8c837a" ${S}/><path d="M30 46c0-8 6-14 14-14s14 6 12 16c-8 2-18 2-26-2z" fill="#bcb3a8" ${S}/><path d="M22 66c4-4 8-4 12-2M60 60c4-4 10-4 14 0" stroke="#d6cfc6" stroke-width="3" stroke-linecap="round"/>`),
+  eau: p('sol', 'Eau', 'eau|eaux|humid*|hydrique|besoin en eau|ruissel*|nappe*',
+    `<path d="M48 12C38 30 26 44 26 58a22 22 0 0 0 44 0c0-14-12-28-22-46z" fill="${BLEU}" ${S}/><path d="M38 60c0 6 4 10 10 10" fill="none" stroke="${BLEUC}" stroke-width="4" stroke-linecap="round"/>`),
+  arrosoir: p('sol', 'Arrosage', 'arros*|arrosoir*|abreuv*|bassinage',
+    `<path d="M18 40h40v36a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z" fill="${BLEU}" ${S}/><path d="M58 50l16-14 4 4-12 16z" fill="${BLEU}" ${S}/><path d="M26 40c0-12 24-12 24 0" fill="none" ${S}/><path d="M80 46l1 6M76 54l-1 6M84 56l1 5" stroke="${BLEU}" stroke-width="3.5" stroke-linecap="round"/><path d="M26 52v18" stroke="${BLEUC}" stroke-width="4" stroke-linecap="round"/>`),
+  irrigation: p('sol', 'Irrigation', 'irrig*|goutte-a-goutte|goutte a goutte|tuyau*|asperseur*|arroseur*|programmateur*',
+    `${sousSol(66, 16)}<path d="M8 56h80" stroke="${T}" stroke-width="9" stroke-linecap="round"/><path d="M8 56h80" stroke="#3a3a3a" stroke-width="4.5" stroke-linecap="round"/>${[24, 48, 72].map(x => `<circle cx="${x}" cy="56" r="3.5" fill="${BLEU}" ${SF} stroke-width="1.5"/><path d="M${x} 62c-3 4-3 7 0 8 3-1 3-4 0-8z" fill="${BLEU}" ${SF} stroke-width="1.5"/>`).join('')}${pousse(36, 50, 20)}${pousse(62, 50, 16)}`),
+  soleil: p('sol', 'Soleil', 'soleil*|ensoleill*|lumiere*|lumineu*|exposition|plein soleil|photosynth*',
+    `<circle cx="48" cy="48" r="17" fill="${JAUNE}" ${S}/>${rayons(48, 48, 25, 34, 8, ORANGE)}`),
+  ombre: p('sol', 'Ombre', 'ombre*|ombrag*|mi-ombre|sciaphile*',
+    `<circle cx="34" cy="34" r="13" fill="${JAUNE}" ${S}/>${nuage(14, 10, '#dfe6ee')}<path d="M24 78h52" stroke="#9aa6b2" stroke-width="7" stroke-linecap="round"/>`),
+  pluie: p('sol', 'Pluie', 'pluie*|pluvi*|averse*|precipitation*|orage*',
+    `${nuage()}<path d="M32 64l-4 10M48 64l-4 10M64 64l-4 10M40 78l-3 6M56 78l-3 6" stroke="${BLEU}" stroke-width="4" stroke-linecap="round"/>`),
+  vent: p('sol', 'Vent', 'vent*|venteu*|rafale*|brise',
+    `<path d="M12 36h46a10 10 0 1 0-10-10" fill="none" stroke="${BLEU}" stroke-width="6" stroke-linecap="round"/><path d="M12 52h60a10 10 0 1 1-10 10" fill="none" stroke="${BLEUC}" stroke-width="6" stroke-linecap="round"/><path d="M20 68h22" stroke="${BLEU}" stroke-width="6" stroke-linecap="round"/>`),
+  gel: p('sol', 'Gel', 'gel|gelee*|geler|froid*|neige*|flocon*|hors gel',
+    `${flocon(48, 48, 30)}<circle cx="48" cy="48" r="7" fill="${BLEUC}" ${S}/>${[0, 60, 120, 180, 240, 300].map(a => `<path d="M48 26l-6-6M48 26l6-6" transform="rotate(${a} 48 48)" stroke="${BLEU}" stroke-width="3.5" stroke-linecap="round"/>`).join('')}`),
+  chaleur: p('sol', 'Chaleur', 'chaleur|chaud*|canicule*|secheresse*|temperature*|thermometre*|ilot de chaleur',
+    `<path d="M40 18a8 8 0 0 1 16 0v38a14 14 0 1 1-16 0z" fill="${BLANC}" ${S}/><path d="M48 30v34" stroke="${ROUGE}" stroke-width="6" stroke-linecap="round"/><circle cx="48" cy="68" r="9" fill="${ROUGE}" ${S}/><path d="M62 26h10M62 36h6M62 46h10" stroke="${T}" stroke-width="3" stroke-linecap="round"/>`),
+  printemps: p('sol', 'Printemps', 'printemps|printanier*|mars|avril|mai',
+    `<circle cx="48" cy="48" r="36" fill="#eaf5d3"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="48" cy="34" rx="6" ry="9" transform="rotate(${a} 48 44)" fill="${ROSE}" ${S}/>`).join('')}<circle cx="48" cy="44" r="6" fill="${JAUNE}" ${S}/><path d="M48 54v22M48 68c-8-8-16-6-18 0 6 6 12 6 18 0z" fill="${V}" ${S}/>`),
+  ete: p('sol', 'Été', 'ete|estival*|juin|juillet|aout',
+    `<circle cx="48" cy="48" r="36" fill="#fff0c2"/><circle cx="48" cy="48" r="15" fill="${JAUNE}" ${S}/>${rayons(48, 48, 22, 30, 12, ORANGE, 4.5)}`),
+  automne: p('sol', 'Automne', 'automne*|automnal*|septembre|octobre|novembre',
+    `<circle cx="48" cy="48" r="36" fill="#fbe2c6"/><path d="M26 66C26 44 42 28 66 28c2 22-14 40-40 38z" fill="${ORANGE}" ${S}/><path d="M28 64c10-12 22-24 34-32" fill="none" stroke="#f7c08f" stroke-width="3" stroke-linecap="round"/>`),
+  hiver: p('sol', 'Hiver', 'hiver*|hivern*|decembre|janvier|fevrier|repos vegetatif|dormance',
+    `<circle cx="48" cy="48" r="36" fill="#e1eefa"/>${flocon(48, 48, 22)}<circle cx="48" cy="48" r="5" fill="${BLEUC}" ${SF}/>`),
+  ver: p('sol', 'Ver de terre', 'ver|vers|ver de terre|lombric*|vie du sol|faune du sol',
+    `${sousSol(30, 52)}<path d="M20 62c8-14 18 6 28-8s18 4 28-6" fill="none" stroke="${T}" stroke-width="12" stroke-linecap="round"/><path d="M20 62c8-14 18 6 28-8s18 4 28-6" fill="none" stroke="#e48aa0" stroke-width="7" stroke-linecap="round"/><path d="M40 56l2 4M56 50l2 4" stroke="#c45e7b" stroke-width="2.5" stroke-linecap="round"/>`),
+  insecte: p('sol', 'Insecte', 'insecte*|ravageur*|puceron*|chenille*|coccinelle*|auxiliaire*|parasite*',
+    `<path d="M48 22v-8M40 18l-6-6M56 18l6-6" stroke="${T}" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="28" r="9" fill="${NOIR}" ${S}/><path d="M20 52c0-16 12-24 28-24s28 8 28 24c0 16-12 28-28 28S20 68 20 52z" fill="${ROUGE}" ${S}/><path d="M48 30v50" ${S}/>${[[36, 48], [60, 48], [34, 64], [62, 64], [48, 44]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="${NOIR}"/>`).join('')}`),
+  abeille: p('sol', 'Pollinisateur', 'abeille*|pollinis*|bourdon*|butineu*|papillon*|nectar*|mellifere*',
+    `<ellipse cx="34" cy="34" rx="14" ry="10" transform="rotate(-30 34 34)" fill="#dff1fb" ${S}/><ellipse cx="60" cy="32" rx="14" ry="10" transform="rotate(30 60 32)" fill="#dff1fb" ${S}/><ellipse cx="48" cy="58" rx="22" ry="15" fill="${JAUNE}" ${S}/><path d="M40 44v28M52 44v28" stroke="${NOIR}" stroke-width="6"/><circle cx="72" cy="56" r="6" fill="${NOIR}" ${S}/><path d="M24 58l-8 2" ${S}/>`),
+  oiseau: p('sol', 'Oiseau', 'oiseau*|nichoir*|faune|avifaune|biodiversite',
+    `<path d="M20 56c0-18 14-30 32-30 10 0 16 6 18 12l12 4-12 4c0 18-14 30-32 30-10 0-18-8-18-20z" fill="#6f9fd0" ${S}/><circle cx="62" cy="38" r="3" fill="${T}"/><path d="M30 54c8 8 20 8 28-2" fill="${BLEUC}" ${S}/><path d="M38 80v8M48 80v8" ${S}/>`),
+};

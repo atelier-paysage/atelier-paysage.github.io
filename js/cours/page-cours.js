@@ -13,11 +13,12 @@ import { TYPES, lancerExercice } from '../exercices/moteur.js';
 import { bilanCours } from '../pages/calculs.js';
 import { avecGain } from '../jeu/annonce.js';
 import { niveauDe, choisirNiveau, preparerMots, selecteurNiveau } from '../pages/niveaux-lecture.js';
+import { remplacerPictos } from './dessins-pictos.js';
 import { rendreBloc, blocPourNiveau, decouper, encadre } from './blocs.js';
 import { champsACompleter } from './completer.js';
 import { cacherReponses, retirerFichesPapier } from './reponses-cachees.js';
 import { boutonEcouter, arreterLecture } from './voix.js';
-import { proposer } from '../exercices/propositions.js';
+import { ESSAIS_SUFFISENT } from './fiche-synthese.js';
 import { titreCorrect } from '../exercices/ecrire-correct.js';
 import { activerLearningApps } from './learningapps.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
@@ -91,7 +92,7 @@ function exerciceDesMotsRouges(html, titre, partie) {
 export async function controleDePartie(c, p, n) {
   if (p.controle) { const ex = await D.exercice(p.controle).catch(() => null); return ex ? { ex, auto: false } : null; }
   try {
-    const exo = exerciceDesMotsRouges(c.parties[n]?.html ?? '', p.titre, n) ?? proposer(c, n)[0]?.exercice;
+    const exo = exerciceDesMotsRouges(c.parties[n]?.html ?? '', p.titre, n);   // idée 240 : plus de proposition au hasard non relue (seulement les mots en rouge d’Anthony)
     return exo ? { ex: { ...exo, id: `${c.id}-auto-p${n + 1}` }, auto: true } : null;
   } catch { return null; }
 }
@@ -123,12 +124,13 @@ export async function afficher(main, c, rerendre) {
   const titreDe = p => (blocPourNiveau(p.titreBloc, niveau) ?? p.titreBloc).texte;   // le titre au niveau choisi
   const meilleurs = D.meilleursResultats(code);
   // Une partie sans contrôle écrit par le professeur (cours exporté de l'Atelier, par exemple) reçoit un contrôle
-  // proposé automatiquement à partir de son texte (mots en gras ou en rouge, définitions, étapes…), avec un
-  // identifiant fixe pour que le suivi reste le même d'une fois à l'autre. Sa reformulation : les phrases clés.
+  // proposé automatiquement à partir de ses MOTS EN ROUGE (les réponses marquées par Anthony dans son Word), avec un
+  // identifiant fixe pour que le suivi reste le même. Depuis l’idée 240 (18/12/2026), plus de contrôle tiré au hasard
+  // des mots en gras sans relecture : sans mots rouges, la partie reste ouverte. Sa reformulation : les phrases clés.
   parties.forEach((p, n) => {
     if (p.controle) return;
     try {
-      const exo = exerciceDesMotsRouges(c.parties[n]?.html ?? '', p.titre, n) ?? proposer(c, n)[0]?.exercice;
+      const exo = exerciceDesMotsRouges(c.parties[n]?.html ?? '', p.titre, n);   // idée 240 : plus de proposition au hasard non relue (seulement les mots en rouge d’Anthony)
       if (!exo) return;
       p.controle = `${c.id}-auto-p${n + 1}`;
       p.auto = { ...exo, id: p.controle };
@@ -266,6 +268,12 @@ export async function afficher(main, c, rerendre) {
         : h('a', { class: 'carte carte-entrainement-eval', href: `#/entrainement/${c.id}` },
           h('strong', {}, '🎯 Mode évaluation'),
           h('span', {}, 'Toutes les parties sont validées : entraîne-toi sur l’évaluation, en mode focus, comme en classe (mêmes exercices, même barème). Si un exercice est raté, on te réexplique.'))) : null,
+      // Idée 245 : la fiche de synthèse (validée par Anthony), ouverte quand chaque contrôle de partie est réussi.
+      c.fiche?.statut === 'validee' ? (aRevoir.length && !ESSAIS_SUFFISENT && !D.estToutDebloque(code)
+        ? h('div', { class: 'carte carte-fiche verrouillee' }, h('strong', {}, '🔒 Fiche de synthèse'),
+          h('span', {}, `Réussis le contrôle ${aRevoir.length > 1 ? `des ${aRevoir.length} parties` : 'de la partie'} à retravailler (50 % ou plus) : ta fiche pour réviser s’ouvrira.`))
+        : h('a', { class: 'carte carte-fiche', href: `#/fiche/${encodeURIComponent(c.id)}` }, h('strong', {}, '🌿 Ma fiche de synthèse'),
+          h('span', {}, 'Tout l’essentiel du cours sur une seule page illustrée, à relire en quelques minutes.'))) : null,
       h('h2', {}, 'Je m\'entraîne encore'),
       entrainement.length ? h('div', { class: 'liste-exercices' }, entrainement.map(e => {
         const m = b.meilleurs.get(e.id);
@@ -306,6 +314,7 @@ export async function afficher(main, c, rerendre) {
   // Standard : les mots à trouver se tapent ; Complété : surlignés ; Simplifié et Imagé : cachés, on touche pour voir.
   // Les schémas d'Anthony (versions Standard et Complété) : s'ils manquent sur cet ordinateur, le schéma simplifié prend
   // leur place (data-secours).
+  remplacerPictos(main);   // idée 289 : les dessins de la base à la place des émojis (version Imagé)
   for (const img of main.querySelectorAll('img[data-secours]')) {
     const secours = () => { if (img.src.endsWith(img.dataset.secours)) return; img.src = img.dataset.secours; };
     img.addEventListener('error', secours, { once: true });

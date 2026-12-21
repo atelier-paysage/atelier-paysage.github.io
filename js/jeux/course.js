@@ -10,6 +10,7 @@
 // Le premier au portail gagne ; sinon, après 10 tours, le plus avancé gagne. Score = la case atteinte (classement).
 import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
+import { titreQuestion } from '../contester.js';
 import { marquerTour, COULEURS_JOUEURS } from './tour-joueur.js';
 
 const CASES = 30, PAR_RANG = 6, TOURS_MAX = 10;
@@ -147,7 +148,7 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
       const qu = prochaineQuestion();
       const ordre = table.melanger(qu.choix.map((texte, i) => ({ texte, bonne: i === qu.bonne })));
       const boutons = ordre.map((o, i) => h('button', { type: 'button', class: 'reponse-duel', disabled: !monTour, onclick: () => jouerCoup('reponse', { i }) }, o.texte));
-      vider(action, h('div', { class: 'ligne-de petite' }, h('div', { class: 'zone-de' }, de), h('p', { class: 'a-qui' }, titre)), h('h3', {}, qu.question), h('div', { class: 'reponses-duel' }, boutons));
+      vider(action, h('div', { class: 'ligne-de petite' }, h('div', { class: 'zone-de' }, de), h('p', { class: 'a-qui' }, titre)), titreQuestion(qu, { lieu: 'course' }), h('div', { class: 'reponses-duel' }, boutons));
       attendre('reponse', async c => {
         const o = ordre[c.i];
         if (!o) return;

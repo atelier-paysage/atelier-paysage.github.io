@@ -25,6 +25,8 @@ import * as D from '../donnees.js';
 import { modeCalme } from '../affichage.js';
 import { creerTable } from './table.js';
 import { questionsDuChapitre } from './paquet.js';
+import { boutonIndice, apresReponse } from './aide-question.js';
+import { titreQuestion } from '../contester.js';
 import { FORMES, FAMILLES, COULEURS, pionSvg, hexDe } from './pions.js';
 import { marquerTour } from './tour-joueur.js';
 import { construirePlateau, directions, place, CENTRE, COL, LIG } from './hjp-plateau.js';
@@ -52,7 +54,8 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
   for (const id of chapitres) {
     const papier = id.startsWith('theme:') ? cartesPapier.find(t => `theme:${t.id}` === id) : null;
     const questions = papier ? papier.questions.map(q => ({ question: q.question, nb: q.nb, reponse: q.reponse }))
-      : (await questionsDuChapitre(id)).map(q => ({ question: q.question, choix: q.choix, bonne: q.bonne, explication: q.explication }));
+      : (await questionsDuChapitre(id)).map(q => ({ question: q.question, choix: q.choix, bonne: q.bonne, explication: q.explication,
+        pourquoiFaux: q.pourquoiFaux, indice: q.indice, passage: q.passage, chapitre: q.chapitre ?? id, cle: q.cle }));
     const titre = papier ? papier.nom : (cours.find(c => c.id === id)?.titreCourt ?? cours.find(c => c.id === id)?.titre ?? id);
     if (questions.length) themes.push({ id, nom: titre, couleur: TEINTES[themes.length % TEINTES.length], questions: table.melanger(questions), suivante: 0 });
   }
@@ -286,7 +289,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     const q = prochaine(t), moi = table.peutJouer(qui);
     posees++; if (moi) questionsIci++;
     phase('question');
-    let ordre = q.choix ? table.melanger(q.choix.map((texte, i) => ({ texte, bonne: i === q.bonne }))) : null;
+    let ordre = q.choix ? table.melanger(q.choix.map((texte, i) => ({ texte, i, bonne: i === q.bonne }))) : null;
     // Niveau Facile : la bonne réponse et une seule fausse.
     if (ordre && niveaux[qui] === 'facile' && ordre.length > 2) { const fausse = ordre.find(o => !o.bonne); ordre = ordre.filter(o => o.bonne || o === fausse); }
     const secondes = h('span', { class: 'hjp-secondes' }, `${temps} s`), barre = h('i', {});
@@ -296,8 +299,8 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     vider(carte, h('div', { class: 'hjp-carte-dedans' },
       bandeau(t, rapide === 'finale' ? `⛳ Question finale · ${t.nom}` : rapide ? `⚡ Question rapide · ${t.nom}` : null),
       joueurs.length > 1 ? h('p', { class: 'hjp-qui-repond' }, `${coop ? 'Pour l’équipe : ' : ''}${joueurs[qui]} répond`) : null,
-      h('h3', {}, q.question), q.nb ? h('p', { class: 'nb-reponses' }, `${q.nb} réponse${q.nb > 1 ? 's' : ''} attendue${q.nb > 1 ? 's' : ''}`) : null,
-      minuteur, boutons ? h('div', { class: 'reponses-duel' }, boutons) : zoneReponse, retour));
+      titreQuestion(q, { lieu: 'horti-jardi' }), q.nb ? h('p', { class: 'nb-reponses' }, `${q.nb} réponse${q.nb > 1 ? 's' : ''} attendue${q.nb > 1 ? 's' : ''}`) : null,
+      boutons ? boutonIndice(q) : null, minuteur, boutons ? h('div', { class: 'reponses-duel' }, boutons) : zoneReponse, retour));
     if (!ordre) vider(zoneReponse, h('button', { type: 'button', class: 'bouton secondaire', onclick: () => jouerCoup('voir') }, '👀 Voir la réponse'));
     // Le minuteur : la barre se vide ; à zéro, l'ordinateur du joueur envoie « temps dépassé ».
     const debut = Date.now();
@@ -308,14 +311,14 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
       if (r === 0) { clearInterval(horloge); if (moi) jouerCoup('temps'); }
     }, 250);
     const arreter = () => { clearInterval(horloge); const w = getComputedStyle(barre).width; barre.style.transition = 'none'; barre.style.width = w; minuteur.classList.add('arrete'); };
-    let juste = false, depasse = false;
+    let juste = false, depasse = false, choisi = null;
     try {
       if (ordre) {
         const c = await attendre(['reponse', 'temps']);
         arreter();
         boutons.forEach((b, k) => { b.disabled = true; if (ordre[k].bonne) b.classList.add('bonne'); });
         if (c.type === 'temps') depasse = true;
-        else { juste = !!ordre[c.i]?.bonne; if (!juste) boutons[c.i]?.classList.add('fausse'); }
+        else { juste = !!ordre[c.i]?.bonne; choisi = ordre[c.i]?.i ?? null; if (!juste) boutons[c.i]?.classList.add('fausse'); }
       } else {
         const c = await attendre(['voir', 'temps']);
         arreter();
@@ -332,11 +335,12 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     } finally { clearInterval(horloge); }
     if (depasse && moi) depassesIci++;
     if (q.choix) resultats.push({ qui, q, juste });
-    return { juste, depasse, q, retour };
+    return { juste, depasse, q, retour, choisi };
   }
   // Le retour sous la question, puis le bouton pour continuer.
-  async function continuer(retour, texte, bouton, explication) {
-    vider(retour, h('p', { class: 'retour-question' }, texte, explication ? h('span', { class: 'doux petit' }, ` ${explication}`) : null),
+  // r : la réponse (question, choix fait) : explication, pourquoi c'est faux, « Revoir le passage » (idée 240).
+  async function continuer(retour, texte, bouton, r) {
+    vider(retour, h('p', { class: 'retour-question' }, texte, ...apresReponse(r.q, { choisi: r.choisi ?? null })),
       h('div', { class: 'actions-village' }, h('button', { type: 'button', class: 'bouton principal', disabled: !table.peutJouer(qui), onclick: () => jouerCoup('suite') }, bouton)));
     retour.querySelector('.principal')?.focus();
     await attendre(['suite']);
@@ -391,7 +395,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     const encore = r.juste && serie < SERIE_MAX && !fini;
     await continuer(r.retour,
       r.depasse ? '⏰ Temps écoulé !' : r.juste ? (pleinNouveau ? '🌸 Bravo ! Ta rosace est pleine : reviens au Départ pour la question finale !' : nouveau ? `🌸 Bravo ! Un morceau « ${t.nom} » : ${camembertDe(qui)[t.id]}/${PARTS}.` : `Bravo ! (le chapitre « ${t.nom} » était déjà plein)`) : 'Pas tout à fait… À la prochaine !',
-      fini ? 'Voir le résultat' : encore ? 'Rejouer →' : 'Joueur suivant →', r.q.explication);
+      fini ? 'Voir le résultat' : encore ? 'Rejouer →' : 'Joueur suivant →', r);
     if (fini) { terminer(); return; }
     if (encore) return;
     await joueurSuivant();
@@ -413,7 +417,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     const r = await question(t, { rapide: 'finale' });
     if (r.juste) gagnant = qui;
     await continuer(r.retour, r.depasse ? '⏰ Temps écoulé ! Ressors et reviens au Départ.' : r.juste ? '🏆 Question finale réussie : tu gagnes la partie !' : 'Pas tout à fait… Ressors du Départ et reviens-y pour une nouvelle question finale.',
-      r.juste ? 'Voir le résultat' : 'Joueur suivant →', r.q.explication);
+      r.juste ? 'Voir le résultat' : 'Joueur suivant →', r);
     if (r.juste) { terminer(); return; }
     await joueurSuivant();
   }
@@ -433,7 +437,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
       const nouveau = r.juste && gagner(i, t);
       if (plein(i) && !finale) gagnant = gagnant ?? i;
       await continuer(r.retour, r.depasse ? '⏰ Temps écoulé !' : r.juste ? (nouveau ? `🌸 Bravo ! Un morceau « ${t.nom} » regagné.` : 'Bravo !') : 'Pas tout à fait…',
-        gagnant !== null ? 'Voir le résultat' : i < joueurs.length - 1 ? 'Au suivant →' : 'Reprendre la partie →', r.q.explication);
+        gagnant !== null ? 'Voir le résultat' : i < joueurs.length - 1 ? 'Au suivant →' : 'Reprendre la partie →', r);
       if (gagnant !== null) { terminer(); return; }
     }
     qui = 0;

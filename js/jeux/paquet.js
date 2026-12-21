@@ -2,6 +2,7 @@
 // (paires, QCM à une seule bonne réponse, vrai ou faux). Le professeur n'a rien de plus à écrire.
 import * as D from '../donnees.js';
 import { appliquerChoix } from './banque-jeux.js';
+import { questionsPourLesJeux } from './aide-question.js';
 
 export const categories = async () => (await D.lireJSON('jeux.json')).categories;
 
@@ -27,15 +28,15 @@ export async function paquet(categorieId, coursId = null) {
     const ex = await D.exercice(id).catch(() => null);
     if (!ex) continue;
     if (ex.type === 'paires') paires.push(...ex.donnees.paires);
-    if (ex.type === 'qcm') for (const q of ex.donnees.questions) if (q.bonnes?.length === 1) questions.push({ question: q.question, choix: q.choix, bonne: q.bonnes[0] });
-    if (ex.type === 'vraifaux') for (const a of ex.donnees.affirmations) questions.push({ question: `Vrai ou faux : ${a.texte}`, choix: ['Vrai', 'Faux'], bonne: a.vrai ? 0 : 1, explication: a.explication });
+    if (ex.type === 'qcm') ex.donnees.questions.forEach((q, n) => { if (q.bonnes?.length === 1) questions.push({ question: q.question, choix: q.choix, bonne: q.bonnes[0], cle: `exercice:${id}#${n}`, chapitre: c.id }); });
+    if (ex.type === 'vraifaux') ex.donnees.affirmations.forEach((a, n) => questions.push({ question: `Vrai ou faux : ${a.texte}`, choix: ['Vrai', 'Faux'], bonne: a.vrai ? 0 : 1, explication: a.explication, cle: `exercice:${id}#${n}`, chapitre: c.id }));
   }
   // Les questions « Stop, vérifie ! » gardées par le professeur (confusions fréquentes), pour le module entier.
   if (!coursId) {
     let decisions = {};
     try { decisions = JSON.parse(localStorage.getItem('site.stopverifie')) ?? {}; } catch { /* rien */ }
     const stop = (await D.lireJSON('stop-verifie.json').catch(() => ({ questions: [] }))).questions;
-    for (const q of stop) if (q.categorie === categorieId && decisions[q.id] === 'garder') questions.push({ question: `🛑 Stop, vérifie ! ${q.question}`, choix: q.choix, bonne: q.bonne, explication: q.explication });
+    for (const q of stop) if (q.categorie === categorieId && decisions[q.id] === 'garder') questions.push({ question: `🛑 Stop, vérifie ! ${q.question}`, choix: q.choix, bonne: q.bonne, explication: q.explication, cle: `stop:${q.id}` });
   }
   // Éviter deux paires qui commencent par la même carte (le memory serait ambigu).
   const vues = new Set();
@@ -68,7 +69,7 @@ export async function paquetDeChapitres(categorieId, coursIds) {
   for (const id of coursIds) {
     const p = await paquet(categorieId, id);
     paires.push(...p.paires); questions.push(...p.questions);
-    questions.push(...(b.chapitres?.[id]?.questions ?? []).map(q => ({ ...q, chapitre: id })));
+    questions.push(...questionsPourLesJeux(b.chapitres?.[id]?.questions, id));
     paires.push(...(b.chapitres?.[id]?.paires ?? []));
   }
   if (coursIds.length > 1) questions.push(...(b.transversales ?? []));
@@ -80,5 +81,5 @@ export async function questionsDuChapitre(coursId) {
   const b = await banque();
   const c = (await D.tousLesCours()).find(x => x.id === coursId);
   const p = c ? await paquet(c.mp, coursId) : { questions: [] };
-  return [...p.questions, ...(b.chapitres?.[coursId]?.questions ?? [])];
+  return [...p.questions, ...questionsPourLesJeux(b.chapitres?.[coursId]?.questions, coursId)];
 }

@@ -7,6 +7,7 @@ import * as D from '../donnees.js';
 import * as L from '../jeu/leitner.js';
 import { melanger } from '../exercices/outils.js';
 import { annoncer } from '../jeu/annonce.js';
+import { titreQuestion } from '../contester.js';
 
 const COULEURS = { 0: '#e8e4d8', 1: '#f3d2c4', 2: '#f6e3b0', 3: '#dfeab8', 4: '#c4e2b4', 5: '#9fd08f' };
 
@@ -72,7 +73,7 @@ export async function afficher(main) {
         h('div', { class: 'statut-jeu' }, h('span', { class: 'message' }, `Carte ${n + 1} / ${seance.length}`), h('span', { class: 'joueur' }, carte.nouvelle ? '✨ Nouvelle carte' : `Boîte ${carte.boite}`)),
         h('section', { class: 'carte fiche-leitner', style: `--teinte:${COULEURS[carte.boite]}` },
           h('p', { class: 'doux petit' }, carte.coursTitre),
-          h('h2', {}, carte.question),
+          titreQuestion({ ...carte, choix: [carte.reponse, ...(carte.autres ?? [])], bonne: 0, chapitre: carte.cours === 'jeux' ? null : carte.cours }, { lieu: 'boite-memoire' }, 'h2'),
           rappelLibre ? h('p', { class: 'consigne-rappel' }, '🤔 Cherche la réponse dans ta tête, puis regarde les choix.') : null,
           zoneChoix, retour),
         h('button', { type: 'button', class: 'retour lien', onclick: accueil }, '← Arrêter la séance (les cartes déjà faites sont rangées)'));

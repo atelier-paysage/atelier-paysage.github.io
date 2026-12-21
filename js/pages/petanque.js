@@ -125,7 +125,7 @@ export async function afficher(main, params = []) {
     const liste = questionsARevoir(moi).slice(0, MAX_REVISION);
     if (!liste.length) return accueil();
     partie({ jeu: 'duel', mode: 'solo', revision: true, categorie: cats[0]?.id, chapitres: [], titre: 'Mes questions ratées', joueurs: [moi],
-      graine: Math.floor(Math.random() * 2 ** 31), paquet: { paires: [], questions: liste.map(({ question, choix, bonne, explication }) => ({ question, choix, bonne, explication })) } });
+      graine: Math.floor(Math.random() * 2 ** 31), paquet: { paires: [], questions: liste.map(({ question, choix, bonne, explication, cle }) => ({ question, choix, bonne, explication, ...(cle ? { cle } : {}) })) } });
   }
   // Ce qu'on range avec la partie : les questions ratées (et celles enfin réussies) de chaque joueur.
   // En ligne (id), chaque ordinateur ne note que son propre élève.
@@ -409,7 +409,7 @@ export async function afficher(main, params = []) {
       graine: Math.floor(Math.random() * 2 ** 31), paquet: await cartesDuChoix(cat) };
   }
   // Une partie en ligne garde un paquet de taille raisonnable (Firebase : 1 Mo par document au plus).
-  const alleger = p => ({ paires: p.paires.slice(0, 80), questions: p.questions.slice(0, 200).map(({ question, choix, bonne, explication, chapitre }) => ({ question, choix, bonne, explication: explication ?? null, chapitre: chapitre ?? null })) });
+  const alleger = p => ({ paires: p.paires.slice(0, 80), questions: p.questions.slice(0, 200).map(({ question, choix, bonne, explication, chapitre, cle }) => ({ question, choix, bonne, explication: explication ?? null, chapitre: chapitre ?? null, ...(cle ? { cle } : {}) })) });
 
   // Le petit temps d'explication avant chaque partie : les règles en 4 phrases, à lire (ou écouter) ensemble.
   function explication(cat, joueurs, enLigne) {

@@ -11,6 +11,8 @@
 //     dans un jeu redescend en boîte 1, comme pour toute erreur.
 import * as D from '../donnees.js';
 import { rateesPourLaBoite } from '../jeux/ratees.js';
+import { banque } from '../jeux/paquet.js';
+import { explicationDe } from '../jeux/aide-question.js';
 
 export const INTERVALLES = { 1: 1, 2: 3, 3: 7, 4: 15, 5: 30 };       // jours avant de revoir la carte
 export const NOMS_BOITES = { 1: 'tous les jours', 2: 'tous les 3 jours', 3: 'chaque semaine', 4: 'toutes les 2 semaines', 5: 'chaque mois' };
@@ -47,12 +49,21 @@ async function cartesDuCours(c) {
         cartes.push({ question: `« ${a} », c'est…`, reponse: b, autres, cours: c.id, coursTitre: c.titreCourt ?? c.titre });
       }
     } else if (ex.type === 'qcm') {
-      for (const q of ex.donnees.questions) if (q.bonnes?.length === 1 && q.choix.length >= 2)
-        cartes.push({ question: q.question, reponse: q.choix[q.bonnes[0]], autres: q.choix.filter((_, i) => i !== q.bonnes[0]), explication: q.explication, cours: c.id, coursTitre: c.titreCourt ?? c.titre });
+      ex.donnees.questions.forEach((q, n) => { if (q.bonnes?.length === 1 && q.choix.length >= 2)
+        cartes.push({ cle: `exercice:${id}#${n}`, question: q.question, reponse: q.choix[q.bonnes[0]], autres: q.choix.filter((_, i) => i !== q.bonnes[0]), explication: q.explication, cours: c.id, coursTitre: c.titreCourt ?? c.titre }); });
     } else if (ex.type === 'vraifaux') {
-      for (const a of ex.donnees.affirmations)
-        cartes.push({ question: `Vrai ou faux : ${a.texte}`, reponse: a.vrai ? 'Vrai' : 'Faux', autres: [a.vrai ? 'Faux' : 'Vrai'], vraiFaux: true, explication: a.explication, cours: c.id, coursTitre: c.titreCourt ?? c.titre });
+      ex.donnees.affirmations.forEach((a, n) =>
+        cartes.push({ cle: `exercice:${id}#${n}`, question: `Vrai ou faux : ${a.texte}`, reponse: a.vrai ? 'Vrai' : 'Faux', autres: [a.vrai ? 'Faux' : 'Vrai'], vraiFaux: true, explication: a.explication, cours: c.id, coursTitre: c.titreCourt ?? c.titre }));
     }
+  }
+  // Idée 240 : les questions préparées dans l'Atelier ET VALIDÉES par Anthony (statut « validee ») entrent aussi dans la
+  // boîte, avec leur explication. Les anciennes questions de la banque (sans statut) restent seulement dans les jeux.
+  const b = await banque().catch(() => null);
+  for (const q of b?.chapitres?.[c.id]?.questions ?? []) {
+    if (q?.statut !== 'validee' || !Array.isArray(q.choix) || !Number.isInteger(q.bonne) || !q.choix[q.bonne]) continue;
+    const vf = q.choix.length === 2 && q.choix[0] === 'Vrai' && q.choix[1] === 'Faux';
+    cartes.push({ cle: q.id ? `banque:${q.id}` : undefined, question: vf && !/^vrai ou faux/i.test(q.question) ? `Vrai ou faux : ${q.question}` : q.question, reponse: q.choix[q.bonne],
+      autres: q.choix.filter((_, i) => i !== q.bonne), vraiFaux: vf, explication: explicationDe(q) ?? undefined, cours: c.id, coursTitre: c.titreCourt ?? c.titre });
   }
   return cartes;
 }
@@ -124,6 +135,9 @@ export const nombreARevoir = async code => (await maBoite(code)).filter(c => c.a
 // Noter une réponse : la carte monte d'une boîte (au plus 5) ou retourne en boîte 1.
 export function repondre(carte, juste) {
   const boite = juste ? Math.min(5, Math.max(1, carte.boite) + 1) : 1;      // une nouvelle carte réussie va en boîte 2
-  D.noterAction({ type: 'leitner', carte: carte.id, cours: carte.cours, juste, boite, ...(carte.nouvelle ? { nouvelle: true } : {}) });
+  // Idée 86 (18/12/2026) : le texte de la question et le titre du cours voyagent avec la réponse, pour que l'Atelier
+  // montre au professeur dans quelle boîte est chaque question (sans recalculer les cartes).
+  D.noterAction({ type: 'leitner', carte: carte.id, cours: carte.cours, juste, boite, ...(carte.nouvelle ? { nouvelle: true } : {}),
+    question: String(carte.question ?? '').slice(0, 200), coursTitre: String(carte.coursTitre ?? '').slice(0, 120) });
   return boite;
 }

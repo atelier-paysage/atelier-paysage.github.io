@@ -55,11 +55,12 @@ export async function preparerFichier(fichier) {
 }
 
 // Prévenir le professeur par mail (même petit script que les commentaires, docs/ALERTE PAR MAIL.md). Ne part que le mot
-// « depot » : ni code, ni nom, ni titre, ni fichier. Si ça échoue, le dépôt est quand même bien arrivé.
-export const messageAlerteDepot = () => JSON.stringify({ genre: 'depot', page: '#/batiment/admin' });
-function prevenirParMail(reglage) {
+// « depot » et le NUMÉRO du dépôt (idée 302) : ni code, ni nom, ni fichier. Le script du professeur lit lui-même le fichier
+// dans Firebase (lui seul en a le droit) et le joint au mail. Si ça échoue, le dépôt est quand même bien arrivé.
+export const messageAlerteDepot = (classe, id) => JSON.stringify(classe && id ? { genre: 'depot', page: '#/batiment/admin', depot: `${classe}/${id}` } : { genre: 'depot', page: '#/batiment/admin' });
+function prevenirParMail(reglage, classe, id) {
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(reglage.alerte ?? '')) return;
-  fetch(reglage.alerte, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: messageAlerteDepot() }).catch(() => {});
+  fetch(reglage.alerte, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: messageAlerteDepot(classe, id) }).catch(() => {});
 }
 
 const texte = v => ({ stringValue: String(v ?? '') });
@@ -93,6 +94,6 @@ export async function deposerDocument({ document, fichier, avancer = () => {} })
     code: texte(code), date: texte(new Date().toISOString()), document: texte(String(document).slice(0, 120)),
     nom: texte(prepare.nom), type: texte(prepare.type), taille: entier(taille), morceaux: entier(morceaux.length) });
   avancer(1);
-  prevenirParMail(r);
+  prevenirParMail(r, classe, id);
   return D.noterAction({ type: 'document-depose', document: String(document).slice(0, 120), nom: prepare.nom });
 }

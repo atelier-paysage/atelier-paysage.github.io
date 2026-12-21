@@ -536,3 +536,120 @@ a.tuile-couleur:hover, a.tuile-couleur:focus-visible { border-color: var(--c); b
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 8.8c.8-1.6 2.2-2.4 3.6-2.3-.1 1.4-.9 2.6-2.4 3.2'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 8.8c.8-1.6 2.2-2.4 3.6-2.3-.1 1.4-.9 2.6-2.4 3.2'/%3E%3C/svg%3E") center / contain no-repeat; }
 .lien-voir-site:hover .icone-voir-site { background: var(--vert-fonce); }
+
+/* ——— Documents demandés : lecture ou dépôt, détail des élèves replié (idée 239, 18/12/2026) ——— */
+.ligne-document-prof { padding: 0; }
+.ligne-document-prof > .ligne-document { flex-wrap: wrap; }
+.ligne-document-prof.demande { border: 2px solid #d0343c; background: var(--alerte-clair); }
+.en-route-demande { color: var(--ciel); }
+.detail-demande { padding: 0 14px 12px; display: grid; gap: 6px; }
+.tableau-detail-demande td, .tableau-detail-demande th { white-space: nowrap; }
+.tableau-detail-demande tr.pas-concerne { opacity: .55; }
+.ligne-document-prof .quoi { min-width: min(320px, 100%); }
+
+/* ——— Idée 245 : la fiche de synthèse d'un cours (#/fiche/<cours>) ——— */
+.carte-fiche { display: grid; gap: 4px; text-decoration: none; color: inherit; border-left: 5px solid var(--vert); margin: 12px 0; }
+.carte-fiche strong { font-size: 1.1rem; color: var(--vert-fonce); }
+.carte-fiche.verrouillee { opacity: .75; background: var(--surface-2); cursor: default; }
+main:has(.fiche) { max-width: 1000px; }
+.fiche { background: var(--surface); border-radius: 16px; box-shadow: var(--ombre); overflow: hidden; border: 2px solid var(--vert-clair); }
+.fiche-tete { background: linear-gradient(120deg, var(--vert-fonce), var(--vert)); color: var(--sur-vert); padding: 14px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.fiche-tete h1 { margin: 0; font-size: 1.4rem; }
+.fiche-meta { margin: 4px 0 0; font-size: .85rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fiche-debloquee { background: var(--soleil-clair); color: var(--texte); border-radius: 20px; padding: 2px 10px; font-weight: 700; }
+.fiche-outils, .fiche-niveaux { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.fiche-outil, .fiche-tete .bouton-ecouter, .fiche-tete .bouton-regler-voix { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.6); color: inherit; border-radius: 20px; padding: 4px 12px; font: inherit; font-size: .85rem; cursor: pointer; }
+.fiche-outil.actif { background: var(--surface); color: var(--vert-fonce); font-weight: 700; }
+.fiche-corps { padding: 14px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fiche-bloc { background: var(--fond); border: 1px solid var(--trait); border-radius: 12px; padding: 10px 12px; }
+.fiche-bloc.large { grid-column: 1 / -1; }
+.fiche-bloc h2 { margin: 0 0 6px; font-size: 1.05rem; color: var(--vert-fonce); }
+.fiche-bloc ul, .fiche-bloc ol { margin: 0; padding-left: 20px; }
+.fiche-essentiel li { margin-bottom: 4px; }
+.fiche-pastille { display: inline-block; font-size: .78rem; border-radius: 20px; padding: 0 8px; margin-left: 6px; font-weight: 700; }
+.fiche-pastille.ok { background: var(--vert-clair); color: var(--vert-fonce); } .fiche-pastille.revoir { background: var(--alerte-clair); color: var(--alerte); }
+.fiche-mots { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fiche-mot { background: var(--surface); border-left: 4px solid var(--vert); border-radius: 8px; padding: 5px 8px; font-size: .92rem; }
+.fiche-mot b { color: var(--vert-fonce); } .fiche-picto { font-size: 1.5rem; margin-right: 4px; vertical-align: middle; }
+.fiche-illus { display: flex; gap: 10px; align-items: flex-start; }
+.fiche-illus img { width: 130px; max-height: 110px; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid var(--trait); flex: none; }
+.fiche-illus p { margin: 0; font-size: .95rem; }
+.fiche-tableau-defile { overflow-x: auto; }
+.fiche-tableau { width: 100%; border-collapse: collapse; font-size: .9rem; background: var(--surface); }
+.fiche-tableau th, .fiche-tableau td { padding: 5px 8px; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: top; }
+.fiche-tableau th { background: var(--vert-clair); color: var(--vert-fonce); }
+.fiche-tableau tr.interdit td { background: var(--alerte-clair); color: var(--alerte); }
+.fiche-erreurs li { margin-bottom: 4px; font-size: .95rem; }
+.fiche-erreurs .non { color: var(--alerte); font-weight: 700; } .fiche-erreurs .oui { color: var(--vert); font-weight: 700; }
+.fiche-passage { display: inline-block; margin-top: 6px; font-size: .85rem; }
+.fiche-pied { border-top: 1px solid var(--trait); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fiche-pied h2 { margin: 0; font-size: 1.05rem; }
+.fiche-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.fiche-test { padding: 0 18px 16px; }
+.fiche-fermee ul { padding-left: 20px; }
+@media (max-width: 720px) {
+  .fiche-corps, .fiche-mots { grid-template-columns: 1fr; padding: 10px; }
+  .fiche-illus img { width: 96px; }
+}
+@media print {
+  .fiche-outils, .fiche-pied, .fiche-test, .fiche-passage, .retour { display: none !important; }
+  .fiche { box-shadow: none; border: 1px solid #999; }
+  .fiche-tete { background: none; color: #000; border-bottom: 2px solid #3f6b35; }
+  .fiche-bloc { break-inside: avoid; }
+}
+.fiche-tete .reglages-voix { left: 0; right: auto; }
+.fiche-retravailler { background: #fff1d6; border-color: #e0a64a; }
+.fiche-retravailler h2 { color: #8a4a00; }
+
+/* Idée 283 : fiche de synthèse en Simplifié et en Imagé (FALC, langage clair, guides dys) :
+   texte plus grand (≈ 14 pt), interligne 1,8, aligné à gauche, lignes de 65 caractères au plus, une phrase par ligne,
+   une seule colonne ; en Imagé, le pictogramme et son mot TOUJOURS à gauche de la ligne (même place partout). */
+.fiche.niveau-simplifie .fiche-corps, .fiche.niveau-image .fiche-corps { grid-template-columns: 1fr; font-size: 1.15rem; line-height: 1.8; }
+.fiche.niveau-simplifie .fiche-mots, .fiche.niveau-image .fiche-mots { grid-template-columns: 1fr; }
+.fiche.niveau-simplifie .fiche-bloc, .fiche.niveau-image .fiche-bloc { text-align: left; }
+.fiche.niveau-simplifie .fiche-illus p, .fiche.niveau-image .fiche-illus p, .fiche.niveau-simplifie .fiche-mot, .fiche.niveau-image .fiche-mot, .fiche.niveau-simplifie .fiche-erreurs li { font-size: inherit; }
+.fiche-lignes { display: grid; gap: 2px; max-width: 65ch; }
+.fiche-ligne { display: flex; gap: 10px; align-items: center; }
+.fiche-ligne-picto { flex: none; display: inline-flex; flex-direction: column; align-items: center; min-width: 4.6rem; padding: 2px 5px; border: 1px solid var(--trait); border-radius: 10px; background: var(--surface); line-height: 1.1; }
+.fiche-ligne-picto > span { font-size: 1.9rem; font-family: "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", sans-serif; }
+.fiche-ligne-picto small { font-size: .72rem; font-weight: 700; color: var(--vert-fonce); white-space: nowrap; text-align: center; }
+.fiche-ligne-picto.vide { visibility: hidden; height: 0; padding: 0; border: 0; }
+.fiche-mot-def { margin-top: 2px; }
+.fiche.niveau-image .fiche-illus { flex-direction: column; }
+.fiche.niveau-image .fiche-illus img { width: 100%; max-width: 320px; max-height: 220px; }
+.fiche-faire { display: grid; gap: 10px; }
+.fiche-faire-ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fiche-faire-ligne > div { border-radius: 10px; padding: 6px 10px; }
+.fiche-faire-ligne .oui { background: var(--vert-clair); border-left: 5px solid var(--vert); }
+.fiche-faire-ligne .non { background: var(--alerte-clair); border-left: 5px solid var(--alerte); }
+.fiche-faire-ligne > div > b { display: block; font-size: .9rem; }
+.fiche-faire-ligne .oui > b { color: var(--vert-fonce); } .fiche-faire-ligne .non > b { color: var(--alerte); }
+@media (max-width: 640px) { .fiche-faire-ligne { grid-template-columns: 1fr; } .fiche-ligne-picto { min-width: 3.8rem; } }
+.fiche.niveau-simplifie .fiche-tableau, .fiche.niveau-image .fiche-tableau { font-size: 1rem; line-height: 1.5; }
+/* Idée 289 : logos des rubriques et pictogrammes dessinés (base « maison » de l'Atelier) */
+.fiche-titre-rubrique { display: flex; align-items: center; gap: 10px; }
+.fiche-logo svg { width: 36px; height: 36px; display: block; }
+.fiche-logo.petit { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.fiche-logo.petit svg { width: 22px; height: 22px; }
+.fiche-ligne-picto > .picto-base svg { width: 52px; height: 52px; display: block; }
+.fiche-picto:has(svg) { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.fiche-picto svg { width: 34px; height: 34px; display: block; }
+@media (max-width: 640px) { .fiche-ligne-picto > .picto-base svg { width: 44px; height: 44px; } .fiche-logo svg { width: 30px; height: 30px; } }
+@media print { .fiche-logo svg { width: 26px; height: 26px; } }
+
+/* Idée 301 — « ⚑ Contester la question » : une petite icône discrète sur chaque question, une fenêtre simple. */
+.titre-question-contester { display: flex; align-items: flex-start; gap: 8px; }
+.titre-question-contester > h2, .titre-question-contester > h3 { flex: 1; margin-top: 0; }
+.bouton-contester { flex: none; border: 1.5px solid #c9b48a; background: #fffaf0; color: #8a5a1c; border-radius: 999px; min-width: 32px; height: 32px; padding: 0 9px; font: inherit; font-size: .95rem; cursor: pointer; line-height: 1; }
+.bouton-contester:hover, .bouton-contester:focus-visible { background: #fbecd0; border-color: #a8742a; }
+.bouton-contester.fait { cursor: default; opacity: .75; background: #f1f1ea; color: #5b6b52; border-color: #c4ccb9; font-size: .8rem; }
+.ex-qcm legend .bouton-contester, .ex-vf .phrase .bouton-contester { margin-left: 8px; height: 26px; min-width: 26px; padding: 0 7px; font-size: .8rem; vertical-align: middle; }
+.bouton-contester.pour-exercice { display: inline-block; margin-top: 10px; font-size: .85rem; height: auto; padding: 5px 12px; }
+.question-contestee { margin: 8px 0; padding: 8px 12px; border-left: 4px solid #c9b48a; background: #fbf6ea; border-radius: 8px; }
+.motifs-contester { border: 0; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.motifs-contester legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.motif-contester { display: flex; gap: 8px; align-items: center; padding: 7px 10px; border: 1.5px solid #d6dfcb; border-radius: 10px; background: #fff; cursor: pointer; }
+.motif-contester:has(input:checked) { border-color: #4f8a3a; background: #eef6e8; }
+.ligne-dicter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -4px 0 6px; }
+.ligne-dicter .doux { flex: 1 1 220px; }
+.bouton-dicter[aria-pressed="true"] { background: #fde8e4; border-color: #c0503a; }

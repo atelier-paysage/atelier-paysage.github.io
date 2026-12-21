@@ -9,6 +9,7 @@ import * as vraifaux from './vraifaux.js';
 import * as ouverte from './ouverte.js';
 import * as schema from './schema.js';
 import * as images from './images.js';
+import { iconesExercice } from '../contester.js';
 
 export const TYPES = {
   paires:   { nom: 'Relier par paires',        icone: '⇄', module: paires },
@@ -25,7 +26,9 @@ export const TYPES = {
 export function lancerExercice(zone, exercice) {
   const type = TYPES[exercice.type];
   if (!type) throw new Error(`Type d'exercice inconnu : ${exercice.type}`);
-  return type.module.creer(zone, exercice.donnees);
+  const exo = type.module.creer(zone, exercice.donnees);
+  try { iconesExercice(zone, exercice, zone.closest?.('.bloc-controle, .controle-partie') ? 'controle' : 'exercice'); } catch { /* sans icône */ }   // idée 301
+  return exo;
 }
 
 // Un message d'encouragement selon la réussite.

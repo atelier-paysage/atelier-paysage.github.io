@@ -6,6 +6,7 @@
 // Le niveau proposé d'office vient de la classe (classe.json) ; l'élève peut changer à tout moment.
 import { h } from '../dom.js';
 import * as D from '../donnees.js';
+import { lireReglages, changerReglages } from '../reglages-eleve.js';
 
 export const NIVEAUX = [
   { id: 'standard', nom: 'Standard', icone: '📖' },
@@ -14,13 +15,14 @@ export const NIVEAUX = [
   { id: 'image', nom: 'Imagé', icone: '🖼️' },
 ];
 
-const cle = code => `site.niveau.${code}`;
+// Le niveau choisi par l'élève est dans sa fiche de réglages (idée 250 : le même pour tous ses cours).
+export const niveauChoisi = code => lireReglages(code).niveau ?? null;
 export async function niveauDe(code) {
-  try { const choisi = localStorage.getItem(cle(code)); if (choisi) return choisi; } catch { /* rien */ }
+  const choisi = niveauChoisi(code); if (choisi) return choisi;
   return (await D.infosEleve(code))?.niveau ?? 'standard';
 }
 export function choisirNiveau(code, niveau) {
-  try { localStorage.setItem(cle(code), niveau); } catch { /* rien */ }
+  changerReglages('niveau', niveau, code);
   D.noterAction({ type: 'niveau', niveau });
 }
 

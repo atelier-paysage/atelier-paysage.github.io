@@ -15,11 +15,14 @@ export function chapitreDuCours(b, c) {
   return Object.values(b?.chapitres ?? {}).find(x => t && simple(x.titre) === t) ?? null;
 }
 
+// Les champs « à la NotebookLM » (idée 240) gardés quand le professeur fait ses choix sur le site.
+const EN_PLUS = ['niveau', 'pourquoi', 'pourquoiFaux', 'indice', 'passage', 'statut', 'notion', 'capacite'];
+const enPlus = q => Object.fromEntries(EN_PLUS.filter(k => q[k] !== undefined).map(k => [k, q[k]]));
 // Banque (format des jeux : bonne = un numéro) → format des choix (bonnes = liste, comme un QCM du site).
 const versChoix = q => ({ id: q.id, question: q.question, choix: [...q.choix], bonnes: [q.bonne], ...(q.explication ? { explication: q.explication } : {}),
-  ...(q.theme ? { theme: q.theme } : {}), ...(q.source ? { source: q.source } : {}) });
+  ...(q.theme ? { theme: q.theme } : {}), ...(q.source ? { source: q.source } : {}), ...enPlus(q) });
 const versJeu = q => ({ id: q.id, question: q.question, choix: q.choix, bonne: q.bonnes?.[0] ?? 0, ...(q.explication ? { explication: q.explication } : {}),
-  ...(q.theme ? { theme: q.theme } : {}), ...(q.source ? { source: q.source } : {}) });
+  ...(q.theme ? { theme: q.theme } : {}), ...(q.source ? { source: q.source } : {}), ...enPlus(q) });
 
 // L'état de départ du panneau du professeur : ses choix s'il en a fait, sinon la banque telle qu'elle est.
 export function etatDuCours(b, c) {

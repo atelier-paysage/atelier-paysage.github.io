@@ -1,0 +1,63 @@
+// COPIE de l'Atelier (app/shared/pictos/outils.js) par outils/copier-pictos.mjs : ne pas modifier ici.
+// Idée 289 — Pictogrammes « maison » : OUTILS À MAIN (famille grise) et MACHINES (famille bleu-gris).
+import { C, S, SF, T, p, manche, roue, sousSol } from './commun.js';
+const { V, VF, BOIS, BOISC, TERRE, ACIER, ACIERF, ROUGE, ORANGE, JAUNE, NOIR, GRIS, BLANC, BLEU } = C;
+const lame = (d, couleur = ACIER) => `<path d="${d}" fill="${couleur}" ${S}/>`;
+
+export const OUTILS = {
+  secateur: p('outil', 'Sécateur', 'secateur*|ebourgeonn*|coupe nette',
+    `<path d="M44 50L22 84" stroke="${T}" stroke-width="13" stroke-linecap="round"/><path d="M44 50L22 84" stroke="${ROUGE}" stroke-width="8" stroke-linecap="round"/><path d="M52 50l22 34" stroke="${T}" stroke-width="13" stroke-linecap="round"/><path d="M52 50l22 34" stroke="${ROUGE}" stroke-width="8" stroke-linecap="round"/>${lame('M45 52C32 34 36 14 50 8c4 14 2 30-3 44z')}${lame('M51 52c12-16 14-32 8-40-8 10-12 26-12 40z', ACIERF)}<circle cx="48" cy="51" r="4.5" fill="${T}"/>`),
+  cisaille: p('outil', 'Cisaille', 'cisaille*|grande cisaille|cisailles a haie',
+    `${manche(40, 56, 18, 86)}${manche(56, 56, 78, 86)}${lame('M42 58L30 10l12 2 8 44z')}${lame('M54 58L66 10l-12 2-8 44z', ACIERF)}<circle cx="48" cy="56" r="4.5" fill="${T}"/>`),
+  scie: p('outil', 'Scie d’élagage', 'scie*|egoine|elagage|scie d elagage|scie a main',
+    `<path d="M10 58L62 24l8 12-52 34z" fill="${ACIER}" ${S}/><path d="M18 70l4-1 0-4 4 0 0-4 4 0 0-4 4 0 0-4 4 0 0-4 4 0 0-4 4 0 0-4 4 0" fill="none" stroke="${ACIERF}" stroke-width="2.5"/><path d="M60 26l16-10c4-2 8 2 6 6l-6 14-8 2z" fill="${ORANGE}" ${S}/>`),
+  hache: p('outil', 'Hache', 'hache*|merlin*|cognee*|fendre',
+    `${manche(30, 84, 62, 18)}<path d="M52 16c8-6 22-4 28 6-4 8-4 16 0 24-10 4-22 0-26-8z" fill="${ACIER}" ${S}/>`),
+  beche: p('outil', 'Bêche', 'beche*|becher|labour*|retourner la terre',
+    `${manche(48, 10, 48, 52)}<path d="M38 12h20" ${S} stroke-width="6"/><path d="M34 52h28v18c0 8-6 14-14 14s-14-6-14-14z" fill="${ACIER}" ${S}/><path d="M40 60v10" stroke="${BLANC}" stroke-width="3" stroke-linecap="round"/>`),
+  pelle: p('outil', 'Pelle', 'pelle*|pelleter|terrass*',
+    `${manche(48, 10, 48, 50)}<path d="M38 12h20" ${S} stroke-width="6"/><path d="M30 50h36l-4 20c-2 8-8 14-14 14s-12-6-14-14z" fill="${ACIERF}" ${S}/><path d="M30 50c6 4 30 4 36 0" fill="none" ${S}/>`),
+  fourche: p('outil', 'Fourche-bêche', 'fourche*|ameublir|ameubliss*|aerer le sol',
+    `${manche(48, 10, 48, 46)}<path d="M38 12h20" ${S} stroke-width="6"/><path d="M32 46h32v8H32z" fill="${ACIERF}" ${S}/>${[36, 44, 52, 60].map(x => `<path d="M${x} 54v26" stroke="${T}" stroke-width="7" stroke-linecap="round"/><path d="M${x} 54v26" stroke="${ACIER}" stroke-width="3" stroke-linecap="round"/>`).join('')}`),
+  binette: p('outil', 'Binette', 'binette*|biner|binage|sarcl*|houe*|serfouette*',
+    `${manche(72, 12, 36, 64)}<path d="M18 64h30l-4 16H22z" fill="${ACIER}" ${S}/><path d="M34 64l2-6" ${S}/>${sousSol(80, 4)}`),
+  rateau: p('outil', 'Râteau', 'rateau*|ratisser|ratissage|niveler',
+    `${manche(48, 10, 48, 62)}<rect x="20" y="62" width="56" height="8" rx="3" fill="${ACIERF}" ${S}/>${[24, 33, 42, 51, 60, 69].map(x => `<path d="M${x + 2} 70v12" ${S}/>`).join('')}`),
+  griffe: p('outil', 'Griffe', 'griffe*|croc*|griffer|scarifi*',
+    `${manche(70, 12, 44, 52)}<path d="M28 52h32" ${S} stroke-width="6"/>${[30, 44, 58].map(x => `<path d="M${x} 52c0 10 4 18 10 22" fill="none" stroke="${T}" stroke-width="7" stroke-linecap="round"/><path d="M${x} 52c0 10 4 18 10 22" fill="none" stroke="${ACIER}" stroke-width="3" stroke-linecap="round"/>`).join('')}`),
+  transplantoir: p('outil', 'Transplantoir', 'transplantoir*|plantoir*|truelle*|petite pelle',
+    `<path d="M30 66L54 42" stroke="${T}" stroke-width="13" stroke-linecap="round"/><path d="M30 66L54 42" stroke="${V}" stroke-width="8" stroke-linecap="round"/><path d="M52 44c4-14 14-24 28-28-2 14-12 26-26 30z" fill="${ACIER}" ${S}/><path d="M58 40l14-14" stroke="${BLANC}" stroke-width="2.5" stroke-linecap="round"/>`),
+  brouette: p('outil', 'Brouette', 'brouette*|transport*|evacuer|evacuation',
+    `<path d="M14 34h52l-8 26H24z" fill="${V}" ${S}/><path d="M58 52l24-16M24 60l-6 18M54 60l4 18" fill="none" ${S} stroke-width="4"/>${roue(66, 66, 10)}<path d="M20 30c6-8 14-6 18-2 6-6 16-4 20 2" fill="${TERRE}" ${S}/>`),
+  seau: p('outil', 'Seau', 'seau*|recipient*|bidon*|bassine*',
+    `<path d="M22 34h52l-6 46H28z" fill="${GRIS}" ${S}/><path d="M22 34c0-20 52-20 52 0" fill="none" ${S}/><path d="M30 46h36" stroke="#a7b3bd" stroke-width="4" stroke-linecap="round"/>`),
+  cordeau: p('outil', 'Cordeau', 'cordeau*|alignement*|aligner|piquet*|jalon*|tracer|tracage',
+    `${sousSol(70, 12)}<path d="M18 30v44M78 30v44" stroke="${T}" stroke-width="8" stroke-linecap="round"/><path d="M18 30v44M78 30v44" stroke="${BOISC}" stroke-width="4" stroke-linecap="round"/><path d="M18 38h60" stroke="${ORANGE}" stroke-width="3.5"/><path d="M14 30l4-8 4 8z" fill="${ROUGE}" ${SF}/><path d="M74 30l4-8 4 8z" fill="${ROUGE}" ${SF}/>`),
+  metre: p('outil', 'Mètre', 'metre*|mesur*|decametre*|longueur*|distance*|dimension*',
+    `<rect x="10" y="38" width="76" height="20" rx="3" fill="${JAUNE}" ${S}/>${[18, 26, 34, 42, 50, 58, 66, 74].map((x, i) => `<path d="M${x} 38v${i % 2 ? 6 : 10}" ${S} stroke-width="2.5"/>`).join('')}<path d="M10 72h76M10 66v12M86 66v12" fill="none" ${S} stroke="${ORANGE}"/>`),
+  niveau: p('outil', 'Niveau', 'niveau a bulle|pente*|aplomb|horizontal*',
+    `<rect x="10" y="38" width="76" height="20" rx="4" fill="${V}" ${S}/><rect x="36" y="42" width="24" height="12" rx="6" fill="#d8f0a6" ${SF}/><circle cx="48" cy="48" r="4" fill="${BLANC}" ${SF}/><path d="M44 42v12M52 42v12" stroke="${T}" stroke-width="1.5"/>`),
+};
+
+export const MACHINES = {
+  tondeuse: p('machine', 'Tondeuse', 'tondeuse*|tondre|tondu*|tonte',
+    `<path d="M18 50h48l6 18H14z" fill="${V}" ${S}/><path d="M60 50L76 20h8" fill="none" ${S} stroke-width="4"/><rect x="28" y="40" width="22" height="10" rx="3" fill="${ACIERF}" ${S}/>${roue(24, 72)}${roue(62, 72)}`),
+  debroussailleuse: p('machine', 'Débroussailleuse', 'debroussaill*|coupe-bordure*|rotofil*|fil nylon',
+    `<path d="M78 14L28 72" stroke="${T}" stroke-width="9" stroke-linecap="round"/><path d="M78 14L28 72" stroke="${ACIERF}" stroke-width="4.5" stroke-linecap="round"/><rect x="64" y="14" width="18" height="14" rx="4" transform="rotate(-48 73 21)" fill="${ORANGE}" ${S}/><path d="M44 46h18" ${S} stroke-width="4"/><path d="M14 80a14 6 0 0 1 28 0z" fill="${ACIER}" ${S}/><path d="M12 84l8-6M44 84l-8-6" stroke="${V}" stroke-width="3.5" stroke-linecap="round"/>`),
+  taille_haie: p('machine', 'Taille-haie', 'taille-haie*|taille haie|taillehaie*',
+    `<rect x="8" y="40" width="54" height="12" rx="3" fill="${ACIER}" ${S}/>${[14, 22, 30, 38, 46, 54].map(x => `<path d="M${x} 40v-6M${x} 52v6" ${S} stroke-width="2.5"/>`).join('')}<path d="M60 34h18a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8H60z" fill="${ORANGE}" ${S}/><path d="M68 34c0-8 12-8 12 0" fill="none" ${S}/>`),
+  tronconneuse: p('machine', 'Tronçonneuse', 'tronconneuse*|abattage|abattre|tronconn*',
+    `<path d="M8 44h44a8 8 0 0 1 0 16H8a8 8 0 0 1 0-16z" fill="${ACIER}" ${S}/><path d="M8 44h44M8 60h44" stroke="${NOIR}" stroke-width="2" stroke-dasharray="3 3"/><path d="M50 34h22a10 10 0 0 1 10 10v16a10 10 0 0 1-10 10H50z" fill="${ORANGE}" ${S}/><path d="M60 34c0-10 18-10 18 0" fill="none" ${S}/>`),
+  souffleur: p('machine', 'Souffleur', 'souffleur*|souffler|aspirateur a feuilles',
+    `<path d="M40 40h26a10 10 0 0 1 10 10v8a10 10 0 0 1-10 10H40z" fill="${ORANGE}" ${S}/><path d="M40 50L12 58v8l28-4z" fill="${ACIERF}" ${S}/><path d="M50 40c0-10 16-10 16 0" fill="none" ${S}/><path d="M8 72l8-6M8 82l10-8" stroke="${C.BLEUC}" stroke-width="3.5" stroke-linecap="round"/><path d="M20 84c6-2 10-2 14 2" fill="${C.ORANGE}" ${SF}/>`),
+  motoculteur: p('machine', 'Motoculteur', 'motoculteur*|motobineuse*|fraise*|fraiser|travail du sol',
+    `${sousSol(74, 8)}<path d="M30 46h26v16H30z" fill="${C.ROUGE}" ${S}/><path d="M56 50l22-24h8" fill="none" ${S} stroke-width="4"/>${[30, 42, 54].map(x => `<circle cx="${x}" cy="70" r="8" fill="none" stroke="${T}" stroke-width="3"/><path d="M${x - 8} 70h16M${x} 62v16" stroke="${ACIERF}" stroke-width="3"/>`).join('')}`),
+  broyeur: p('machine', 'Broyeur', 'broyeur*|broyage|broyer|broyat',
+    `<path d="M24 20h36l-6 20H30z" fill="${ACIERF}" ${S}/><rect x="20" y="40" width="48" height="26" rx="4" fill="${V}" ${S}/>${roue(30, 74, 7)}${roue(58, 74, 7)}<path d="M68 52h10l4 14" fill="none" ${S}/>${[[78, 72], [84, 76], [74, 80]].map(([x, y]) => `<rect x="${x - 3}" y="${y - 2}" width="6" height="4" fill="${BOISC}" ${SF} stroke-width="1.5"/>`).join('')}<path d="M36 10l6 10M46 8v12" stroke="${BOIS}" stroke-width="4" stroke-linecap="round"/>`),
+  camion: p('machine', 'Camion', 'camion*|camionnette*|vehicule*|remorque*|livraison*|benne',
+    `<path d="M8 30h48v36H8z" fill="${BLANC}" ${S}/><path d="M56 42h16l12 12v12H56z" fill="${BLEU}" ${S}/><path d="M60 46h10l8 8H60z" fill="#cfe6f6" ${SF}/>${roue(24, 70)}${roue(68, 70)}<path d="M16 40h30" stroke="${V}" stroke-width="5" stroke-linecap="round"/>`),
+  carburant: p('machine', 'Carburant', 'carburant*|essence|melange 2 temps|jerrican*|jerrycan*|huile*|gazole',
+    `<path d="M22 26h40l12 12v44H22z" fill="${ROUGE}" ${S}/><path d="M30 18h16v8H30z" fill="${NOIR}" ${S}/><path d="M30 40l28 28M58 40L30 68" stroke="#a42a27" stroke-width="4" stroke-linecap="round"/>`),
+  batterie: p('machine', 'Batterie', 'batterie*|electrique*|electri*|recharg*|chargeur*|sur batterie',
+    `<rect x="18" y="28" width="56" height="44" rx="6" fill="${GRIS}" ${S}/><rect x="74" y="42" width="8" height="16" rx="2" fill="${NOIR}" ${S}/><path d="M50 34L36 54h12l-4 14 16-22H48z" fill="${JAUNE}" ${S}/>`),
+};

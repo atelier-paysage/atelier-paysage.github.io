@@ -7,6 +7,7 @@
 // { type: 'suivant', num } ; mêmes questions partout grâce à la graine).
 import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
+import { titreQuestion } from '../contester.js';
 import { marquerTour, couleurJoueur } from './tour-joueur.js';
 
 const ARBUSTES = 10, ORAGE_MOYEN = 5;   // ORAGE : erreurs permises, selon le niveau choisi (jeux/objectifs.js, idée 190)
@@ -60,7 +61,7 @@ export function jouer(zone, { paquet, joueurs, fin, orage: ORAGE = ORAGE_MOYEN, 
       h('div', { class: 'carte haie' },
         h('div', { class: 'cadre-haie', html: dessinHaie(plantes, orage, ORAGE) }),
         joueurs.length > 1 ? h('p', { class: 'a-qui' }, table.enLigne ? (aMoi ? 'À toi de répondre (pour l’équipe)' : `${joueurs[qui]} répond pour l’équipe…`) : `À ${joueurs[qui]} de répondre (pour l’équipe)`) : null,
-        h('h3', {}, qu.question), h('div', { class: 'reponses-duel' }, boutons), retour));
+        titreQuestion(qu, { lieu: 'haie' }), h('div', { class: 'reponses-duel' }, boutons), retour));
     marquerTour(zone, { joueurs, qui, table, equipe: true, pastilles: false });
   }
   table.surCoup(c => {

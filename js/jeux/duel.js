@@ -5,11 +5,13 @@
 import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
 import { marquerTour } from './tour-joueur.js';
+import { boutonIndice, apresReponse } from './aide-question.js';
+import { titreQuestion } from '../contester.js';
 
 export function jouer(zone, { paquet, joueurs, parJoueur = 5, fin, table = creerTable({ joueurs }) }) {
   const total = parJoueur * joueurs.length;
   const questions = table.melanger(paquet.questions).slice(0, total);
-  const ordres = questions.map(q => table.melanger(q.choix.map((texte, i) => ({ texte, bonne: i === q.bonne }))));
+  const ordres = questions.map(q => table.melanger(q.choix.map((texte, i) => ({ texte, i, bonne: i === q.bonne }))));
   const scores = joueurs.map(() => 0);
   let n = 0, reponses = [], retour = null, suivant = null;
   // reponses : chaque question posée, qui y a répondu et si c'était juste (questions ratées revues, idée 192).
@@ -27,7 +29,8 @@ export function jouer(zone, { paquet, joueurs, parJoueur = 5, fin, table = creer
         h('span', { class: 'message' }, `Question ${n + 1} / ${questions.length}`)),
       h('div', { class: 'carte question-duel' },
         joueurs.length > 1 ? h('p', { class: 'a-qui' }, table.enLigne ? (moiDeJouer ? 'À toi de répondre !' : `À ${joueurs[qui]} de répondre…`) : `À ${joueurs[qui]} de répondre`) : null,
-        h('h3', {}, q.question),
+        titreQuestion(q, { lieu: 'duel' }),
+        boutonIndice(q),
         h('div', { class: 'reponses-duel' }, reponses),
         retour, suivant));
     marquerTour(zone, { joueurs, qui, table });
@@ -42,7 +45,7 @@ export function jouer(zone, { paquet, joueurs, parJoueur = 5, fin, table = creer
       resultats.push({ qui, q, juste: !!ordre[c.i]?.bonne });
       if (ordre[c.i]?.bonne) { scores[qui]++; retour.textContent = 'Bonne réponse ! 🎯'; }
       else { reponses[c.i]?.classList.add('fausse'); retour.textContent = 'Raté… la bonne réponse est en vert.'; }
-      if (q.explication) retour.append(h('span', { class: 'doux petit' }, ` ${q.explication}`));
+      retour.append(...apresReponse(q, { choisi: ordre[c.i]?.i ?? null }));
       suivant.hidden = false;
       if (table.peutJouer(qui)) suivant.focus();
     }

@@ -5,8 +5,23 @@ import { TYPES } from '../exercices/moteur.js';
 import { bilanCours } from './calculs.js';
 import { avecGain } from '../jeu/annonce.js';
 import { niveauDe, choisirNiveau, htmlPartie, preparerMots, selecteurNiveau } from './niveaux-lecture.js';
+import { remplacerPictos } from '../cours/dessins-pictos.js';
 
-export async function afficher(main, [coursId]) {
+// Le numéro de la partie d'après « #/cours/<id>/<partie> » : un numéro, ou le titre de la partie (« 📖 Revoir le passage »
+// des jeux, idée 240). null si on ne la trouve pas.
+export function partieDemandee(parties, demande) {
+  if (demande == null || demande === '') return null;
+  const brut = String(demande);   // déjà décodé par le routeur (app.js)
+  if (/^\d+$/.test(brut)) return Number(brut) < (parties?.length ?? 0) ? Number(brut) : null;
+  const simple = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const cherche = simple(brut);
+  if (!cherche) return null;
+  const exacte = (parties ?? []).findIndex(x => simple(x.titre) === cherche);
+  const proche = (parties ?? []).findIndex(x => simple(x.titre).includes(cherche));
+  return exacte >= 0 ? exacte : proche >= 0 ? proche : null;
+}
+
+export async function afficher(main, [coursId, partie]) {
   const code = D.codeConnecte();
   const c = await D.cours(coursId);
   if (!D.visiblePour(c)) { location.hash = '#/'; return; }   // cours réservé à d'autres élèves
@@ -17,7 +32,7 @@ export async function afficher(main, [coursId]) {
       await afficherAtelier(main, await D.cours(coursId), rerendre);
       if (allerA != null) document.getElementById(allerA < c.parties.length ? `partie-${allerA}` : 'exercices')?.scrollIntoView({ behavior: 'smooth' });
     };
-    return rerendre();
+    return rerendre(partieDemandee(c.parties, partie));
   }
   const b = await bilanCours(code, c);
   const lues = D.partiesLues(code, c.id);
@@ -69,4 +84,5 @@ export async function afficher(main, [coursId]) {
         h('strong', {}, evaluation.titre),
         h('span', {}, b.evaluation ? `Rendue — ${b.evaluation.note} / ${b.evaluation.total}. Voir mon compte rendu` : 'Quand tu es prêt(e) : un seul essai.')) : null));
   for (const z of main.querySelectorAll('.contenu-cours')) preparerMots(z, niveau);
+  remplacerPictos(main);   // idée 289 : les dessins de la base à la place des émojis (version Imagé)
 }

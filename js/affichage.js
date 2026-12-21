@@ -2,25 +2,25 @@
 //   - taille du texte (4 tailles, jusqu'à +40 % : au-delà on perd la vue d'ensemble), interligne aéré, police ;
 //   - 🌙 mode nuit : le jardin passe la nuit (ciel étoilé, lune, lucioles), les cours passent sur des couleurs douces ;
 //   - 🧘 mode calme : plus de musique, plus d'animaux ni d'animations : le site sans distraction.
-// Proposés à TOUS, discrètement (sans étiquette « DYS » ou « malvoyant »). Gardés dans ce navigateur, par élève.
+// Proposés à TOUS, discrètement (sans étiquette « DYS » ou « malvoyant »). Gardés dans la fiche de réglages de l'élève
+// (idée 250 : la même pour tous ses cours, et retrouvée sur les autres ordinateurs) : voir reglages-eleve.js.
 // 📖 Aides à la lecture (à la manière de LireCouleur) : voir js/lecture/. Gras et police Luciole (malvoyants) dans Aa.
 // Les boutons 🧘 🌙 Aa 📖 sont posés à côté du bouton de la musique 🎵.
 
 import { etiquetage } from './lecture/colorier.js';
 import { installerLecture } from './lecture/panneau-lecture.js';
+import { lireReglages, changerReglages } from './reglages-eleve.js';
 
-const CLE = 'site.affichage';
 const DEFAUT = { taille: 1, aere: false, police: 'site', gras: false, nuit: false, calme: false, lc: 'non', arcs: false, muettes: false, bdpq: false, lignes: 'non' };
 export const POLICES = { site: 'Police du site', arial: 'Arial', verdana: 'Verdana', luciole: 'Luciole', comic: 'Comic Sans' };
-const cle = () => { let code = null; try { code = JSON.parse(localStorage.getItem('site.code')); } catch { /* rien */ } return code ? `${CLE}.${code}` : CLE; };
 
 export function lireAffichage() {
   let p;
-  try { p = { ...DEFAUT, ...(JSON.parse(localStorage.getItem(cle())) ?? {}) }; } catch { p = { ...DEFAUT }; }
+  try { p = { ...DEFAUT, ...lireReglages().affichage }; } catch { p = { ...DEFAUT }; }
   if (!POLICES[p.police]) p.police = 'luciole';     // ancienne police Tahoma → Luciole
   return p;
 }
-function ecrireAffichage(p) { try { localStorage.setItem(cle(), JSON.stringify(p)); } catch { /* rien */ } }
+function ecrireAffichage(p) { changerReglages('affichage', p); }
 
 export const modeCalme = () => document.documentElement.dataset.calme === 'oui';
 export const modeNuit = () => document.documentElement.dataset.nuit === 'oui';
@@ -105,6 +105,8 @@ export function installerAffichage() {
   addEventListener('site:affichage', maj);
   maj();
   addEventListener('site:connexion', () => { appliquerAffichage(); maj(); });
+  // Réglages retrouvés depuis un autre ordinateur (idée 250).
+  addEventListener('site:reglages', e => { if (e.detail?.partie === 'tout') { appliquerAffichage(); maj(); } });
 }
 
 // Une petite bulle qui s'efface (sans dépendre des pages).

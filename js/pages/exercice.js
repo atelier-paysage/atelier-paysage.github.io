@@ -38,6 +38,8 @@ export function lecteur(ex, { surVerification, suivant } = {}) {
 export async function afficher(main, [coursId, exId]) {
   const c = await D.cours(coursId);
   const ex = await D.exercice(exId);
+  // Statistiques (idée 153, 18/12/2026) : l'exercice est ouvert. Sans « exercice » terminé ensuite = abandonné.
+  if (D.codeConnecte() && !D.profRegarde()) D.noterAction({ type: 'exercice-debut', cours: c.id, exercice: ex.id });
   const rang = c.exercices.indexOf(exId);
   const suivantId = c.exercices[rang + 1];
   const suivant = suivantId

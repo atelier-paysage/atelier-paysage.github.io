@@ -7,6 +7,7 @@
 import { h, vider } from '../dom.js';
 import * as D from '../donnees.js';
 import { lireTexte, voixDisponible } from '../cours/voix.js';
+import { lireReglages } from '../reglages-eleve.js';
 
 // Mots et tournures difficiles → mots simples (Simplifié et Imagé). Jamais un mot du métier.
 const PLUS_SIMPLE = [
@@ -95,7 +96,7 @@ export function reformuler(texte, genre, niveau = 'standard') {
 
 // Le niveau choisi par l'élève (le même que pour lire le cours).
 export function niveauDeLEleve() {
-  try { return localStorage.getItem(`site.niveau.${D.codeConnecte()}`) || 'standard'; } catch { return 'standard'; }
+  try { return lireReglages(D.codeConnecte()).niveau || 'standard'; } catch { return 'standard'; }
 }
 const AUTRES = [{ id: 'standard', nom: '📖 Normal' }, { id: 'simplifie', nom: '✂️ Plus simple' }, { id: 'image', nom: '🖼️ Avec des images' }];
 

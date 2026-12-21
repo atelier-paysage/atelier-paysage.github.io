@@ -15,6 +15,7 @@ const PAGES = {
   petanque:     { module: () => import('./pages/petanque.js'),    eleve: true,  nav: 'cours', zoom: true },
   cours_liste:  { module: () => import('./pages/accueil.js'),     eleve: true,  nav: 'cours' },
   cours:        { module: () => import('./pages/cours.js'),       eleve: true,  nav: 'cours' },
+  fiche:        { module: () => import('./pages/fiche.js'),       eleve: true,  nav: 'cours' },   // idée 245
   exercice:     { module: () => import('./pages/exercice.js'),    eleve: true,  nav: 'cours' },
   evaluation:   { module: () => import('./pages/evaluation.js'),  eleve: true,  nav: 'cours' },
   progression:  { module: () => import('./pages/progression.js'), eleve: true,  nav: 'progression' },
@@ -109,6 +110,8 @@ let minuteurEnvoi;
 addEventListener('site:action', () => { clearTimeout(minuteurEnvoi); minuteurEnvoi = setTimeout(envoyer, 3000); });
 addEventListener('online', envoyer);
 envoyer();
+// Le temps actif de chaque visite (statistiques, idée 153) : noté dans le journal quand l'élève quitte ou cache la page.
+import('./temps-actif.js').then(m => m.installerTempsActif()).catch(() => {});
 // Le travail fait sur les autres ordinateurs (espace en ligne de l'élève, 27/11/2026) : rapatrié à l'ouverture du site.
 if (D.codeConnecte()) import('./en-commun.js').then(m => m.rapatrier(D.codeConnecte())).catch(() => {});
 // Le professeur regarde (03/12/2026) : messages de la consultation ; interventions pas encore parties, réessayées.
