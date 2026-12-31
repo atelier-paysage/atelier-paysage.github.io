@@ -55,6 +55,12 @@ export function nettoyer(texte) {
   return String(texte ?? '')
     .replace(SYMBOLES, s => (/[\u2190-\u21FF]/.test(s) ? ',' : ' ').padEnd(s.length, ' '))
     .replace(/[·•]/g, ',')
+    // Fiches des végétaux (idée 321) : « Platanus × acerifolia » sans dire « fois », « 30 - 35 m » = « 30 à 35 m », la famille
+    // en minuscules (sinon certaines voix l'épellent), « Laurier / Laurier cerise » avec une pause.
+    .replace(/(\p{Lu}\p{Ll}+ )×(?= \p{Ll})/gu, '$1 ')
+    .replace(/(\d) [-–] (?=\d+(?:[.,]\d+)? ?c?m(?!\p{L}))/gu, '$1 à ')
+    .replace(/\p{Lu}+ACEAE/gu, m => m.toLowerCase())
+    .replace(/(\p{L}) ?\/ ?(?=\p{Lu}\p{Ll}{2})/gu, m => m.replace('/', ','))
     .replace(/_{2,}/g, m => ' '.repeat(m.length));
 }
 // Couper en phrases (fin de phrase, ou à une virgule si la phrase est très longue) : [{ debut, fin }].
@@ -99,14 +105,14 @@ export function segmentsDe(zone) {
   const morceaux = [];                                     // { noeud, debut } : un nœud de texte de la page
   const finir = () => { if (texte.trim() && !/[.!?:;…]\s*$/.test(texte)) texte += '. '; else texte += ' '; };
   const marcher = n => {
-    if (n.nodeType === 3) { if (n.nodeValue.trim()) { morceaux.push({ noeud: n, debut: texte.length }); texte += n.nodeValue; } return; }
+    if (n.nodeType === 3) { if (n.nodeValue.trim()) { morceaux.push({ noeud: n, debut: texte.length }); texte += n.nodeValue; } else if (texte && !/\s$/.test(texte)) texte += ' '; return; }
     if (n.nodeType !== 1 || n.matches(EXCLUS)) return;
     if (n.matches('input.case-mot')) { texte += ' … '; return; }
     if (n.tagName === 'IMG') { if (n.alt) { texte += ` ${n.alt}`; finir(); } return; }
     for (const c of n.childNodes) marcher(c);
     if (n.matches(BLOCS)) finir();
   };
-  marcher(zone);
+  for (const z of Array.isArray(zone) ? zone : [zone]) marcher(z);   // une zone, ou plusieurs à la suite (idée 321)
   return { texte, morceaux };
 }
 
@@ -216,7 +222,8 @@ export function panneauVoix() {
 }
 
 // Le bouton « 🔊 Écouter » d'une zone de la page, avec son « ⚙️ Voix ».
-export function boutonEcouter(zone) {
+// reglages: false → sans « ⚙️ Voix » (un bouton par végétal : le réglage est déjà en haut de la partie).
+export function boutonEcouter(zone, { reglages = true } = {}) {
   if (!disponible() || !permis) return null;
   const bouton = h('button', { type: 'button', class: 'bouton-ecouter', 'aria-pressed': 'false' }, '🔊 Écouter');
   bouton.addEventListener('click', () => {
@@ -231,6 +238,7 @@ export function boutonEcouter(zone) {
     bouton.textContent = '⏹ Arrêter'; bouton.setAttribute('aria-pressed', 'true');
     dire(l);
   });
+  if (!reglages) return h('span', { class: 'groupe-ecouter' }, bouton);
   const panneau = panneauVoix();
   panneau.hidden = true;
   const regler = h('button', { type: 'button', class: 'bouton-regler-voix', 'aria-expanded': 'false', title: 'Choisir la voix et la vitesse de lecture' }, '⚙️ Voix');

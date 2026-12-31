@@ -18,6 +18,7 @@ import { rendreBloc, blocPourNiveau, decouper, encadre } from './blocs.js';
 import { champsACompleter } from './completer.js';
 import { cacherReponses, retirerFichesPapier } from './reponses-cachees.js';
 import { boutonEcouter, arreterLecture } from './voix.js';
+import { ecouterParVegetal } from './ecouter-vegetal.js';
 import { ESSAIS_SUFFISENT } from './fiche-synthese.js';
 import { titreCorrect } from '../exercices/ecrire-correct.js';
 import { activerLearningApps } from './learningapps.js';
@@ -331,5 +332,6 @@ export async function afficher(main, c, rerendre) {
   for (const z of main.querySelectorAll('.feuille-web')) {
     retirerFichesPapier(z); cacherReponses(z, niveau);
     if (niveau === 'standard') champsACompleter(z); else preparerMots(z, niveau);
+    ecouterParVegetal(z);   // idée 321
   }
 }

@@ -132,6 +132,7 @@
 .bouton-ecouter[aria-pressed="true"] { background: #3a6f9a; color: #fff; }
 .niveau-simplifie .bouton-ecouter, .niveau-image .bouton-ecouter { font-size: 1.05rem; padding: 7px 16px; }
 /* Idée 250 : « ⚙️ Voix » à côté de « 🔊 Écouter » : voix femme / homme, jauge de vitesse (gardé pour tous les cours). */
+.ecouter-vegetal { flex: none; } .b-titre .ecouter-vegetal .bouton-ecouter { font-size: .85rem; white-space: nowrap; }
 .groupe-ecouter { position: relative; display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .bouton-regler-voix { font: inherit; font-size: .85rem; border: 1.5px solid #3a6f9a; color: #2b5a80; background: transparent; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
 .bouton-regler-voix[aria-expanded="true"] { background: #eef5fb; }

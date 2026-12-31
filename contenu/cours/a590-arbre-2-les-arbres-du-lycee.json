@@ -55,15 +55,15 @@
   {
    "type": "titre",
    "niveau": "2",
-   "texte": "3. Copalme d'AmériqueLiquidambar"
+   "texte": "3. Copalme d'Amérique / Liquidambar"
   },
   {
    "type": "image_texte",
    "cote": "gauche",
    "largeur": 42,
    "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/1944.jpeg",
-   "alt": "Copalme d'AmériqueLiquidambar",
-   "html": "<p><b>Nom latin :</b> <i>Liquidambar styraciflua</i></p><p><b>Famille :</b> ALTINGIACEAE</p><p><b>Dimension :</b> 30 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Sud-est des Etats-Unis, Mexique</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2765.jpg\" alt=\"Copalme d'AmériqueLiquidambar : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1948.jpeg\" alt=\"Copalme d'AmériqueLiquidambar : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1947.jpeg\" alt=\"Copalme d'AmériqueLiquidambar : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+   "alt": "Copalme d'Amérique / Liquidambar",
+   "html": "<p><b>Nom latin :</b> <i>Liquidambar styraciflua</i></p><p><b>Famille :</b> ALTINGIACEAE</p><p><b>Dimension :</b> 30 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Sud-est des Etats-Unis, Mexique</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2765.jpg\" alt=\"Copalme d'Amérique / Liquidambar : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1948.jpeg\" alt=\"Copalme d'Amérique / Liquidambar : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1947.jpeg\" alt=\"Copalme d'Amérique / Liquidambar : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
   },
   {
    "type": "titre",
@@ -97,14 +97,12 @@
    "texte": "6. Platane commun"
   },
   {
-   "type": "document_image",
-   "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/8674.jpg",
+   "type": "image_texte",
+   "cote": "gauche",
+   "largeur": 42,
+   "image": "contenu/images/a590-arbre-2-les-arbres-du-lycee/1961.png",
    "alt": "Platane commun",
-   "taille": "grande"
-  },
-  {
-   "type": "texte",
-   "html": "<p><b>Nom latin :</b> <i>Platanus × acerifolia</i></p><p><b>Famille :</b> PLATANACEAE</p><p><b>Dimension :</b> 30 - 35 m</p><p><b>Origine :</b> Hybride</p>"
+   "html": "<p><b>Nom latin :</b> <i>Platanus × acerifolia</i></p><p><b>Famille :</b> PLATANACEAE</p><p><b>Dimension :</b> 30 - 35 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Hybride</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2778.jpg\" alt=\"Platane commun : feuille\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/1962.png\" alt=\"Platane commun : rameau\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a590-arbre-2-les-arbres-du-lycee/2779.jpg\" alt=\"Platane commun : écorce\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
   },
   {
    "type": "titre",
