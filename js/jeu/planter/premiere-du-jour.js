@@ -9,7 +9,7 @@ export const jourLocal = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].m
 export const completeFaite = (actions, maintenant = new Date()) => actions.some(a =>
   a.type === 'plantation' && a.facon === 'complete' && a.par !== 'professeur' && jourLocal(new Date(a.date)) === jourLocal(maintenant));
 
-// Tant qu'Anthony n'a pas confirmé pour les élèves : seulement sur son ordinateur, et pour ses comptes de test.
-// Pour l'ouvrir à tous : mettre true.
-const OUVERTE_AUX_ELEVES = false;
+// Ouverte à tous les élèves le 31/12/2026, à la demande d'Anthony. Pour la refermer (ordinateur d'Anthony et comptes de
+// test seulement) : mettre false.
+const OUVERTE_AUX_ELEVES = true;
 export const plantationActive = code => OUVERTE_AUX_ELEVES || estCompteTest(code) || surCetOrdinateur();
