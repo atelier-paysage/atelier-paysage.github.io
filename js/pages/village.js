@@ -20,6 +20,8 @@ import { badgesDe, nouveauxBadges, medaille, NIVEAUX } from '../jeu/badges.js';
 import { vitrineDe } from './badges.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
 import { ouvrirCommentaire } from '../commentaire.js';
+import { planter } from '../jeu/planter/planter.js';
+import { completeFaite, plantationActive } from '../jeu/planter/premiere-du-jour.js';
 import { bilanFait, FEUILLES_BILAN } from '../bilan.js';
 
 // Notification du bilan fermée pendant cette ouverture du site (revient au prochain chargement).
@@ -118,7 +120,15 @@ export async function afficher(main) {
         // On reste en mode plantation : chaque case touchée reçoit un exemplaire, jusqu'à « Terminer ».
         const e = J.CATALOGUE[choix], estObjet = mode === 'objet';
         if (J.solde(code) < e.prix) { annoncer('Plus assez de feuilles 🍃'); return; }
-        nouveau = D.noterAction({ type: 'plantation', espece: choix, x, y, cout: e.prix }).id;
+        // Un végétal se plante avec les vrais gestes (idée 318). Pas quand le professeur regarde ou intervient chez un élève.
+        let facon = null;
+        if (!estObjet && plantationActive(code) && !D.regard()) {
+          facon = await planter({ espece: choix, premiere: !completeFaite(D.actionsDe(code)) });
+          if (!main.contains(scene)) return;                     // l'élève est parti sur une autre page
+          if (!facon) { annoncer('Plantation annulée'); return; }
+          if (J.solde(code) < e.prix) { annoncer('Plus assez de feuilles 🍃'); return; }
+        }
+        nouveau = D.noterAction({ type: 'plantation', espece: choix, x, y, cout: e.prix, ...(facon ? { facon } : {}) }).id;
         posees++; await rendre();
         annoncer(estObjet ? `${e.nom} : c'est installé !` : `${e.nom} : c'est planté ! 🌱`);
       } else if (mode === 'deplacement') {
@@ -375,6 +385,7 @@ export async function afficher(main) {
           h('li', {}, 'Tu joues une partie à deux au terrain de pétanque : ', h('strong', {}, `+${J.FEUILLES_PAR_PARTIE} 🍃`), ` (${J.PARTIES_PAR_JOUR} parties par jour au plus).`),
           h('li', {}, 'Avec tes feuilles : des fleurs, des arbustes, des arbres, du décor (fontaines, bassin, statues grecques…) et des allées (prix par case).'),
           h('li', {}, 'Choisis un végétal, puis touche plusieurs cases : tu en plantes autant que tu veux (et que tu peux payer).'),
+          plantationActive(code) ? h('li', {}, 'Tu plantes toi-même, avec les outils et les gestes du métier. La première plantation de la journée est complète ; ensuite, tu choisis : accélérée ou complète.') : null,
           h('li', {}, 'Clic droit (ou touche) sur un végétal : sa fiche (âge, taille, santé). Tu peux le déplacer gratuitement, ou le supprimer : ', h('strong', {}, 'la moitié de son prix'), ' t’est rendue.'),
           h('li', {}, 'Les arbres classiques sont là dès le début. En gagnant des feuilles, tu débloques de nouvelles espèces : arbres en fleurs, arbustes colorés…'),
           h('li', {}, 'Au début, ta forêt n\'est que de la terre : chaque végétal la fait verdir autour de lui.'),
@@ -445,7 +456,7 @@ export async function afficher(main) {
     const vue = activerVue(scene, CADRE);
     // Des animaux sauvages traversent l'île de temps en temps (plus souvent quand la forêt est riche).
     demarrerVisiteurs(scene.querySelector('svg.village'), { N: tailleTerrain, vegetaux: nbVegetaux });
-    if (allerForet) { allerForet = false; vue.surForet(); }
+    if (allerForet) { allerForet = false; if (mode) vue.surCases(); else vue.surForet(); }
 
     // La forêt vient de s'agrandir ?
     const taille = Number(scene.querySelector('svg').dataset.tailleForet);

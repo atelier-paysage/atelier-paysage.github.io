@@ -2,6 +2,8 @@
 // et quand on entre dans un bâtiment, la vue plonge dessus avant d'ouvrir la page (effet de zoom).
 // La position est gardée pendant la visite : après une plantation ou un retour, on retrouve la même vue.
 
+import { HAUTEUR_CASE } from './iso.js';
+
 const ZOOM_MIN = 1, ZOOM_MAX = 4;
 let memoire = null;                    // { cx, cy, z } de la dernière vue
 let avantPlongee = null;               // la vue d'avant l'entrée dans un bâtiment (pour reculer au retour)
@@ -17,8 +19,14 @@ export function activerVue(scene, cadre) {
     const r = scene.getBoundingClientRect(), ratio = r.width / Math.max(1, r.height);
     return Math.max(cadre.largeur, cadre.hauteur * ratio);   // à z = 1, toute l'île est visible
   };
+  // Sur un petit écran, une case doit faire au moins 44 points de haut pour être touchée du doigt (idée 318).
+  const zoomCases = () => {
+    const r = scene.getBoundingClientRect();
+    return r.width && (r.width < 700 || r.height < 500) ? (47 / HAUTEUR_CASE) * largeurBase() / r.width : 0;
+  };
+  const zoomMax = () => Math.max(ZOOM_MAX, zoomCases());
   function borner() {
-    etat.z = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, etat.z));
+    etat.z = Math.min(zoomMax(), Math.max(ZOOM_MIN, etat.z));
     etat.cx = Math.min(cadre.x + cadre.largeur, Math.max(cadre.x, etat.cx));
     etat.cy = Math.min(cadre.y + cadre.hauteur, Math.max(cadre.y, etat.cy));
   }
@@ -38,7 +46,7 @@ export function activerVue(scene, cadre) {
   // Zoomer en gardant le point (clientX, clientY) sous le doigt.
   function zoomer(facteur, clientX, clientY) {
     const [ax, ay] = versDessin(clientX, clientY);
-    etat.z = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, etat.z * facteur));
+    etat.z = Math.min(zoomMax(), Math.max(ZOOM_MIN, etat.z * facteur));
     const [bx, by] = versDessin(clientX, clientY);
     etat.cx += ax - bx; etat.cy += ay - by;
     appliquer();
@@ -115,6 +123,8 @@ export function activerVue(scene, cadre) {
     moins: () => { const r = scene.getBoundingClientRect(); zoomer(1 / 1.3, r.left + r.width / 2, r.top + r.height / 2); },
     recentrer: () => allerVers(vueDeDepart(scene, svg, cadre)),
     surForet: () => allerVers({ cx: Number(svg.dataset.foretX), cy: Number(svg.dataset.foretY), z: Math.max(etat.z, 1.8) }),
+    // Pour construire : comme surForet, et assez près pour toucher les cases du doigt sur un téléphone.
+    surCases: () => allerVers({ cx: Number(svg.dataset.foretX), cy: Number(svg.dataset.foretY), z: Math.max(etat.z, 1.8, zoomCases()) }),
   };
 }
 

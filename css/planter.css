@@ -1,0 +1,90 @@
+/* La plantation interactive (idée 318), par-dessus le village. Tout est sous « .planter » : rien d'autre n'est touché. */
+.planter { position: fixed; inset: 0; z-index: 900; overflow: auto; background: #fbf5e6; color: #3a2c24; line-height: 1.45; color-scheme: light; }
+.planter *, .planter *::before { box-sizing: border-box; }
+.planter [hidden] { display: none !important; }
+.planter-page { max-width: 1240px; margin: auto; padding: 14px 20px; }
+.planter h1 { margin: 0 0 4px; font-size: 1.7rem; line-height: 1.2; color: inherit; }
+.planter h2 { margin: 0 0 4px; font-size: 1.4rem; line-height: 1.25; color: inherit; }
+.planter h1:focus, .planter h2:focus { outline: 0; }
+.planter p { margin: 0 0 12px; }
+.planter button { min-height: 44px; padding: 9px 15px; border: 1.5px solid #8f7f69; border-radius: 8px; background: #fffdf6; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+.planter button:hover { border-color: #3a2c24; }
+.planter :focus-visible { outline: 3px solid #1f6391; outline-offset: 2px; }
+
+.planter-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0 20px; }
+.planter-deux button { padding: 20px 22px; border-width: 2px; border-radius: 10px; text-align: left; }
+.planter-deux svg { float: left; width: 64px; height: 64px; margin-right: 16px; }
+.planter-deux b { display: block; margin-bottom: 4px; font-size: 1.25rem; }
+.planter-deux button > b, .planter-deux button > span { display: block; overflow: hidden; }
+
+.planter-fil { display: flex; gap: 5px; margin: 0 0 12px; padding: 0; list-style: none; }
+.planter-fil li { position: relative; flex: 1; height: 11px; margin: 0; overflow: hidden; border-radius: 6px; background: #e2d6be; }
+.planter-fil li::before { content: ''; position: absolute; inset: 0; border-radius: 6px; background: #d9a514; transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform .45s ease-out, background .3s; }
+.planter-fil .i { box-shadow: inset 0 0 0 2px #d9a514; }
+.planter-fil .f::before { background: #4f7a34; }
+/* L'étape est finie : le morceau rebondit et un reflet le traverse. */
+.planter:not(.calme) .planter-fil .f { animation: planter-fini .6s ease-out; }
+.planter:not(.calme) .planter-fil .f::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,.75) 50%, transparent 75%); transform: translateX(110%); animation: planter-reflet .7s ease-out; }
+.planter.calme .planter-fil li::before { transition: none; }
+
+.planter-titre { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; }
+.planter-titre svg { flex: none; width: 44px; height: 44px; }
+.planter .planter-titre h2 { margin: 0; }
+.planter:not(.calme) .planter-titre .neuf { animation: planter-logo .45s cubic-bezier(.3,1.5,.5,1); }
+@keyframes planter-fini { 35% { transform: scaleY(1.7); } }
+@keyframes planter-reflet { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+@keyframes planter-logo { from { transform: scale(.4); opacity: 0; } }
+.planter .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.planter-tete { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; min-height: 128px; }
+.planter-tete p { margin: 0 0 6px; }
+.planter .planter-num { margin: 0; font-weight: 600; }
+.planter .geste { font-size: 1.15rem; font-weight: 600; }
+.planter .niv { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.planter-avis { margin: 6px 0; border-radius: 8px; }
+.planter-avis:not(:empty) { padding: 10px 13px; }
+.planter-avis.bon { background: #e3efcf; }
+.planter-avis.non { background: #fbe3c8; }
+
+.planter-cadre { overflow: hidden; border: 1.5px solid #3a2c24; border-radius: 10px; background: #fbf5e6; }
+.planter-cadre svg { display: block; width: 100%; height: calc(100dvh - 358px); min-height: 250px; max-height: 530px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.planter-cadre svg * { pointer-events: none; }
+.planter-cadre svg.main { cursor: none; }
+.planter .lg { font-size: 16px; font-weight: 600; fill: #3a2c24; paint-order: stroke; stroke: #fbf5e6; stroke-width: 4px; stroke-linejoin: round; }
+.planter [data-p="cible"] { outline: 0; }
+.planter [data-p="cible"] .an { fill: none; stroke: none; }
+.planter [data-p="cible"]:focus-visible .an { stroke: #1f6391; stroke-width: 5; }
+
+.planter-outils { display: grid; grid-template-columns: repeat(11, 1fr); gap: 7px; margin: 12px 0; }
+.planter .planter-outils button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 6px 2px; font-size: .92rem; line-height: 1.15; }
+.planter-outils svg { width: 100%; height: 52px; margin-bottom: 4px; }
+.planter .planter-outils [aria-pressed="true"] { padding: 4.5px .5px; border: 3px solid #4f7a34; background: #eef4dd; }
+.planter .planter-outils.choisir button { border-color: #3a2c24; }
+.planter-bas { display: flex; justify-content: flex-end; }
+.planter .planter-bas button { border-color: #b3261e; background: #b3261e; color: #fff; font-weight: 600; }
+.planter .planter-bas button:hover { background: #8f1c16; }
+
+.planter:not(.calme) [data-p="aide"] .an { animation: planter-bat 1.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.planter .foule { animation: planter-foule .6s ease-in-out; }
+.planter .frappe { animation: planter-frappe .42s ease-in-out; transform-origin: 0 0; }
+.planter .va { animation: planter-coup .42s ease-in-out; }
+.planter:not(.calme) .pluie { animation: planter-pluie .3s linear 2; }
+@keyframes planter-bat { 50% { transform: scale(1.14); } }
+@keyframes planter-foule { 0% { transform: translateY(-34px); } 30% { transform: translateY(3px); } 58% { transform: translateY(-24px); } 88%, 100% { transform: translateY(3px); } }
+@keyframes planter-frappe { 0% { transform: none; } 22% { transform: translateY(-24px) rotate(-12deg); } 42%, 70% { transform: translateY(12px) rotate(40deg); } 100% { transform: none; } }
+@keyframes planter-coup { 0% { transform: none; } 35% { transform: translateY(-22px) rotate(-9deg); } 70% { transform: translateY(7px); } }
+@keyframes planter-pluie { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+
+@media (max-width: 860px) {
+  .planter-page { padding: 14px 12px 28px; }
+  .planter h1 { font-size: 1.45rem; }
+  .planter-deux { grid-template-columns: 1fr; }
+  .planter-jeu:not([hidden]) { display: flex; flex-direction: column; }
+  .planter-tete { grid-template-columns: minmax(0, 1fr); gap: 4px; min-height: 0; }
+  .planter-tete, .planter-tete > div + div { display: contents; }
+  .planter-cadre svg { height: auto; min-height: 0; aspect-ratio: 560 / 408; }
+  .planter-avis { order: 1; min-height: 68px; margin: 8px 0 0; }
+  .planter-outils { order: 2; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .planter .planter-outils button { font-size: .82rem; }
+  .planter-outils svg { height: 42px; }
+  .planter-bas { order: 3; }
+}
