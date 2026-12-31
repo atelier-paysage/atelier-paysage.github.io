@@ -59,7 +59,12 @@
 .planter-outils svg { width: 100%; height: 52px; margin-bottom: 4px; }
 .planter .planter-outils [aria-pressed="true"] { padding: 4.5px .5px; border: 3px solid #4f7a34; background: #eef4dd; }
 .planter .planter-outils.choisir button { border-color: #3a2c24; }
-.planter-bas { display: flex; justify-content: flex-end; }
+.planter-bas { display: flex; justify-content: flex-end; gap: .6rem; flex-wrap: wrap; }
+/* Idée 324 : passer l’exercice, en mode professeur seulement */
+.planter .planter-passer, .planter .planter-bas .planter-passer { border: 2px dashed #3d6b2f; background: #eef6e8; color: #24451b; font-weight: 600; }
+.planter .planter-passer:hover, .planter .planter-bas .planter-passer:hover { background: #dcedd2; }
+.planter .planter-passer small { font-weight: 400; opacity: .8; }
+[data-p="passer1"] .planter-passer { margin-left: .6rem; }
 .planter .planter-bas button { border-color: #b3261e; background: #b3261e; color: #fff; font-weight: 600; }
 .planter .planter-bas button:hover { background: #8f1c16; }
 
