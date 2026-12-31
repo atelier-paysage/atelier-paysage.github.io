@@ -9,6 +9,9 @@ import { OUTILS, PIED, LE } from './outils.js';
 import { ET, DEPART, V, choisirVegetal, fleur, branche, pour, enCourt, HORS, SEAU, PLA, POT, TAS, PS } from './etapes.js';
 import { LOGOS } from './logos.js';
 import { dessinerCoupe } from './coupe.js';
+// Idée 324 (31/12/2026, Anthony) : en mode professeur seulement, un bouton « Passer l'exercice » plante tout de suite.
+import { estToutDebloque, codeConnecte } from '../../donnees.js';
+const PASSER='<button type="button" class="planter-passer" data-passer>⏭ Passer l’exercice <small>(professeur)</small></button>';
 
 let racine=null,svg=null,finir=null,calme=false,rapide=false,prevu=0;
 let e={...DEPART},liste=[],pos=0,im=0,out='',occupe=false,mode='',retour=null,err=0,jeton=0,tenu=false,main=[CX,SOL-60],prise=[0,0],presse=false,av0=0,bouge=0;
@@ -22,11 +25,11 @@ const PAGE=`<div class="planter-page">
   <section data-p="choix" hidden><h1 data-p="tchoix" tabindex="-1">Quelle plantation choisis-tu ?</h1><p>Végétal : <b data-p="qui"></b></p>
     <div class="planter-deux"><button type="button" data-facon="acceleree">${logo('acceleree')}<b>Plantation accélérée</b><span>3 étapes : creuser ; enlever le pot et placer ; <span data-p="court3"></span>.</span></button>
     <button type="button" data-facon="complete">${logo('complete')}<b>Plantation complète</b><span>Toutes les étapes, jusqu’au paillage.</span></button></div>
-    <button type="button" data-facon="">Retour à la forêt</button></section>
+    <button type="button" data-facon="">Retour à la forêt</button><span data-p="passer1"></span></section>
   <section data-p="jeu" class="planter-jeu" hidden><ol data-p="fil" class="planter-fil"></ol>
     <div class="planter-tete"><div><p data-p="num" class="planter-num"></p><div class="planter-titre"><svg data-p="logo" viewBox="0 0 48 48" aria-hidden="true"></svg><h2 data-p="titre" tabindex="-1"></h2></div><p data-p="but"></p></div><div><div data-p="action"></div><div data-p="avis" class="planter-avis" role="status"></div></div></div>
     <div class="planter-cadre"><svg data-p="coupe" viewBox="-130 28 880 408" role="group" aria-label="Vue en coupe du sol"><rect x="-700" y="-400" width="2100" height="1200" fill="#fbf5e6"/><g data-p="fond"></g><g data-p="tuteur"></g><g data-p="sujet"><g data-p="branches"></g><g data-p="plante"></g><g data-p="brdevant"></g><g data-p="motte"></g><g data-p="pot"></g></g><g data-p="potvide"></g><g data-p="lien"></g><g data-p="seau"></g><g data-p="devant"></g><g data-p="reperes"></g><g data-p="aide"></g><g data-p="outil"></g><g data-p="cible" role="button" tabindex="0"><circle class="an" r="34"/></g></svg></div>
-    <div data-p="outils" class="planter-outils" role="group" aria-label="Les outils"></div><div class="planter-bas"><button type="button" data-p="quitter">Annuler la plantation</button></div></section></div>`;
+    <div data-p="outils" class="planter-outils" role="group" aria-label="Les outils"></div><div class="planter-bas"><span data-p="passer2"></span><button type="button" data-p="quitter">Annuler la plantation</button></div></section></div>`;
 
 // Le dessin du végétal dans la coupe : celui du site, sans son ombre, à la bonne hauteur. Une haie se plante plant par plant.
 const HAUTEURS={arbres:150,arbustes:92,haies:96,fleurs:70};
@@ -58,6 +61,7 @@ export async function planter({espece,premiere}){
  // Le village est caché pendant la plantation : ses animations (pluie, nuages) ralentiraient un vieil ordinateur.
  const cacher=oui=>derriere.forEach(x=>{x.inert=oui;x.style.visibility=oui?'hidden':''});cacher(true);
  document.body.append(racine);svg=$('coupe');brancher();$('quitter').onclick=()=>terminer(null);
+ if(estToutDebloque(codeConnecte())){$('passer1').innerHTML=$('passer2').innerHTML=PASSER;racine.querySelectorAll('[data-passer]').forEach(b=>b.onclick=v=>{v.stopPropagation();terminer('complete')})}
  const recadrer=()=>liste.length&&vue(),partir=()=>terminer(null);
  addEventListener('resize',recadrer);addEventListener('hashchange',partir);
  return new Promise(ok=>{
