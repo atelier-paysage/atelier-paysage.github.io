@@ -162,3 +162,14 @@ body.immersif .boutons-affichage { top: calc(var(--entete-bas, 56px) + 8px); }
   .panneau-affichage, .panneau-lecture, .panneau-musique { right: 10px; z-index: 32; }
 }
 @media (max-height: 380px) { .scene > .commandes-vue { bottom: calc(var(--barre-haut, 60px) + 4px); gap: 2px; } .scene > .commandes-vue button { width: 31px; height: 31px; } }
+
+/* ——— Un bâtiment se construit : ce qui le cachait s'efface, puis revient (31/12/2026) ——— */
+.haut-village > *, .scene > .outils-test, .scene > .commandes-vue { transition: opacity .25s; }
+.en-chantier .haut-village > :not(.hud-haut), .en-chantier .haut-village .proposition-agrandir, .en-chantier > .outils-test, .en-chantier > .commandes-vue { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Le panneau « Compte de test » se replie sur son titre. */
+.titre-test { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.titre-test::after { content: '▾'; }
+.replie > .titre-test::after { content: '▴'; }
+.outils-test.replie .boutons-test { display: none; }
+@media (max-width: 700px) { .outils-test { right: 62px; } .outils-test.replie { right: auto; padding: 5px 12px; } }

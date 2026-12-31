@@ -381,7 +381,7 @@ export async function afficher(main) {
           fait: async (b, texte, achete) => {
             // Un achat se fête : le bâtiment se construit sous ses yeux (sauf en mode calme).
             const avant = achete && !modeCalme() ? [...main.querySelectorAll('a.batiment')].find(a => a.getAttribute('href') === lienBatiment(b))?.querySelector('.corps')?.innerHTML : null;
-            panneau = null; voirBatiment = { b, texte, avant }; await rendre(); if (!avant) annoncer(texte);
+            panneau = null; voirBatiment = { b, texte, avant }; await rendre(); if (!avant) annoncer(achete && modeCalme() ? `${texte} (mode calme : sans animation)` : texte, true);
           } })
           : h('div', { class: 'especes' }, cartes)];
     }
@@ -463,8 +463,13 @@ export async function afficher(main) {
     if (D.estCompteTest(code)) {
       const avecRendu = f => async () => { f(); await rendre(); };
       const temps = n => avecRendu(() => { D.noterAction({ type: 'test-temps', n, outilTest: true }); annoncer(`Le temps passe… (+${n} 🍃 gagnées : les arbres poussent)`); });
-      outilsTest = h('div', { class: 'hud outils-test', role: 'group', 'aria-label': 'Outils du compte de test' },
-        h('strong', {}, '🧪 Compte de test · 🍃 illimitées'),
+      // Replié d'abord sur un téléphone : il cachait la moitié du village.
+      let outilsOuverts = innerWidth > 700; try { outilsOuverts = (localStorage.getItem('site.outilsTest') ?? (outilsOuverts ? '1' : '0')) === '1'; } catch { /* rien */ }
+      outilsTest = h('div', { class: ['hud outils-test', !outilsOuverts && 'replie'], role: 'group', 'aria-label': 'Outils du compte de test' },
+        h('button', { type: 'button', class: 'titre-test', 'aria-expanded': String(outilsOuverts), onclick: ev => {
+          outilsOuverts = !outilsOuverts; outilsTest.classList.toggle('replie', !outilsOuverts); ev.currentTarget.setAttribute('aria-expanded', String(outilsOuverts));
+          try { localStorage.setItem('site.outilsTest', outilsOuverts ? '1' : '0'); } catch { /* rien */ }
+        } }, '🧪 Compte de test · 🍃 illimitées'),
         h('div', { class: 'boutons-test' },
           h('button', { type: 'button', onclick: temps(5), title: 'Comme si l\'élève gagnait 5 feuilles : les arbres plantés grandissent' }, '⏩ +1 séance'),
           h('button', { type: 'button', onclick: temps(15), title: 'Comme si l\'élève gagnait 15 feuilles : jeunes pousses → arbres adultes' }, '⏭ +1 mois'),
@@ -527,7 +532,8 @@ export async function afficher(main) {
     if (voirBatiment) {
       const { b, texte, avant } = voirBatiment; voirBatiment = null;
       vue.surBatiment?.(lienBatiment(b));
-      if (avant) implanter(scene.querySelector('svg.village'), lienBatiment(b), { ancien: avant, hauteur: apparences[b.style]?.hauteur ?? 120, quandFete: () => annoncer(texte) });
+      if (avant) scene.classList.add('en-chantier');      // les messages et les outils s'effacent : on voit tout le chantier
+      if (avant) implanter(scene.querySelector('svg.village'), lienBatiment(b), { ancien: avant, hauteur: apparences[b.style]?.hauteur ?? 120, quandFete: () => annoncer(texte, true), quandFini: () => scene.classList.remove('en-chantier') });
     }
     if (allerForet) { allerForet = false; if (mode) vue.surCases(); else vue.surForet(); }
 

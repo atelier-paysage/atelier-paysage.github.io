@@ -80,14 +80,15 @@ export function bruiter(ctx, sortie) {
 
 // Joue l'animation sur le bâtiment déjà dessiné. ancien : le contenu de son dessin d'avant (dans le repère du village).
 // quandFete : appelé une seule fois, quand le bâtiment est fini (ou si l'élève part avant la fin).
-export function implanter(svg, lien, { ancien, hauteur, quandFete }) {
+// quandFini : appelé quand tout est terminé (les messages et les boutons du village reviennent).
+export function implanter(svg, lien, { ancien, hauteur, quandFete, quandFini }) {
   const les = classe => [...svg.querySelectorAll(classe)].find(a => a.getAttribute('href') === lien);
   const groupe = les('a.batiment')?.querySelector('.corps > g'), etiquette = les('a.lien-etiquette');
   let dire = () => { dire = () => {}; quandFete?.(); };
-  if (!groupe) { dire(); return; }
+  if (!groupe) { dire(); quandFini?.(); return; }
   const neuf = groupe.innerHTML, [x, y] = groupe.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
   let image;
-  const finir = () => { groupe.innerHTML = neuf; etiquette?.removeAttribute('opacity'); dire(); };
+  const finir = () => { groupe.innerHTML = neuf; etiquette?.removeAttribute('opacity'); dire(); quandFini?.(); };
   try { image = preparer(groupe, { ancien: `<g transform="translate(${-x},${-y})">${ancien}</g>`, neuf, hauteur }); image(0); } catch { finir(); return; }
   let depart = 0, couper = null;
   const pas = maintenant => {
