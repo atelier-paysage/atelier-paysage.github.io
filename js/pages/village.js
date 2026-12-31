@@ -379,9 +379,9 @@ export async function afficher(main) {
         h('div', { class: 'onglets', role: 'tablist' }, ONGLETS.filter(([cle]) => cle !== 'batiments' || avecBatiments).map(([cle, texte]) => h('button', { type: 'button', role: 'tab', class: ['onglet', onglet === cle && 'actif'], 'aria-selected': String(onglet === cle), onclick: () => { onglet = cle; rendre(); } }, texte))),
         onglet === 'batiments' ? ongletBatiments({ code, batiments: village.batiments, solde, refus: annoncer,
           fait: async (b, texte, achete) => {
-            // Un achat se fête : le bâtiment se construit sous ses yeux (sauf en mode calme).
-            const avant = achete && !modeCalme() ? [...main.querySelectorAll('a.batiment')].find(a => a.getAttribute('href') === lienBatiment(b))?.querySelector('.corps')?.innerHTML : null;
-            panneau = null; voirBatiment = { b, texte, avant }; await rendre(); if (!avant) annoncer(achete && modeCalme() ? `${texte} (mode calme : sans animation)` : texte, true);
+            // Un achat se fête : le bâtiment se construit sous ses yeux, même en mode calme (choix d'Anthony, 31/12/2026 : c'est rare) ; le son, lui, reste coupé.
+            const avant = achete ? [...main.querySelectorAll('a.batiment')].find(a => a.getAttribute('href') === lienBatiment(b))?.querySelector('.corps')?.innerHTML : null;
+            panneau = null; voirBatiment = { b, texte, avant }; await rendre(); if (!avant) annoncer(texte, true);
           } })
           : h('div', { class: 'especes' }, cartes)];
     }
