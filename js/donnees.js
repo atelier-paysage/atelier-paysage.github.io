@@ -199,7 +199,10 @@ function journalClasseVisible() {
 // codes : les élèves dans l'espace en ligne desquels l'action est AUSSI rangée (les joueurs d'une partie ; 27/11/2026).
 export function noterAction(action, { codes = null } = {}) {
   // Le professeur regarde sans intervenir : rien n'est enregistré (03/12/2026).
-  if (lectureSeule()) {
+  // Idée 324 : dans le mode professeur (pas chez un élève), un végétal planté par l'exercice, fait ou passé, est bien planté
+  // (compte de test, rien n'est envoyé). Sans cela le professeur faisait l'exercice pour rien.
+  const plantationProf = action.type === 'plantation' && !!action.facon && !regard();
+  if (lectureSeule() && !plantationProf) {
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('site:bloque'));
     return { ...action, bloquee: true };
   }
