@@ -201,7 +201,8 @@ export function noterAction(action, { codes = null } = {}) {
   // Le professeur regarde sans intervenir : rien n'est enregistré (03/12/2026).
   // Idée 324 : dans le mode professeur (pas chez un élève), un végétal planté par l'exercice, fait ou passé, est bien planté
   // (compte de test, rien n'est envoyé). Sans cela le professeur faisait l'exercice pour rien.
-  const plantationProf = action.type === 'plantation' && !!action.facon && !regard();
+  // Idem pour les boutons du panneau « Compte de test » (agrandir, faire passer le temps), marqués outilTest.
+  const plantationProf = !regard() && ((action.type === 'plantation' && !!action.facon) || action.outilTest === true);
   if (lectureSeule() && !plantationProf) {
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('site:bloque'));
     return { ...action, bloquee: true };
