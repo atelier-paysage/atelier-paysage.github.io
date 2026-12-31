@@ -198,6 +198,23 @@ function arreter() {
   setTimeout(() => { if (!minuteur) ctx.suspend(); }, 1200);
 }
 
+// Un son court du site (bâtiment acheté…), au volume choisi par l'élève ; la musique baisse pendant ce temps.
+// Rien si l'élève a coupé la musique, ou en mode calme. bruiter(ctx, sortie) → une fonction qui coupe le son.
+export function jouerSon(bruiter, duree) {
+  if (!pref.active || !(pref.volume > 0) || document.documentElement.dataset.calme === 'oui') return null;
+  try {
+    preparer(); if (ctx.state === 'suspended') ctx.resume();
+    const sortie = ctx.createGain(); sortie.gain.value = Math.min(1, pref.volume * 1.8); sortie.connect(ctx.destination);
+    const musique = v => { if (minuteur) maitre.gain.setTargetAtTime(v, ctx.currentTime, 0.25); };
+    musique(pref.volume * 0.35);
+    bruiter(ctx, sortie);
+    let fini = false;
+    const couper = () => { if (fini) return; fini = true; sortie.disconnect(); musique(pref.volume); };
+    setTimeout(couper, duree * 1000 + 300);
+    return couper;
+  } catch { return null; }
+}
+
 // ——— Le bouton 🎵 (sur toutes les pages des élèves) ———
 export function installerMusique() {
   if (document.querySelector('.bouton-musique')) return;
