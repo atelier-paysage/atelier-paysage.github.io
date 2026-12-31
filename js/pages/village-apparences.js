@@ -20,7 +20,7 @@ export function ongletBatiments({ code, batiments, solde, fait, refus }) {
   const enPlace = () => h('span', { class: 'prix' }, '✓ En place');
   const poser = (b, cle, nom) => h('button', { type: 'button', class: 'bouton secondaire petit', 'aria-label': `Poser : ${nom}`, onclick: () => {
     if (D.noterAction({ type: 'batiment-choix', batiment: b.style, cle }).bloquee) return;
-    fait(b, `${b.lieu} : c'est changé !`);
+    fait(b, `${b.lieu} : c'est changé !`, !!cle && D.estCompteTest(code));      // compte de test : l'animation se revoit en reposant un bâtiment
   } }, 'Poser');
 
   function achat(b, a) {

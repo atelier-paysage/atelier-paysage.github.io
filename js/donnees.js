@@ -202,7 +202,8 @@ export function noterAction(action, { codes = null } = {}) {
   // Idée 324 : dans le mode professeur (pas chez un élève), un végétal planté par l'exercice, fait ou passé, est bien planté
   // (compte de test, rien n'est envoyé). Sans cela le professeur faisait l'exercice pour rien.
   // Idem pour les boutons du panneau « Compte de test » (agrandir, faire passer le temps), marqués outilTest.
-  const plantationProf = !regard() && ((action.type === 'plantation' && !!action.facon) || action.outilTest === true);
+  const plantationProf = !regard() && ((action.type === 'plantation' && !!action.facon) || action.outilTest === true
+    || action.type === 'batiment-achat' || action.type === 'batiment-choix');      // idée 323 : un bâtiment acheté ou posé, pour voir l'animation
   if (lectureSeule() && !plantationProf) {
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('site:bloque'));
     return { ...action, bloquee: true };
