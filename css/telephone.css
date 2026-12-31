@@ -45,7 +45,11 @@
   /* La barre du bas ne dépasse plus de l'écran : si elle est trop large, on la fait glisser du doigt. */
   .hud-bas { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .hud-bas .bouton-rond { flex: none; }
+  /* Le bord droit s'estompe tant qu'il reste des boutons à aller chercher. */
+  .hud-bas.suite { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
   .bouton-rond .texte { white-space: nowrap; }
+  /* Les badges, dans la barre du bas. */
+  .hud-bas .vitrine-village { display: grid; gap: 2px; }
   /* Le bandeau du bilan laisse la place des boutons ronds (sa croix ✕ était cachée dessous). */
   .alerte-bilan { left: calc(50% - 25px); width: min(560px, calc(100% - 66px)); }
 
@@ -85,3 +89,19 @@
   body.immersif .bouton-musique { top: 60px; right: calc(8px + 5 * 38px + 5 * 6px); }
 }
 @media (max-width: 760px) { .bordure-batiment { display: none; } }
+
+/* ——— Téléphone en portrait : le haut du village sur deux étages, rien ne se recouvre (demande d'Anthony, 31/12/2026) ———
+   1. les compteurs (feuilles, végétaux, santé) sur une seule ligne ;
+   2. dessous, la notification sur toute la largeur. Le bilan passe par-dessus ⚙️ : on le ferme pour retrouver les réglages. */
+@media (max-width: 700px) and (min-height: 501px) {
+  .hud-haut { left: 8px; right: 8px; }
+  .compteurs { flex: 1 1 100%; flex-wrap: nowrap; gap: 6px; }
+  .compteur { flex: none; }
+  .compteur.sante { flex: 1 1 0; min-width: 0; max-width: none; }
+  .texte-sante { min-width: 0; }
+  .alerte-bilan { top: 112px; left: 50%; width: calc(100% - 16px); z-index: 11; }
+  .alerte-tempete { top: 112px; left: calc(50% - 23px); width: calc(100% - 62px); z-index: 11; }
+  body.immersif:has(.alerte-bilan) .boutons-affichage { visibility: hidden; }
+  body.immersif .boutons-affichage { top: 112px; }
+  body.immersif .bouton-musique { top: calc(112px + 5 * 44px); }      /* 🎵 sous les autres, plus sur la jauge de santé */
+}
