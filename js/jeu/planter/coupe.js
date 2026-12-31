@@ -1,6 +1,15 @@
 // Le dessin de la coupe du sol (idée 318) : fosse, terre, compost, motte, tuteur, eau, paillage, d'après l'état « e ».
 import { I, SOL, CX, MW, MH, n1, al, P, S, T, tremble, grains } from './traits.js';
-import { V, branche, rameau, fleur, SEAU, TAS, TUT } from './etapes.js';
+import { V, branche, rameau, fleur, SAC, SEAU, TAS, TUT } from './etapes.js';
+
+// Le sac de compost, ouvert, dans le style des outils (demande d'Anthony, 31/12/2026). Son pied est en 0,0.
+const trait=`stroke="${I}" stroke-linejoin="round" stroke-width=`;
+const SAC_COMPOST=`<g transform="translate(${SAC} ${SOL})">`
+ +P('M-28 -64Q-25 -78 -11 -78Q0 -88 12 -80Q26 -79 28 -64z','#4a3020',trait+'"2"')+S('M-18 -71l6 -2M-3 -80l6 1M8 -74l7 -1M-7 -70l5 1M19 -70l4 1',2.2,'#8d6646')+S('M-12 -76l3 1M3 -72l4 -2M15 -77l3 2',2,'#23160e')
+ +P('M-35 0Q-42 -32 -32 -62H32Q42 -32 35 0Q0 5 -35 0z','#6f9a58',trait+'"2"')+P('M18 -61H31Q40 -32 34 -.8Q26 1.600 16 2.300Q24 -32 18 -61z','#4d7440')+S('M-31 -50Q-35.500 -30 -31 -8',2.6,'#bcd9a5')
+ +P('M-34 -67Q0 -60 34 -67Q38 -62 34 -56Q0 -49 -34 -56Q-38 -62 -34 -67z','#93bb78',trait+'"1.6"')+S('M-26 -60.500l5 .9M-10 -58.300l5 .3M7 -58l5 -.3M22 -59.800l5 -.9',1.5,'#4d7440')
+ +P('M-32 -41Q0 -37 32 -41V-19Q0 -15 -32 -19z','#fffdf6',trait+'"1.6"')+T(0,-24,'compost').replace('class="lg"','class="lg" style="font-size:14.5px;stroke-width:0"')
+ +P('M-6 -2.500Q-7.500 -13 6 -13.500Q7 -2.500 -6 -2.500z','#bcd9a5',trait+'"1.4"')+S('M-7 -1.500Q-2 -7 2 -10',1.2)+'</g>';
 
 const melangeC=(a,b,t)=>'#'+[1,3,5].map(k=>Math.round(parseInt(a.substr(k,2),16)*(1-t)+parseInt(b.substr(k,2),16)*t).toString(16).padStart(2,'0')).join('');
 export function dessinerCoupe(e,mode,etape,$){const met=(i,h)=>{const g=$(i);if(g.dessinFait!==h){g.dessinFait=h;g.innerHTML=h}};const p=e.trou,dw=MW*(.45+.3*p),dp=MH*1.5*p,G=CX-dw,D=CX+dw,B=SOL+dp;let s='';const creuse=mode&&etape&&etape.id==='creuser';
@@ -22,8 +31,8 @@ export function dessinerCoupe(e,mode,etape,$){const met=(i,h)=>{const g=$(i);if(
  // herbe, tas de terre, terreau
  let h='';for(let x=-696;x<1396;x+=9)if(x<CX-dw*(p?1:0)-6||x>CX+dw*(p?1:0)+6)h+=`M${x} ${SOL}l${n1((al(x)-.5)*6)} ${n1(-5-al(x*3)*6)}`;s+=S(h,2,'#7fa34a')+S(tremble([[-700,SOL],[p?G:CX,SOL]],2)+tremble([[p?D:CX,SOL],[1400,SOL]],4),2);
  const t=e.tt;if(t>.02){const w=36+46*t,ht=62*t;s+=P(tremble([[TAS-w,SOL],[TAS-w*.45,SOL-ht*.8],[TAS,SOL-ht],[TAS+w*.5,SOL-ht*.7],[TAS+w,SOL]],60,12,3)+'z',melangeC('#94663f','#523420',e.mel),`stroke="${I}" stroke-width="2" stroke-linejoin="round"`)+grains(TAS-w*.6,TAS+w*.6,SOL-ht*.6,SOL-4,20,61,['#5f3f28','#b48a62']);if(e.comp>0&&e.mel<1)s+=P(tremble((j=>[[TAS-w*.5*j,SOL-ht*(1-.24*j)],[TAS-6,SOL-ht-10*e.comp],[TAS+w*.55*j,SOL-ht*(1-.34*j)],[TAS+w*.3*j,SOL-ht*(1-.55*j)],[TAS-w*.1,SOL-ht*(1-.42*j)],[TAS-w*.5*j,SOL-ht*(1-.24*j)]])(.35+.65*e.comp),64,9,2)+'z','#35241a',`opacity="${(e.comp>.5?1:.99)*(1-e.mel)}"`);if(e.mel>0)s+=grains(TAS-w*.66,TAS+w*.62,SOL-ht*.62,SOL-3,Math.round(46*e.mel),260,['#2b1c13','#35241a','#a87b54'])}
- s+=P(`M655 ${SOL}Q648 ${SOL-36} 657 ${SOL-66}H713Q722 ${SOL-36} 715 ${SOL}z`,'#6d9a58',`stroke="${I}" stroke-width="2"`)+S(`M657 ${SOL-66}l6 -7l7 5l8 -6l8 6l8 -6l9 5l10 3`,1.6)+`<rect x="658" y="${SOL-45}" width="54" height="22" fill="#fffdf6" stroke="${I}"/>`+T(685,SOL-29.5,'compost').replace('class="lg"','class="lg" style="font-size:13px;stroke-width:0"');
- met('fond',s);const ty=-(1-e.tut)*56,ly=SOL-32;met('tuteur',e.tut?P(`M${TUT-5} ${SOL-70+ty}h10V${SOL+126+ty}l-5 12l-5 -12z`,'#c99a62',`stroke="${I}" stroke-width="2" stroke-linejoin="round"`)+S(`M${TUT-1} ${n1(SOL-58+ty)}v60M${TUT+2} ${n1(SOL+16+ty)}v70`,1,'#8a6238'):'');met('lien',e.att?(e.att<1?S(`M${CX+7} ${ly}Q${CX} ${ly+7} ${CX-8} ${ly}l-14 9`,7,I)+S(`M${CX+7} ${ly}Q${CX} ${ly+7} ${CX-8} ${ly}l-14 9`,4,'#5a7f8f'):[[7,I],[4,'#5a7f8f']].map(([w,c])=>S(`M${CX+7} ${ly-3}Q${CX-2} ${ly-9} ${CX-24} ${ly}T${TUT-7} ${ly+4}M${CX+7} ${ly+3}Q${CX-2} ${ly+9} ${CX-24} ${ly}T${TUT-7} ${ly-4}`,w,c)).join('')):'');met('devant',av);
+ s+=SAC_COMPOST;
+ met('fond',s);const ty=-(1-e.tut)*56,ly=SOL-32;met('tuteur',e.tut?P(`M${TUT-5} ${SOL-70+ty}h10V${SOL+126+ty}l-5 12l-5 -12z`,'#c99a62',`stroke="${I}" stroke-width="2" stroke-linejoin="round"`)+P(`M${TUT+1.5} ${n1(SOL-69+ty)}h2.500V${n1(SOL+126+ty)}l-3 7z`,'#a5744a')+S(`M${TUT-2.500} ${n1(SOL-58+ty)}v52M${TUT-2.500} ${n1(SOL+16+ty)}v70`,1.300,'#e0bb86')+P(`M${TUT-5} ${n1(SOL+126+ty)}l5 12l5 -12q-5 -2.500 -10 0z`,'#e0bb86',`stroke="${I}" stroke-width="1.600" stroke-linejoin="round"`):'');met('lien',e.att?(e.att<1?S(`M${CX+7} ${ly}Q${CX} ${ly+7} ${CX-8} ${ly}l-14 9`,7,I)+S(`M${CX+7} ${ly}Q${CX} ${ly+7} ${CX-8} ${ly}l-14 9`,4,'#5a7f8f'):[[7,I],[4,'#5a7f8f']].map(([w,c])=>S(`M${CX+7} ${ly-3}Q${CX-2} ${ly-9} ${CX-24} ${ly}T${TUT-7} ${ly+4}M${CX+7} ${ly+3}Q${CX-2} ${ly+9} ${CX-24} ${ly}T${TUT-7} ${ly-4}`,w,c)).join('')):'');met('devant',av);
  // seau (vu en coupe), devant et derrière la motte
  met('seau',P(`M${SEAU-58} ${SOL-92}L${SEAU-48} ${SOL}H${SEAU+48}L${SEAU+58} ${SOL-92}z`,'#b9d9e6','opacity=".55"')+P(`M${SEAU-56} ${SOL-76}L${SEAU-48} ${SOL}H${SEAU+48}L${SEAU+56} ${SOL-76}z`,'#5fa6c8','opacity=".45"')+S(`M${SEAU-58} ${SOL-92}L${SEAU-48} ${SOL-1}H${SEAU+48}L${SEAU+58} ${SOL-92}`,3)+S(`M${SEAU-56} ${SOL-76}q14 -5 28 0t28 0t28 0t28 0`,1.5));
  // branches à habiller : devant le feuillage pendant l'étape, derrière ensuite

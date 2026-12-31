@@ -9,9 +9,6 @@
 .mot-a-completer .case-mot { max-width: 100%; box-sizing: border-box; }
 .cours-anthony .b-titre h2, .cours-anthony .b-titre h3, .cours-anthony .b-titre h4 { overflow-wrap: anywhere; }
 
-/* Le bouton ⚙️ « Mes réglages » n'existe que sur petit écran. */
-.bouton-affichage.reglages { display: none; }
-
 @media (max-width: 700px), (max-height: 500px) {
   /* Filet de sécurité : la page ne devient jamais plus large que l'écran (sinon le téléphone la rétrécit toute). */
   html, body { overflow-x: clip; }
@@ -28,20 +25,7 @@
   .bouton-aide-cours { float: none; display: inline-flex; margin: 0 6px 8px 0; }
   .g-entete-web { flex-wrap: wrap; gap: 2px 12px; }
 
-  /* Les boutons ronds (🎵 🧘 🌙 Aa 📖) cachaient le bord droit du texte : rangés derrière un seul ⚙️, en bas à droite. */
-  .bouton-affichage.reglages { display: block; }
-  .boutons-affichage > .bouton-affichage:not(.reglages), .bouton-musique { display: none; }
-  body.reglages-ouverts .boutons-affichage > .bouton-affichage, body.reglages-ouverts .bouton-musique { display: block; }
-  .boutons-affichage { top: auto; bottom: 12px; right: 10px; flex-direction: column-reverse; }
-  .bouton-affichage, .bouton-musique { width: 38px; height: 38px; }
-  .bouton-musique { top: auto; right: 10px; bottom: calc(12px + 5 * 38px + 5 * 6px); }
-  .bouton-affichage.reglages { background: #2e4a1e; color: #fff; font-size: 1.05rem; }
-  body.reglages-ouverts .bouton-affichage.reglages { box-shadow: 0 0 0 3px #b9d29a; }
-  body.mode-focus .boutons-affichage { top: auto; }
 
-  /* Dans le village (plein écran, barre en bas) : la colonne reste en haut à droite, comme avant. */
-  body.immersif .boutons-affichage { top: 106px; bottom: auto; flex-direction: column; }
-  body.immersif .bouton-musique { top: 62px; bottom: auto; }
   /* La barre du bas ne dépasse plus de l'écran : si elle est trop large, on la fait glisser du doigt. */
   .hud-bas { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .hud-bas .bouton-rond { flex: none; }
@@ -84,9 +68,6 @@
   .alerte-bilan .icone { font-size: 1.3rem; }
   .panneau { bottom: 66px; max-height: calc(100dvh - 80px); }
 
-  /* Le bouton ⚙️ du village : sous l'en-tête, et ses boutons se déplient vers la GAUCHE (les boutons du zoom sont dessous). */
-  body.immersif .boutons-affichage { top: 60px; right: 8px; flex-direction: row-reverse; }
-  body.immersif .bouton-musique { top: 60px; right: calc(8px + 5 * 38px + 5 * 6px); }
 }
 @media (max-width: 760px) { .bordure-batiment { display: none; } }
 
@@ -94,14 +75,90 @@
    1. les compteurs (feuilles, végétaux, santé) sur une seule ligne ;
    2. dessous, la notification sur toute la largeur. Le bilan passe par-dessus ⚙️ : on le ferme pour retrouver les réglages. */
 @media (max-width: 700px) and (min-height: 501px) {
-  .hud-haut { left: 8px; right: 8px; }
   .compteurs { flex: 1 1 100%; flex-wrap: nowrap; gap: 6px; }
   .compteur { flex: none; }
   .compteur.sante { flex: 1 1 0; min-width: 0; max-width: none; }
   .texte-sante { min-width: 0; }
-  .alerte-bilan { top: 112px; left: 50%; width: calc(100% - 16px); z-index: 11; }
-  .alerte-tempete { top: 112px; left: calc(50% - 23px); width: calc(100% - 62px); z-index: 11; }
   body.immersif:has(.alerte-bilan) .boutons-affichage { visibility: hidden; }
-  body.immersif .boutons-affichage { top: 112px; }
-  body.immersif .bouton-musique { top: calc(112px + 5 * 44px); }      /* 🎵 sous les autres, plus sur la jauge de santé */
 }
+
+/* ——— LA RÈGLE D'EMPILEMENT (demande d'Anthony, 31/12/2026) ———
+   Tout ce qui s'affiche en haut du village est dans « .haut-village » : les blocs s'y SUIVENT, de haut en bas
+   (compteurs, tempête, consigne de plantation, bilan). Si l'un grandit ou passe à la ligne, les suivants descendent.
+   Pour ajouter un message en haut : le mettre dans ce bloc (pages/village.js), jamais avec une hauteur fixe.
+   Si la place manque, le message défile dans son cadre : il ne descend jamais sur la barre du bas.
+   --entete-bas, --entete-large, --compteurs-bas et --barre-haut sont mesurés par js/jeu/empiler.js. */
+.haut-village { --bord: 62px; --debut: 10px; top: var(--debut); max-height: calc(100dvh - var(--debut) - var(--barre-haut, 90px) - 8px); left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; }
+.haut-village > * { position: relative; inset: auto; box-sizing: border-box; flex: none; pointer-events: auto; }
+.haut-village > .hud-haut { align-self: stretch; min-height: calc(var(--entete-bas, 56px) - var(--debut)); margin: 0 max(var(--entete-large, 200px) + 10px, var(--bord)) 0 10px; pointer-events: none; }
+.haut-village > .alerte-tempete, .haut-village > .alerte-bilan, .haut-village > .bandeau-plantation { left: auto; top: auto; transform: none; width: min(560px, calc(100% - 2 * var(--bord))); overflow-wrap: anywhere; flex: 0 1 auto; min-height: 0; overflow: auto; align-items: safe center; }
+.haut-village > .bandeau-plantation { flex-wrap: nowrap; }
+.haut-village > .bandeau-plantation .bouton { flex: none; }
+.scene > .commandes-vue { bottom: calc(var(--barre-haut, 90px) + 14px); }
+.scene > .commandes-vue.cede { visibility: hidden; }
+.haut-village.serre .proposition-agrandir { display: none; }
+.haut-village > .alerte-tempete { animation-name: secousse-empilee; }
+.haut-village > .alerte-bilan { animation-name: flotte-empilee; }
+@keyframes secousse-empilee { 0%, 92%, 100% { transform: none; } 94% { transform: translateX(-4px); } 96% { transform: translateX(4px); } }
+@keyframes flotte-empilee { 50% { transform: translateY(-4px); } }
+
+@media (max-width: 700px) and (min-height: 501px) {
+  /* Petit écran debout : les compteurs passent sous l'en-tête, et le bord droit est réservé aux boutons ronds. */
+  .haut-village { --bord: 62px; --debut: calc(var(--entete-bas, 52px) + 6px); gap: 8px; }
+  .haut-village > .hud-haut { margin: 0 8px; min-height: 0; }
+  .haut-village .proposition-agrandir { max-width: calc(100% - var(--bord) + 8px); flex-wrap: wrap; box-sizing: border-box; padding: 8px 34px 8px 10px; }
+  .haut-village .proposition-agrandir > span:not(.icone) { flex: 1 1 0; min-width: 0; }
+  .haut-village .proposition-agrandir > .bouton { flex: 1 1 100%; padding: 6px 10px; }
+  .haut-village > .alerte-tempete, .haut-village > .bandeau-plantation { align-self: flex-start; margin-left: 8px; width: calc(100% - var(--bord) - 8px); }
+  .haut-village > .alerte-bilan { width: calc(100% - 16px); }
+  .haut-village:has(.alerte-bilan) .proposition-agrandir { display: none; }      /* un message à la fois : elle revient quand on ferme le bilan */
+  .haut-village > .alerte-tempete, .haut-village > .bandeau-plantation { padding: 8px 10px; font-size: .92rem; }
+  body.reglages-ouverts .commandes-vue { visibility: hidden; }     /* les réglages dépliés prennent la place du zoom */
+}
+@media (max-height: 500px) {
+  /* Téléphone tourné : les réglages se déplient en ligne, à la place du message. */
+  .haut-village { --debut: 8px; gap: 6px; }
+  .haut-village:has(> :not(.hud-haut)) .proposition-agrandir { display: none; }
+  .haut-village > .alerte-tempete, .haut-village > .bandeau-plantation { padding: 6px 10px; font-size: .9rem; }
+  body.reglages-ouverts .haut-village > :not(.hud-haut) { visibility: hidden; }
+}
+
+/* ——— LES RÉGLAGES SOUS L'ENGRENAGE (demande d'Anthony, 31/12/2026) ———
+   Sur tous les écrans, on ne voit que ⚙️. On le touche : il tourne et une bande se déplie avec tous les réglages.
+   On touche ailleurs : l'engrenage tourne dans l'autre sens et la bande se replie. (js/affichage.js) */
+.boutons-affichage { top: 64px; bottom: auto; right: 12px; display: block; }
+.bouton-affichage.reglages { position: relative; display: grid; place-items: center; width: 42px; height: 42px; background: #2e4a1e; color: #fff; font-size: 1.15rem; }
+.bouton-affichage .roue { display: block; line-height: 1; transition: rotate .55s cubic-bezier(.45, .05, .3, 1.25); }
+body.reglages-ouverts .bouton-affichage .roue { rotate: 180deg; }
+body.reglages-ouverts .bouton-affichage.reglages { box-shadow: 0 0 0 3px #b9d29a; }
+.bande-reglages { position: absolute; top: calc(100% + 8px); right: -5px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px; box-sizing: border-box; border-radius: 27px; background: #fffdf6; border: 2px solid #4f8a3a;
+  visibility: hidden; clip-path: inset(0 0 100% 0 round 27px); transition: clip-path .4s ease, visibility 0s .4s; }
+body.reglages-ouverts .bande-reglages { visibility: inherit; clip-path: inset(0 0 0 0 round 27px); transition: clip-path .4s ease, visibility 0s; }
+.bande-reglages > button { position: static; flex: none; display: block; width: 38px; height: 38px; padding: 0; background: #eef4e6; box-shadow: none; }
+.bande-reglages > .actif { background: #2e4a1e; box-shadow: none; }
+:root[data-nuit="oui"] .bande-reglages { background: #283028; border-color: #6a8a5a; }
+:root[data-nuit="oui"] .bande-reglages > button { background: #3a463a; }
+:root[data-nuit="oui"] .bande-reglages > .actif { background: #e0b45a; }
+.panneau-affichage, .panneau-lecture, .panneau-musique { right: 72px; }
+:root[data-calme="oui"] :is(.bande-reglages, .bouton-affichage .roue) { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .bande-reglages, .bouton-affichage .roue { transition: none !important; } }
+body.immersif .boutons-affichage { top: calc(var(--entete-bas, 56px) + 8px); }
+@media (max-width: 700px), (max-height: 500px) {
+  .boutons-affichage { right: 10px; }
+  .bouton-affichage.reglages { width: 38px; height: 38px; }
+  .bande-reglages { right: -8px; }
+  .panneau-affichage, .panneau-lecture, .panneau-musique { right: 66px; width: min(320px, calc(100vw - 76px)); }
+  /* Dans un cours : ⚙️ en bas à droite, la bande se déplie vers le haut. */
+  body:not(.immersif) .boutons-affichage { top: auto; bottom: 12px; }
+  body:not(.immersif) .bande-reglages { top: auto; bottom: calc(100% + 8px); }
+  body:not(.immersif):not(.reglages-ouverts) .bande-reglages { clip-path: inset(100% 0 0 0 round 27px); }
+}
+@media (max-width: 700px) and (min-height: 501px) { body.immersif .boutons-affichage { top: calc(var(--compteurs-bas, 104px) + 8px); } }
+@media (max-height: 500px) {
+  /* Téléphone tourné : la bande se déplie vers la gauche. */
+  body .bande-reglages, body:not(.immersif) .bande-reglages { top: -8px; bottom: auto; right: calc(100% + 8px); flex-direction: row; }
+  body:not(.reglages-ouverts) .bande-reglages, body:not(.immersif):not(.reglages-ouverts) .bande-reglages { clip-path: inset(0 0 0 100% round 27px); }
+  body.immersif .boutons-affichage { top: calc(var(--entete-bas, 52px) + 6px); }
+  .panneau-affichage, .panneau-lecture, .panneau-musique { right: 10px; z-index: 32; }
+}
+@media (max-height: 380px) { .scene > .commandes-vue { bottom: calc(var(--barre-haut, 60px) + 4px); gap: 2px; } .scene > .commandes-vue button { width: 31px; height: 31px; } }

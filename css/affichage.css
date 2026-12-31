@@ -1,7 +1,7 @@
 /* Les réglages d'affichage de l'élève (js/affichage.js) : taille, texte aéré, police, mode nuit, mode calme. */
 
 /* ——— Les boutons 🧘 🌙 Aa, sous le bouton de la musique 🎵 ——— */
-.boutons-affichage { position: fixed; z-index: 30; top: 110px; right: 12px; display: flex; flex-direction: column; gap: 6px; }
+.boutons-affichage { position: fixed; z-index: 30; }      /* place et bande des réglages : fin de telephone.css */
 .bouton-affichage { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,253,246,.92); box-shadow: 0 3px 10px rgba(0,0,0,.15); font-size: 1.1rem; cursor: pointer; color: #1f2a1f; }
 .bouton-affichage.texte { font: 800 .95rem/1 Arial, sans-serif; }
 .bouton-affichage.actif { background: #2e4a1e; color: #fff; box-shadow: 0 0 0 3px #b9d29a; }
@@ -18,7 +18,7 @@
 .panneau-affichage .lien { justify-self: start; background: none; border: 0; padding: 0; color: #3f6b35; text-decoration: underline; cursor: pointer; font: inherit; }
 .bulle-affichage { position: fixed; z-index: 40; left: 50%; bottom: 90px; transform: translateX(-50%); padding: 10px 16px; border-radius: 999px; background: #2e4a1e; color: #fff; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
 body.mode-focus .boutons-affichage { top: 12px; }
-@media (max-width: 600px) { .boutons-affichage { top: 106px; right: 8px; } .bouton-affichage { width: 36px; height: 36px; } .panneau-affichage { right: 52px; width: min(270px, calc(100vw - 70px)); } }
+@media (max-width: 600px) { .panneau-affichage { right: 52px; width: min(270px, calc(100vw - 70px)); } }
 
 /* ——— Taille du texte : 4 tailles (100 %, 112 %, 124 %, 138 % : au-delà on perd la vue d'ensemble) ——— */
 :root { --echelle: 1; }

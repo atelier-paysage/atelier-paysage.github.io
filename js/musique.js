@@ -241,7 +241,8 @@ export function installerMusique() {
   bouton.addEventListener('click', e => { e.stopPropagation(); panneau.hidden = !panneau.hidden; });
   document.addEventListener('click', e => { if (!panneau.hidden && !panneau.contains(e.target)) panneau.hidden = true; });
   majBouton();
-  document.body.append(bouton, panneau);
+  (document.querySelector('.bande-reglages') ?? document.body).prepend(bouton);      // dans la bande des réglages (⚙️)
+  document.body.append(panneau);
   // Le son ne peut démarrer qu'après un premier geste : au premier clic ou à la première touche, si la musique est active.
   const premierGeste = () => { if (pref.active && pref.volume > 0) demarrer(); };
   addEventListener('pointerdown', premierGeste, { once: true });

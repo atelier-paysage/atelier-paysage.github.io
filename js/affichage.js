@@ -90,18 +90,33 @@ export function installerAffichage() {
   panneau.querySelector('.reglage-gras').addEventListener('change', e => { changerAffichage({ gras: e.target.checked }); maj(); });
   panneau.querySelector('.reglage-police').addEventListener('change', e => { changerAffichage({ police: e.target.value }); maj(); });
   document.addEventListener('click', e => { if (!panneau.hidden && !panneau.contains(e.target) && e.target !== texte) panneau.hidden = true; });
-  // Sur téléphone (petit écran, portrait ou paysage), les boutons ronds cachaient le bord droit du texte : ils sont
-  // rangés derrière un seul bouton ⚙️ qui les déplie (le CSS ne montre ⚙️ que sur petit écran) (idée 154, 09/12/2026).
+  // Les boutons ronds cachaient le bord droit du texte sur téléphone : ils sont rangés derrière un seul ⚙️ (idée 154, 09/12/2026).
   const reglages = bouton('reglages', 'Mes réglages : musique, mode calme, mode nuit, texte, aides à la lecture');
-  reglages.textContent = '⚙️'; reglages.setAttribute('aria-expanded', 'false');
-  reglages.addEventListener('click', () => {
-    const ouvert = document.body.classList.toggle('reglages-ouverts');
+  reglages.innerHTML = '<span class="roue" aria-hidden="true">⚙️</span>'; reglages.setAttribute('aria-expanded', 'false');
+  // Depuis le 31/12/2026 (demande d'Anthony) : sur tous les écrans, l'engrenage tourne et déplie une bande avec tous les réglages.
+  const PANNEAUX = { musique: '.panneau-musique', texte: '.panneau-affichage', lecture: '.panneau-lecture' };
+  const fermerPanneaux = sauf => Object.values(PANNEAUX).forEach(p => { if (p !== sauf) document.querySelector(p)?.setAttribute('hidden', ''); });
+  const deplier = ouvert => {
+    document.body.classList.toggle('reglages-ouverts', ouvert);
     reglages.setAttribute('aria-expanded', String(ouvert));
-    if (!ouvert) document.querySelectorAll('.panneau-affichage, .panneau-lecture, .panneau-musique').forEach(p => { p.hidden = true; });
-  });
-  boite.append(reglages, calme, nuit, texte);
+    if (!ouvert) fermerPanneaux();
+  };
+  const estOuvert = () => document.body.classList.contains('reglages-ouverts');
+  reglages.addEventListener('click', () => deplier(!estOuvert()));
+  const bande = document.createElement('div');
+  bande.className = 'bande-reglages'; bande.setAttribute('role', 'group'); bande.setAttribute('aria-label', 'Mes réglages');
+  // Une seule fenêtre de réglage à la fois.
+  bande.addEventListener('click', e => { const b = e.target.closest('button'); if (b) fermerPanneaux(b.classList.contains('bouton-musique') ? PANNEAUX.musique : b.classList.contains('texte') ? PANNEAUX.texte : b.classList.contains('lecture') ? PANNEAUX.lecture : null); }, true);
+  // Fini ? On touche ailleurs (ou Échap, ou on change de page) : tout se replie.
+  addEventListener('pointerdown', e => { if (estOuvert() && !e.target.closest?.('.boutons-affichage, .panneau-affichage, .panneau-lecture, .panneau-musique, .demo-bulle, .demo-barre')) deplier(false); }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && estOuvert()) { const dedans = bande.contains(document.activeElement); deplier(false); if (dedans) reglages.focus(); } });
+  addEventListener('hashchange', () => { if (estOuvert()) deplier(false); });
+  const musique = document.querySelector('.bouton-musique');      // arrive parfois après : voir musique.js
+  if (musique) bande.append(musique);
+  bande.append(calme, nuit, texte);
+  boite.append(reglages, bande);
   document.body.append(boite, panneau);
-  installerLecture(boite);
+  installerLecture(bande);
   addEventListener('site:affichage', maj);
   maj();
   addEventListener('site:connexion', () => { appliquerAffichage(); maj(); });

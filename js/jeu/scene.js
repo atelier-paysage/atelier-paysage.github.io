@@ -10,6 +10,7 @@ import { dessinerFaune } from './faune.js';
 import { dessinerSol } from './sol.js';
 import { dessinerCanards } from './canards.js';
 import { bordIle } from './bord-ile.js';
+import { arbresDuContour } from './contour.js';
 import { zone as calculerZone, estVegetal, MATIERES, nomDe, casesDe, casesCote } from './regles.js';
 
 // Le terrain fait 22 × 22 cases tant que la forêt ne dépasse pas 14 × 14 ; au-delà, l'île grandit avec elle
@@ -43,9 +44,7 @@ reglerTerrain(0);
 const DECOR = [
   ['fleurs', 5.2, 1.6], ['fleurs', 14.6, 2.8], ['caillou', 15.2, 1.3], ['fleurs', 20.6, 7.4], ['fleurs', 1.6, 6.0],
   ['caillou', 3.4, 14.8], ['fleurs', 8.2, 20.4], ['fleurs', 13.9, 19.9], ['caillou', 11.2, 21.1], ['fleurs', 20.2, 15.0],
-  ['arbre:pin', 3.6, 4.4], ['arbre:chene', 4.4, 8.9], ['arbre:buis', 2.0, 15.6], ['arbre:bouleau', 4.6, 16.4],
-  ['arbre:buis', 5.0, 20.4], ['arbre:pin', 21.0, 17.0], ['arbre:buis', 16.4, 21.0], ['arbre:chene', 17.6, 4.6],
-  ['arbre:bouleau', 18.8, 3.2], ['fleurs', 9.8, 4.4], ['fleurs', 17.4, 9.4], ['arbre:pin', 9.0, 18.6], ['caillou', 18.2, 18.6],
+  ['fleurs', 9.8, 4.4], ['fleurs', 17.4, 9.4], ['caillou', 18.2, 18.6],      // les arbres : voir contour.js
 ];
 
 function etang(cx, cy, r) {
@@ -58,10 +57,16 @@ function decor([type, x, y]) {
   [x, y] = [x * N / N_BASE, y * N / N_BASE];        // le petit décor s'écarte quand l'île grandit
   const [sx, sy] = ecran(x, y);
   if (type === 'fleurs') return `<g transform="translate(${sx},${sy})"><circle cx="-6" cy="0" r="3" fill="#f3d34a"/><circle cx="3" cy="-3" r="3" fill="#ffffff"/><circle cx="7" cy="2" r="3" fill="#e58fb0"/><circle cx="-1" cy="3" r="2.5" fill="#c8572e"/></g>`;
-  if (type === 'caillou') return `<g transform="translate(${sx},${sy})"><ellipse cx="0" cy="0" rx="9" ry="5" fill="#a9a59b"/><ellipse cx="-2" cy="-2" rx="5" ry="2.5" fill="#c9c5bb"/></g>`;
-  return `<g class="arbre-decor" transform="translate(${sx},${sy})"><g class="pousse">${dessinArbre(type.split(':')[1], 2, 0, Math.round(x * 3))}</g></g>`;
+  return `<g transform="translate(${sx},${sy})"><ellipse cx="0" cy="0" rx="9" ry="5" fill="#a9a59b"/><ellipse cx="-2" cy="-2" rx="5" ry="2.5" fill="#c9c5bb"/></g>`;
 }
 
+
+// Le même végétal, planté cent fois, n'est dessiné qu'une fois : les autres le recopient (les haies ont beaucoup de feuilles).
+let serie = 0;
+function partage() {
+  const connus = new Map(), nom = `v${++serie}`;
+  return { poser: d => { if (!connus.has(d)) connus.set(d, `${nom}-${connus.size}`); return `<use href="#${connus.get(d)}"/>`; }, defs: () => `<defs>${[...connus].map(([d, id]) => `<g id="${id}">${d}</g>`).join('')}</defs>` };
+}
 
 export const lienBatiment = b => b.lien ?? `#/batiment/${b.id}`;
 
@@ -123,7 +128,7 @@ export function dessinerVillage({ batiments, arbres, allees = [], fatigue = 0, m
   }
 
   // Objets triés de l'arrière vers l'avant (le plus proche est dessiné en dernier).
-  const objets = [];
+  const objets = [], vegetal = partage();
   for (const b of batiments) {
     const p = PLACES[b.id]; if (!p) continue;
     const ap = apparences[b.style], [ax, ay] = ecran(p.x, p.y);       // une apparence achetée remplace le dessin de base
@@ -142,6 +147,12 @@ export function dessinerVillage({ batiments, arbres, allees = [], fatigue = 0, m
   }
   const dansForet = (x, y) => x > F0 - 0.8 && x < F1 + 0.8 && y > F0 - 0.8 && y < F1 + 0.8;
   for (const d of DECOR) { const k = N / N_BASE; if (!dansForet(d[1] * k, d[2] * k)) objets.push({ profondeur: (d[1] + d[2]) * k, svg: decor(d) }); }
+  // Les arbres du contour : ils se décalent quand la forêt grandit, et ne gênent jamais le doigt.
+  const chemins = batiments.flatMap(b => { const p = PLACES[b.id]; return p ? [[...p.depart, ...p.vers(F0, F1)]] : []; });
+  for (const t of arbresDuContour({ N, F0, F1, places: batiments.flatMap(b => PLACES[b.id] ?? []), chemins, mare: { x: mareX, y: mareY, r: MARE_R } })) {
+    const [sx, sy] = ecran(t.x, t.y);
+    objets.push({ profondeur: t.x + t.y, svg: `<g class="arbre-decor" pointer-events="none" transform="translate(${sx.toFixed(1)},${sy.toFixed(1)})"><g class="pousse">${vegetal.poser(dessinArbre(t.espece, t.stade, 0, 0))}</g></g>` });
+  }
   const places = [];
   for (const a of arbres) {
     const cote = casesCote(a.espece);
@@ -151,7 +162,7 @@ export function dessinerVillage({ batiments, arbres, allees = [], fatigue = 0, m
     const voisinDe = (dx, dy) => arbres.some(o => o.espece === a.espece && o.x === a.x + dx && o.y === a.y + dy && o.id !== cible?.id);
     const voisins = a.espece === 'bassin' && a.id !== cible?.id ? { xm: voisinDe(-1, 0), xp: voisinDe(1, 0), ym: voisinDe(0, -1), yp: voisinDe(0, 1) } : {};
     voisins.graine = a.x * 31 + a.y * 17 + 5;              // le même bassin garde les mêmes trajets de poissons d’un affichage à l’autre
-    const dessin = a.objet ? (cote > 1 ? `<g transform="scale(${cote * 0.85})">${dessinObjet(a.espece, anime, voisins)}</g>` : dessinObjet(a.espece, anime, voisins)) : dessinArbre(a.espece, a.stade, fatigue, a.x * 7 + a.y);
+    const dessin = a.objet ? (cote > 1 ? `<g transform="scale(${cote * 0.85})">${dessinObjet(a.espece, anime, voisins)}</g>` : dessinObjet(a.espece, anime, voisins)) : vegetal.poser(dessinArbre(a.espece, a.stade, fatigue, fatigue ? (a.x * 7 + a.y) % 6 : 0));
     const enDeplacement = cible && a.id === cible.id;
     objets.push({ profondeur: tx + ty, svg: `<g class="element${a.objet ? ' objet' : ' arbre'}${a.id === nouveau ? ' nouveau' : ''}${enDeplacement ? ' deplace' : ''}" data-id="${a.id}" transform="translate(${sx.toFixed(1)},${sy.toFixed(1)})" role="button" tabindex="${mode ? -1 : 0}" aria-label="${echapper(nomDe(a.espece))}"><g class="pousse">${dessin}</g></g>` });
   }
@@ -165,6 +176,6 @@ export function dessinerVillage({ batiments, arbres, allees = [], fatigue = 0, m
   const [fx, fy] = ecran((F0 + F1) / 2, (F0 + F1) / 2);
   return `<svg class="village${mode ? ' en-plantation' : ''}${orage ? ' tempete' : ''}" data-foret-x="${fx}" data-foret-y="${fy}" data-taille-foret="${z.taille}" viewBox="${CADRE.x} ${CADRE.y} ${CADRE.largeur} ${CADRE.hauteur}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Le village et ta forêt">
     <g class="nuages" aria-hidden="true"><ellipse class="nuage" cx="-520" cy="-130" rx="70" ry="18"/><ellipse class="nuage n2" cx="380" cy="-160" rx="90" ry="20"/><ellipse class="nuage" cx="60" cy="-175" rx="50" ry="12"/></g>
-    ${fond}${cloture}${cases}${objets.map(o => o.svg).join('')}<g class="faune" aria-hidden="true">${faune}</g>${objets.filter(o => o.etiquette).map(o => o.etiquette).join('')}
+    ${vegetal.defs()}${fond}${cloture}${cases}${objets.map(o => o.svg).join('')}<g class="faune" aria-hidden="true">${faune}</g>${objets.filter(o => o.etiquette).map(o => o.etiquette).join('')}
   </svg>`;
 }

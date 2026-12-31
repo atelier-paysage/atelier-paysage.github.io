@@ -14,6 +14,7 @@ import { dessinObjet } from '../jeu/objets.js';
 import { dessinerAllee } from '../jeu/allees.js';
 import { annoncer } from '../jeu/annonce.js';
 import { activerVue } from '../jeu/vue.js';
+import { empiler } from '../jeu/empiler.js';
 import { nombreARevoir } from '../jeu/leitner.js';
 import { modeCalme, modeNuit } from '../affichage.js';
 import { badgesDe, nouveauxBadges, medaille, NIVEAUX } from '../jeu/badges.js';
@@ -25,6 +26,7 @@ import { completeFaite, plantationActive } from '../jeu/planter/premiere-du-jour
 import { exerciceProfVoulu, changerExerciceProf } from '../jeu/planter/exercice-prof.js';
 import { apparencesActives, dessinsPoses } from '../jeu/apparences.js';
 import { ongletBatiments } from './village-apparences.js';
+import { FORMES } from '../jeu/especes-nouvelles.js';
 import { implanter } from '../jeu/implanter.js';
 import { bilanFait, FEUILLES_BILAN } from '../bilan.js';
 
@@ -77,6 +79,7 @@ export async function afficher(main) {
   addEventListener('site:affichage', surAffichage);
   addEventListener('hashchange', () => removeEventListener('site:affichage', surAffichage), { once: true });
   let mode = null;             // null | 'vegetal' | 'objet' | 'allee' | 'deplacement'
+  let haieMere = null;         // la haie dont l'élève choisit la forme (taillée ou souple)
   let choix = null;            // clé choisie dans la pépinière (végétal, décor ou matière d'allée)
   let cible = null;            // élément en cours de déplacement
   let bulle = null;            // { type: 'element' | 'allee', donnees, x, y } : la petite fenêtre ouverte
@@ -104,7 +107,7 @@ export async function afficher(main) {
     const fatigue = (100 - sante.valeur) / 100;
     const demandes = D.demandesEnAttente(code);
     const retards = liste.filter(x => x.enRetard), prochains = liste.filter(x => !x.fait && !x.enRetard).slice(0, 4);
-    const ouvrir = nom => { panneau = panneau === nom ? null : nom; bulle = null; rendre(); };
+    const ouvrir = nom => { haieMere = null; panneau = panneau === nom ? null : nom; bulle = null; rendre(); };
     // Les cours à travailler, par bâtiment : un cours jamais ouvert, ou qui a encore des exercices à faire.
     const actions = D.actionsDe(code);
     const aTravaillerPar = {}, coursATravailler = new Map();
@@ -326,7 +329,7 @@ export async function afficher(main) {
         h('strong', {}, e.nom), e.phrase ? h('span', { class: 'doux petit' }, e.phrase) : null,
         h('span', { class: ['prix', manque > 0 && 'manque'] }, manque > 0 ? `🍃 ${prixTexte} · encore ${manque}` : `🍃 ${prixTexte}`));
     }
-    const choisir = (m, cle) => () => { mode = m; choix = cle; panneau = null; allerForet = true; rendre(); };
+    const choisir = (m, cle) => () => { mode = m; choix = cle; haieMere = null; panneau = null; allerForet = true; rendre(); };
     // Une liste de cartes dont certaines sont encore verrouillées (feuilles gagnées) : les 3 prochaines sont montrées grisées.
     function cartesAvecVerrous(liste, dessin, sorte) {
       const tri = [...liste].sort((a, b) => (a[1].debloque ?? 0) - (b[1].debloque ?? 0) || a[1].prix - b[1].prix);
@@ -337,7 +340,17 @@ export async function afficher(main) {
           h('span', { class: 'doux petit' }, `Se débloque à ${e.debloque} 🍃 gagnées`), h('span', { class: 'prix manque' }, `encore ${e.debloque - gagnees} à gagner`))),
         fermees.length > 3 ? h('div', { class: 'espece verrouillee surprise' }, h('span', { class: 'apercu-arbre gros' }, '🎁'), h('strong', {}, `+ ${fermees.length - 3} à découvrir`), h('span', { class: 'doux petit' }, 'Continue à travailler : des œuvres de plus en plus célèbres arrivent !')) : null];
     }
+    const cadreVegetal = cle => J.ESPECES[cle].forme === 'haie' ? '-36 -56 72 76' : J.ESPECES[cle].categorie === 'arbres' ? '-41 -98 82 108' : '-27 -50 54 58';
+    const dessinVegetal = cle => `<svg viewBox="${cadreVegetal(cle)}" aria-hidden="true">${dessinArbre(cle, 2, 0)}</svg>`;
+    // Une haie : taillée ou souple ? Rien n'est choisi d'avance, le prix est le même.
+    function contenuForme() {
+      const e = J.ESPECES[haieMere];
+      return [h('h2', {}, e.nom), h('p', {}, 'Quelle forme veux-tu ?'),
+        h('div', { class: 'especes deux-formes' }, FORMES[haieMere].map(([cle, nom, phrase]) => carte(cle, { nom, phrase, prix: e.prix }, dessinVegetal(cle), e.prix, choisir('vegetal', cle)))),
+        h('p', {}, h('button', { type: 'button', class: 'bouton secondaire', onclick: () => { haieMere = null; rendre(); } }, 'Retour à la pépinière'))];
+    }
     function contenuPepiniere() {
+      if (haieMere) return contenuForme();
       let cartes;
       const avecBatiments = apparencesActives(code);
       if (onglet === 'batiments' && !avecBatiments) onglet = 'arbres';
@@ -350,10 +363,12 @@ export async function afficher(main) {
       } else if (onglet === 'decor') {
         cartes = Object.entries(J.OBJETS).filter(([, o]) => o.categorie === 'decor').map(([cle, e]) => carte(cle, e, `<svg viewBox="-34 -58 68 66" aria-hidden="true">${dessinObjet(cle, false)}</svg>`, e.prix, choisir('objet', cle)));
       } else {
-        const especes = Object.entries(J.ESPECES).filter(([, e]) => e.categorie === onglet).sort((a, b) => a[1].debloque - b[1].debloque || a[1].prix - b[1].prix);
+        const especes = Object.entries(J.ESPECES).filter(([, e]) => e.categorie === onglet && !e.choixDe).sort((a, b) => a[1].debloque - b[1].debloque || a[1].prix - b[1].prix);
         const ouvertes = especes.filter(([cle]) => J.estDebloque(cle, gagnees)), fermees = especes.filter(([cle]) => !J.estDebloque(cle, gagnees));
-        const dessin = cle => `<svg viewBox="${J.ESPECES[cle].forme === 'haie' ? '-36 -52 72 72' : '-24 -64 48 70'}" aria-hidden="true">${dessinArbre(cle, 2, 0)}</svg>`;
-        cartes = [...ouvertes.map(([cle, e]) => carte(cle, e, dessin(cle), e.prix, choisir('vegetal', cle))),
+        const dessin = dessinVegetal;
+        cartes = [...ouvertes.map(([cle, e]) => FORMES[cle]
+          ? carte(cle, { ...e, phrase: 'Deux formes au choix.' }, dessin(cle), e.prix, () => { haieMere = cle; rendre(); })
+          : carte(cle, e, dessin(cle), e.prix, choisir('vegetal', cle))),
           // Les 3 prochains à débloquer sont montrés (grisés) ; les autres restent une surprise.
           ...fermees.slice(0, 3).map(([cle, e]) => h('div', { class: 'espece verrouillee', 'aria-disabled': 'true' },
             h('span', { class: 'apercu-arbre', html: dessin(cle) }), h('strong', {}, `🔒 ${e.nom}`),
@@ -484,13 +499,16 @@ export async function afficher(main) {
     const nuit = modeNuit() ? h('div', { class: 'nuit-ecran', 'aria-hidden': 'true' },
       h('div', { class: 'nuit-etoiles' }), h('div', { class: 'nuit-lune' }),
       modeCalme() ? null : Array.from({ length: 14 }, (_, i) => h('span', { class: 'luciole', style: `--x:${(i * 37) % 100}%;--y:${35 + ((i * 53) % 60)}%;--d:${6 + (i % 5) * 2}s;--r:-${i * 1.3}s` }))) : null;
-    scene.append(orage ?? '', nuit ?? '', hudHaut, alerteTempete ?? '', alerteBilan ?? '', bandeau ?? '', outilsTest ?? '', commandes, hudBas, fenetre ?? '', infoACote ?? '', fenetreBulle ?? '');
+    // Les blocs du haut se suivent, l'un sous l'autre : aucun ne peut en recouvrir un autre (31/12/2026).
+    const haut = h('div', { class: 'hud haut-village' }, hudHaut, alerteTempete, bandeau, alerteBilan);
+    scene.append(orage ?? '', nuit ?? '', haut, outilsTest ?? '', commandes, hudBas, fenetre ?? '', infoACote ?? '', fenetreBulle ?? '');
     // Redessiner le village ne doit pas faire sauter les animaux : on reprend le temps des animations là où il en était,
     // et l'animal sauvage en pleine traversée passe dans le nouveau dessin.
     const ancienSvg = main.querySelector('svg.village');
     const tempsAnimations = ancienSvg?.getCurrentTime?.() ?? 0;
     const enTraversee = ancienSvg ? [...ancienSvg.querySelectorAll('.visiteur')] : [];
     vider(main, scene);
+    empiler(haut);
     const nouveauSvg = scene.querySelector('svg.village');
     if (nouveauSvg && tempsAnimations) {
       nouveauSvg.setCurrentTime(tempsAnimations);

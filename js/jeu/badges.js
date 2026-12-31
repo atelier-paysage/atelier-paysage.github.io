@@ -21,7 +21,7 @@ const jour = a => String(a.date).slice(0, 10);
 // Les familles : icône, nom, ce qu'on compte, et les 5 paliers (bronze → diamant).
 export const FAMILLES = [
   { cle: 'botaniste', icone: '🌸', nom: 'Botaniste', quoi: 'espèces différentes plantées', paliers: [1, 5, 10, 20, 35],
-    compter: ({ actions }) => new Set(actions.filter(a => a.type === 'plantation' && estVegetal(a.espece)).map(a => a.espece)).size },
+    compter: ({ actions }) => new Set(actions.filter(a => a.type === 'plantation' && estVegetal(a.espece)).map(a => a.espece.replace(/_souple$/, ''))).size },
   { cle: 'forestier', icone: '🌲', nom: 'Forestier', quoi: 'végétaux plantés', paliers: [1, 10, 25, 50, 100],
     compter: ({ actions }) => actions.filter(a => a.type === 'plantation' && estVegetal(a.espece)).length },
   { cle: 'lecteur', icone: '📖', nom: 'Lecteur', quoi: 'parties de cours lues', paliers: [1, 10, 25, 50, 100],

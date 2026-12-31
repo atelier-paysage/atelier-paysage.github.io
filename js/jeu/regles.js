@@ -18,6 +18,7 @@
 import * as D from '../donnees.js';
 import { OEUVRES } from './oeuvres.js';
 import { feuillesApparences } from './apparences.js';
+import { ajouterNouvelles } from './especes-nouvelles.js';
 
 // Les végétaux de la pépinière. forme = dessin (voir arbres.js) ; fleurs = couleur des fleurs, s'il y en a.
 // debloque = feuilles GAGNÉES (depuis le début, même si elles ont été dépensées) pour que le végétal apparaisse
@@ -101,6 +102,7 @@ export const MATIERES = {
 
 // Les œuvres d'art célèbres (onglet « Œuvres d'art ») : du décor de prestige, qui se débloque avec les feuilles gagnées.
 for (const [cle, o] of Object.entries(OEUVRES)) OBJETS[cle] = { nom: o.nom, categorie: 'art', prix: o.prix, debloque: o.debloque, phrase: o.phrase, ...(o.cases ? { cases: o.cases } : {}) };
+ajouterNouvelles(ESPECES);      // 20 végétaux de plus, et les haies souples
 export const CATALOGUE = { ...ESPECES, ...OBJETS };
 export const estVegetal = cle => cle in ESPECES;
 export const nomDe = cle => CATALOGUE[cle]?.nom ?? cle;
@@ -203,7 +205,7 @@ export const solde = code => (D.estCompteTest(code) ? Infinity : feuillesGagnees
 // Les végétaux débloqués : ceux dont le seuil est atteint par les feuilles gagnées (le compte de test aussi :
 // ses boutons « faire passer le temps » permettent de voir les nouveautés apparaître).
 export const estDebloque = (cle, gagnees) => ((ESPECES[cle] ?? OBJETS[cle])?.debloque ?? 0) <= gagnees;
-export const especesDebloquees = code => { const g = feuillesGagnees(code); return [...Object.keys(ESPECES), ...Object.keys(OEUVRES)].filter(k => estDebloque(k, g)); };
+export const especesDebloquees = code => { const g = feuillesGagnees(code); return [...Object.keys(ESPECES).filter(k => !ESPECES[k].choixDe), ...Object.keys(OEUVRES)].filter(k => estDebloque(k, g)); };
 export const afficherFeuilles = n => (Number.isFinite(n) ? String(n) : '∞');
 
 // Les végétaux et décors présents, avec le stade de croissance des végétaux.

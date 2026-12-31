@@ -104,10 +104,12 @@ function ouvrir(x, { libre = false } = {}) {
   ouverte = x;
   bulle.dataset.cle = x.cle ?? (x.cible ? clePage(routeActuelle(), x.id) : '');
   if (x.cible) { E.vues = [...new Set([...E.vues, `${routeActuelle()}:${x.id}`])]; sauver(); }
-  const cible = x.cible ? trouver(x.cible) : null;
+  const cible = x.cible ? trouver(x.cible) ?? rangeSousReglages(x.cible) : null;
   if (cible) {
+    if (cible.closest('.bande-reglages')) deplierReglages();
     const r = cible.getBoundingClientRect();
-    if (r.top < 70 || r.bottom > innerHeight - 90) cible.scrollIntoView({ block: 'center' });
+    if (cible.closest('.hud-bas')) cible.scrollIntoView({ block: 'nearest', inline: 'center' });      // la barre du bas glisse, sur téléphone
+    else if (r.top < 70 || r.bottom > innerHeight - 90) cible.scrollIntoView({ block: 'center' });
   }
   const guide = E.mode === 'guide' && !libre;
   const etape = ETAPES[E.etape];
@@ -180,11 +182,20 @@ souris.querySelector('.demo-souris-fleche').innerHTML = '<svg viewBox="0 0 24 24
 document.body.append(souris);
 let sx = null, sy = null;
 function cacherSouris() { souris.hidden = true; }
+// Les réglages sont repliés sous l'engrenage : la démonstration le déplie d'abord.
+function rangeSousReglages(sel) { const e = document.querySelector(sel); return e?.closest('.bande-reglages') ? e : null; }
+function deplierReglages() { if (!document.body.classList.contains('reglages-ouverts')) document.querySelector('.bouton-affichage.reglages')?.click(); }
 async function cliquer(cible, dire, j) {
-  let el = typeof cible === 'string' ? trouver(cible) : cible;
+  let el = typeof cible === 'string' ? trouver(cible) ?? rangeSousReglages(cible) : cible;
   if (!el) return false;
+  if (el.closest('.bande-reglages') && !document.body.classList.contains('reglages-ouverts')) {
+    await cliquer('.bouton-affichage.reglages', 'Mes réglages', j);
+    await attendre(500);
+    if (j !== jeton) return false;
+  }
   const r0 = el.getBoundingClientRect();
-  if (r0.top < 60 || r0.bottom > innerHeight - 40) { el.scrollIntoView({ block: 'center' }); await attendre(350); }
+  if (el.closest('.hud-bas')) el.scrollIntoView({ block: 'nearest', inline: 'center' });
+  else if (r0.top < 60 || r0.bottom > innerHeight - 40) { el.scrollIntoView({ block: 'center' }); await attendre(350); }
   const r = el.getBoundingClientRect();
   const x = r.left + Math.min(r.width / 2, 60), y = r.top + r.height / 2;
   if (sx == null) { sx = innerWidth / 2; sy = innerHeight - 120; }
