@@ -11,6 +11,7 @@ import { LOGOS } from './logos.js';
 import { dessinerCoupe } from './coupe.js';
 // Idée 324 (31/12/2026, Anthony) : en mode professeur seulement, un bouton « Passer l'exercice » plante tout de suite.
 import { estToutDebloque, codeConnecte } from '../../donnees.js';
+import { sauterExercice } from './exercice-prof.js';
 const PASSER='<button type="button" class="planter-passer" data-passer>⏭ Passer l’exercice <small>(professeur)</small></button>';
 
 let racine=null,svg=null,finir=null,calme=false,rapide=false,prevu=0;
@@ -52,6 +53,7 @@ export function etatEssai(){
 
 export async function planter({espece,premiere}){
  if(racine)return null;
+ if(sauterExercice())return 'passee';               // le professeur a éteint l'exercice : planté tout de suite
  const info=ESPECES[espece],avant=document.activeElement;choisirVegetal(info);
  calme=modeCalme()||matchMedia('(prefers-reduced-motion: reduce)').matches;
  racine=document.createElement('div');racine.className='planter'+(calme?' calme':'');racine.setAttribute('role','dialog');racine.setAttribute('aria-modal','true');racine.setAttribute('aria-label',`Planter : ${info.nom}`);
@@ -61,7 +63,7 @@ export async function planter({espece,premiere}){
  // Le village est caché pendant la plantation : ses animations (pluie, nuages) ralentiraient un vieil ordinateur.
  const cacher=oui=>derriere.forEach(x=>{x.inert=oui;x.style.visibility=oui?'hidden':''});cacher(true);
  document.body.append(racine);svg=$('coupe');brancher();$('quitter').onclick=()=>terminer(null);
- if(estToutDebloque(codeConnecte())){$('passer1').innerHTML=$('passer2').innerHTML=PASSER;racine.querySelectorAll('[data-passer]').forEach(b=>b.onclick=v=>{v.stopPropagation();terminer('complete')})}
+ if(estToutDebloque(codeConnecte())){$('passer1').innerHTML=$('passer2').innerHTML=PASSER;racine.querySelectorAll('[data-passer]').forEach(b=>b.onclick=v=>{v.stopPropagation();terminer('passee')})}
  const recadrer=()=>liste.length&&vue(),partir=()=>terminer(null);
  addEventListener('resize',recadrer);addEventListener('hashchange',partir);
  return new Promise(ok=>{
