@@ -22,6 +22,7 @@ import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
 import { ouvrirCommentaire } from '../commentaire.js';
 import { planter } from '../jeu/planter/planter.js';
 import { completeFaite, plantationActive } from '../jeu/planter/premiere-du-jour.js';
+import { exerciceProfVoulu, changerExerciceProf } from '../jeu/planter/exercice-prof.js';
 import { apparencesActives, dessinsPoses } from '../jeu/apparences.js';
 import { ongletBatiments } from './village-apparences.js';
 import { implanter } from '../jeu/implanter.js';
@@ -38,12 +39,12 @@ const VISITE_VILLAGE = [
   { icone: '🌳', titre: 'Ta forêt', texte: 'Au centre du village, c\'est ta forêt. Touche une plante pour la déplacer ou la retirer. Clic droit : sa fiche.' },
   { icone: '🌱', titre: 'Planter et décorer', cible: '.hud-bas .bouton-rond:nth-child(1)', texte: 'Ouvre la pépinière : fleurs, arbustes, arbres, statues, allées. De nouvelles plantes arrivent quand tu travailles.' },
   { icone: '📋', titre: 'À faire', cible: '.hud-bas .bouton-rond:nth-child(2)', texte: 'Ici, tes exercices à faire et leur date. Le chiffre rouge dit combien il en reste.' },
-  { icone: '🏡', titre: 'Les bâtiments', cible: '.hud-bas .bouton-rond:nth-child(4)', texte: 'Chaque bâtiment est un module : MP1, MP2, MP3, MP4. Un « ! » orange veut dire : un cours t\'attend.' },
+  { icone: '🏡', titre: 'Les bâtiments', cible: '.hud-bas .bouton-rond:nth-child(5)', texte: 'Chaque bâtiment est un module : MP1, MP2, MP3, MP4. Un « ! » orange veut dire : un cours t\'attend.' },
   { icone: '❗', titre: 'Un cours t\'attend', cible: '.alerte-batiment.cours-a-faire', texte: 'Ce « ! » est au-dessus du bâtiment où tu as un cours à faire. Touche le bâtiment pour y aller.' },
   { icone: '🎯', titre: 'Jouer', cible: '.hud-bas .bouton-rond:nth-child(3)', texte: 'Au terrain de pétanque : des jeux à deux pour réviser, et des classements.' },
-  { icone: '📈', titre: 'Ma progression', cible: '.hud-bas .bouton-rond:nth-child(5)', texte: 'Tu vois ce que tu as appris, cours par cours, et ce qu\'il reste à travailler.' },
+  { icone: '📈', titre: 'Ma progression', cible: '.hud-bas .bouton-rond:nth-child(6)', texte: 'Tu vois ce que tu as appris, cours par cours, et ce qu\'il reste à travailler.' },
   { icone: '🔍', titre: 'Se déplacer', cible: '.commandes-vue', texte: 'Fais glisser le village avec la souris ou le doigt. Zoome avec + et −, ou avec la molette.' },
-  { icone: '❓', titre: 'Besoin d\'aide ?', cible: '.hud-bas .bouton-rond:nth-child(6)', texte: 'Touche « Aide » quand tu veux : je te remontre tout, bulle par bulle.' },
+  { icone: '❓', titre: 'Besoin d\'aide ?', cible: '.hud-bas .aide-village', texte: 'Touche « Aide » quand tu veux : je te remontre tout, bulle par bulle.' },
 ];
 
 const dateCourte = iso => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -225,6 +226,8 @@ export async function afficher(main) {
 
     // ——— Le haut : nom de la forêt et compteurs, posés sur le ciel ———
     const nbVegetaux = arbres.filter(a => !a.objet).length;
+    // Sur téléphone, les badges sont dans la barre du bas, qu'on fait glisser (demande d'Anthony, 31/12/2026).
+    const petitEcran = matchMedia('(max-width: 700px), (max-height: 500px)').matches, vitrine = vitrineDe(code, badges);
     const hudHaut = h('div', { class: 'hud hud-haut' },
       h('div', { class: 'titre-village' }, h('h1', {}, 'Ma forêt'), h('span', {}, village.nom)),
       h('div', { class: 'compteurs' },
@@ -235,8 +238,8 @@ export async function afficher(main) {
           h('span', { class: 'texte-sante' },
             h('span', { class: 'petit' }, sante.texte),
             h('span', { class: 'jauge', role: 'meter', 'aria-valuenow': sante.valeur, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': 'Santé de la forêt' }, h('span', { style: `width:${sante.valeur}%` })))),
-        h('a', { class: 'compteur vitrine-village', href: '#/badges', title: 'Ma vitrine de badges' },
-          vitrineDe(code, badges).length ? vitrineDe(code, badges).map(b => h('span', { html: medaille(b, 30) })) : h('span', { class: 'icone' }, '🏅'))));
+        petitEcran ? null : h('a', { class: 'compteur vitrine-village', href: '#/badges', title: 'Ma vitrine de badges' },
+          vitrine.length ? vitrine.map(b => h('span', { html: medaille(b, 30) })) : h('span', { class: 'icone' }, '🏅'))));
 
     // ——— Alerte tempête : un document administratif est demandé ———
     const alerteTempete = demandes.length ? h('a', { class: 'hud alerte-tempete', href: '#/batiment/admin', role: 'alert' },
@@ -276,10 +279,16 @@ export async function afficher(main) {
       h('a', { class: 'bouton-rond', href: '#/outils' }, h('span', { class: 'icone', 'aria-hidden': 'true' }, '🧰'), h('span', { class: 'texte' }, 'Outils')),
       bouton('batiments', '🏡', 'Bâtiments', demandes.length ? '!' : totalATravailler || null),
       h('a', { class: 'bouton-rond', href: '#/progression' }, h('span', { class: 'icone', 'aria-hidden': 'true' }, '📈'), h('span', { class: 'texte' }, 'Ma progression')),
-      h('button', { type: 'button', class: 'bouton-rond', onclick: () => { panneau = null; rendre().then(() => lancerVisite('village', code, VISITE_VILLAGE, { toutLire: () => ouvrir('regles') })); } },
+      petitEcran ? h('a', { class: 'bouton-rond vitrine-village', href: '#/badges' }, vitrine.length ? h('span', { class: 'icone', 'aria-hidden': 'true', html: medaille(vitrine[0], 30) }) : h('span', { class: 'icone', 'aria-hidden': 'true' }, '🏅'), h('span', { class: 'texte' }, 'Mes badges')) : null,
+      h('button', { type: 'button', class: 'bouton-rond aide-village', onclick: () => { panneau = null; rendre().then(() => lancerVisite('village', code, VISITE_VILLAGE, { toutLire: () => ouvrir('regles') })); } },
         h('span', { class: 'icone', 'aria-hidden': 'true' }, '❓'), h('span', { class: 'texte' }, 'Aide')),
       D.profRegarde() ? null : h('button', { type: 'button', class: 'bouton-rond', onclick: () => ouvrirCommentaire() },   // pas quand le professeur regarde
         h('span', { class: 'icone', 'aria-hidden': 'true' }, '💬'), h('span', { class: 'texte' }, 'Commentaire')));
+
+    if (petitEcran) {
+      const bord = () => hudBas.classList.toggle('suite', hudBas.scrollLeft + hudBas.clientWidth < hudBas.scrollWidth - 6);
+      hudBas.addEventListener('scroll', bord, { passive: true }); requestAnimationFrame(() => requestAnimationFrame(bord));
+    }
 
     // ——— Bandeau pendant une construction ———
     let bandeau = null;
@@ -446,6 +455,10 @@ export async function afficher(main) {
           h('button', { type: 'button', onclick: temps(15), title: 'Comme si l\'élève gagnait 15 feuilles : jeunes pousses → arbres adultes' }, '⏭ +1 mois'),
           h('button', { type: 'button', onclick: temps(50), title: 'Comme si l\'élève gagnait 50 feuilles : de nouveaux végétaux se débloquent' }, '⏭⏭ +1 trimestre'),
           h('span', { class: 'gagnees-test' }, `🍃 gagnées : ${gagnees}`),
+          // Idée 324 : l'exercice de plantation, éteint par défaut pour le professeur (planter à la suite)
+          D.estToutDebloque(code) ? h('button', { type: 'button', 'aria-pressed': String(exerciceProfVoulu()), title: 'Allumé : chaque végétal se plante avec l\'exercice, comme les élèves. Éteint : il est planté tout de suite.',
+            onclick: avecRendu(() => { const oui = !exerciceProfVoulu(); changerExerciceProf(oui); annoncer(oui ? 'Exercice de plantation allumé' : 'Exercice de plantation éteint : les végétaux se plantent tout de suite'); }) },
+            exerciceProfVoulu() ? '🌱 Exercice de plantation : oui' : '🌱 Exercice de plantation : non') : null,
           h('button', { type: 'button', title: 'Fait tous les exercices à 100 % : la forêt reverdit', onclick: avecRendu(() => {
             for (const x of liste.filter(l => !l.fait)) D.noterAction({ type: 'exercice', cours: x.cours.id, exercice: x.exercice.id, score: 1, max: 1, details: [], test: true });
             annoncer('Exercices rattrapés : la forêt reverdit 💚');
