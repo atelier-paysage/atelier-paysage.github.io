@@ -8,7 +8,7 @@ import { bilanFait, FEUILLES_BILAN } from '../bilan.js';
 
 export const OUTILS = [
   ['plante-du-jour', '🌼', 'La plante du jour', 'Une photo de végétal par jour : retrouve son nom, et son nom latin.'],
-  ['bilan-semaine', '🪞', 'Mon bilan de la semaine', `Humeur, forces, objectif : un petit bilan privé. +${FEUILLES_BILAN} 🍃 chaque semaine.`],
+  ['bilan-semaine', '🪞', 'Mon bilan de la semaine', `Humeur, forces, objectif : un petit bilan pour toi. +${FEUILLES_BILAN} 🍃 chaque semaine.`],
   ['calendrier-jardin', '📅', 'Calendrier du jardin', 'Ce qu’on fait au jardin chaque mois : taille, plantation, entretien.'],
   ['guide', '📘', 'Mon guide du site', 'Comment utiliser le site (à imprimer).'],
   ['securite', '🦺', 'Sécurité au chantier', 'Les risques du métier et comment s’en protéger.'],
