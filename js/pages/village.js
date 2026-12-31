@@ -447,13 +447,16 @@ export async function afficher(main) {
     let outilsTest = null;
     if (D.estCompteTest(code)) {
       const avecRendu = f => async () => { f(); await rendre(); };
-      const temps = n => avecRendu(() => { D.noterAction({ type: 'test-temps', n }); annoncer(`Le temps passe… (+${n} 🍃 gagnées : les arbres poussent)`); });
+      const temps = n => avecRendu(() => { D.noterAction({ type: 'test-temps', n, outilTest: true }); annoncer(`Le temps passe… (+${n} 🍃 gagnées : les arbres poussent)`); });
       outilsTest = h('div', { class: 'hud outils-test', role: 'group', 'aria-label': 'Outils du compte de test' },
         h('strong', {}, '🧪 Compte de test · 🍃 illimitées'),
         h('div', { class: 'boutons-test' },
           h('button', { type: 'button', onclick: temps(5), title: 'Comme si l\'élève gagnait 5 feuilles : les arbres plantés grandissent' }, '⏩ +1 séance'),
           h('button', { type: 'button', onclick: temps(15), title: 'Comme si l\'élève gagnait 15 feuilles : jeunes pousses → arbres adultes' }, '⏭ +1 mois'),
           h('button', { type: 'button', onclick: temps(50), title: 'Comme si l\'élève gagnait 50 feuilles : de nouveaux végétaux se débloquent' }, '⏭⏭ +1 trimestre'),
+          // Idée 324 (31/12/2026) : agrandir la forêt d'une rangée, gratuitement, sans attendre qu'elle soit remplie
+          z.pleine ? null : h('button', { type: 'button', title: `Agrandit la forêt d'une rangée tout autour, sans planter ni payer (${z.taille + 2} × ${z.taille + 2} cases)`,
+            onclick: avecRendu(() => { D.noterAction({ type: 'agrandissement', anneau: z.anneaux + 1, cout: 0, outilTest: true }); allerForet = true; annoncer(`Forêt agrandie : ${z.taille + 2} × ${z.taille + 2} cases`); }) }, '🌳 Agrandir la forêt'),
           h('span', { class: 'gagnees-test' }, `🍃 gagnées : ${gagnees}`),
           // Idée 324 : l'exercice de plantation, éteint par défaut pour le professeur (planter à la suite)
           D.estToutDebloque(code) ? h('button', { type: 'button', 'aria-pressed': String(exerciceProfVoulu()), title: 'Allumé : chaque végétal se plante avec l\'exercice, comme les élèves. Éteint : il est planté tout de suite.',
