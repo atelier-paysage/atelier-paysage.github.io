@@ -198,7 +198,9 @@ main:has(.carte.course) { max-width: 1240px; }                 /* la course : un
 .retour-leitner .faux { color: #8a3a1a; font-weight: 700; }
 .astuce-sommeil { margin-top: 16px; }
 .ligne-a-faire.revision { border-left: 4px solid #5f9a40; }
-@media (max-width: 600px) { .boites-leitner { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* [role=list] : plus fort que formation.css, qui mettait 6 colonnes ici aussi (un mot seul par ligne sur téléphone). */
+.boites-leitner[role="list"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 600px) { .boites-leitner[role="list"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* ——— Les badges ——— */
 .vitrine-badges { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; padding: 18px; margin: 10px 0; border-radius: 18px; background: linear-gradient(#3a2b1e, #5a4330); box-shadow: inset 0 -10px 0 #2a1f15, 0 6px 18px rgba(0,0,0,.2); }

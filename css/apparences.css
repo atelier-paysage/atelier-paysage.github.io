@@ -1,0 +1,14 @@
+/* L'onglet « Bâtiments » de la pépinière (idée 323) */
+.groupe-apparences { margin-top: 18px; }
+.groupe-apparences .especes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.groupe-apparences h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.apparence { cursor: default; grid-template-rows: auto 1fr auto; gap: 6px; }
+.apparence:hover:not(:disabled) { transform: none; border-color: var(--trait); }
+.apparence.posee, .apparence.posee:hover:not(:disabled) { border-color: var(--vert); }
+.apercu-batiment { display: block; width: 100%; height: 104px; padding: 4px; border-radius: 9px; background: #8cc46a; }
+.apercu-batiment :is(img, svg) { display: block; width: 100%; height: 96px; object-fit: contain; }
+.apparence :is(.bouton, .prix) { margin: 0; }
+.apparence .bouton { min-height: 42px; padding: 6px 10px; gap: 4px; font-size: .92rem; white-space: nowrap; }
+.achat-batiment { display: grid; justify-items: center; gap: 4px; }
+.oui-non { display: flex; gap: 6px; }
+@media (max-width: 480px) { .groupe-apparences .especes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

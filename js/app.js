@@ -6,6 +6,7 @@ import { PAGES_EN_ATTENTE, surCetOrdinateur } from './en-attente.js';
 import { barreRegard, installerRegard } from './regard.js';
 import { preparerVoix, arreterLecture } from './cours/voix.js';
 import { pseudoDuCode, nomAffiche } from './pseudo.js';
+import { installerPhrases } from './phrases.js';
 
 appliquerAffichage();          // taille, police, mode nuit, mode calme : avant le premier affichage
 
@@ -101,6 +102,7 @@ async function router() {
   } finally { main.removeAttribute('aria-busy'); main.focus({ preventScroll: true }); }
 }
 
+installerPhrases();            // une phrase par ligne dans les explications (sauf les cours)
 addEventListener('hashchange', router);
 router();
 

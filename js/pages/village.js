@@ -22,6 +22,9 @@ import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
 import { ouvrirCommentaire } from '../commentaire.js';
 import { planter } from '../jeu/planter/planter.js';
 import { completeFaite, plantationActive } from '../jeu/planter/premiere-du-jour.js';
+import { apparencesActives, dessinsPoses } from '../jeu/apparences.js';
+import { ongletBatiments } from './village-apparences.js';
+import { implanter } from '../jeu/implanter.js';
 import { bilanFait, FEUILLES_BILAN } from '../bilan.js';
 
 // Notification du bilan fermée pendant cette ouverture du site (revient au prochain chargement).
@@ -44,7 +47,7 @@ const VISITE_VILLAGE = [
 ];
 
 const dateCourte = iso => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-const ONGLETS = [['fleurs', '🌸 Fleurs'], ['arbustes', '🌿 Arbustes'], ['arbres', '🌳 Arbres'], ['decor', '⛲ Décor'], ['art', '🏛️ Œuvres d\'art'], ['allees', '🧱 Allées']];
+const ONGLETS = [['fleurs', '🌸 Fleurs'], ['arbustes', '🌿 Arbustes'], ['arbres', '🌳 Arbres'], ['decor', '⛲ Décor'], ['art', '🏛️ Œuvres d\'art'], ['allees', '🧱 Allées'], ['batiments', '🏠 Bâtiments']];
 let debloquesVus = null;       // { code, liste } : végétaux débloqués au dernier affichage (pour annoncer les nouveautés)
 let fuiteAnnoncee = null;     // code de l'élève à qui l'on a déjà dit que les animaux fuient (une fois par visite)
 let tailleVue = null;          // taille de la forêt au dernier affichage (pour annoncer qu'elle s'agrandit)
@@ -78,7 +81,9 @@ export async function afficher(main) {
   let bulle = null;            // { type: 'element' | 'allee', donnees, x, y } : la petite fenêtre ouverte
   let posees = 0;              // cases d'allée posées pendant ce tracé
   let nouveau = null;          // dernier élément posé (petite animation)
+  let voirBatiment = null;     // après l'achat d'un bâtiment : la vue va dessus, et il se construit
   let allerForet = false;      // après un choix dans la pépinière : la vue va sur la forêt
+  let infoOuverte = false;     // l'explication de la pépinière (bouton « i » jaune), fermée au départ
   let panneau = null;          // panneau ouvert : 'pepiniere' | 'afaire' | 'batiments' | 'regles'
   let onglet = 'arbres';
 
@@ -110,7 +115,8 @@ export async function afficher(main) {
     }
     const totalATravailler = Object.values(aTravaillerPar).reduce((a, b) => a + b, 0);
 
-    const scene = h('div', { class: ['scene', `sante-${sante.cle}`, demandes.length && 'en-tempete'], html: dessinerVillage({ batiments: village.batiments, arbres, allees, fatigue, mode, cible, nouveau, tempete: demandes.length > 0, agrandissements: z.anneaux, choix, notifications: aTravaillerPar,
+    const apparences = await dessinsPoses(code);         // les bâtiments achetés avec des feuilles (idée 323)
+    const scene = h('div', { class: ['scene', `sante-${sante.cle}`, demandes.length && 'en-tempete'], html: dessinerVillage({ batiments: village.batiments, arbres, allees, fatigue, mode, cible, nouveau, tempete: demandes.length > 0, agrandissements: z.anneaux, apparences, choix, notifications: aTravaillerPar,
       fuite: sante.valeur < 50 ? (fuiteAnnoncee === code ? 'partie' : 'depart') : null }) });
 
     // ——— Construire : poser, déplacer, paver ———
@@ -161,7 +167,7 @@ export async function afficher(main) {
       if (c) { surCase(c); return; }
       if (mode) return;
       // Un panneau ouvert (pépinière, À faire…) se ferme quand on touche la carte ailleurs.
-      if (panneau && !e.target.closest('.panneau, .hud, .commandes-vue, .bulle-element')) { panneau = null; rendre(); return; }
+      if (panneau && !e.target.closest('.panneau, .info-pepiniere, .hud, .commandes-vue, .bulle-element')) { panneau = null; rendre(); return; }
       const el = e.target.closest('.element');
       if (el) { const a = arbres.find(x => x.id === el.dataset.id); if (a) ouvrirBulle(e, 'element', a); return; }
       const al = e.target.closest('.case-allee');
@@ -324,7 +330,11 @@ export async function afficher(main) {
     }
     function contenuPepiniere() {
       let cartes;
-      if (onglet === 'allees') {
+      const avecBatiments = apparencesActives(code);
+      if (onglet === 'batiments' && !avecBatiments) onglet = 'arbres';
+      if (onglet === 'batiments') {
+        cartes = null;
+      } else if (onglet === 'allees') {
         cartes = Object.entries(J.MATIERES).map(([cle, m]) => carte(cle, m, `<svg viewBox="-36 -2 72 40" aria-hidden="true">${dessinerAllee(cle, 0, 0)}</svg>`, `${m.prix} / case`, choisir('allee', cle)));
       } else if (onglet === 'art') {
         cartes = cartesAvecVerrous(Object.entries(J.OBJETS).filter(([, o]) => o.categorie === 'art'), cle => `<svg viewBox="-30 -84 60 90" aria-hidden="true">${dessinObjet(cle, false)}</svg>`, 'objet');
@@ -342,11 +352,14 @@ export async function afficher(main) {
           fermees.length > 3 ? h('div', { class: 'espece verrouillee surprise' }, h('span', { class: 'apercu-arbre gros' }, '🎁'), h('strong', {}, `+ ${fermees.length - 3} à découvrir`), h('span', { class: 'doux petit' }, 'Continue à travailler : de nouvelles espèces, de plus en plus colorées, arrivent !')) : null];
       }
       return [h('h2', {}, 'La pépinière'),
-        h('p', { class: 'doux petit' }, `Tu as 🍃 ${J.afficherFeuilles(solde)}. Choisis, puis touche une case de ta forêt. Tu peux en planter plusieurs à la suite. Clic droit sur un élément : sa fiche (déplacer, supprimer).`),
-        h('p', { class: 'doux petit' }, `Ta forêt : ${z.taille} × ${z.taille} cases, remplie à ${Math.round(z.remplissage * 100)} %. `
-          + (z.pleine ? 'Elle a sa taille maximale.' : z.proposable ? `Tu peux l'agrandir (🍃 ${z.prix}).` : `Tu pourras l'agrandir quand elle sera remplie à ${Math.round(z.seuil * 100)} % (🍃 ${z.prix}).`)),
-        h('div', { class: 'onglets', role: 'tablist' }, ONGLETS.map(([cle, texte]) => h('button', { type: 'button', role: 'tab', class: ['onglet', onglet === cle && 'actif'], 'aria-selected': String(onglet === cle), onclick: () => { onglet = cle; rendre(); } }, texte))),
-        h('div', { class: 'especes' }, cartes)];
+        h('div', { class: 'onglets', role: 'tablist' }, ONGLETS.filter(([cle]) => cle !== 'batiments' || avecBatiments).map(([cle, texte]) => h('button', { type: 'button', role: 'tab', class: ['onglet', onglet === cle && 'actif'], 'aria-selected': String(onglet === cle), onclick: () => { onglet = cle; rendre(); } }, texte))),
+        onglet === 'batiments' ? ongletBatiments({ code, batiments: village.batiments, solde, refus: annoncer,
+          fait: async (b, texte, achete) => {
+            // Un achat se fête : le bâtiment se construit sous ses yeux (sauf en mode calme).
+            const avant = achete && !modeCalme() ? [...main.querySelectorAll('a.batiment')].find(a => a.getAttribute('href') === lienBatiment(b))?.querySelector('.corps')?.innerHTML : null;
+            panneau = null; voirBatiment = { b, texte, avant }; await rendre(); if (!avant) annoncer(texte);
+          } })
+          : h('div', { class: 'especes' }, cartes)];
     }
 
     const contenuPanneau = {
@@ -390,6 +403,7 @@ export async function afficher(main) {
           h('li', {}, 'Les arbres classiques sont là dès le début. En gagnant des feuilles, tu débloques de nouvelles espèces : arbres en fleurs, arbustes colorés…'),
           h('li', {}, 'Au début, ta forêt n\'est que de la terre : chaque végétal la fait verdir autour de lui.'),
           h('li', {}, `Quand ta forêt est remplie au tiers, tu peux l'agrandir d'une rangée tout autour : `, h('strong', {}, `🍃 ${[0, 1, 2, 3].map(J.prixAgrandissement).join(', ')}…`), ' (un peu plus cher à chaque fois). Elle peut devenir immense ! Ces feuilles-là ne sont pas rendues.'),
+          apparencesActives(code) ? h('li', {}, 'Dans la pépinière, l’onglet « Bâtiments » change le dessin de ton village : ', h('strong', {}, 'de 100 à 200 🍃'), ' par bâtiment. Il reste à toi pour toujours, et ces feuilles ne sont pas rendues.') : null,
           h('li', {}, 'Plus ta forêt est riche, plus les animaux viennent : oiseaux, hérissons, libellules près des bassins entourés de plantes.'),
           h('li', {}, 'Un arbre grandit quand tu continues à gagner des feuilles : jeune arbre après 5 🍃, arbre adulte après 15 🍃.'),
           h('li', {}, 'Si tu es en retard sur un exercice, ta forêt jaunit et perd ses feuilles. Rattrape-le : elle reverdit !'),
@@ -399,6 +413,26 @@ export async function afficher(main) {
     const fenetre = panneau ? h('section', { class: 'panneau', role: 'dialog', 'aria-label': 'Panneau du village' },
       h('button', { type: 'button', class: 'fermer-panneau', 'aria-label': 'Fermer', onclick: () => ouvrir(panneau) }, '✕'),
       contenuPanneau[panneau]()) : null;
+    // L'explication de la pépinière s'ouvre avec le « i » jaune (demande d'Anthony, 31/12/2026) : à droite du panneau,
+    // dans l'espace vide ; sur un petit écran, sous le titre.
+    let infoACote = null;
+    if (panneau !== 'pepiniere') infoOuverte = false;
+    else {
+      const aCote = matchMedia('(min-width: 1240px)').matches;
+      const info = h('div', { class: ['info-pepiniere', aCote && 'a-cote'], id: 'info-pepiniere', role: 'note' },
+        // Une phrase par ligne (demande d'Anthony, 31/12/2026).
+        [`Tu as 🍃 ${J.afficherFeuilles(solde)}.`, 'Choisis, puis touche une case de ta forêt.', 'Tu peux en planter plusieurs à la suite.',
+          'Clic droit sur un élément : sa fiche (déplacer, supprimer).',
+          `Ta forêt : ${z.taille} × ${z.taille} cases, remplie à ${Math.round(z.remplissage * 100)} %.`,
+          z.pleine ? 'Elle a sa taille maximale.' : z.proposable ? `Tu peux l'agrandir (🍃 ${z.prix}).` : `Tu pourras l'agrandir quand elle sera remplie à ${Math.round(z.seuil * 100)} % (🍃 ${z.prix}).`,
+        ].map(phrase => h('p', {}, phrase)));
+      const bouton = h('button', { type: 'button', class: 'bouton-info', title: 'Explications', 'aria-label': 'Explications', 'aria-controls': 'info-pepiniere' }, 'i');
+      const montrer = () => { info.hidden = !infoOuverte; bouton.setAttribute('aria-expanded', String(infoOuverte)); if (aCote) info.style.top = `${fenetre.offsetTop}px`; };
+      bouton.addEventListener('click', () => { infoOuverte = !infoOuverte; montrer(); });
+      fenetre.querySelector('.fermer-panneau').before(bouton);
+      if (aCote) infoACote = info; else fenetre.querySelector('h2').after(info);
+      montrer(); requestAnimationFrame(montrer);           // la 2e fois : le panneau est affiché, sa hauteur est connue
+    }
 
     // ——— Compte de test du professeur : feuilles illimitées et boutons pour faire passer le temps ———
     let outilsTest = null;
@@ -434,7 +468,7 @@ export async function afficher(main) {
     const nuit = modeNuit() ? h('div', { class: 'nuit-ecran', 'aria-hidden': 'true' },
       h('div', { class: 'nuit-etoiles' }), h('div', { class: 'nuit-lune' }),
       modeCalme() ? null : Array.from({ length: 14 }, (_, i) => h('span', { class: 'luciole', style: `--x:${(i * 37) % 100}%;--y:${35 + ((i * 53) % 60)}%;--d:${6 + (i % 5) * 2}s;--r:-${i * 1.3}s` }))) : null;
-    scene.append(orage ?? '', nuit ?? '', hudHaut, alerteTempete ?? '', alerteBilan ?? '', bandeau ?? '', outilsTest ?? '', commandes, hudBas, fenetre ?? '', fenetreBulle ?? '');
+    scene.append(orage ?? '', nuit ?? '', hudHaut, alerteTempete ?? '', alerteBilan ?? '', bandeau ?? '', outilsTest ?? '', commandes, hudBas, fenetre ?? '', infoACote ?? '', fenetreBulle ?? '');
     // Redessiner le village ne doit pas faire sauter les animaux : on reprend le temps des animations là où il en était,
     // et l'animal sauvage en pleine traversée passe dans le nouveau dessin.
     const ancienSvg = main.querySelector('svg.village');
@@ -456,6 +490,11 @@ export async function afficher(main) {
     const vue = activerVue(scene, CADRE);
     // Des animaux sauvages traversent l'île de temps en temps (plus souvent quand la forêt est riche).
     demarrerVisiteurs(scene.querySelector('svg.village'), { N: tailleTerrain, vegetaux: nbVegetaux });
+    if (voirBatiment) {
+      const { b, texte, avant } = voirBatiment; voirBatiment = null;
+      vue.surBatiment?.(lienBatiment(b));
+      if (avant) implanter(scene.querySelector('svg.village'), lienBatiment(b), { ancien: avant, hauteur: apparences[b.style]?.hauteur ?? 120, quandFete: () => annoncer(texte) });
+    }
     if (allerForet) { allerForet = false; if (mode) vue.surCases(); else vue.surForet(); }
 
     // La forêt vient de s'agrandir ?

@@ -33,7 +33,7 @@ const sauver = () => { try { sessionStorage.setItem(CLE, JSON.stringify(E)); } c
 function trouver(cible) {
   const [sel, texte] = cible.split('|');
   for (const el of document.querySelectorAll(sel)) {
-    if (texte && !el.textContent.includes(texte)) continue;
+    if (texte && !el.textContent.replace(/\u00a0/g, ' ').includes(texte)) continue;   // espaces insécables : js/phrases.js
     if (el.closest('.demo-calque, .demo-bulle, .demo-barre')) continue;
     const r = el.getBoundingClientRect();
     if (r.width || r.height) return el;

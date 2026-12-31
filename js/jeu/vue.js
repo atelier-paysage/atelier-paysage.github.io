@@ -122,6 +122,7 @@ export function activerVue(scene, cadre) {
     plus: () => { const r = scene.getBoundingClientRect(); zoomer(1.3, r.left + r.width / 2, r.top + r.height / 2); },
     moins: () => { const r = scene.getBoundingClientRect(); zoomer(1 / 1.3, r.left + r.width / 2, r.top + r.height / 2); },
     recentrer: () => allerVers(vueDeDepart(scene, svg, cadre)),
+    surBatiment: lien => { const a = [...svg.querySelectorAll('a.batiment')].find(e => e.getAttribute('href') === lien); if (a) allerVers({ cx: Number(a.dataset.cx), cy: Number(a.dataset.cy), z: Math.max(etat.z, 1.5) }); },
     surForet: () => allerVers({ cx: Number(svg.dataset.foretX), cy: Number(svg.dataset.foretY), z: Math.max(etat.z, 1.8) }),
     // Pour construire : comme surForet, et assez près pour toucher les cases du doigt sur un téléphone.
     surCases: () => allerVers({ cx: Number(svg.dataset.foretX), cy: Number(svg.dataset.foretY), z: Math.max(etat.z, 1.8, zoomCases()) }),

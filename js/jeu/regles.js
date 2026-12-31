@@ -6,7 +6,8 @@
 //   - un exercice atteint 50 % / 80 % / 100 % (meilleur essai)      : +2 / +3 / +2 (chaque palier une seule fois)
 //   - rendre une évaluation                                         : +5, et +5 de plus si elle est réussie à 80 %
 //   - jouer une partie à deux au terrain de pétanque                 : +2 (3 parties par jour au plus)
-//  DÉPENSER : planter un végétal, poser un élément de décor (fontaine, statue…), tracer une allée (prix par case).
+//  DÉPENSER : planter un végétal, poser un élément de décor (fontaine, statue…), tracer une allée (prix par case),
+//           changer le dessin d'un bâtiment (100 feuilles et plus, gardé pour toujours, non remboursé : apparences.js).
 //  RETIRER : un végétal ou un décor retiré rend la moitié de son prix (arrondie en dessous) ; une case d'allée, tout.
 //           Déplacer est gratuit.
 //  FAIRE GRANDIR : un arbre grandit avec les feuilles gagnées APRÈS sa plantation (on continue à s'entraîner).
@@ -16,6 +17,7 @@
 //  SANTÉ : chaque exercice en retard (date passée, moins de 50 %) fatigue la forêt ; le rattraper la soigne.
 import * as D from '../donnees.js';
 import { OEUVRES } from './oeuvres.js';
+import { feuillesApparences } from './apparences.js';
 
 // Les végétaux de la pépinière. forme = dessin (voir arbres.js) ; fleurs = couleur des fleurs, s'il y en a.
 // debloque = feuilles GAGNÉES (depuis le début, même si elles ont été dépensées) pour que le végétal apparaisse
@@ -51,7 +53,7 @@ export const ESPECES = {
   haie_thuya:  { nom: 'Haie haute de conifères', categorie: 'arbustes', forme: 'haie', hauteur: 'haute', feuillage: 'conifere', couleur: '#3f6e3a', prix: 10, debloque: 35, phrase: 'Thuya : brise-vent et brise-vue toute l\'année.' },
   // — Arbres —
   pin:         { nom: 'Pin sylvestre',       categorie: 'arbres',   forme: 'conifere', couleur: '#2f6b45', prix: 10, debloque: 0,   phrase: 'Un conifère qui ne perd pas ses aiguilles.' },
-  sapin:       { nom: 'Sapin',               categorie: 'arbres',   forme: 'sapin',    couleur: '#24573a', prix: 12, debloque: 0,   phrase: 'Pointu, sombre, l\'arbre des montagnes.' },
+  sapin:       { nom: 'Sapin',               categorie: 'arbres',   forme: 'sapin',    couleur: '#24573a', prix: 12, debloque: 0,   phrase: 'Pointu, sombre, un arbre des montagnes.' },
   bouleau:     { nom: 'Bouleau',             categorie: 'arbres',   forme: 'bouleau',  couleur: '#8cbf4a', prix: 12, debloque: 0,   phrase: 'Tronc blanc, feuillage léger.' },
   hetre:       { nom: 'Hêtre',               categorie: 'arbres',   forme: 'rond',     couleur: '#4f8f3a', prix: 14, debloque: 0,   phrase: 'Écorce lisse et grise, belle ombre.' },
   chene:       { nom: 'Chêne',               categorie: 'arbres',   forme: 'rond',     couleur: '#3f7a32', prix: 15, debloque: 0,   phrase: 'Le roi de la forêt.' },
@@ -194,7 +196,7 @@ export const agrandissementsAchetes = code => D.actionsDe(code).filter(a => a.ty
 export function feuillesDepensees(code) {
   const { elements, allees, perdues } = etatForet(code);
   return perdues + elements.reduce((s, e) => s + (e.cout ?? 0), 0) + allees.reduce((s, a) => s + a.cout, 0)
-    + agrandissementsAchetes(code).reduce((s, a) => s + (a.cout ?? 0), 0);
+    + agrandissementsAchetes(code).reduce((s, a) => s + (a.cout ?? 0), 0) + feuillesApparences(code);
 }
 // Le compte de test du professeur a des feuilles illimitées (Infinity, affiché « ∞ »).
 export const solde = code => (D.estCompteTest(code) ? Infinity : feuillesGagnees(code) - feuillesDepensees(code));

@@ -119,8 +119,8 @@ function petanque(bx, by) {
   s += `<line x1="${tx - 9}" y1="${ty}" x2="${tx - 9}" y2="${ty - 36}" stroke="#7a4f33" stroke-width="2.5"/><line x1="${tx + 9}" y1="${ty}" x2="${tx + 9}" y2="${ty - 36}" stroke="#7a4f33" stroke-width="2.5"/>
     <rect x="${tx - 14}" y="${ty - 52}" width="28" height="20" rx="2" fill="#2f4a37" stroke="#7a4f33" stroke-width="2"/>
     <text x="${tx}" y="${ty - 38}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">13</text>`;
-  // Le platane (ombre au fond du terrain).
-  const [ax, ay] = point(bx + 0.25, by + 0.15).split(',').map(Number);
+  // Le chêne, un peu en arrière du terrain (demande d'Anthony, 31/12/2026).
+  const [ax, ay] = point(bx + 0.02, by - 0.65).split(',').map(Number);
   s += `<g transform="translate(${ax},${ay})">${dessinArbre('chene', 2, 0, 3)}</g>`;
   return { svg: s, hauteur: 54 };
 }

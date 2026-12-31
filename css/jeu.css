@@ -95,8 +95,22 @@ body.immersif main { max-width: none; padding: 0; }
 .panneau h2 { margin: 0 40px 8px 0; }
 .fermer-panneau { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--trait); background: var(--surface-2); color: var(--texte); font-size: 1rem; cursor: pointer; }
 
+/* La pépinière : le « i » jaune, à côté de la croix, montre l'explication (31/12/2026). */
+.bouton-info { position: absolute; top: 10px; right: 54px; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 2px solid #b98a00; background: #ffd23f; color: #1f2a1f; font: inherit; font-size: 1.15rem; font-weight: 700; line-height: 1; cursor: pointer; }
+.bouton-info:hover, .bouton-info[aria-expanded="true"] { background: #ffc107; box-shadow: 0 0 0 3px rgba(255,210,63,.45); }
+.panneau:has(.bouton-info) h2 { margin-right: 90px; }
+.info-pepiniere { padding: 10px 14px; border-radius: 14px; border: 2px solid #e0b02c; background: #fff8dc; color: #1f2a1f; font-size: .92rem; line-height: 1.45; user-select: text; -webkit-user-select: text; cursor: auto; }
+.info-pepiniere[hidden] { display: none; }
+.info-pepiniere p { margin: 0 0 8px; }
+.info-pepiniere p:last-child { margin: 0; }
+.panneau .info-pepiniere { margin-bottom: 10px; }
+/* Sur téléphone, le bouton des réglages recouvrait la croix du panneau : il attend que le panneau soit fermé. */
+@media (max-width: 1239px) { body.immersif:has(.scene > .panneau) .boutons-affichage { display: none; } }
+.info-pepiniere.a-cote { position: absolute; z-index: 15; left: calc(50% + 372px); width: min(320px, calc(50vw - 372px - 68px)); max-height: calc(100dvh - 190px); overflow: auto; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+
 .especes { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.espece { display: grid; justify-items: center; text-align: center; gap: 2px; padding: 10px; border-radius: 14px; border: 2px solid var(--trait); background: var(--surface); color: var(--texte); font: inherit; cursor: pointer; }
+.espece { display: grid; justify-items: center; text-align: center; gap: 2px; padding: 10px 6px; border-radius: 14px; border: 2px solid var(--trait); background: var(--surface); color: var(--texte); font: inherit; cursor: pointer; }
+.espece strong { font-size: .95rem; }
 .espece:hover:not(:disabled) { border-color: var(--vert); transform: translateY(-2px); }
 .espece:disabled { cursor: default; opacity: .55; filter: grayscale(.6); }
 .apercu-arbre svg { width: 64px; height: 84px; }
@@ -407,7 +421,7 @@ button.ligne-document { width: 100%; font: inherit; text-align: left; cursor: po
   width: min(1240px, calc(100vw - 56px)); position: relative; left: 50%; transform: translateX(-50%); }
 .tableau-recherche { width: 100%; min-width: 900px; border-collapse: collapse; background: #fff; color: #1f2a1a; }
 .tableau-recherche th, .tableau-recherche td { border: 1px solid #9db58a; padding: 6px; vertical-align: top; }
-.tableau-recherche th { font-weight: 700; text-align: center; vertical-align: middle; padding: 10px 6px; }
+.tableau-recherche th { white-space: nowrap; font-size: .85rem; font-weight: 700; text-align: center; vertical-align: middle; padding: 10px 6px; }
 .tableau-recherche th.col-avant { background: #C5E0B3; }
 .tableau-recherche th.col-apres, .tableau-recherche th.col-refus { background: #DEEAF6; }
 .tableau-recherche tr.ligne-paire td { background: #E2EFD9; }

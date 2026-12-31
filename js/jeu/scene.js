@@ -69,7 +69,7 @@ export const lienBatiment = b => b.lien ?? `#/batiment/${b.id}`;
 //   batiments, arbres (végétaux et décors présents, positions de forêt), allees, fatigue (0–1), nouveau (id),
 //   mode : null | 'vegetal' | 'objet' | 'allee' | 'deplacement' (les cases possibles deviennent cliquables),
 //   cible : l'élément déplacé (mode 'deplacement'), tempete : true si un document important est demandé.
-export function dessinerVillage({ batiments, arbres, allees = [], fatigue = 0, mode = null, cible = null, nouveau = null, tempete: orage = false, plantation = false, agrandissements = 0, choix = null, notifications = {}, fuite = null }) {
+export function dessinerVillage({ batiments, arbres, allees = [], fatigue = 0, mode = null, cible = null, nouveau = null, tempete: orage = false, plantation = false, agrandissements = 0, choix = null, notifications = {}, fuite = null, apparences = {} }) {
   if (plantation && !mode) mode = 'vegetal';
   const anime = !matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset.calme !== 'oui';   // mode calme : rien ne bouge
   const z = calculerZone(arbres, allees, agrandissements);
@@ -126,7 +126,8 @@ export function dessinerVillage({ batiments, arbres, allees = [], fatigue = 0, m
   const objets = [];
   for (const b of batiments) {
     const p = PLACES[b.id]; if (!p) continue;
-    const d = dessinerBatiment(b.style, p.x, p.y);
+    const ap = apparences[b.style], [ax, ay] = ecran(p.x, p.y);       // une apparence achetée remplace le dessin de base
+    const d = ap ? { svg: `<g transform="translate(${ax.toFixed(1)},${ay.toFixed(1)})">${ap.svg}</g>`, hauteur: ap.hauteur } : dessinerBatiment(b.style, p.x, p.y);
     const [ex, ey] = ecran(p.x + 1.5, p.y + 1.5, d.hauteur + 10);
     const [cx, cy] = ecran(p.x + 1.5, p.y + 1.5, d.hauteur / 2);
     const lien = lienBatiment(b);
