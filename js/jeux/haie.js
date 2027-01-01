@@ -9,6 +9,7 @@ import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
 import { titreQuestion } from '../contester.js';
 import { marquerTour, couleurJoueur } from './tour-joueur.js';
+import { son } from './sons-jeux.js';
 
 const ARBUSTES = 10, ORAGE_MOYEN = 5;   // ORAGE : erreurs permises, selon le niveau choisi (jeux/objectifs.js, idée 190)
 
@@ -48,6 +49,7 @@ export function jouer(zone, { paquet, joueurs, fin, orage: ORAGE = ORAGE_MOYEN, 
       repondu = true;
       boutons.forEach((b, i) => { b.disabled = true; if (ordre[i].bonne) b.classList.add('bonne'); });
       resultats.push({ qui, q: qu, juste: !!o.bonne });
+      son(o.bonne ? 'juste' : 'faux');
       if (o.bonne) { plantes++; bonnes[qui]++; } else { orage++; boutons[ordre.indexOf(o)].classList.add('fausse'); }
       zone.querySelector('.cadre-haie').innerHTML = dessinHaie(plantes, orage, ORAGE);
       vider(retour, h('p', {}, o.bonne ? '🌱 Bien joué ! Un arbuste de plus dans la haie.' : `⛈️ L’orage avance… La bonne réponse : « ${qu.choix[qu.bonne]} ».`),

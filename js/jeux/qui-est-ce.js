@@ -13,6 +13,7 @@ import { h, vider } from '../dom.js';
 import * as D from '../donnees.js';
 import { melanger } from './paquet.js';
 import { marquerTour } from './tour-joueur.js';
+import { son } from './sons-jeux.js';
 
 const MAX_QUESTIONS_COOP = 6;
 
@@ -59,7 +60,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, categorie = null
       const dessinerGrille = () => vider(grille, paquet.cartes.map(c => h('div', { class: 'case-qui' },
         h('button', { type: 'button', class: ['carte-qui', c.image && 'avec-photo', retournees.has(c.nom) && 'retournee', proposer && 'proposable'], disabled: finie,
           'aria-pressed': String(retournees.has(c.nom)), 'aria-label': retournees.has(c.nom) ? `${c.nom} (retournée)` : c.nom,
-          onclick: () => (proposer ? proposition(c) : (retournees.has(c.nom) ? retournees.delete(c.nom) : retournees.add(c.nom), dessinerGrille())) },
+          onclick: () => (proposer ? proposition(c) : (son('carte'), retournees.has(c.nom) ? retournees.delete(c.nom) : retournees.add(c.nom), dessinerGrille())) },
           c.image ? h('img', { class: 'photo-qui', src: c.image, alt: '', loading: 'lazy', draggable: 'false' }) : h('span', { class: 'icone-qui', 'aria-hidden': 'true' }, c.icone),
           h('span', { class: 'nom-qui' }, c.nom.replace(/\s*\(.*\)$/, ''))),
         c.image && !retournees.has(c.nom) ? h('button', { type: 'button', class: 'loupe-qui', title: 'Voir la photo en grand', 'aria-label': `Voir la photo en grand : ${c.nom}`, onclick: () => agrandir(c) }, '🔍') : null)));
@@ -72,7 +73,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, categorie = null
       function poser(cle, inverse = false, texteTape = null) {
         if (finie || plusDeQuestions()) return;
         const vrai = repond(cachee, cle), oui = inverse ? !vrai : vrai;
-        posees.push([cle, vrai]);
+        posees.push([cle, vrai]); son('petit');
         historique.prepend(h('li', {}, `${texteTape ?? paquet.questions[cle]} → `, h('strong', { class: oui ? 'oui' : 'non' }, oui ? 'OUI' : 'NON')));
         message.textContent = `${oui ? '✅ OUI' : '❌ NON'} ! Retourne les cartes qui ne correspondent plus.`;
         tourSuivant();
@@ -93,6 +94,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, categorie = null
       };
       function proposition(c) {
         proposer = false; tuileProposer.classList.remove('actif');
+        son(c.nom === cachee.nom ? 'juste' : 'faux');
         if (c.nom === cachee.nom) {
           finie = true;
           const gain = Math.max(2, 10 - posees.length);

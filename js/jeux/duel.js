@@ -7,6 +7,7 @@ import { creerTable } from './table.js';
 import { marquerTour } from './tour-joueur.js';
 import { boutonIndice, apresReponse } from './aide-question.js';
 import { titreQuestion } from '../contester.js';
+import { son } from './sons-jeux.js';
 
 export function jouer(zone, { paquet, joueurs, parJoueur = 5, fin, table = creerTable({ joueurs }) }) {
   const total = parJoueur * joueurs.length;
@@ -43,6 +44,7 @@ export function jouer(zone, { paquet, joueurs, parJoueur = 5, fin, table = creer
       for (const b of reponses) { b.disabled = true; b.classList.add('repondu'); }
       ordre.forEach((o, i) => { if (o.bonne) reponses[i].classList.add('bonne'); });
       resultats.push({ qui, q, juste: !!ordre[c.i]?.bonne });
+      son(ordre[c.i]?.bonne ? 'juste' : 'faux');
       if (ordre[c.i]?.bonne) { scores[qui]++; retour.textContent = 'Bonne réponse ! 🎯'; }
       else { reponses[c.i]?.classList.add('fausse'); retour.textContent = 'Raté… la bonne réponse est en vert.'; }
       retour.append(...apresReponse(q, { choisi: ordre[c.i]?.i ?? null }));

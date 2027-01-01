@@ -12,6 +12,7 @@ import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
 import { titreQuestion } from '../contester.js';
 import { marquerTour, COULEURS_JOUEURS } from './tour-joueur.js';
+import { son } from './sons-jeux.js';
 
 const CASES = 30, PAR_RANG = 6, TOURS_MAX = 10;
 const MONTEES = { 3: 8, 10: 13, 16: 19, 22: 25 };       // pied de l'échelle → haut
@@ -32,6 +33,7 @@ function creerDe() {
   let tours = 0;
   boite.lancer = async valeur => {
     tours += 2;
+    son('de');
     const [x, y] = ORIENTATION[valeur];
     boite.classList.remove('roule'); void boite.offsetWidth; boite.classList.add('roule');
     cube.style.transform = `rotateX(${360 * tours + x}deg) rotateY(${360 * tours + y}deg)`;
@@ -89,7 +91,7 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
   async function deplacer(i, cible) {
     cible = Math.max(0, Math.min(CASES - 1, cible));
     bouge = i;
-    while (positions[i] !== cible) { positions[i] += positions[i] < cible ? 1 : -1; redessiner(); await pause(110); }
+    while (positions[i] !== cible) { positions[i] += positions[i] < cible ? 1 : -1; son('pas'); redessiner(); await pause(110); }
     bouge = -1; redessiner();
   }
 
@@ -156,6 +158,7 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
         ordre.forEach((x, i) => { if (x.bonne) boutons[i].classList.add('bonne'); });
         if (!o.bonne) boutons[c.i].classList.add('fausse');
         resultats.push({ qui, q: qu, juste: !!o.bonne });
+        son(o.bonne ? 'juste' : 'faux');
         await reponse(o.bonne);
       });
     }

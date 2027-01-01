@@ -31,6 +31,7 @@ import { FORMES, FAMILLES, COULEURS, pionSvg, hexDe } from './pions.js';
 import { marquerTour } from './tour-joueur.js';
 import { construirePlateau, directions, place, CENTRE, COL, LIG } from './hjp-plateau.js';
 import { creerDe } from './hjp-de.js';
+import { son } from './sons-jeux.js';
 import { rosace } from './hjp-rosace.js';
 import { TEMPS_QUESTION, TEMPS_RAPIDE, signalerMinuteur } from './hjp-minuteur.js';
 
@@ -238,7 +239,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     el.classList.toggle('a-toi', i === qui);
   }
   async function sauter(i) {
-    placer(i);
+    placer(i); son('pas');
     if (modeCalme()) { await attendreMs(60); return; }
     const el = elPions[i]; el.classList.remove('saute'); void el.offsetWidth; el.classList.add('saute');
     await attendreMs(330);
@@ -334,6 +335,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
       }
     } finally { clearInterval(horloge); }
     if (depasse && moi) depassesIci++;
+    son(juste ? 'juste' : 'faux');
     if (q.choix) resultats.push({ qui, q, juste });
     return { juste, depasse, q, retour, choisi };
   }

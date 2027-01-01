@@ -213,12 +213,13 @@ const calme = () => document.documentElement.dataset.calme === 'oui';
 // Un son court du site (bâtiment acheté, jeu…), au volume choisi par l'élève ; la musique baisse pendant ce temps.
 // Rien si l'élève a décoché « Sons », ou en mode calme. bruiter(ctx, sortie) → fabrique le son.
 // Toute nouvelle animation sonore passe par ici : elle obéit alors à la case « Sons ».
-export function jouerSon(bruiter, duree) {
+// baisserMusique : false pour les sons très courts des jeux (sinon la musique monterait et descendrait sans arrêt).
+export function jouerSon(bruiter, duree, { baisserMusique = true } = {}) {
   if (!pref.sons || !(pref.volume > 0) || calme()) return null;
   try {
     preparer(); if (ctx.state === 'suspended') ctx.resume();
     const sortie = ctx.createGain(); sortie.gain.value = Math.min(1, pref.volume * 1.8); sortie.connect(ctx.destination);
-    const musique = v => { if (minuteur) maitre.gain.setTargetAtTime(v, ctx.currentTime, 0.25); };
+    const musique = v => { if (minuteur && baisserMusique) maitre.gain.setTargetAtTime(v, ctx.currentTime, 0.25); };
     musique(pref.volume * 0.35);
     const couper = () => { if (!sonsEnCours.delete(couper)) return; sortie.disconnect(); musique(pref.volume); setTimeout(reposer, 1200); };
     couper.volume = () => sortie.gain.setTargetAtTime(Math.min(1, pref.volume * 1.8), ctx.currentTime, 0.05);

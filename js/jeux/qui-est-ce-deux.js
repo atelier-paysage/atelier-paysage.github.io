@@ -9,6 +9,7 @@ import { h, vider } from '../dom.js';
 import { sha256 } from '../en-commun.js';
 import { comprendre } from './qui-est-ce.js';
 import { marquerTour } from './tour-joueur.js';
+import { son } from './sons-jeux.js';
 
 const MANCHES = 3;
 
@@ -51,7 +52,7 @@ export function jouerADeux(zone, { paquets, joueurs, fin, table, categorie }) {
     const grille = h('div', { class: ['grille-qui', `paquet-${paquet.id}`] }, paquet.cartes.map(c => h('div', { class: 'case-qui' },
       h('button', { type: 'button', class: ['carte-qui', c.image && 'avec-photo', retournees.has(c.nom) && 'retournee', proposer && 'proposable'], disabled: finie,
         'aria-pressed': String(retournees.has(c.nom)), 'aria-label': retournees.has(c.nom) ? `${c.nom} (retournée)` : c.nom,
-        onclick: () => { if (proposer) { proposer = false; table.coup({ type: 'propose', joueur: moi, manche, nom: c.nom }); } else { retournees.has(c.nom) ? retournees.delete(c.nom) : retournees.add(c.nom); dessiner(); } } },
+        onclick: () => { if (proposer) { proposer = false; table.coup({ type: 'propose', joueur: moi, manche, nom: c.nom }); } else { son('carte'); retournees.has(c.nom) ? retournees.delete(c.nom) : retournees.add(c.nom); dessiner(); } } },
         c.image ? h('img', { class: 'photo-qui', src: c.image, alt: '', loading: 'lazy', draggable: 'false' }) : h('span', { class: 'icone-qui', 'aria-hidden': 'true' }, c.icone),
         h('span', { class: 'nom-qui' }, c.nom.replace(/\s*\(.*\)$/, ''))))));
     const champ = h('input', { type: 'text', class: 'champ-question', placeholder: 'Ex. : Est-ce un arbre ?', 'aria-label': 'Ta question', autocomplete: 'off', disabled: !aMoi });
@@ -108,6 +109,7 @@ export function jouerADeux(zone, { paquets, joueurs, fin, table, categorie }) {
     }
     if (c.type === 'reponse' && enAttente && c.joueur !== enAttente.joueur) {
       const demandeur = enAttente.joueur;
+      son('petit');
       historique.unshift(`${joueurs[demandeur]} : ${enAttente.texte} → ${c.oui ? 'OUI' : 'NON'}`);
       // Aide : si la question est reconnue, les cartes qui ne correspondent plus se retournent toutes seules pour celui qui a demandé.
       if (demandeur === moi) {
@@ -119,6 +121,7 @@ export function jouerADeux(zone, { paquets, joueurs, fin, table, categorie }) {
     }
     if (c.type === 'propose' && c.joueur === qui && !finie && !enAttente) {
       const juste = (await empreinteDe(1 - c.joueur, c.nom)) === secrets[1 - c.joueur];
+      son(juste ? 'juste' : 'faux');
       if (juste) {
         finie = true;
         const gain = Math.max(2, 10 - questions[c.joueur]);

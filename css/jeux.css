@@ -613,3 +613,13 @@ html[data-calme="oui"] .tour-a-plusieurs, html[data-calme="oui"] .badge-tour, ht
 
 /* Un bouton caché reste caché (« Question suivante » avant la réponse : la règle .bouton l’affichait quand même). */
 .bouton[hidden] { display: none; }
+
+/* Idée 335 (01/01/2027) : la petite page « Lancement de la partie », par-dessus le jeu. */
+.lancement-partie { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(20, 35, 18, .45); cursor: pointer; animation: lancement-vient .25s ease-out; transition: opacity .25s; }
+.lancement-partie.s-efface { opacity: 0; pointer-events: none; }
+.lancement-partie > div { display: grid; gap: 6px; text-align: center; padding: 24px 44px; border-radius: 18px; background: #fff; color: #1f2a1f; border: 4px solid var(--couleur-joueur); box-shadow: 0 8px 30px rgba(0, 0, 0, .3); }
+.lancement-partie small { font-size: 1.15rem; color: #445; }
+.lancement-partie b { font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.15; color: var(--couleur-joueur); }
+.lancement-partie span { font-size: 1.2rem; }
+@keyframes lancement-vient { from { opacity: 0; } }
+html[data-calme="oui"] .lancement-partie { animation: none; transition: none; }

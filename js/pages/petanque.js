@@ -30,11 +30,16 @@ import * as salon from '../jeux/salon.js';
 import { bilanRecord, recordMemory } from '../jeux/record-memory.js';
 import { rangApresPartie, texteRang } from '../jeux/rang-memory.js';
 import { feuArtifice } from '../jeux/memory-fete.js';
+import { son } from '../jeux/sons-jeux.js';
+import { annoncerLancement } from '../jeux/lancement.js';
 import { avecNiveauxCartes, choixNiveauCartes, niveauCartes, NIVEAU_CARTES_DEFAUT } from '../jeux/niveaux-cartes.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
 import { lireTexte, arreterLecture, voixDisponible } from '../cours/voix.js';
 
 const MAX_JOUEURS = 8;
+// Les jeux qui commencent tout de suite : la petite page « Lancement de la partie » s'affiche devant (idée 335). Le Memory
+// l'affiche lui-même, une fois ses cartes prêtes ; les autres commencent par un choix (nombre de manches, pions…).
+const LANCEMENT_DIRECT = ['duel', 'pendu', 'course', 'haie'];
 
 const VISITE_JEUX = [
   { icone: '🎯', titre: 'Le terrain de pétanque', texte: 'Ici, tu révises en jouant : seul, ou jusqu’à 8 camarades.' },
@@ -124,6 +129,7 @@ export async function afficher(main, params = []) {
   function revoir() {
     const liste = questionsARevoir(moi).slice(0, MAX_REVISION);
     if (!liste.length) return accueil();
+    son('lancement');
     partie({ jeu: 'duel', mode: 'solo', revision: true, categorie: cats[0]?.id, chapitres: [], titre: 'Mes questions ratées', joueurs: [moi],
       graine: Math.floor(Math.random() * 2 ** 31), paquet: { paires: [], questions: liste.map(({ question, choix, bonne, explication, cle }) => ({ question, choix, bonne, explication, ...(cle ? { cle } : {}) })) } });
   }
@@ -416,7 +422,7 @@ export async function afficher(main, params = []) {
     const jeu = JEUX[memo.jeu];
     const regles = ((enLigne?.formule ?? memo.formule) === 'eclair' && jeu.reglesEclair) || jeu.regles;
     const texteOral = `${jeu.nom}. ${regles.join(' ')}`;
-    const lancer = async () => { arreterLecture(); partie(enLigne ?? { ...(await reglagesPartie(cat)), joueurs }); };
+    const lancer = async () => { arreterLecture(); son('lancement'); partie(enLigne ?? { ...(await reglagesPartie(cat)), joueurs }); };
     vider(main,
       h('button', { type: 'button', class: 'retour lien', onclick: () => { arreterLecture(); if (enLigne) accueil(); else reglerJeu(); } }, '← Retour'),
       h('section', { class: 'carte regles-jeu' },
@@ -456,9 +462,10 @@ export async function afficher(main, params = []) {
     const options = r.jeu === 'memory' ? { nbPaires: r.nbPaires ?? (joueurs.length > 4 ? 10 : joueurs.length > 2 ? 8 : 6) } : r.jeu === 'trivial' ? { formule: r.formule ?? 'classique' } : r.jeu === 'duel' ? { parJoueur: r.revision ? r.paquet.questions.length : joueurs.length > 4 ? 3 : joueurs.length > 2 ? 4 : 5 } : {};
     const contexte = { paires: Math.min(options.nbPaires ?? 0, r.paquet.paires.length), questions: (options.parJoueur ?? 5) * joueurs.length };
     const idPartie = enLigne ? `partie-${r.code}-${r.graine}` : null;
-    const finir = (scores, infos = {}) => { table.fermer(); effacerTour(zone); (coop ? resultatCoop : resultat)(r, cat, joueurs, scores, infos, contexte, idPartie); };
+    const finir = (scores, infos = {}) => { table.fermer(); son('fin'); effacerTour(zone); (coop ? resultatCoop : resultat)(r, cat, joueurs, scores, infos, contexte, idPartie); };
     jeu.module.jouer(zone, { paquet: r.paquet, joueurs: joueurs.map(nomAffiche), table, ...options, ...(coop ? optionsDuNiveau(r.jeu, r.niveau) : {}), coop, solo: r.mode === 'solo', categorie: cat.id, chapitres: r.chapitres, fin: finir,
       niveaux: niveauxDeLaPartie(r, joueurs, cat) });
+    if (LANCEMENT_DIRECT.includes(r.jeu) && !zone.querySelector(':scope > p.carte')) annoncerLancement(zone, { joueurs: joueurs.map(nomAffiche), qui: 0, table });
     table.demarrer();
   }
 
@@ -467,7 +474,7 @@ export async function afficher(main, params = []) {
   const noter = (action, joueurs, id) => D.noterAction(id ? { ...action, id } : action, { codes: id ? [moi] : joueurs });
   const boutonsFin = r => h('div', { class: 'actions-village' },
     r.revision ? (questionsARevoir(moi).length ? h('button', { type: 'button', class: 'bouton principal', onclick: () => revoir() }, '🔁 Revoir les questions qui restent') : null)
-      : r.code ? null : h('button', { type: 'button', class: 'bouton principal', onclick: async () => partie({ ...r, graine: Math.floor(Math.random() * 2 ** 31) }) }, '🔁 Rejouer'),
+      : r.code ? null : h('button', { type: 'button', class: 'bouton principal', onclick: async () => { son('lancement'); partie({ ...r, graine: Math.floor(Math.random() * 2 ** 31) }); } }, '🔁 Rejouer'),
     r.code && r.hote === moi ? h('button', { type: 'button', class: 'bouton principal', onclick: () => salon.rejouer(r.code).catch(() => null) }, '🔁 Rejouer (même partie en ligne)') : null,
     r.code && r.hote !== moi ? h('p', { class: 'doux petit' }, `Pour rejouer, ${nomAffiche(r.hote)} relance la partie.`) : null,
     h('button', { type: 'button', class: 'bouton secondaire', onclick: () => { salon.arreterAttente(); accueil(); } }, 'Choisir un autre jeu'),

@@ -10,6 +10,7 @@
 //     couleur (fond en dégradé, cartes nuancées, bordures, boutons), calculé à partir de sa couleur ; version jour et nuit.
 // Seul : rien de tout cela. Le mode calme garde les couleurs mais coupe les mouvements.
 import { h } from '../dom.js';
+import { son } from './sons-jeux.js';
 import { modeNuit } from '../affichage.js';
 
 export const COULEURS_JOUEURS = ['#e63946', '#1d4ed8', '#f59e0b', '#059669', '#7c3aed', '#db2777', '#0891b2', '#65a30d'];
@@ -81,6 +82,7 @@ function annoncerTour(zone, nom, couleur) {
   const el = h('div', { class: 'annonce-tour', style: `--couleur-joueur:${couleur}`, 'aria-hidden': 'true', onclick: () => el.remove() },
     h('div', {}, h('small', {}, 'Au tour de'), h('b', {}, nom)));
   zone.append(el);
+  son('tour');
   setTimeout(() => el.remove(), 1700);
 }
 

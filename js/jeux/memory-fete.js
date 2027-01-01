@@ -7,6 +7,7 @@
 // En mode calme (🧘), ni confettis ni animation des points.
 import { h } from '../dom.js';
 import { modeCalme } from '../affichage.js';
+import { sonFeu } from './sons-jeux.js';
 
 const COULEURS = ['#ff4d6d', '#ffb703', '#06d6a0', '#118ab2', '#8338ec', '#fb5607', '#ffd60a', '#3a86ff'];
 const MEDAILLES = ['🥇', '🥈', '🥉'];
@@ -96,8 +97,10 @@ export function feuArtifice(conteneur = null, salves = 3, { court = false } = {}
   const zone = h('div', { class: ['mem-confettis', !conteneur && 'feu-page'], 'aria-hidden': 'true' });
   (conteneur?.isConnected ? conteneur : document.body).append(zone);
   const L = zone.clientWidth || innerWidth, H = zone.clientHeight || innerHeight;
+  const eclats = [];   // le moment de chaque éclat, pour son petit bruit
   for (let s = 0; s < salves; s++) {
     const x = L * (0.18 + Math.random() * 0.64), y = H * (0.18 + Math.random() * 0.3), depart = (s * 380 + Math.random() * 150) * vitesse;
+    eclats.push(depart + 630 * vitesse);
     const couleur = COULEURS[(s * 3 + Math.floor(Math.random() * 3)) % COULEURS.length], couleur2 = COULEURS[(s * 5 + 2) % COULEURS.length];
     const fusee = h('i', { style: `left:${x}px;top:${H}px;width:8px;height:22px;border-radius:4px;background:${couleur};box-shadow:0 0 8px ${couleur}` });
     zone.append(fusee);
@@ -120,6 +123,7 @@ export function feuArtifice(conteneur = null, salves = 3, { court = false } = {}
       ], { duration: (1300 + Math.random() * 400) * vitesse, delay: depart + 640 * vitesse, easing: 'cubic-bezier(.15,.8,.35,1)', fill: 'forwards' });
     }
   }
+  const couperSon = sonFeu(eclats, 600 * vitesse);
   const fin = setTimeout(() => zone.remove(), (salves * 380 + 2600) * vitesse);
-  return () => { clearTimeout(fin); zone.remove(); };
+  return () => { clearTimeout(fin); zone.remove(); couperSon?.(); };
 }

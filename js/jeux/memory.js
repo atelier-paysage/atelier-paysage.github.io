@@ -22,6 +22,8 @@ import { creerPartie, auTourDe, repondre, disposition, repereCarte } from './mem
 import { construireCartes, photosVegetaux, titresZones } from './memory-cartes.js';
 import { dosDuModule } from './memory-dos.js';
 import { confettis, feuArtifice, lignesScores, tableauScores, top3 } from './memory-fete.js';
+import { son } from './sons-jeux.js';
+import { annoncerLancement } from './lancement.js';
 import { nomAffiche } from '../pseudo.js';
 import { niveauCartes, texteCarte } from './niveaux-cartes.js';
 
@@ -52,6 +54,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   let bloque = true;   // une annonce est affichée sur CET ordinateur
   const montrer = (contenu, enBas = false) => { vider(calque, contenu); calque.classList.toggle('bas', enBas); calque.hidden = false; bloque = !enBas; };
   const cacher = () => { calque.hidden = true; bloque = false; };
+  const effacer = () => { son('disparait'); cacher(); };   // l'élève ferme l'annonce : petit son (idée 335)
 
   // Le tableau des scores, comme dans l'Atelier : celui qui vient de marquer voit ses points monter et sa ligne remonter.
   const scores = () => { const d = dernier; dernier = null; const apres = lignesScores(partie.joueurs); return tableauScores(d?.avant ?? apres, apres, d?.cle ?? null, moiNom); };
@@ -106,7 +109,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
       h('div', { class: 'mem-au-tour' }, toi ? 'À toi de jouer !' : 'Au tour de'),
       toi ? null : h('div', { class: 'mem-qui', style: `color:${couleurDe(indexDe(qui()))}` }, qui().titre),
       scores(),
-      h('button', { type: 'button', class: 'bouton principal', onclick: cacher }, 'C’est parti !')));
+      h('button', { type: 'button', class: 'bouton principal', onclick: effacer }, 'C’est parti !')));
     calque.querySelector('.principal')?.focus();
   }
 
@@ -127,6 +130,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
       const carte = cartes[c.k];
       if (!carte || enQuestion || carte.trouvee || ouvertes.includes(c.k) || (ouvertes.length === 1 && cartes[ouvertes[0]].genre === carte.genre)) return;
       etape++;
+      son('carte');
       elements[c.k].classList.add('ouverte'); elements[c.k].setAttribute('aria-label', carte.genre === 'id' ? (t => t.titre ?? t.latin)(texteCarte(carte, niveauVu() ?? 'facile')) : carte.texte ?? carte.alt);
       ouvertes.push(c.k);
       if (ouvertes.length < 2) return;
@@ -144,15 +148,16 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
       if (r.trouvee) {
         paire.forEach(j => { cartes[j].trouvee = true; elements[j].classList.remove('ouverte'); elements[j].classList.add('trouvee'); });
         trouvees++;
-        if (seul) arreterFeu = feuArtifice(conteneur, 2, { court: true }); else confettis(conteneur);
+        if (seul) arreterFeu = feuArtifice(conteneur, 2, { court: true }); else { confettis(conteneur); son('juste'); }
         if (trouvees === nb) return terminer();
         if (seul) { annonce(`🎆 Bravo, c'est la bonne paire ! +${r.points} points`); return; }
         dessinerBandeau();
         montrer(h('div', { class: 'mem-annonce' }, h('div', { class: 'mem-resultat juste bravo' }, `🎉 Paire juste : +${r.points} points !`),
-          h('div', {}, nomTour() === 'toi' ? 'Tu rejoues.' : `${avant} rejoue.`), scores(), h('button', { type: 'button', class: 'bouton principal', onclick: cacher }, 'Continuer')));
+          h('div', {}, nomTour() === 'toi' ? 'Tu rejoues.' : `${avant} rejoue.`), scores(), h('button', { type: 'button', class: 'bouton principal', onclick: effacer }, 'Continuer')));
         calque.querySelector('.principal')?.focus();
       } else {
         paire.forEach(j => { elements[j].classList.remove('ouverte'); elements[j].setAttribute('aria-label', 'Carte cachée'); });
+        son(c.dit ? 'faux' : 'carte');
         // Seul, « Ce n'est pas ça » : la paire se referme SANS message (pas de correction, demande d'Anthony du 13/12/2026).
         annonce(c.dit ? `${seul ? 'Ce n’est pas la bonne paire' : 'Paire fausse'} : −1 point.` : null, 'faux');
       }
@@ -172,6 +177,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
 
   function terminer() {
     finie = true;
+    arreterFeu?.();
     cacher();
     dessinerBandeau('Toutes les paires sont trouvées !');
     if (document.fullscreenElement === conteneur) document.exitFullscreen().catch(() => {});
@@ -219,7 +225,8 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
     observateur.observe(grilleG); observateur.observe(grilleD);
     ajuster();
     pret = true;
-    if (seul) { bloque = false; dessinerBandeau('Trouve toutes les paires : une carte à gauche, une carte à droite.'); } else annonce();
+    dessinerBandeau(seul ? 'Trouve toutes les paires : une carte à gauche, une carte à droite.' : '');
+    annoncerLancement(conteneur, { joueurs, qui: indexDe(qui()), table, quandParti: () => { bloque = false; } });
     while (enAttente.length) appliquer(enAttente.shift());
   }
 

@@ -10,6 +10,7 @@
 import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
 import { marquerTour } from './tour-joueur.js';
+import { son } from './sons-jeux.js';
 
 const normal = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
 const ALPHABET = 'AZERTYUIOPQSDFGHJKLMWXCVBN'.split('');      // dans l'ordre du clavier, plus facile à repérer
@@ -86,6 +87,7 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
       [...cible].forEach(c => essayees.add(c)); montrer();
       for (const b of clavier.children) b.disabled = true;
       aQui.textContent = '';
+      son(trouve ? 'juste' : 'faux');
       message.textContent = trouve ? `Bravo ${joueurs[tour]} ! « ${mot} » (+3)` : `Le mot était « ${mot} ».`;
       suivant.hidden = false; if (!table.enLigne || table.peutJouer(tour)) suivant.focus();
       tour = (tour + 1) % joueurs.length;
@@ -99,10 +101,12 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
       if (nb) {
         scores[tour] += nb; touche.classList.add('bonne');
         if ([...cible].every(c => !/[A-Z]/.test(c) || essayees.has(c))) { scores[tour] += 3; trouves++; montrer(); finir(true); return; }
+        son('petit');
         message.textContent = joueurs.length > 1 ? `Oui ! ${joueurs[tour]} rejoue.` : 'Oui !';
       } else {
         erreurs++; touche.classList.add('fausse'); faireTomber();
         if (erreurs >= MAX_ERREURS) { montrer(); finir(false); return; }
+        son('feuille');
         tour = (tour + 1) % joueurs.length;
         message.textContent = joueurs.length > 1 ? `Non… à ${joueurs[tour]} de jouer.` : 'Non… une touffe de feuilles tombe.';
       }

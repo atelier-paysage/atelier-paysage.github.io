@@ -8,6 +8,7 @@
 import { h, vider } from '../dom.js';
 import { creerTable } from './table.js';
 import { marquerTour } from './tour-joueur.js';
+import { son } from './sons-jeux.js';
 
 const normal = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[’']/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(le|la|les|l|un|une) /, '');
@@ -79,6 +80,7 @@ export function jouer(zone, { paquet, joueurs, fin, table = creerTable({ joueurs
       champ.value = c.texte; champ.disabled = true;
       zone.querySelectorAll('.ligne-mot-juste button, .question-duel > .bouton.secondaire').forEach(b => { b.disabled = true; });
       const juste = normal(c.texte) === normal(propre);
+      son(juste ? 'juste' : 'faux');
       const suite = zone.querySelector('.suite-mot-juste');
       const boutonSuite = texte => h('button', { type: 'button', class: 'bouton principal', onclick: () => table.coup({ type: 'suivant', k, essai }) }, texte);
       if (juste) {
