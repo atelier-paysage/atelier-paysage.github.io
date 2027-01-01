@@ -1,0 +1,133 @@
+/* L'écran de jeu du Memory : « Le grand face-à-face » en aplats du site (idée 337, choix d'Anthony du 01/01/2027).
+   Petites cartes sur les côtés, les deux cartes retournées en grand au milieu, la question dessous, le jardin et son
+   personnage en bas. Les tailles (--lp, --hp, --lg, --hg, --scene, --colonnes) sont calculées par memory.js.
+   Les annonces, le tableau des scores et les confettis sont dans jeux.css. */
+.mem-jeu { --vert-mem: #3f7a3c; --rouge-mem: #b43c1c; position: relative; display: flex; flex-direction: column; gap: 8px; min-height: max(440px, calc(100dvh - 200px)); padding: 8px 10px;
+  box-sizing: border-box; border-radius: 14px; overflow: hidden; color: #26402b; background: #cfeaf6 var(--mem-decor) center bottom / cover no-repeat; }
+.mem-jeu:fullscreen { min-height: 100vh; border-radius: 0; overflow: auto; }
+html[data-nuit="oui"] .mem-jeu { filter: brightness(.82) saturate(.9); }
+
+/* Le bandeau : les joueurs, à qui le tour, le nombre de paires. */
+.mem-bandeau { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 44px 6px 10px; border-radius: 22px; background: #fff; }
+.mem-jeu:fullscreen .mem-bandeau { padding-right: 10px; }
+.mem-compte { margin-left: auto; font-weight: 600; }
+.mem-joueur { padding: 4px 12px; border-radius: 99px; border: 2px solid var(--couleur-joueur, #3f7a3c); background: #fff; color: #26402b; font-weight: 700; font-size: .95rem; }
+.mem-joueur.mem-tour { background: var(--couleur-joueur); color: #fff; }
+.mem-point { display: inline-block; width: .7em; height: .7em; margin-right: 6px; border-radius: 50%; background: var(--couleur-joueur, #3f7a3c); vertical-align: middle; }
+.mem-joueur.mem-tour .mem-point { background: #fff; }
+.mem-coups-seul { padding: 2px 14px; border-radius: 99px; border: 2px solid #e0a43a; background: #fff3d6; color: #6b3d00; font-size: 1.15rem; }
+.mem-coups-seul b { font-size: 1.4rem; }
+.mem-badge-tour { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 10px; margin: 0 auto; padding: 3px 16px 5px; border-radius: 99px; background: var(--couleur-joueur); color: #fff; line-height: 1.25;
+  animation: mem-badge-saute 1.6s ease-in-out infinite; }
+.mem-badge-tour[hidden] { display: none; }
+.mem-badge-tour b { font-size: 1.1rem; }
+.mem-badge-tour span { font-size: .9rem; }
+.mem-badge-tour ~ .mem-compte { margin-left: 0; }
+@keyframes mem-badge-saute { 50% { transform: translateY(-2px) scale(1.03); } }
+/* À plusieurs : le tour de l'écran prend la couleur du joueur. */
+.mem-jeu.mem-a-plusieurs::after { content: ''; position: absolute; inset: 0; z-index: 4; border: 6px solid var(--couleur-tour); border-radius: inherit; pointer-events: none; transition: border-color .5s; }
+.mem-jeu.mem-a-plusieurs { padding: 14px; }
+
+/* Côté | milieu | côté. */
+.mem-zones { position: relative; flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
+.mem-zone { display: flex; flex-direction: column; padding: 8px 14px 12px; border-radius: 16px; background: rgba(255, 255, 255, .7); }
+.mem-zone h3 { margin: 0 0 8px; text-align: center; font-size: 1rem; line-height: 1.2; }
+.mem-titre-zone { display: inline-block; padding: 3px 16px 5px; border-radius: 99px; color: #fff; font-weight: 700; background: var(--vert-mem); }
+.mem-zone.photo .mem-titre-zone { background: var(--rouge-mem); }
+.mem-grille { flex: 1; display: grid; grid-template-columns: repeat(var(--colonnes, 3), var(--lp, 90px)); grid-auto-rows: var(--hp, 127px); gap: 8px; justify-content: center; align-content: center; }
+
+/* Une petite carte : le dos, la face (montrée quand la paire est trouvée), la place vide (carte partie au milieu). */
+.mem-carte { --l: var(--lp, 90px); position: relative; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; perspective: 900px; font: inherit; color: inherit; }
+.mem-carte.identification, .mem-grande.identification { --cote: var(--vert-mem); }
+.mem-carte.photo, .mem-grande.photo { --cote: var(--rouge-mem); }
+.mem-carte:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.mem-dos, .mem-carte > .mem-face { position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; border-radius: 10px; border: max(2px, calc(var(--l) * .035)) solid var(--cote); background: #fff; backface-visibility: hidden; transition: transform .45s; box-shadow: 0 3px 0 rgba(38, 64, 43, .22); }
+.mem-dos { display: flex; align-items: center; justify-content: center; font-size: calc(var(--l) * .3); }
+.mem-dos:not(.motif) { background: #5f9f4d; }
+.mem-dos.motif { background: #fff center / cover no-repeat; }
+.mem-carte:not(.ouverte):not(.trouvee):hover .mem-dos { transform: translateY(-3px); }
+.mem-repere { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); min-width: 1.75em; height: 1.75em; padding: 0 .25em; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 99px;
+  border: 2px solid var(--cote); background: #fff; color: var(--cote); font-weight: 700; font-size: max(11px, calc(var(--l) * .135)); }
+.mem-face { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #fff; color: #22382a; }
+.mem-carte > .mem-face { transform: rotateY(180deg); padding: 3%; }
+.mem-carte.trouvee .mem-dos { transform: rotateY(180deg); }
+.mem-carte.trouvee > .mem-face { transform: none; border-color: #2f8a3c; }
+.mem-carte.trouvee { cursor: default; }
+.mem-face.identification b { font-size: calc(var(--l) * var(--t-nom, .15)); line-height: 1.1; }
+.mem-face.identification i { margin-top: .3em; font-size: calc(var(--l) * var(--t-latin, .12)); line-height: 1.2; }
+.mem-face.identification .latin-seul { font-style: italic; font-size: calc(var(--l) * var(--t-latin, .12) * 1.2); }
+.mem-face.definition { font-size: max(9px, calc(var(--l) * var(--t-def, .1))); line-height: 1.2; }
+.mem-carte > .mem-face.definition span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; }
+.mem-petites .mem-carte > .mem-face.definition span { -webkit-line-clamp: 3; }
+.mem-face.photo { padding: 0; }
+.mem-face.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mem-coche, .mem-place { display: none; }
+.mem-carte.trouvee .mem-coche { position: absolute; right: -6px; top: -6px; z-index: 2; display: grid; place-items: center; width: max(18px, calc(var(--l) * .25)); aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 2px solid #fff; background: #2f8a3c; color: #fff; font-weight: 700; font-size: max(11px, calc(var(--l) * .15)); line-height: 1; }
+.mem-carte.ouverte > :not(.mem-place) { visibility: hidden; }
+.mem-carte.ouverte .mem-place { position: absolute; inset: 0; box-sizing: border-box; display: grid; place-items: center; border: 3px dashed var(--cote); border-radius: 10px; background: rgba(255, 255, 255, .55); color: var(--cote); font-weight: 700; font-size: calc(var(--l) * .32); }
+.mem-carte.refus { animation: mem-refus .35s; }
+@keyframes mem-refus { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* Le milieu : les deux grandes cartes, puis la bulle (consigne ou question), puis le jardin. */
+.mem-milieu { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
+.mem-duel { display: flex; justify-content: center; gap: 14px; }
+.mem-grande { --l: var(--lg, 200px); position: relative; width: var(--lg, 200px); height: var(--hg, 282px); box-sizing: border-box; overflow: hidden; border-radius: 16px; border: 5px solid var(--cote); background: #fff; box-shadow: 0 5px 0 rgba(38, 64, 43, .22); animation: mem-vient .35s ease-out; }
+.mem-grande .mem-face { position: absolute; inset: 0; padding: 30px 5% 8px; }
+.mem-grande .mem-face.definition { font-size: max(12px, calc(var(--l) * var(--t-def, .1))); }
+.mem-grande .mem-face.photo { padding: 0; }
+.mem-grande.attend { display: grid; place-items: center; padding: 12px; border-style: dashed; background: rgba(255, 255, 255, .65); color: var(--cote); box-shadow: none; animation: none; text-align: center; font-weight: 600; font-size: clamp(.95rem, calc(var(--l) * .09), 1.3rem); }
+.mem-numero { position: absolute; left: 7px; top: 7px; min-width: 1.8em; height: 1.8em; box-sizing: border-box; display: grid; place-items: center; border-radius: 99px; background: var(--cote); color: #fff; font-weight: 700; }
+@keyframes mem-vient { from { transform: scale(.6); opacity: 0; } }
+.mem-bulle { position: relative; z-index: 2; box-sizing: border-box; padding: 8px 20px 12px; border-radius: 18px; background: #fff; text-align: center; }
+.mem-consigne { padding-top: 2px; font-weight: 600; font-size: 1.1rem; }
+.mem-question-texte { font-size: 1.45rem; font-weight: 700; line-height: 1.25; }
+.mem-question p { margin: 4px 0 0; }
+.mem-boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
+.mem-boutons .bouton { min-width: 110px; border: 0; border-radius: 99px; color: #fff; font-size: 1.15rem; }
+.mem-boutons .bouton.principal { background: var(--vert-mem); box-shadow: 0 3px 0 #285426; }
+.mem-boutons .bouton.secondaire { background: var(--rouge-mem); box-shadow: 0 3px 0 #7d2710; }
+/* Le bas : la bulle, le personnage (grand, au premier plan) et la brouette. Milieu large : tout sur une ligne, la bulle
+   au centre, le personnage à sa droite ; milieu étroit : le personnage dessous. */
+.mem-bas { position: relative; flex: 1; align-self: stretch; display: grid; grid-template-columns: 1fr auto 1fr; gap: 0 8px; container-type: inline-size; }
+.mem-bulle { grid-area: 1 / 1 / 2 / 4; align-self: start; justify-self: center; }
+.mem-bas svg { display: block; width: 100%; height: 100%; }
+.mem-personnage { position: absolute; bottom: -8px; left: 50%; height: var(--scene, 150px); aspect-ratio: 92 / 128; transform: translateX(-20%); }
+.mem-brouette { position: absolute; bottom: 0; right: 56%; height: calc(var(--scene, 150px) * .6); aspect-ratio: 150 / 112; }
+
+.mem-a-cote .mem-personnage { left: auto; right: 0; transform: none; }
+.mem-a-cote .mem-brouette { right: auto; left: 0; }
+.mem-a-cote .mem-bulle::after { content: ''; position: absolute; left: 100%; top: 45%; margin-left: -2px; border: 9px solid transparent; border-left: 14px solid #fff; }
+@container (max-width: 540px) { .mem-a-cote .mem-bulle { justify-self: start; } .mem-a-cote .mem-brouette { display: none; } }
+.mem-personnage.joie svg { animation: mem-joie .5s ease-in-out 2; }
+@keyframes mem-joie { 50% { transform: translateY(-12px); } }
+
+/* Téléphone ou tablette debout : tout l'un sous l'autre, le milieu entre les noms et les photos. */
+.mem-debout .mem-zones { display: flex; flex-direction: column; gap: 8px; }
+.mem-debout .mem-milieu, .mem-debout .mem-bas { display: contents; }
+.mem-debout .mem-zone { padding: 5px 4px 9px; }
+.mem-debout .mem-zone h3 { margin-bottom: 5px; }
+.mem-debout .mem-grille { flex: none; gap: 6px; }
+.mem-debout .mem-zone.identification { order: 1; } .mem-debout .mem-duel { order: 2; } .mem-debout .mem-bulle { order: 3; align-self: center; }
+.mem-debout .mem-zone.photo { order: 4; }
+.mem-debout .mem-zones { padding-bottom: calc(var(--scene) - 4px); }
+.mem-debout .mem-numero { left: 4px; top: 4px; font-size: .8rem; }
+.mem-debout .mem-boutons { flex-wrap: nowrap; gap: 10px; }
+.mem-debout .mem-boutons .bouton { min-width: 105px; padding-inline: 14px; font-size: 1.05rem; }
+.mem-debout .mem-question-texte { font-size: 1.25rem; }
+.mem-debout .mem-bandeau { gap: 5px 8px; padding: 5px 40px 6px 8px; border-radius: 16px; }
+.mem-debout .mem-bandeau .bouton { min-width: 0; min-height: 0; padding: 3px 9px; }
+.mem-debout .mem-coups-seul { padding: 0 10px; font-size: .95rem; } .mem-debout .mem-coups-seul b { font-size: 1.15rem; }
+.mem-debout .mem-mot-plein { display: none; }
+.mem-debout .mem-joueur { padding: 2px 9px; font-size: .88rem; }
+.mem-debout .mem-compte { margin-left: auto; font-size: .85rem; }
+.mem-debout .mem-badge-tour { order: 5; margin: 0; padding: 2px 12px 4px; }
+.mem-debout .mem-badge-tour b { font-size: 1rem; }
+.mem-debout .mem-calque { position: fixed; z-index: 50; border-radius: 0; }
+.mem-debout .mem-annonce { padding: 16px; }
+.mem-debout .mem-top3 { display: none; }   /* les scores sont déjà à côté des prénoms */
+.mem-petites .mem-carte .mem-face i { display: none; }   /* nom latin trop petit ici : il se lit sur la grande carte */
+.mem-petites .mem-carte .mem-face.identification b { font-size: max(8px, calc(var(--l) * var(--t-nom, .15))); }
+
+/* Mode calme : aucun mouvement. */
+html[data-calme="oui"] .mem-jeu :is(.mem-badge-tour, .mem-grande, .mem-carte, .mem-personnage svg) { animation: none; }
+html[data-calme="oui"] .mem-jeu :is(.mem-dos, .mem-face) { transition: none; }

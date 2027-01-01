@@ -277,11 +277,11 @@ export async function afficher(main, params = []) {
       etapes.push(etape('chapitres', jeu.chapitres ? `Quels chapitres ? (${mini} à ${maxi})` : 'Quels chapitres ?', liste));
     }
     const chapitresOkAvant = moduleOk && (jeu.sansChapitre || memo.chapitres.length >= mini);
-    // Memory : COMBIEN DE PAIRES ? de 1 au maximum possible avec les chapitres choisis ; 8 à 10 conseillé ; rien de
+    // Memory : COMBIEN DE PAIRES ? de 1 à 12 au plus (Anthony, 01/01/2027), ou moins si les chapitres ont moins de cartes ; 8 à 10 conseillé ; rien de
     // présélectionné (Anthony, 13/12/2026).
     let pairesOk = true;
     if (chapitresOkAvant && memo.jeu === 'memory') {
-      const max = (await cartesDuChoix(cat)).paires.length;
+      const max = Math.min(12, (await cartesDuChoix(cat)).paires.length);
       if (memo.nbPaires > max) memo.nbPaires = null;
       pairesOk = !!memo.nbPaires;
       const conseil = n => n >= 8 && n <= 10;

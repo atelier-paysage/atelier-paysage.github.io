@@ -1,3 +1,4 @@
+@import url("memory.css");   /* l’écran de jeu du Memory (idée 337) */
 /* Le terrain de pétanque : choix du jeu, classement, memory, duel de questions. */
 .onglets-categories, .modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
 .onglet { padding: 8px 14px; border-radius: 99px; border: 2px solid var(--trait); background: var(--surface); color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; }
@@ -28,7 +29,6 @@ main:has(.deux-colonnes) { max-width: 1100px; }
 .statut-jeu .joueur { padding: 6px 12px; border-radius: 99px; background: var(--surface-2); font: 700 .95rem ui-monospace, Consolas, monospace; border: 2px solid transparent; }
 .statut-jeu .joueur.a-toi { border-color: #c98a3a; background: var(--soleil-clair); }
 .statut-jeu .message { font-weight: 700; color: var(--vert); }
-
 
 .question-duel h3 { font-size: 1.25rem; margin: .3em 0 .8em; }
 .a-qui { margin: 0; font-weight: 700; color: #c98a3a; }
@@ -263,64 +263,20 @@ main:has(.carte.course) { max-width: 1240px; }                 /* la course : un
 /* ——— Memory, comme dans l'Atelier (idée 156, 09/12/2026) : identifications à gauche (vert sapin), photos ou
    définitions à droite (bordeaux), cartes au format A6 aussi grandes que possible (taille calculée dans memory.js) ——— */
 main:has(.mem-jeu) { max-width: 1400px; }
-.mem-jeu { position: relative; display: flex; flex-direction: column; gap: 8px; height: max(440px, calc(100dvh - 200px)); padding: 8px; box-sizing: border-box; border-radius: 14px; background: linear-gradient(135deg, #e9f1e2, #cfe0c4); color: #1f2a1f; }
-.mem-jeu:fullscreen { height: 100vh; border-radius: 0; padding: 10px 12px; }
-.mem-bandeau { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-right: 40px; }
-.mem-jeu:fullscreen .mem-bandeau { padding-right: 0; }
-.mem-compte { font-weight: 700; }
-.mem-joueur { padding: 4px 10px; border-radius: 99px; background: #fff; border: 2px solid transparent; font-weight: 700; font-size: .92rem; }
-.mem-joueur.actif { border-color: #1e4d2b; color: #1e4d2b; }
-.mem-message { font-weight: 700; color: #2f5228; }
-.mem-vide { flex: 1; }
-.mem-zones { flex: 1; min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
-.mem-zone { display: flex; flex-direction: column; min-height: 0; min-width: 0; padding: 6px 8px 8px; border: 3px solid; border-radius: 12px; background: rgba(255,255,255,.45); }
-.mem-zone h3 { margin: 0 0 4px; font-size: 1rem; }
-.mem-zone.identification { border-color: #1e4d2b; } .mem-zone.identification h3 { color: #1e4d2b; }
-.mem-zone.photo { border-color: #7b1e2b; } .mem-zone.photo h3 { color: #7b1e2b; }
-.mem-grille { flex: 1; min-height: 0; min-width: 0; display: grid; gap: 8px; justify-content: center; align-content: center; overflow: hidden; }
-.mem-carte { position: relative; border: 0; padding: 0; border-radius: 10px; background: none; cursor: pointer; perspective: 900px; font: inherit; container-type: size; }
-.mem-carte > span { position: absolute; inset: 0; border-radius: 10px; border: clamp(3px, 2.4cqw, 8px) solid; box-sizing: border-box; backface-visibility: hidden; transition: transform .45s; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
-.mem-carte.identification > span { border-color: #1e4d2b; }
-.mem-carte.photo > span { border-color: #7b1e2b; }
-.mem-dos { display: flex; align-items: center; justify-content: center; font-size: 30cqw; background: repeating-linear-gradient(45deg, #3f6b35 0 12px, #4f7d43 12px 24px); }
-.mem-dos.motif { background: #fff center / cover no-repeat; }
-.mem-face { transform: rotateY(180deg); background: #fff; color: #1f2a1f; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqh; padding: 7cqw; text-align: center; }
-.mem-face.identification b { font-size: clamp(11px, 11cqw, 40px); line-height: 1.15; }
-.mem-face.identification i { font-size: clamp(10px, 9cqw, 32px); }
-.mem-face.definition { font-size: clamp(10px, 8.5cqw, 28px); line-height: 1.2; }
-.mem-face.photo { padding: 0; }
-.mem-face.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.mem-carte.ouverte .mem-dos, .mem-carte.trouvee .mem-dos { transform: rotateY(180deg); }
-.mem-carte.ouverte .mem-face, .mem-carte.trouvee .mem-face { transform: rotateY(360deg); }
-.mem-carte.trouvee { cursor: default; }
-.mem-carte.trouvee .mem-face { outline: 4px solid #3f9a3d; outline-offset: -4px; }
-.mem-carte.refus { animation: mem-refus .35s; }
-@keyframes mem-refus { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-.mem-repere { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); min-width: 1.9em; height: 1.9em; padding: 0 .3em; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 99px; background: #fff; border: 2px solid; font-weight: 700; font-size: clamp(11px, 12cqw, 40px); }
-.mem-carte.identification .mem-repere { color: #1e4d2b; border-color: #1e4d2b; }
-.mem-carte.photo .mem-repere { color: #7b1e2b; border-color: #7b1e2b; }
+
 .mem-calque { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: rgba(20, 35, 18, .55); }
 .mem-calque[hidden] { display: none; }
-.mem-calque.bas { background: transparent; align-items: flex-end; padding-bottom: 18px; pointer-events: none; }
-.mem-calque.bas > * { pointer-events: auto; }
-.mem-annonce, .mem-question { background: #fff; color: #1f2a1f; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.35); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.mem-annonce { background: #fff; color: #1f2a1f; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.35); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .mem-annonce { padding: 22px 34px; min-width: min(420px, 90%); max-width: 90%; max-height: 90%; overflow: auto; box-sizing: border-box; }
-.mem-question { padding: 14px 28px; }
+
 .mem-au-tour { font-size: 1.6rem; font-weight: 700; color: #555; }
 .mem-qui { font-size: clamp(2rem, 5vw, 4rem); font-weight: 700; color: #1e4d2b; line-height: 1.1; }
 .mem-resultat { font-size: 1.5rem; font-weight: 700; color: #a12a1a; }
 .mem-resultat.juste { color: #2f7d2c; }
-.mem-question-texte { font-size: 1.7rem; font-weight: 700; }
-.mem-boutons { display: flex; gap: 14px; }
-.mem-boutons .bouton { min-width: 110px; font-size: 1.2rem; }
+
 .mem-scores { margin: 0; padding-left: 1.4em; text-align: left; columns: 2 160px; }
 .mem-scores li.moi { font-weight: 700; }
-@media (max-width: 600px) and (orientation: portrait) {
-  .mem-zones { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
-  .mem-question-texte { font-size: 1.3rem; }
-  .mem-annonce { padding: 16px; }
-  .mem-jeu { height: max(520px, calc(100dvh - 150px)); }
-}
 
 /* Idée 177 (09/12/2026) : l'accueil en tuiles, les réglages d'un jeu en gros boutons, le classement tout en bas. */
 main:has(.bloc-jeux), main:has(.reglages-jeu) { max-width: 1100px; }
@@ -369,19 +325,7 @@ main:has(.bloc-jeux), main:has(.reglages-jeu) { max-width: 1100px; }
 /* ——— Memory : la même ambiance que dans l'Atelier (idée 159 de l'Atelier, reprise sur le site le 09/12/2026) ———
    fond en dégradé qui bouge doucement, zones en verre dépoli, grands titres en pastille, bandeau blanc, top 3 doré,
    confettis et tableau des scores animé (memory-fete.js). Les cartes elles-mêmes ne changent pas. */
-@keyframes mem-fond { 0% { background-position: 0% 30%; } 100% { background-position: 100% 70%; } }
-.mem-jeu { background: linear-gradient(125deg, #ff9a8b 0%, #ff6a88 22%, #c86dd7 45%, #5b8cff 70%, #2ec5b6 100%); background-size: 300% 300%;
-  animation: mem-fond 24s ease-in-out infinite alternate; overflow: hidden; }
-html[data-calme="oui"] .mem-jeu { animation: none; background-position: 40% 50%; }
-html[data-nuit="oui"] .mem-jeu { filter: brightness(.82) saturate(.9); }
-.mem-bandeau { background: rgba(255,255,255,.9); border-radius: 14px; padding: 6px 12px; padding-right: 44px; box-shadow: 0 4px 14px rgba(40, 20, 80, .2); }
-.mem-jeu:fullscreen .mem-bandeau { padding-right: 12px; }
-.mem-zone { background: rgba(255,255,255,.28); backdrop-filter: blur(2px); box-shadow: 0 6px 22px rgba(40, 20, 80, .25); }
-.mem-zone h3 { margin: 0 0 6px; text-align: center; }
-.mem-titre-zone { display: inline-block; padding: 4px 22px; border-radius: 999px; color: #fff; font-weight: 800; font-size: clamp(1rem, 2vw, 1.6rem);
-  letter-spacing: .02em; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
-.mem-zone.identification .mem-titre-zone { background: linear-gradient(135deg, #2f7a45, #1e4d2b); }
-.mem-zone.photo .mem-titre-zone { background: linear-gradient(135deg, #b0304a, #7b1e2b); }
+
 .mem-calque { background: rgba(35, 20, 60, .55); }
 .mem-top3 { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 3px 10px; border-radius: 12px;
   background: linear-gradient(135deg, #fff3c4, #ffd166); border: 2px solid #e0a800; font-size: .9rem; }
@@ -406,39 +350,16 @@ html[data-calme="oui"] .mem-resultat.bravo { animation: none; }
 @keyframes mem-saut { 40% { transform: scale(1.5); color: #1d8a34; } }
 .mem-ligne.descend .pts.saut { animation-name: mem-saut-bas; }
 @keyframes mem-saut-bas { 40% { transform: scale(1.4); color: #c62828; } }
-@media (max-width: 700px) {
-  .mem-titre-zone { padding: 2px 14px; font-size: 1rem; }
-  .mem-bandeau { padding: 4px 8px; padding-right: 40px; }
-  .mem-top3 { display: none; }   /* sur téléphone : les scores sont déjà à côté des prénoms */
-}
 
 /* Idée 201 : le message d'égalité en fin de partie (pétanque). */
 .message-egalite { margin: .5rem 0 1rem; padding: .6rem .9rem; border-radius: 10px; background: #eef6ff; border: 1px solid #b8d4f0; font-weight: 600; }
 
 /* Idée 202 (11/12/2026) : à qui le tour au Memory. Chaque joueur a sa couleur (petit rond) ; le joueur du tour a une
    pastille colorée qui brille et sautille ; tout le tour de la fenêtre de jeu prend sa couleur et pulse doucement. */
-.mem-point { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: 6px; background: var(--couleur-joueur, #1e4d2b); vertical-align: middle; }
-.mem-joueur.mem-tour { background: var(--couleur-joueur); color: #fff; border-color: #fff; box-shadow: 0 0 0 2px var(--couleur-joueur); }
+
 /* L'étiquette du tour, au milieu, entre les titres des deux zones. */
-.mem-zones { position: relative; }
-.mem-badge-tour { position: absolute; top: 4px; left: 50%; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 5px 16px;
-  border-radius: 14px; border: 2px solid #fff; background: var(--couleur-joueur); color: #fff; text-align: center; line-height: 1.15; white-space: nowrap; pointer-events: none;
-  box-shadow: 0 0 0 3px var(--couleur-joueur), 0 0 18px 5px var(--couleur-joueur); transform: translateX(-50%);
-  animation: mem-badge-saute 1.4s ease-in-out infinite, mem-tour-brille 1.4s ease-in-out infinite; }
-.mem-badge-tour b { font-size: clamp(.9rem, 1.6vw, 1.15rem); }
-.mem-badge-tour span { font-size: .85rem; opacity: .95; }
-@keyframes mem-badge-saute { 0%, 100% { transform: translateX(-50%) translateY(0) scale(1); } 50% { transform: translateX(-50%) translateY(-4px) scale(1.06); } }
+
 /* Téléphone en hauteur (zones l'une sous l'autre) : l'étiquette se met entre les deux zones. */
-@media (max-width: 600px) and (orientation: portrait) { .mem-badge-tour { top: 50%; transform: translate(-50%, -50%); animation: mem-tour-brille 1.4s ease-in-out infinite; } }
-.mem-joueur.mem-tour .mem-point { background: #fff; }
-.mem-jeu.mem-a-plusieurs { box-shadow: inset 0 0 0 7px var(--couleur-tour), inset 0 0 28px 10px var(--couleur-tour); transition: box-shadow .5s;
-  animation: mem-fond 24s ease-in-out infinite alternate, mem-cadre-pulse 1.8s ease-in-out infinite; }
-@keyframes mem-tour-saute { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.06); } }
-@keyframes mem-tour-brille { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
-@keyframes mem-cadre-pulse { 0%, 100% { box-shadow: inset 0 0 0 7px var(--couleur-tour), inset 0 0 18px 6px var(--couleur-tour); }
-  50% { box-shadow: inset 0 0 0 9px var(--couleur-tour), inset 0 0 36px 14px var(--couleur-tour); } }
-html[data-calme="oui"] .mem-badge-tour { animation: none; }
-html[data-calme="oui"] .mem-jeu.mem-a-plusieurs { animation: none; }
 
 /* Idée 203 (13/12/2026) : les 3 niveaux des cartes du Memory des végétaux. */
 .choix-niveau-cartes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
@@ -446,7 +367,6 @@ html[data-calme="oui"] .mem-jeu.mem-a-plusieurs { animation: none; }
 .niveau-cartes.actif { border-color: #1e4d2b; background: #e6f1df; box-shadow: 0 0 0 2px #1e4d2b inset; }
 .choix-niveau-cartes.petit { display: inline-flex; margin: 0 0 0 10px; gap: 4px; vertical-align: middle; }
 .choix-niveau-cartes.petit .niveau-cartes { padding: 3px 9px; font-size: .85rem; border-radius: 99px; }
-.mem-face.identification .latin-seul { font-style: italic; }
 
 /* Idée 206 (13/12/2026) : les réglages d'un jeu en « escalier coloré » (proposition A choisie par Anthony).
    Chaque étape a sa couleur (--fort : bordure, numéro, choix fait ; --clair : fond des boutons ; --texte), son numéro
@@ -541,8 +461,7 @@ html[data-calme="oui"] .etape-reglage, html[data-calme="oui"] .bouton-lancer { a
 /* Feu d'artifice par-dessus la page (nouveau record) */
 .mem-confettis.feu-page { position: fixed; z-index: 60; border-radius: 0; }
 /* Memory seul : le compteur de coups en grand en haut, et le record à la fin (Anthony, 13/12/2026). */
-.mem-coups-seul { font-size: 1.25rem; padding: 4px 14px; border-radius: 99px; background: #fff3d6; color: #6b3d00; border: 2px solid #e0a43a; }
-.mem-coups-seul b { font-size: 1.5rem; }
+
 .record-memory { font-size: 1.2rem; font-weight: 700; padding: 10px 14px; border-radius: 12px; background: #fff3d6; color: #6b3d00; text-align: center; }
 .record-memory.nouveau { background: #ffe08a; box-shadow: 0 0 0 3px #e0a43a; animation: record-brille 1.2s ease-in-out 3; }
 @keyframes record-brille { 50% { transform: scale(1.04); box-shadow: 0 0 0 3px #e0a43a, 0 0 22px #ffd166; } }
@@ -607,9 +526,6 @@ html[data-calme="oui"] .tour-a-plusieurs, html[data-calme="oui"] .badge-tour, ht
 .tour-a-plusieurs .reponse-duel.bonne { border-color: #4f9a3c; background: #e3f3dc; color: #1f3b16; }
 :root[data-nuit="oui"] .tour-a-plusieurs .reponse-duel.bonne { background: #1f3b1a; color: #dff3d6; }
 /* Le Memory à plusieurs : son grand dégradé prend aussi les couleurs du joueur du tour. */
-.mem-jeu.mem-a-plusieurs { background: radial-gradient(90% 80% at 15% 10%, var(--t-fond1), transparent 70%),
-  linear-gradient(125deg, var(--t-fond2), color-mix(in srgb, var(--couleur-tour) 45%, var(--t-fond2)) 55%, var(--t-fond1)); background-size: 100% 100%;
-  transition: --t-fond1 .8s ease, --t-fond2 .8s ease; }
 
 /* Un bouton caché reste caché (« Question suivante » avant la réponse : la règle .bouton l’affichait quand même). */
 .bouton[hidden] { display: none; }
