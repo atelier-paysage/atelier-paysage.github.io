@@ -1,0 +1,136 @@
+/* Le « Qui est-ce ? » en papier découpé (idée 337, choix d'Anthony du 01/01/2027) : feuilles de papier à bords nets,
+   ombre douce dessous. Les cartes montrent la PHOTO, le nom en dessous. Dessins : js/jeux/qui-est-ce-decor.js. */
+.papier-qui { --papier: #f3e6cf; --feuille: #fbf3e2; --bande: #e9d8b6; --encre-qui: #2b3a2d; --ombre-qui: 1px 3px 5px #3a261455; }
+:root[data-nuit="oui"] .papier-qui { --papier: #2c3a33; --feuille: #3a4a41; --bande: #e9d8b6; --encre-qui: #f6ecd8; --ombre-qui: 1px 3px 6px #0009; }
+.carte.papier-qui, .tour-a-plusieurs .carte.papier-qui { background: var(--papier); color: var(--encre-qui); border: 0; border-radius: 4px; box-shadow: 2px 5px 12px #3a261455; }
+.carte.papier-qui h2, .carte.papier-qui h3, .carte.papier-qui .a-qui { color: var(--encre-qui); }
+.jeu-qui { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.jeu-qui > * { min-width: 0; }
+.jeu-qui .titre-qui { margin: 0; font-size: 1.35rem; }
+.jeu-qui .consigne-qui { margin: 0; font-size: 1.02rem; }
+.jeu-qui .retour-question { margin: 0; min-height: 2.1em; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-weight: 700; }
+.jeu-qui .historique-qui { padding: 0; margin: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-size: .95rem; }
+.historique-qui:empty { display: none; }
+.historique-qui li { background: var(--feuille); box-shadow: var(--ombre-qui); padding: 5px 11px; }
+
+/* La réponse : une étiquette découpée de travers. */
+.tampon-qui { display: inline-block; padding: 5px 18px; font-size: 1.3rem; color: #fff; background: #a94327; clip-path: polygon(0 12%, 97% 0, 100% 90%, 4% 100%); }
+.tampon-qui.oui { background: #2f6a3d; }
+.historique-qui .tampon-qui { font-size: .9rem; padding: 2px 10px; margin-left: 4px; }
+
+/* La bande de paysage et la carte cachée, glissée entre deux feuilles. */
+.scene-qui { position: relative; height: 150px; overflow: hidden; }
+.feuille-qui, .feuille-qui svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.secrete-qui { position: absolute; left: 50%; bottom: 24px; width: 84px; height: 112px; margin-left: -42px; transform: rotate(-7deg); transform-origin: 50% 100%; display: grid; place-items: center; background: #e67a5b; border: 6px solid #fbf3e2; box-shadow: var(--ombre-qui); animation: secrete-bouge 5s ease-in-out infinite; }
+.secrete-qui b { font-size: 3.6rem; line-height: 1; color: #fbf3e2; }
+.secrete-qui.trouvee { width: 118px; height: 128px; margin-left: -59px; bottom: 14px; grid-template-rows: minmax(0, 1fr) auto; background: #fff; transform: none; animation: none; }
+.feuille-qui + .secrete-qui.trouvee { z-index: 1; }
+.secrete-qui.trouvee .photo-qui { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.secrete-qui.trouvee span { font-size: .8rem; font-weight: 700; line-height: 1.1; text-align: center; color: #2b3a2d; }
+@keyframes secrete-bouge { 0%, 72%, 100% { transform: rotate(-7deg); } 80% { transform: rotate(-1deg); } 88% { transform: rotate(-11deg); } }
+
+/* Les cartes : la photo, puis le nom sur une bande de papier. */
+.grille-qui { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 12px; }
+.case-qui { position: relative; display: grid; }
+.carte-qui { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 124px 1fr; padding: 0; border: 0; border-radius: 2px; background: #fff; box-shadow: var(--ombre-qui); cursor: pointer; font: inherit; font-size: .95rem; font-weight: 700; color: #2b3a2d; transition: transform .2s; overflow: hidden; }
+.carte-qui:hover:not(:disabled) { transform: translateY(-3px) rotate(-.6deg); }
+.carte-qui:disabled { cursor: default; }
+.carte-qui .photo-qui { width: 100%; height: 124px; object-fit: cover; display: block; background: #fff; }
+.grille-qui:not(.paquet-vegetaux) .photo-qui { object-fit: contain; padding: 5px; }   /* machines et outils : on voit l’objet ENTIER */
+.carte-qui .icone-qui { font-size: 2.6rem; display: grid; place-items: center; }
+.carte-qui .nom-qui { display: grid; place-items: center; min-height: 2.7em; padding: 4px 5px; line-height: 1.15; text-align: center; text-wrap: balance; hyphens: auto; background: var(--bande); }
+/* Retournée : le dos vert à la fleur de papier. */
+.carte-qui.retournee { color: transparent; background: #3f6f4a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 120 120'%3E%3Cdefs%3E%3Cpath id='p' d='M0 0Q16 -24 0 -52Q-16 -24 0 0z'/%3E%3C/defs%3E%3Cg fill='%232c5236' transform='translate(1.5 3)'%3E%3Cuse href='%23p'/%3E%3Cuse href='%23p' transform='rotate(60)'/%3E%3Cuse href='%23p' transform='rotate(120)'/%3E%3Cuse href='%23p' transform='rotate(180)'/%3E%3Cuse href='%23p' transform='rotate(240)'/%3E%3Cuse href='%23p' transform='rotate(300)'/%3E%3C/g%3E%3Cg fill='%23e2ac3f'%3E%3Cuse href='%23p'/%3E%3Cuse href='%23p' transform='rotate(120)'/%3E%3Cuse href='%23p' transform='rotate(240)'/%3E%3C/g%3E%3Cg fill='%236c9a5b'%3E%3Cuse href='%23p' transform='rotate(60)'/%3E%3Cuse href='%23p' transform='rotate(180)'/%3E%3Cuse href='%23p' transform='rotate(300)'/%3E%3C/g%3E%3Ccircle r='9' fill='%23e67a5b'/%3E%3C/svg%3E") center / auto 82% no-repeat; }
+.carte-qui.retournee .icone-qui, .carte-qui.retournee .photo-qui { opacity: 0; }
+.carte-qui.retournee .nom-qui { background: none; }
+.carte-qui.proposable:not(.retournee) { box-shadow: 0 0 0 4px #e67a5b, var(--ombre-qui); }
+.carte-qui:focus-visible, .tuile-qui:focus-visible { outline: 3px solid #1565c0; outline-offset: 3px; }
+.loupe-qui { position: absolute; top: 4px; right: 4px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #fbf3e2ee; font-size: 1rem; cursor: pointer; display: grid; place-items: center; padding: 0; box-shadow: 0 1px 3px #0005; }
+.loupe-qui:hover, .loupe-qui:focus-visible { background: #fff; outline: 2px solid #e67a5b; }
+.grande-photo-qui { border: none; border-radius: 4px; padding: 12px; max-width: min(94vw, 900px); background: #fbf3e2; color: #2b3a2d; text-align: center; }
+.grande-photo-qui::backdrop { background: #000b; }
+.grande-photo-qui img { display: block; width: min(88vw, 840px); max-height: 78vh; object-fit: contain; cursor: zoom-out; }
+.grande-photo-qui p { margin: 8px 0 0; font-weight: 800; font-size: 1.15rem; }
+.fermer-photo-qui { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border-radius: 50%; border: none; background: #1f2a1fcc; color: #fff; font-size: 1.2rem; cursor: pointer; }
+
+/* Les tuiles et les questions. */
+.tuiles-qui { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tuiles-qui:has(> :only-child) { grid-template-columns: 1fr; }
+.tuile-qui { display: grid; justify-items: center; gap: 5px; padding: 11px 8px; border: 0; border-radius: 2px; background: var(--feuille); cursor: pointer; font: inherit; font-weight: 800; color: var(--encre-qui); box-shadow: var(--ombre-qui); }
+.tuile-qui .texte-tuile { text-wrap: balance; line-height: 1.2; }
+.tuile-qui svg { display: block; width: 44px; height: 44px; }
+.tuile-qui:hover:not(:disabled) { transform: translateY(-2px); }
+.tuile-qui:disabled { opacity: .55; cursor: default; }
+.tuile-qui.actif { box-shadow: 0 0 0 4px #e67a5b, var(--ombre-qui); }
+.idees-qui[hidden] { display: none; }
+.idees-qui { padding: 12px; background: var(--feuille); box-shadow: var(--ombre-qui); }
+.idees-qui .doux { color: inherit; margin-top: 0; }
+.question-qui { text-align: left; padding: 8px 11px; border-radius: 2px; border: 0; background: #e9d8b6; font: inherit; cursor: pointer; color: #2b3a2d; }
+.question-qui:hover:not(:disabled) { background: #f3cf86; }
+.question-qui.posee { opacity: .55; text-decoration: line-through; }
+.poser-qui { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.poser-qui label { font-weight: 700; }
+.papier-qui .champ-question { background: #fffdf8; color: #2b3a2d; border-color: #b59f78; border-radius: 2px; }
+.suite-qui:empty { display: none; }
+
+/* Les jardiniers à côté des prénoms (en attendant les avatars des joueurs). */
+.jardinier-qui { display: inline-block; flex: none; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; vertical-align: middle; object-fit: cover; box-shadow: 0 1px 3px #0005; }
+.jardinier-qui svg { display: block; width: 100%; height: 100%; }
+.statut-jeu .joueur:has(.jardinier-qui) { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 5px; }
+
+/* À deux ordinateurs : ma carte secrète et la consigne, chacune dans sa tuile. */
+.reperes-qui { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; }
+.repere-qui { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: var(--feuille); box-shadow: var(--ombre-qui); }
+.repere-qui strong { display: block; font-size: 1.2rem; line-height: 1.2; }
+.repere-qui p { margin: 4px 0 0; }
+.repere-qui .jardinier-qui { width: 68px; height: 68px; }
+.ma-carte-qui { background: #3f6f4a; color: #fff; }
+.ma-carte-qui strong { font-size: 1.5rem; }
+.ma-carte-qui .photo-qui { flex: none; width: 84px; height: 84px; object-fit: contain; background: #fff; border: 4px solid #fff; transform: rotate(-3deg); box-shadow: 0 2px 5px #0006; }
+
+/* La question de l'adversaire : une fenêtre devant les cartes, le temps de répondre. */
+.plateau-qui { position: relative; }
+.voile-qui { position: absolute; inset: -6px; z-index: 3; display: flex; justify-content: center; align-items: center; padding: 10px; background: #2b3a2dbf; }
+.papier-qui .voile-qui .repondre-qui { width: min(100%, 460px); padding: 20px; background: #fbf3e2; color: #2b3a2d; box-shadow: 0 10px 30px #000a; border: 0; border-radius: 4px; text-align: center; display: grid; gap: 14px; }
+.repondre-qui:focus { outline: none; }
+.repondre-qui p { margin: 0; }
+.demande-qui { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 700; }
+.demande-qui .jardinier-qui { width: 64px; height: 64px; }
+.repondre-qui .grande-demande-qui { font-size: 1.5rem; font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.rappel-qui { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.rappel-qui .photo-qui { width: 76px; height: 76px; object-fit: contain; background: #fff; }
+.choix-reponse-qui { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choix-reponse-qui button { padding: 13px; border: 0; border-radius: 2px; font: inherit; font-size: 1.25rem; font-weight: 800; color: #fff; background: #2f6a3d; cursor: pointer; box-shadow: var(--ombre-qui); }
+.choix-reponse-qui .non { background: #a94327; }
+.choix-reponse-qui button:hover { filter: brightness(1.12); }
+.choix-reponse-qui button:focus-visible { outline: 3px solid #1565c0; outline-offset: 3px; }
+
+/* Les mouvements de papier (idée 341, js/jeux/qui-est-ce-anim.js) : ce qui vole par-dessus le jeu, et le jardinier dont c'est
+   le tour, qui respire doucement. Mode calme et « réduire les animations » : rien ne bouge. */
+.vol-qui { position: fixed; z-index: 40; pointer-events: none; will-change: transform; }
+.vol-qui .carte-qui { width: 100%; height: 100%; }
+.mot-plie-qui svg { display: block; width: 100%; filter: drop-shadow(1px 3px 3px #3a261466); }
+.papier-qui .secrete-qui { will-change: transform; }
+.joueur.tour .jardinier-qui svg, .demande-qui .jardinier-qui svg { transform-origin: 50% 100%; animation: respire-qui 3.6s ease-in-out infinite; }
+@keyframes respire-qui { 0%, 100% { transform: none; } 30% { transform: translateY(-1.5px) rotate(-2.5deg) scale(1.03); } 65% { transform: rotate(2.5deg); } }
+
+/* Le choix du paquet : trois photos en éventail. */
+.papier-qui .choix-jeu { border: 0; border-radius: 2px; background: var(--feuille); color: var(--encre-qui); box-shadow: var(--ombre-qui); gap: 5px; }
+.papier-qui .choix-jeu:hover, .papier-qui .choix-jeu.actif { box-shadow: 0 0 0 3px #e2ac3f, var(--ombre-qui); }
+.papier-qui .choix-jeux { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.eventail-qui { display: flex; justify-content: center; padding: 10px 0 12px; }
+.eventail-qui .photo-qui { width: 84px; height: 92px; object-fit: contain; background: #fff; border: 4px solid #fff; box-shadow: 1px 2px 5px #3a261466; margin: 0 -9px; }
+.eventail-qui.paquet-vegetaux .photo-qui { object-fit: cover; }
+.eventail-qui :nth-child(1) { transform: rotate(-9deg); } .eventail-qui :nth-child(2) { transform: translateY(-5px); z-index: 1; } .eventail-qui :nth-child(3) { transform: rotate(9deg); }
+
+html[data-calme="oui"] .secrete-qui, html[data-calme="oui"] .jardinier-qui svg { animation: none !important; }
+html[data-calme="oui"] .carte-qui { transition: none; }
+@media (prefers-reduced-motion: reduce) { .secrete-qui, .joueur .jardinier-qui svg, .demande-qui .jardinier-qui svg { animation: none !important; } .carte-qui { transition: none; } }
+@media (max-width: 520px) {
+  .grille-qui { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 9px 6px; }
+  .carte-qui { grid-template-rows: 100px 1fr; font-size: .76rem; letter-spacing: -.02em; } .carte-qui .nom-qui { padding: 4px 1px; } .carte-qui .photo-qui { height: 100px; }
+  .tuiles-qui { gap: 8px; } .tuile-qui { font-size: .88rem; padding: 9px 4px; align-content: start; }
+  .scene-qui { height: 138px; }
+  .reperes-qui { grid-template-columns: minmax(0, 1fr); }
+  .papier-qui .voile-qui .repondre-qui { padding: 14px; } .repondre-qui .grande-demande-qui { font-size: 1.25rem; }
+}

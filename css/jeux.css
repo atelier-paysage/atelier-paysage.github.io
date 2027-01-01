@@ -1,5 +1,6 @@
 @import url("duel.css");   /* le duel de questions « Le grand décor » (idées 336 et 337) */
 @import url("memory.css");   /* l’écran de jeu du Memory (idée 337) */
+@import url("qui-est-ce.css");   /* le « Qui est-ce ? » en papier découpé (idée 337) */
 /* Le terrain de pétanque : choix du jeu, classement, memory, duel de questions. */
 .onglets-categories, .modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
 .onglet { padding: 8px 14px; border-radius: 99px; border: 2px solid var(--trait); background: var(--surface); color: var(--texte); font: inherit; font-weight: 700; cursor: pointer; }
@@ -33,46 +34,9 @@ main:has(.deux-colonnes) { max-width: 1100px; }
 
 .question-duel h3 { font-size: 1.25rem; margin: .3em 0 .8em; }
 .a-qui { margin: 0; font-weight: 700; color: #c98a3a; }
-.jeu-qui { display: grid; gap: 12px; }
-.jeu-qui .titre-qui { margin: 0; font-size: 1.35rem; }
-.jeu-qui .consigne-qui { margin: 0; font-size: 1.02rem; }
-.jeu-qui .retour-question { margin: 0; min-height: 1.4em; font-weight: 700; }
-.idees-qui[hidden] { display: none; }
-.idees-qui { padding: 10px; border-radius: 12px; background: #f3f1ea; }
 .liste-idees { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; }
-.question-qui { text-align: left; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #c9c5b8; background: #fff; font: inherit; cursor: pointer; color: #1f2a1f; }
-.question-qui.posee { opacity: .5; text-decoration: line-through; }
-.historique-qui { padding-left: 1.1em; margin: 0; font-size: .95rem; }
-.historique-qui .oui { color: #1f5a22; } .historique-qui .non { color: #8a2a1a; }
-.grille-qui { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
-.carte-qui { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 96px; padding: 6px; border-radius: 12px; border: 2px solid #b9d29a; background: linear-gradient(#fff, #eef5e4); cursor: pointer; font: inherit; font-size: .85rem; font-weight: 700; color: #1f2a1f; transition: transform .2s; overflow: hidden; }
-.carte-qui:hover:not(:disabled) { transform: translateY(-2px); }
-.carte-qui .icone-qui { font-size: 2.4rem; display: grid; place-items: center; height: 96px; }
-.carte-qui .photo-qui { width: 100%; height: 96px; object-fit: cover; border-radius: 8px; background: #fff; }
-.grille-qui:not(.paquet-vegetaux) .photo-qui { object-fit: contain; }   /* machines et outils : on voit l’objet ENTIER */
-.case-qui { position: relative; display: grid; }
-.loupe-qui { position: absolute; top: 4px; right: 4px; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #c9c5b8; background: #fffdf6e6; font-size: 1rem; cursor: pointer; display: grid; place-items: center; padding: 0; box-shadow: 0 1px 3px #0003; }
-.loupe-qui:hover, .loupe-qui:focus-visible { border-color: #e8742c; background: #fff; }
-.grande-photo-qui { border: none; border-radius: 14px; padding: 12px; max-width: min(94vw, 900px); background: var(--surface); color: var(--texte); text-align: center; }
-.grande-photo-qui::backdrop { background: #000b; }
-.grande-photo-qui img { display: block; width: min(88vw, 840px); max-height: 78vh; object-fit: contain; border-radius: 8px; cursor: zoom-out; }
-.grande-photo-qui p { margin: 8px 0 0; font-weight: 800; font-size: 1.15rem; color: #1f2a1f; }
-.fermer-photo-qui { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border-radius: 50%; border: none; background: #1f2a1fcc; color: #fff; font-size: 1.2rem; cursor: pointer; }
-.carte-qui .nom-qui { line-height: 1.15; text-align: center; }
-.carte-qui.retournee { background: repeating-linear-gradient(45deg, #8a6a42, #8a6a42 6px, #7a5a36 6px, #7a5a36 12px); color: transparent; border-color: #6b4a2b; }
-.carte-qui.retournee .icone-qui, .carte-qui.retournee .photo-qui { opacity: 0; }
-.carte-qui.proposable:not(.retournee) { border-color: #e8742c; box-shadow: 0 0 0 3px #f6d2b8; }
-.tuiles-qui { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.tuile-qui { display: grid; justify-items: center; gap: 4px; padding: 12px 8px; border-radius: 14px; border: 2px solid #c9c5b8; background: #fffdf6; cursor: pointer; font: inherit; font-weight: 800; color: #1f2a1f; box-shadow: 0 3px 0 #d8d3c4; }
-.tuile-qui .icone-tuile { font-size: 1.8rem; }
-.tuile-qui:hover { border-color: #8ab17a; }
-.tuile-qui.actif { border-color: #e8742c; background: #fdebdc; box-shadow: 0 3px 0 #e8742c; }
-.poser-qui { display: grid; gap: 6px; }
-.poser-qui label { font-weight: 700; }
 .ligne-question { display: flex; gap: 8px; }
 .champ-question { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 2px solid #c9c5b8; font: inherit; }
-.suite-qui:empty { display: none; }
-@media (max-width: 520px) { .tuiles-qui { grid-template-columns: 1fr; } .tuile-qui { grid-template-columns: auto 1fr; justify-items: start; align-items: center; } .grille-qui { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); } }
 .reponses-duel { display: grid; gap: 8px; }
 .reponse-duel { text-align: left; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--trait); background: var(--surface); color: var(--texte); font: inherit; cursor: pointer; }
 .reponse-duel:hover:not(:disabled) { border-color: var(--vert); }
