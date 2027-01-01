@@ -1,0 +1,186 @@
+/* « La haie avant l'orage » : le refuge des petites bêtes, en aplats du site (idée 337). Dessins : js/jeux/haie-decor.js. */
+main:has(.haie-refuge) { max-width: 940px; }
+.haie-refuge { overflow: hidden; border-radius: 20px; background: #e6f3e0; color: #21402a; display: grid; gap: 12px; padding-bottom: 14px; }
+.haie-refuge > :not(.cadre-haie) { margin-inline: 14px; }
+.haie-question { margin-top: 14px; background: #fff; border-radius: 16px; border-left: 8px solid #e8552f; padding: 10px 16px 12px; }
+.haie-question .a-qui, .tour-a-plusieurs .haie-question .a-qui { color: #b93d1e; }
+.haie-question h3 { text-wrap: pretty; margin: 2px 0 0; font-size: 1.2rem; line-height: 1.3; color: #21402a; }
+
+/* Le petit jardinier à côté du pseudo (idée 340) */
+.statut-jeu:has(+ .haie-refuge) .joueur { display: inline-flex; align-items: center; gap: 6px; padding: 3px 14px 0 12px; overflow-wrap: anywhere; }
+.statut-jeu:has(+ .haie-refuge) .perso-joueur { flex: none; display: block; width: 29px; height: 40px; }
+.statut-jeu:has(+ .haie-refuge) .perso-joueur :is(svg, img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Au téléphone, à partir de 5 joueurs : deux par ligne, plus petits, pour garder la question en vue */
+@media (max-width: 600px) {
+  .statut-jeu:has(+ .haie-refuge):has(.joueur:nth-child(5)) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .statut-jeu:has(+ .haie-refuge):has(.joueur:nth-child(5)) .joueur { padding: 2px 8px 0 10px; gap: 5px; font-size: .78rem; line-height: 1.15; min-width: 0; }
+  .statut-jeu:has(+ .haie-refuge):has(.joueur:nth-child(5)) .perso-joueur { width: 22px; height: 31px; }
+}
+
+/* Les deux jauges : arbustes plantés, orage */
+.haie-jauges { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; }
+.haie-jauge { background: #fff; border-radius: 14px; padding: 8px 12px; }
+.haie-jauge b { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 6px; font-weight: 600; }
+.haie-jauge i { display: flex; gap: 4px; margin-top: 4px; }
+.haie-jauge u { flex: 1; height: 12px; border-radius: 6px; background: #e3e9e0; transition: background .5s; }
+.haie-jauge.arbustes u.oui { background: #5f9f4d; }
+.haie-jauge.orage u.oui { background: #5d6f80; }
+
+/* Les réponses */
+.haie-refuge .reponses-duel { gap: 9px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.haie-refuge .reponse-duel, .tour-a-plusieurs .haie-refuge .reponse-duel { text-align: center; font-weight: 600; background: #ffe69a; color: #21402a; border: 3px solid transparent; border-radius: 14px; box-shadow: inset 0 -5px 0 #f0c44a; padding: 12px 12px 15px; }
+.haie-refuge .reponse-duel:hover:not(:disabled) { background: #ffdd7a; border-color: #e0ab2b; }
+.haie-refuge .reponse-duel.bonne { background: #dff2d3; border-color: #3f8a35; color: #1f3b16; box-shadow: none; }
+.haie-refuge .reponse-duel.fausse { background: #fbe3dc; border: 3px dashed #b3261e; color: #5c1710; box-shadow: none; }
+.haie-refuge .retour-question { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; color: #21402a; }
+.haie-refuge .retour-question:empty { display: none; }
+.haie-refuge .retour-question p { margin: 0; font-weight: 600; flex: 1 1 260px; }
+
+/* ——— La scène : des couches posées l'une sur l'autre. 1 unité de dessin = --u (la scène fait 800 × 440 unités). ——— */
+.cadre-haie { container-type: inline-size; }
+.scene-haie { --u: calc(100cqw / 800); position: relative; aspect-ratio: 800 / 440; overflow: hidden; }
+.haie-couche { position: absolute; display: block; height: auto; overflow: visible; pointer-events: none; }
+
+/* L'orage avance, le soleil descend derrière la colline, l'aiguille tourne */
+.haie-nuage, .haie-gris { transform: translateX(calc(var(--orage) * var(--u))); transition: transform 1.8s cubic-bezier(.45, .05, .3, 1); will-change: transform; }
+.haie-soleil { transform: translateY(calc(var(--soleil) * var(--u))); transition: transform 2s ease-in-out; will-change: transform; }
+.haie-aiguille { transform: rotate(var(--aiguille)); transition: transform 1.2s cubic-bezier(.3, 1.6, .5, 1); }
+
+/* Le nuage : il flotte, respire, cligne des yeux et souffle ; quelques gouttes juste dessous */
+.haie-flotte { animation: haie-flotte 5s ease-in-out infinite alternate; }
+.haie-gonfle { animation: haie-gonfle 4s ease-in-out infinite; }
+.haie-yeux { animation: haie-yeux 4.6s linear infinite; }
+.haie-bouche { animation: haie-bouche 4s ease-in-out infinite; }
+.haie-souffle { stroke-dasharray: 60 140; stroke-dashoffset: 61; animation: haie-souffle 4s ease-in-out infinite; }
+.haie-souffle.deux { animation-delay: .18s; }
+.haie-goutte { opacity: 0; animation: haie-goutte 1.5s linear infinite; }
+.haie-eclair { opacity: 0; animation: haie-eclair 9s ease-in-out infinite; }
+.gronde .haie-nuage .haie-gonfle { animation: haie-gronde 1.8s ease-in-out; }
+.gronde .haie-eclair { animation: haie-eclair-gronde 2.4s ease-in-out; }
+@keyframes haie-flotte { from { transform: translate(-5px, 3px); } to { transform: translate(6px, -4px); } }
+@keyframes haie-gonfle { 0%, 25%, 100% { transform: scale(1); } 42% { transform: scale(1.045, 1.06); } 60% { transform: scale(.98, .97); } }
+@keyframes haie-yeux { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.1); } }
+@keyframes haie-bouche { 0%, 30%, 100% { transform: scale(.75, .55); } 48%, 75% { transform: scale(1); } }
+@keyframes haie-souffle { 0%, 42% { stroke-dashoffset: 61; opacity: 1; } 78% { stroke-dashoffset: -25; opacity: 1; } 92%, 100% { stroke-dashoffset: -60; opacity: 0; } }
+@keyframes haie-goutte { 0% { transform: translate(3px, -10px); opacity: 0; } 20% { opacity: .9; } 65% { opacity: .8; } 100% { transform: translate(-14px, 58px); opacity: 0; } }
+@keyframes haie-eclair { 0%, 78%, 100% { opacity: 0; } 84%, 92% { opacity: 1; } }
+@keyframes haie-eclair-gronde { 0%, 25% { opacity: 0; } 40%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes haie-gronde { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.1, 1.12); } 45% { transform: scale(1.02) rotate(-2deg); } 62% { transform: scale(1.06) rotate(2deg); } 80% { transform: scale(.98); } }
+
+/* Le soleil, les petits nuages blancs, la fumée de la maison */
+.haie-rayons { animation: haie-rayons 40s linear infinite; }
+.haie-balance { animation: haie-balance 6s ease-in-out infinite alternate; }
+.haie-blanc { animation: haie-blanc 26s ease-in-out infinite alternate; will-change: transform; }
+.haie-blanc.k2 { animation-duration: 34s; animation-direction: alternate-reverse; }
+.haie-bouffee { animation: haie-bouffee 4.8s ease-out infinite; }
+/* Son visage : du sourire à l'inquiétude */
+.haie-humeur { opacity: 0; transition: opacity .6s ease .5s; }
+[data-humeur="0"] .haie-humeur.h0, [data-humeur="1"] .haie-humeur.h1, [data-humeur="2"] .haie-humeur.h2, [data-humeur="3"] .haie-humeur.h3, [data-humeur="4"] .haie-humeur.h4 { opacity: 1; }
+.haie-regard { transform: scale(calc(1 + var(--peur) * .22)); transition: transform 1.2s ease .4s; }
+.haie-joues { opacity: calc(1 - var(--peur) * .7); transition: opacity 1.2s ease .4s; }
+.haie-sourcils { opacity: min(1, calc(var(--peur) * 4)); transition: opacity .8s ease .4s; }
+.haie-sourcils .gauche { transform: translate(-13px, calc(-13px - var(--peur) * 3px)) rotate(calc(var(--peur) * -26deg)); transition: transform 1.2s ease .4s; }
+.haie-sourcils .droite { transform: translate(13px, calc(-13px - var(--peur) * 3px)) rotate(calc(var(--peur) * 26deg)); transition: transform 1.2s ease .4s; }
+.haie-sueur { opacity: 0; }
+:is([data-humeur="3"], [data-humeur="4"]) .haie-sueur { opacity: 1; animation: haie-sueur 2.6s ease-in infinite; }
+@keyframes haie-sueur { 0% { transform: translateY(-4px) scale(.3); opacity: 0; } 25%, 60% { transform: none; opacity: 1; } 100% { transform: translateY(18px); opacity: 0; } }
+@keyframes haie-rayons { to { transform: rotate(360deg); } }
+@keyframes haie-balance { from { transform: rotate(-5deg) scale(.98); } to { transform: rotate(5deg) scale(1.04); } }
+@keyframes haie-blanc { from { transform: translateX(-35%); } to { transform: translateX(55%); } }
+@keyframes haie-bouffee { 0% { transform: translate(0, 0) scale(.3); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(-16px, -48px) scale(1.5); opacity: 0; } }
+
+/* Un emplacement : la bête attend sous son parapluie, ou elle est à l'abri dans son arbuste (« plante ») */
+.haie-arbuste { visibility: hidden; }
+.haie-trajet { transform: translate(0, -22px) scale(.88); }
+.haie-feuille { opacity: 0; }
+.plante .haie-arbuste { visibility: visible; }
+.plante .haie-parapluie { visibility: hidden; }
+.plante .haie-trajet { transform: translate(1px, -43px) scale(.92); }
+.haie-bete { animation: haie-bete 6s ease-in-out infinite; }
+.haie-vole { animation: haie-vole 2.4s ease-in-out infinite; }
+@keyframes haie-bete { 0%, 78%, 100% { transform: none; } 82% { transform: scale(1.05, .94) translateY(1px); } 88% { transform: translateY(-6px) rotate(-3deg); } 94% { transform: scale(1.03, .97); } }
+@keyframes haie-vole { 0%, 100% { transform: translateY(1px) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
+
+/* Dehors, plus le nuage approche, plus la bête est inquiète ; une fois à l'abri, elle est rassurée */
+.haie-soucis, .haie-grands-yeux { opacity: 0; transition: opacity .6s ease .5s; }
+.haie-place:not(.plante) .haie-soucis { opacity: min(1, calc(var(--peur) * 5)); }
+:is([data-humeur="3"], [data-humeur="4"]) .haie-place:not(.plante) .haie-grands-yeux { opacity: 1; }
+.haie-place:not(.plante) .haie-sourire { opacity: calc(1 - var(--peur) * 5); transition: opacity .6s ease .5s; }
+.haie-tasse { transform-origin: 0 20px; transition: transform 1s ease .4s; }
+.haie-place:not(.plante) .haie-tasse { transform: scale(calc(1 + var(--peur) * .04), calc(1 - var(--peur) * .1)); }
+[data-humeur="2"] .haie-place:not(.plante) .haie-tremble { animation: haie-tremble 4s linear infinite; }
+[data-humeur="3"] .haie-place:not(.plante) .haie-tremble { animation: haie-tremble 2.6s linear infinite; }
+[data-humeur="4"] .haie-place:not(.plante) .haie-tremble { animation: haie-tremble 1.5s linear infinite; }
+@keyframes haie-tremble { 0%, 64%, 100% { transform: none; } 68%, 76%, 84%, 92% { transform: translateX(-1.3px); } 72%, 80%, 88%, 96% { transform: translateX(1.3px); } }
+
+/* L'arbuste pousse (3 secondes) : parapluie fermé, la bête saute devant, l'arbuste monte, l'abri s'ouvre, elle entre. */
+.pousse .haie-parapluie { visibility: visible; animation: haie-ferme .45s ease-in both; }
+.pousse .haie-arbuste { animation: haie-monte 1.3s cubic-bezier(.25, .7, .3, 1) .45s both; }
+.pousse .haie-boule { animation: haie-boule .75s cubic-bezier(.3, 1.35, .55, 1) both; }
+.pousse .haie-boule.n1 { animation-delay: .5s; }
+.pousse .haie-boule.n2 { animation-delay: .78s; }
+.pousse .haie-boule.n3 { animation-delay: 1.05s; }
+.pousse .haie-baies { animation: haie-parait .35s ease-out 1.55s both; }
+.pousse .haie-abri { animation: haie-boule .4s cubic-bezier(.3, 1.35, .55, 1) 1.5s both; }
+.pousse .haie-trajet { animation: haie-trajet 2.35s both; }
+.pousse .haie-remue { animation: haie-remue .7s ease-out 2.25s; }
+.pousse .haie-feuille { animation: haie-envol .8s ease-out 2.25s; }
+.pousse :is(.haie-bete, .haie-vole) { animation: none; }
+@keyframes haie-ferme { 30% { transform: scale(1.06, 1.04); } to { transform: scale(.05, .3); opacity: 0; } }
+@keyframes haie-monte { from { transform: scale(.45, .12); } to { transform: none; } }
+@keyframes haie-boule { from { transform: scale(0); } to { transform: none; } }
+@keyframes haie-parait { from { opacity: 0; } to { opacity: 1; } }
+@keyframes haie-trajet {
+  0% { transform: translate(0, -22px) scale(.88); animation-timing-function: ease-out; }
+  5% { transform: translate(0, -18px) scale(.95, .78); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  13% { transform: translate(0, -46px) scale(.86, .94); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  21% { transform: translate(0, 10px) scale(.92); animation-timing-function: ease-out; }
+  24% { transform: translate(0, 14px) scale(1, .8); animation-timing-function: ease-in-out; }
+  29%, 74% { transform: translate(0, 10px) scale(.92); animation-timing-function: ease-in-out; }
+  79% { transform: translate(0, 15px) scale(1.02, .76); animation-timing-function: cubic-bezier(.15, .6, .4, 1); }
+  90% { transform: translate(1px, -66px) scale(.86, .98); animation-timing-function: cubic-bezier(.6, 0, .8, .5); }
+  96% { transform: translate(1px, -43px) scale(.92); animation-timing-function: ease-out; }
+  98% { transform: translate(1px, -40px) scale(.99, .82); }
+  100% { transform: translate(1px, -43px) scale(.92); }
+}
+@keyframes haie-remue { 20% { transform: rotate(-2.5deg) scale(1.03, .97); } 50% { transform: rotate(2deg) scale(.99, 1.02); } 75% { transform: rotate(-1deg); } }
+@keyframes haie-envol { 0% { transform: none; opacity: 1; } 60% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--tour)); opacity: 0; } }
+
+/* Quand l'orage gronde, les bêtes qui attendent se serrent un peu ; à la fin gagnée, tout le monde saute de joie */
+.gronde .haie-place:not(.plante) .haie-bond { animation: haie-frisson .5s ease-in-out .7s 2; }
+.fete .haie-bond { animation: haie-joie .7s ease-in-out 2.6s 3; }
+.fete .haie-place:nth-of-type(even) .haie-bond { animation-delay: 2.8s; }
+@keyframes haie-frisson { 25% { transform: translateX(-1.5px) scale(1.02, .96); } 75% { transform: translateX(1.5px) scale(1.02, .96); } }
+@keyframes haie-joie { 50% { transform: translateY(-7px); } }
+
+/* Mode calme (ou appareil réglé sans mouvement) : tout change d'un coup, rien ne bouge ; la pluie est dessinée, immobile. */
+html[data-calme="oui"] .scene-haie :is(svg, g, path) { animation: none !important; transition: none !important; }
+html[data-calme="oui"] :is(.haie-goutte, .haie-eclair) { opacity: .9; }
+html[data-calme="oui"] .pousse .haie-parapluie { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-haie :is(svg, g, path) { animation: none !important; transition: none !important; }
+  .haie-goutte, .haie-eclair { opacity: .9; }
+  .pousse .haie-parapluie { visibility: hidden; }
+}
+
+/* Mode nuit */
+:root[data-nuit="oui"] .haie-refuge { background: #1d2b20; color: #e6f0e0; }
+:root[data-nuit="oui"] :is(.haie-question, .haie-jauge) { background: #2a3a2d; }
+:root[data-nuit="oui"] .haie-question h3, :root[data-nuit="oui"] .haie-refuge .retour-question { color: #e6f0e0; }
+:root[data-nuit="oui"] .haie-question .a-qui { color: #ffb199; }
+:root[data-nuit="oui"] .haie-jauge u { background: #42544a; }
+:root[data-nuit="oui"] .haie-jauge.arbustes u.oui { background: #8fcb6c; }
+:root[data-nuit="oui"] .haie-jauge.orage u.oui { background: #a9bac9; }
+:root[data-nuit="oui"] .cadre-haie { filter: brightness(.86); }
+@media (max-width: 560px) { .haie-jauge { padding: 7px 9px; } .haie-jauge i { gap: 3px; } .haie-refuge > :not(.cadre-haie) { margin-inline: 10px; } }
+
+/* Écran large mais peu haut (portable, tableau de la classe) : la scène à gauche, la question et les réponses à droite,
+   pour tout voir sans faire défiler. */
+@media (min-width: 1000px) and (max-height: 1000px) {
+  main:has(.haie-refuge) { max-width: 1280px; }
+  .haie-refuge { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); grid-template-rows: auto auto auto 1fr; padding-bottom: 0; gap: 12px 0; }
+  .haie-refuge > .cadre-haie { grid-column: 1; grid-row: 1 / -1; background: #84b95e; }
+  .haie-refuge > :not(.cadre-haie) { grid-column: 2; align-self: start; }
+  .haie-refuge .reponses-duel { grid-template-columns: 1fr; }
+  .haie-refuge .retour-question { margin-bottom: 14px; }
+}

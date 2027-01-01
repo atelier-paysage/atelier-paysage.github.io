@@ -52,7 +52,7 @@
     {"id":"acer-platanoides-drummondii","nom":"Erable plane 'Drummondii'","latin":"Acer platanoides 'Drummondii'","famille":"Sapindaceae","groupe":"Arbre","photo":"images/vegetaux/acer-platanoides-drummondii.jpg"},
     {"id":"betula-pendula","nom":"Bouleau commun","latin":"Betula pendula","famille":"Betulaceae","groupe":"Arbre","photo":"images/vegetaux/betula-pendula.jpg","autres":["Bouleau blanc"]},
     {"id":"carpinus-betulus","nom":"Charme commun","latin":"Carpinus betulus","famille":"Betulaceae","groupe":"Arbre","photo":"images/vegetaux/carpinus-betulus.jpg"},
-    {"id":"catalpa-bignonioides","nom":"Caltapa commun","latin":"Catalpa bignonioides","famille":"Bignoniaceae","groupe":"Arbre","photo":"images/vegetaux/catalpa-bignonioides.jpg"},
+    {"id":"catalpa-bignonioides","nom":"Catalpa commun","latin":"Catalpa bignonioides","famille":"Bignoniaceae","groupe":"Arbre","photo":"images/vegetaux/catalpa-bignonioides.jpg"},
     {"id":"paulownia-tomentosa","nom":"Paulownia","latin":"Paulownia tomentosa","famille":"Paulowniaceae","groupe":"Arbre","photo":"images/vegetaux/paulownia-tomentosa.jpg"},
     {"id":"populus-nigra-italica","nom":"Peuplier noir d'Italie","latin":"Populus nigra 'Italica'","famille":"Salicaceae","groupe":"Arbre","photo":"images/vegetaux/populus-nigra-italica.jpg"},
     {"id":"robinia-pseudoacacia","nom":"Robinier faux acacia","latin":"Robinia pseudoacacia","famille":"Fabaceae","groupe":"Arbre","photo":"images/vegetaux/robinia-pseudoacacia.jpg"},

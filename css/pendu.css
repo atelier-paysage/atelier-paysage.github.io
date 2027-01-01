@@ -1,0 +1,111 @@
+/* Le pendu du jardinier, « L'arbre des quatre saisons » (idée 337, choisi par Anthony le 01/01/2027) et les petits
+   personnages (idée 340). Une saison = un jeu de couleurs, posé sur la scène par data-saison (js/jeux/pendu-decor.js). */
+main:has(.pendu-saisons) { max-width: 1100px; }
+.carte.pendu-saisons { padding: 0 0 14px; overflow: hidden; border-radius: 20px; background: #f6efdc; color: #2f2413; }
+.pd-scene { position: relative; isolation: isolate; overflow: hidden;
+  --loin: #a9cfa0; --pre: #8cc76a; --pre2: #79b564; --f1: #4b9544; --neige: 0; }
+.pd-scene[data-saison="automne"] { --loin: #c9a86c; --pre: #c4b76a; --pre2: #b0a65c; --f1: #cf7426; }
+.pd-scene[data-saison="fin"] { --loin: #a69a8c; --pre: #aaa47a; --pre2: #9a9468; --f1: #874226; }
+.pd-scene[data-saison="hiver"] { --loin: #cbd8e4; --pre: #e6eef4; --pre2: #d6e1ea; --f1: #7d5f4c; --neige: 1; }
+.pd-scene[data-saison="printemps"] { --loin: #b5dca0; --pre: #9bd676; --pre2: #86c367; --f1: #e088a8; }
+/* Une saison passe doucement dans l'autre : cinq ciels en fondu, et les couleurs du paysage qui glissent (idée 341). */
+.pd-ciel { position: absolute; inset: 0; z-index: -2; opacity: 0; transition: opacity 1.8s ease-in-out; }
+.pd-ciel.la { opacity: 1; }
+.pd-ciel[data-ciel="ete"] { background: linear-gradient(#bfe4f7, #eef8ee); }
+.pd-ciel[data-ciel="automne"] { background: linear-gradient(#f5c98b, #fdf0d2); }
+.pd-ciel[data-ciel="fin"] { background: linear-gradient(#a9b6c6, #e6e2dc); }
+.pd-ciel[data-ciel="hiver"] { background: linear-gradient(#8fa9c4, #e9f0f6); }
+.pd-ciel[data-ciel="printemps"] { background: linear-gradient(#a8e0f5, #fdf1f5); }
+.pd-paysage { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.pd-paysage path { transition: fill 1.8s ease-in-out; }
+.pd-soleil { transition: transform 1.8s ease-in-out; }                /* le soleil baisse un peu à chaque saison */
+.pd-scene:is([data-saison="ete"], [data-saison="printemps"]) .pd-soleil { transform: translateY(-16px); }
+.pd-scene[data-saison="fin"] .pd-soleil { transform: translateY(14px); }
+.pd-scene[data-saison="hiver"] .pd-soleil { transform: translateY(26px); }
+.pd-neige { opacity: var(--neige); transition: opacity 1.8s ease-in-out, transform 5s ease-out; }
+.pd-flocons { transform: translateY(-45px); }
+.pd-scene[data-saison="hiver"] .pd-flocons { transform: none; }        /* la neige descend une fois, puis se pose */
+/* La hauteur laisse la place au mot et aux lettres : tout se voit sans descendre. */
+.pd-image { height: clamp(225px, calc(100vh - 530px), 430px); --haut: 12px; position: relative; }
+.pd-couche { position: absolute; inset: var(--haut) 0 0; }
+/* L'arbre se balance à peine, le pied reste fixe. */
+.pd-balance { transform-origin: 50% 94%; will-change: transform; animation: pd-balance 7s ease-in-out infinite alternate; }
+@keyframes pd-balance { from { transform: rotate(-.45deg); } to { transform: rotate(.45deg); } }
+.pd-arbre { display: block; width: 100%; height: 100%; }
+/* Le feuillage, le tapis et les feuilles qui planent : des toiles posées par pendu-feuillage.js. */
+.pd-balance > .pd-feuillage { inset: 0; }
+.pd-toile { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pd-vol { pointer-events: none; }
+.pd-nappe { transform-origin: 50% 94.5%; will-change: transform, opacity; }
+.pd-volante { position: absolute; width: 15px; height: 9px; border-radius: 0 90% 0 90%; will-change: transform, opacity; }
+/* Le petit jardinier content, au pied de l'arbre, quand le mot est trouvé. */
+.pd-jardinier { position: absolute; bottom: 1%; left: calc(50% - min(24%, 140px)); height: 27%; aspect-ratio: 92 / 128; }
+.pd-jardinier .perso-joueur, .pd-jardinier :is(svg, img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* La frise : une petite feuille par erreur encore permise. */
+.pd-frise { position: absolute; right: 12px; top: 12px; margin: 0; background: #fffdf4; border-radius: 20px; padding: 5px 14px; font-weight: 700; display: flex; gap: 10px; align-items: center; white-space: nowrap; z-index: 1; }
+.pd-frise i { display: flex; gap: 4px; }
+.pd-frise u { position: relative; width: 13px; height: 13px; border-radius: 0 70% 0 70%; box-shadow: inset 0 0 0 1.5px #9a8f78; }
+.pd-frise u::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--frise, #5fa848); transition: transform .7s ease-in, opacity .7s ease-in; }
+.pd-frise u:nth-child(n+3) { --frise: #e39a34; }
+.pd-frise u:nth-child(n+6) { --frise: #a9562c; }
+.pd-frise u:nth-child(8) { --frise: #8fa9c4; }
+.pd-frise u.perdu::before { transform: translate(3px, 11px) rotate(50deg); opacity: 0; }
+/* Les pancartes : fond clair derrière et bois clair, pour bien lire les lettres (demande d'Anthony, 01/01/2027). */
+.pd-mot { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; margin: 0; padding: 20px 10px 0; background: linear-gradient(#fffbea00, #fffbeaeb 20px); }
+.pd-groupe { display: flex; gap: 8px; min-width: 0; }
+.pd-groupe b { position: relative; flex: 0 1 60px; min-width: 0; width: 60px; height: 58px; margin-bottom: 22px; display: grid; place-items: center; font-size: 2.1rem; line-height: 1; color: #24170a;
+  background: linear-gradient(#fff6df, #fbe6bd); border: 2px solid #8d6230; border-radius: 8px; box-shadow: inset 0 -5px #e2b777, 0 3px 5px #0003; }
+.pd-groupe b:not(.signe)::before { content: ""; position: absolute; top: 100%; width: 9px; height: 22px; background: #8d6230; }
+.pd-mot.long b:not(.signe) { flex-basis: 46px; width: 46px; height: 50px; font-size: 1.7rem; }
+.pd-groupe b > * { grid-area: 1 / 1; }
+.pd-groupe .trait { width: 48%; height: 5px; border-radius: 3px; background: #4a2f17; opacity: 0; }
+.pd-groupe .vide .trait { opacity: 1; }
+.pd-groupe .signe { flex-basis: 18px; width: 18px; border: 0; background: none; box-shadow: none; }
+.pd-corps { padding: 0 16px; }
+.pd-lignes { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 28px; margin: 8px 0; text-align: center; }
+.pd-corps .pendu-consigne { margin: 0; font-weight: 600; }
+.pendu-indice { margin: 0; padding: 8px 14px; border-radius: 12px; background: #efe5c9; color: #5b4c30; text-align: center; }
+.pendu-indice.visible { background: #fbdf9b; color: #3d2814; font-weight: 700; }
+.pendu-indice { transition: background-color .7s, color .7s; }
+.pd-corps .a-qui, .tour-a-plusieurs .pd-corps .a-qui { margin: 0; font-size: 1.1rem; color: #2f2413; }
+.pd-corps .a-qui:empty { display: none; }
+.pendu-clavier { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; }
+.touche-pendu { position: relative; height: 48px; padding: 0; border: 0; border-radius: 9px; background: #fffdf4; color: #3d2814; box-shadow: 0 3px #d5b98c; font-family: inherit; font-weight: 700; font-size: 1.25rem; line-height: 1; cursor: pointer; transition: transform .12s ease-out, box-shadow .12s ease-out, background-color .3s; }
+.touche-pendu:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px #d5b98c; }
+.touche-pendu:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px #d5b98c; }
+.touche-pendu:focus-visible { outline: 3px solid #1b57c9; outline-offset: 2px; }
+.touche-pendu:disabled { cursor: default; }
+.touche-pendu.bonne { background: #cfe6b4; box-shadow: 0 3px #5f9f4d; }
+.touche-pendu.fausse { background: #f2cdb8; box-shadow: 0 3px #c4653a; text-decoration: line-through; text-decoration-thickness: 2px; }
+.touche-pendu:is(.bonne, .fausse)::after { position: absolute; right: 4px; top: 3px; font-size: .66rem; content: "✓"; }
+.touche-pendu.fausse::after { content: "✕"; }
+.pendu-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; margin-top: 12px; min-height: 42px; }
+.pendu-bas .retour-question { margin: 0; text-align: center; }
+.pd-complet { display: block; font-weight: 400; }
+/* Le petit personnage à côté de chaque pseudo (idée 340). */
+.statut-jeu.statut-pendu .joueur { display: inline-flex; align-items: center; gap: 6px; padding: 3px 14px 3px 10px; overflow-wrap: anywhere; }
+.statut-pendu .joueur .pastille-joueur::before { margin-right: 0; }
+.statut-pendu .perso-joueur { flex: none; display: block; width: 30px; height: 42px; }
+.statut-pendu .perso-joueur :is(svg, img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Celui dont c'est le tour respire doucement. */
+.statut-pendu .joueur.a-toi .perso-joueur > * { transform-origin: 50% 100%; animation: pd-respire 3.4s ease-in-out infinite; }
+@keyframes pd-respire { 50% { transform: scaleY(1.035); } }
+@media (max-width: 640px) {
+  .statut-jeu.statut-pendu { gap: 6px; }
+  .statut-jeu.statut-pendu .joueur { padding: 2px 10px 2px 7px; gap: 4px; font-size: .88rem; }
+  .statut-pendu .perso-joueur { width: 24px; height: 34px; }
+  .pd-image { height: 250px; --haut: 46px; }
+  .pd-frise { left: 10px; right: 10px; justify-content: space-between; padding: 4px 10px; gap: 6px; font-size: .88rem; }
+  .pd-frise i { gap: 3px; }
+  .pd-frise u { width: 11px; height: 11px; }
+  .pd-mot { padding: 14px 6px 0; }
+  .pd-groupe { gap: 4px; max-width: 100%; }
+  .pd-groupe b, .pd-mot.long b:not(.signe) { height: 46px; margin-bottom: 14px; font-size: clamp(1rem, 5.4vw, 1.55rem); border-width: 1.5px; }
+  .pd-groupe b:not(.signe)::before { width: 6px; height: 14px; }
+  .pd-corps { padding: 0 10px; }
+  .pendu-clavier { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+  .touche-pendu { height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .pd-scene, .pd-scene *, .pd-frise u::before, .statut-pendu .perso-joueur > *, .pendu-indice, .touche-pendu { transition: none !important; animation: none !important; } }
+html[data-calme="oui"] :is(.pd-scene, .pd-scene *, .statut-pendu .perso-joueur > *, .pendu-indice, .touche-pendu) { transition: none !important; animation: none !important; }
+html[data-calme="oui"] .pd-frise u::before { transition: none !important; }

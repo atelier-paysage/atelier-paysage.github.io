@@ -16,7 +16,8 @@
 //   - DEUX NIVEAUX, choisis par chaque élève avec son pion : 🌱 Facile (la bonne réponse et une seule fausse) ou
 //     🌳 Expert (toutes les propositions) ;
 //   - en coopération : une rosace commune, à remplir en 40 questions au plus (pas de rattrapage).
-// Deux couleurs : ivoire et bordeaux (par défaut), ou vert et or (bouton 🎨). Sur un téléphone en hauteur, le jeu passe
+// Décor (idée 337, 01/01/2027) : plateau des quatre saisons et guirlande de lanternes (jeux/hjp-decor.js), en deux
+// ambiances : guinguette d’été (par défaut), ou toute la nuit (bouton 🎨). Sur un téléphone en hauteur, le jeu passe
 // d'un écran à l'autre : les joueurs et le dé, puis le plateau, puis la question, puis retour aux joueurs.
 // Questions : celles des cours (QCM, corrigés tout seuls) ou des cartes papier (réponse ouverte : on regarde la
 // réponse, puis le groupe dit si c'était juste). Sur le même ordinateur ou chacun sur le sien (table de jeu).
@@ -33,10 +34,13 @@ import { construirePlateau, directions, place, CENTRE, COL, LIG } from './hjp-pl
 import { creerDe } from './hjp-de.js';
 import { son } from './sons-jeux.js';
 import { rosace } from './hjp-rosace.js';
+import { sonHjp, sonsDesClics } from './hjp-sons.js';
+import { personnages } from './personnages.js';
+import { bouger, fondre, rangerCarte, doux, DUREES } from './hjp-anim.js';
+import { TEINTES, DRAPEAU, dessinCase, quatreSaisons, lanternes, signeFil } from './hjp-decor.js';
 import { TEMPS_QUESTION, TEMPS_RAPIDE, signalerMinuteur } from './hjp-minuteur.js';
 
 const SERIE_MAX = 3, QUESTIONS_COOP_MOYEN = 40, TOURS_MAX = 25, RATTRAPAGE = 5;
-const TEINTES = ['#1f6f4a', '#1f5f8b', '#8e2f3c', '#c08a1e', '#5b3a7a', '#2f7f86'];   // tons « pierres précieuses »
 const CLE_THEME = 'site.hjp.theme';
 const attendreMs = ms => new Promise(r => setTimeout(r, ms));
 
@@ -64,6 +68,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
   const prochaine = t => t.questions[t.suivante++ % t.questions.length];
   const plateau = construirePlateau(themes.length);
 
+  const personnage = personnages(joueurs.length, table.graine, table.avatars);   // le petit jardinier à côté du pseudo (idée 340)
   const pions = joueurs.map(() => null);                        // { forme, couleur }
   const niveaux = joueurs.map(() => null);                      // 'facile' ou 'expert' (choisi avec le pion)
   const finale = !eclair && !coop;                              // la question finale au Départ (règle 2)
@@ -106,37 +111,44 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
       pions[c.joueur] = { forme: c.forme, couleur: c.couleur }; niveaux[c.joueur] = c.niveau === 'facile' ? 'facile' : 'expert';
     }
   }
+  const brouillons = {};   // ce que chacun a déjà coché, gardé si un camarade valide son pion entre-temps
   function afficherChoixPions() {
     majChips();
     const prises = pions.filter(Boolean);
     const i = joueurs.map((_, k) => k).find(k => !pions[k] && table.peutJouer(k));
-    const legende = h('ul', { class: 'liste-joueurs' }, joueurs.map((j, k) => h('li', { html: `${pions[k] ? pionSvg(pions[k].forme, pions[k].couleur, 22) : '⏳'} ${echapper(j)}` })));
-    if (i === undefined) { vider(zone, h('div', { class: ['hjp', `hjp-${themeChoisi()}`] }, entete(), h('section', { class: 'hjp-carte-pions' }, h('h2', {}, 'Les pions'), h('p', { class: 'doux' }, 'On attend que les autres joueurs choisissent leur pion…'), legende))); return; }
-    let forme = Object.keys(FORMES).find(f => !prises.some(p => p.forme === f));
-    let couleur = COULEURS.find(c => !prises.some(p => p.couleur === c.id))?.id;
+    const legende = h('ul', { class: 'liste-joueurs' }, joueurs.map((j, k) => h('li', { class: 'hjp-attente' }, personnage(k), h('span', { class: 'hjp-rond-pion', html: pions[k] ? pionSvg(pions[k].forme, pions[k].couleur, 20) : '⏳' }), j)));
+    if (i === undefined) { vider(zone, sonsDesClics(h('div', { class: ['hjp', `hjp-${themeChoisi()}`] }, entete(), h('section', { class: 'hjp-carte-pions' }, h('h2', {}, 'Les pions'), h('p', { class: 'doux' }, 'On attend que les autres joueurs choisissent leur pion…'), legende)))); return; }
+    // Rien de choisi d'avance (Anthony) : l'élève clique lui-même sa forme, sa couleur et son niveau.
+    const choix = brouillons[i] ??= { forme: null, couleur: null, niveau: null };
+    if (prises.some(p => p.forme === choix.forme)) choix.forme = null;
+    if (prises.some(p => p.couleur === choix.couleur)) choix.couleur = null;
     const apercu = h('span', { class: 'hjp-apercu' }), nom = h('strong', {});
-    let niveau = null;   // rien de choisi d'avance : l'élève clique lui-même
-    const valider = h('button', { type: 'button', class: 'bouton principal', disabled: true, onclick: () => table.coup({ type: 'pion', joueur: i, forme, couleur, niveau }) }, 'C’est mon pion ✓');
+    const valider = h('button', { type: 'button', class: 'bouton principal', disabled: true, 'data-sans-clic': '', onclick: () => { sonHjp('pion'); table.coup({ type: 'pion', joueur: i, ...choix }); } }, 'C’est mon pion ✓');
     const boutonsNiveau = Object.entries(NIVEAUX).map(([cle, n]) => h('button', { type: 'button', class: 'hjp-niveau', 'aria-pressed': 'false',
-      onclick: e => { niveau = cle; boutonsNiveau.forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); valider.disabled = false; } },
+      'data-niveau': cle, onclick: () => { choix.niveau = cle; maj(); } },
       h('b', {}, `${n.icone} ${n.nom}`), h('small', {}, n.aide)));
     const maj = () => {
-      apercu.innerHTML = pionSvg(forme, couleur, 58); nom.textContent = FORMES[forme].nom;
-      zone.querySelectorAll('[data-forme]').forEach(b => { b.classList.toggle('actif', b.dataset.forme === forme); b.querySelector('svg').outerHTML = pionSvg(b.dataset.forme, couleur, 38); });
-      zone.querySelectorAll('[data-couleur]').forEach(b => b.classList.toggle('actif', b.dataset.couleur === couleur));
+      const { forme, couleur, niveau } = choix, manque = [!forme && 'la forme', !couleur && 'la couleur', !niveau && 'le niveau'].filter(Boolean);
+      apercu.innerHTML = forme ? pionSvg(forme, couleur, 58) : '?'; apercu.style.color = couleur ? hexDe(couleur) : '';
+      nom.textContent = manque.length ? `Il te reste à choisir : ${manque.join(', ').replace(/, ([^,]*)$/, ' et $1')}.` : FORMES[forme].nom;
+      valider.disabled = manque.length > 0;
+      const marquer = (b, oui) => { b.classList.toggle('actif', oui); b.setAttribute('aria-pressed', String(oui)); };
+      zone.querySelectorAll('[data-forme]').forEach(b => { marquer(b, b.dataset.forme === forme); b.querySelector('svg').outerHTML = pionSvg(b.dataset.forme, couleur, 38); });
+      zone.querySelectorAll('[data-couleur]').forEach(b => marquer(b, b.dataset.couleur === couleur));
+      boutonsNiveau.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === niveau)));
     };
-    vider(zone, h('div', { class: ['hjp', `hjp-${themeChoisi()}`] }, entete(),
+    vider(zone, sonsDesClics(h('div', { class: ['hjp', `hjp-${themeChoisi()}`] }, entete(),
       h('section', { class: 'hjp-carte-pions' },
         h('h2', {}, `${joueurs.length > 1 ? `${joueurs[i]}, choisis` : 'Choisis'} ton pion`),
-        h('p', { class: 'doux' }, 'Une forme et une couleur. Celles déjà prises par un camarade sont grisées.'),
+        h('p', { class: 'doux' }, 'Choisis une forme, une couleur et ton niveau.', h('br'), 'Ce qui est déjà pris par un camarade est grisé.'),
         FAMILLES.map(f => [h('p', { class: 'hjp-famille' }, f.nom), h('div', { class: 'hjp-grille-pions' }, f.formes.map(cle => h('button', { type: 'button', class: 'hjp-bouton-pion', 'data-forme': cle,
-          disabled: prises.some(p => p.forme === cle), title: FORMES[cle].nom, 'aria-label': FORMES[cle].nom, onclick: () => { forme = cle; maj(); }, html: `${pionSvg(cle, couleur, 38)}<span>${FORMES[cle].nom}</span>` })))]),
+          disabled: prises.some(p => p.forme === cle), title: FORMES[cle].nom, 'aria-label': FORMES[cle].nom, onclick: () => { choix.forme = cle; maj(); }, html: `${pionSvg(cle, choix.couleur, 38)}<span>${FORMES[cle].nom}</span>` })))]),
         h('p', { class: 'hjp-famille' }, 'La couleur'),
-        h('div', { class: 'hjp-couleurs' }, COULEURS.map(c => h('button', { type: 'button', 'data-couleur': c.id, disabled: prises.some(p => p.couleur === c.id), title: c.nom, 'aria-label': c.nom, style: `--c:${c.hex}`, onclick: () => { couleur = c.id; maj(); } }))),
+        h('div', { class: 'hjp-couleurs' }, COULEURS.map(c => h('button', { type: 'button', 'data-couleur': c.id, disabled: prises.some(p => p.couleur === c.id), title: c.nom, 'aria-label': c.nom, style: `--c:${c.hex}`, onclick: () => { choix.couleur = c.id; maj(); } }))),
         h('p', { class: 'hjp-famille' }, 'Ton niveau de questions'),
         h('div', { class: 'hjp-niveaux' }, boutonsNiveau),
         h('div', { class: 'hjp-ligne-apercu' }, apercu, nom, valider),
-        legende)));
+        legende))));
     maj();
   }
 
@@ -158,56 +170,63 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     racine.dataset.phase = p;
     if (matchMedia('(max-width: 760px)').matches) racine.querySelector('.hjp-table')?.scrollIntoView({ block: 'start', behavior: modeCalme() ? 'auto' : 'smooth' });
   };
-  const fermerCarte = () => { carte.classList.remove('ouverte'); vider(carte); };
+  const fermerCarte = () => { rangerCarte(carte); carte.classList.remove('ouverte'); vider(carte); };
 
   function entete() {
-    const boutonTheme = h('button', { type: 'button', class: 'hjp-outil', title: 'Changer les couleurs du jeu', 'aria-label': 'Changer les couleurs du jeu',
-      onclick: e => { const nouveau = themeChoisi() === 'or' ? 'ivoire' : 'or'; localStorage.setItem(CLE_THEME, nouveau); const r = e.target.closest('.hjp'); r.classList.remove('hjp-or', 'hjp-ivoire'); r.classList.add(`hjp-${nouveau}`); } }, '🎨 Apparence');
+    const boutonTheme = h('button', { type: 'button', class: 'hjp-outil', 'data-sans-clic': '', title: 'Changer l’ambiance : guinguette d’été, ou toute la nuit', 'aria-label': 'Apparence : guinguette d’été, ou toute la nuit',
+      onclick: e => { const nouveau = themeChoisi() === 'nuit' ? 'jour' : 'nuit'; localStorage.setItem(CLE_THEME, nouveau); const r = e.target.closest('.hjp'); fondre(r, nouveau === 'nuit', () => { r.classList.remove('hjp-nuit', 'hjp-jour'); r.classList.add(`hjp-${themeChoisi()}`); }); sonHjp(nouveau); } }, '🎨 Apparence');
     // En-tête compact (Anthony, 13/12/2026) : le titre en haut à gauche avec le tour, au milieu « À toi… » et les
     // chapitres, à droite les boutons.
     return h('header', { class: 'hjp-entete' },
       h('div', { class: 'hjp-gauche' }, h('div', { class: 'hjp-logo', role: 'img', 'aria-label': 'Horti’Jardi Poursuit' }), tourInfo),
       centreEntete,
-      h('div', { class: 'hjp-outils' }, boutonTheme, h('button', { type: 'button', class: 'hjp-outil hjp-fin', onclick: () => table.coup({ type: 'fin' }) }, '🏁 Fin de partie')));
+      h('div', { class: 'hjp-outils' }, boutonTheme, h('button', { type: 'button', class: 'hjp-outil hjp-fin', 'data-sans-clic': '', onclick: () => table.coup({ type: 'fin' }) }, '🏁 Fin de partie')));
   }
   function majChips(gagne = null) {
     const cam = camembertDe(qui);
-    vider(chips, themes.map(t => h('span', { class: ['hjp-chip', gagne === t.id && 'grandit'], style: `--c:${t.couleur}`, title: `${t.nom} : ${cam[t.id] ?? 0}/${PARTS}` },
-      h('i', {}), h('span', { class: 'hjp-chip-nom' }, t.nom),
-      h('span', { class: 'hjp-points' }, Array.from({ length: PARTS }, (_, k) => h('b', { class: (cam[t.id] ?? 0) > k ? 'plein' : null }))))));
+    chips.classList.toggle('change', chips.dataset.qui !== String(qui)); chips.dataset.qui = qui;   // les lampions du joueur suivant s'éclairent doucement
+    chips.style.setProperty('--nb', themes.length);
+    vider(chips, themes.map((t, k) => h('div', { class: 'hjp-fil', role: 'img', 'aria-label': `${t.nom} : ${cam[t.id] ?? 0} sur ${PARTS}`, title: `${t.nom} : ${cam[t.id] ?? 0}/${PARTS}` },
+      h('div', { html: lanternes(k, cam[t.id] ?? 0, PARTS, gagne === t.id) }),
+      h('div', { class: 'hjp-fil-nom' }, h('i', { html: signeFil(k) }), h('span', {}, t.nom)))));
   }
-  function majPanneau() {
+  // gagne : { i, id } quand le joueur i vient de gagner un morceau du chapitre id (le pétale se pose, la barre avance).
+  function majPanneau(gagne = null) {
     const total = themes.length * PARTS;
     const titre = eclair ? `⚡ Partie éclair · tour ${tour}` : coop ? `Questions ${posees} / ${QUESTIONS_COOP}` : `Tour ${tour} / ${TOURS_MAX}`;
     const avance = coop ? posees / QUESTIONS_COOP : Math.min(1, (tour - 1) / TOURS_MAX);
     const prochainRattrapage = Math.ceil(tour / RATTRAPAGE) * RATTRAPAGE + 1;
-    const ligneJoueur = (i, nomAffiche, iconePion) => h('li', { class: ['hjp-joueur', !coop && i === qui && 'actif'] },
-      h('span', { class: 'hjp-rosace', html: rosace(themes, camembertDe(i), 46, PARTS) }),
+    const neuf = i => (gagne && (coop || gagne.i === i) ? gagne.id : null);
+    const ligneJoueur = (i, nomAffiche, iconePion) => h('li', { class: ['hjp-joueur', !coop && 'avec-perso', !coop && i === qui && 'actif'] },
+      h('span', { class: 'hjp-rosace', html: rosace(themes, camembertDe(i), 46, PARTS, neuf(i)) }),
+      coop ? null : personnage(i),
       h('div', {},
-        h('div', { class: 'hjp-nom', html: `${iconePion} ${echapper(nomAffiche)}${!coop && niveaux[i] ? ` <span class="hjp-niv" title="Niveau ${NIVEAUX[niveaux[i]].nom}">${NIVEAUX[niveaux[i]].icone}</span>` : ''}${!coop && i === qui ? ' <small>← à toi</small>' : ''}` }),
-        h('div', { class: 'hjp-avancee' }, `${parts(i)} / ${total} morceau${total > 1 ? 'x' : ''}${eclair || coop ? '' : finale && plein(i) ? ' · ⛳ vers la question finale' : ` · ${places[i] === CENTRE ? 'au Départ' : 'sur le plateau'}`}`),
-        h('div', { class: 'hjp-barres' }, themes.map(t => h('span', { style: `--c:${t.couleur}` }, h('i', { style: `width:${((camembertDe(i)[t.id] ?? 0) / PARTS) * 100}%` }))))));
+        h('div', { class: 'hjp-nom', html: `${iconePion} <span>${echapper(nomAffiche)}</span>${!coop && niveaux[i] ? ` <span class="hjp-niv" title="Niveau ${NIVEAUX[niveaux[i]].nom}">${NIVEAUX[niveaux[i]].icone}</span>` : ''}${!coop && i === qui ? ' <small>← à toi</small>' : ''}` }),
+        h('div', { class: 'hjp-avancee' }, `${parts(i)} / ${total} morceau${total > 1 ? 'x' : ''}${eclair || coop ? '' : finale && plein(i) ? ' · ⛳ vers la question finale' : places[i] === CENTRE ? ' · au Départ' : ''}`),
+        h('div', { class: 'hjp-barres' }, themes.map(t => h('span', { style: `--c:${t.couleur}` }, h('i', { class: neuf(i) === t.id ? 'neuve' : null, style: `--avant:${1 - 1 / (camembertDe(i)[t.id] || 1)};width:${((camembertDe(i)[t.id] ?? 0) / PARTS) * 100}%` }))))));
     vider(tourInfo,
       h('h2', { class: 'hjp-tour' }, h('span', {}, titre), !coop && !eclair && prochainRattrapage <= TOURS_MAX ? h('span', { class: 'hjp-rattrapage' }, `⚡ rattrapage au tour ${prochainRattrapage}`) : null),
       h('div', { class: 'hjp-tour-barre' }, h('i', { style: `width:${Math.round(avance * 100)}%` })));
     vider(liste,
       h('ul', { class: 'hjp-joueurs' }, coop
-        ? [ligneJoueur(0, 'L’équipe', '🤝'), h('li', { class: 'hjp-equipe', html: joueurs.map((j, i) => `${pionSvg(pions[i].forme, pions[i].couleur, 18)} ${echapper(j)}`).join(' · ') })]
-        : joueurs.map((j, i) => ligneJoueur(i, j, pionSvg(pions[i].forme, pions[i].couleur, 20)))));
+        ? [ligneJoueur(0, 'L’équipe', '🤝'), h('li', { class: 'hjp-equipe' }, joueurs.map((j, i) => h('span', { class: 'hjp-equipier' }, personnage(i), h('span', { class: 'hjp-rond-pion', html: pionSvg(pions[i].forme, pions[i].couleur, 18) }), j)))]
+        : joueurs.map((j, i) => ligneJoueur(i, j, `<span class="hjp-rond-pion">${pionSvg(pions[i].forme, pions[i].couleur, 20)}</span>`))));
   }
   function construireEcran() {
     // Le plateau : les cases, le grand médaillon du Départ, les pions.
     if (!eclair) {
+      surPlateau.innerHTML = quatreSaisons();
       for (const c of plateau.cases.values()) {
         if (c.genre === 'centre') continue;
-        const el = h('div', { class: ['hjp-case', `hjp-${c.genre}`], 'data-case': c.id, style: c.chap !== null ? `--c:${themes[c.chap].couleur}` : null }, c.genre === 'relance' ? '🎲' : c.genre === 'raccourci' ? '✦' : null);
+        const el = h('div', { class: ['hjp-case', `hjp-${c.genre}`], 'data-case': c.id, style: c.chap !== null ? `--c:${themes[c.chap].couleur}` : null }, h('span', { class: 'hjp-rond', html: dessinCase(c) }));
         Object.assign(el.style, place(c.x, c.y));
         surPlateau.append(el);
       }
-      const depart = h('div', { class: 'hjp-depart', 'data-case': CENTRE }, h('div', {}, h('span', { class: 'hjp-drapeau' }, '⛳'), h('b', {}, 'DÉPART'), h('small', {}, 'joker')));
+      const depart = h('div', { class: 'hjp-depart', 'data-case': CENTRE }, h('div', {}, h('span', { html: DRAPEAU }), h('b', {}, 'DÉPART'), h('small', {}, 'joker')));
       Object.assign(depart.style, { left: `${(4.12 / COL) * 100}%`, top: `${(2.12 / LIG) * 100}%`, width: `${(2.76 / COL) * 100}%`, height: `${(2.76 / LIG) * 100}%` });
       surPlateau.append(depart);
-      joueurs.forEach((_, i) => { const el = h('div', { class: 'hjp-pion', html: `<span class="hjp-socle"></span>${pionSvg(pions[i].forme, pions[i].couleur, 24)}` }); elPions.push(el); surPlateau.append(el); placer(i); });
+      joueurs.forEach((_, i) => { const el = h('div', { class: 'hjp-pion', style: `--pion:${hexDe(pions[i].couleur)}`, html: `<span class="hjp-ombre"></span><span class="hjp-corps"><span class="hjp-socle"></span>${pionSvg(pions[i].forme, pions[i].couleur, 24)}</span>` }); elPions.push(el); surPlateau.append(el); });
+      placer();
     }
     const legendeEclair = eclair ? h('div', { class: 'hjp-eclair' }, h('p', { class: 'hjp-eclair-titre' }, '⚡ Partie éclair'),
       h('p', {}, 'Le dé choisit le chapitre. Il faut une bonne réponse dans chaque chapitre.'),
@@ -218,37 +237,42 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
         h('div', { class: 'hjp-zone-plateau' }, messagePlateau, h('div', { class: 'hjp-cadre' }, eclair ? legendeEclair : surPlateau), carte),
         h('aside', { class: 'hjp-panneau' }, liste,
           h('div', { class: 'hjp-zone-de' }, aQui, de.el, boutonDe, message))));
-    vider(zone, racine);
+    vider(zone, sonsDesClics(racine));
     majChips(); majPanneau();
     // Le jeu entier tient dans l'écran : on le place juste sous la barre du site.
     if (!matchMedia('(max-width: 760px)').matches) racine.scrollIntoView({ block: 'start', behavior: modeCalme() ? 'auto' : 'smooth' });
   }
 
   // ——— Les pions sur le plateau ———
+  // Seul sur sa case, un pion est grand et au milieu ; à plusieurs, ils se partagent la case.
   const CASES4 = [[0.06, 0.06], [0.5, 0.06], [0.06, 0.5], [0.5, 0.5]];
   const CASES8 = [[0, 0], [0.33, 0], [0.66, 0], [0, 0.33], [0.66, 0.33], [0, 0.66], [0.33, 0.66], [0.66, 0.66]];
-  function placer(i) {
-    const el = elPions[i];
-    if (!el) return;
-    const beaucoup = joueurs.length > 4, taille = beaucoup ? 0.36 : 0.44;
-    el.style.width = `${(taille / COL) * 100}%`;
-    let x, y;
-    if (places[i] === CENTRE) { x = 4.42 + (i % 4) * 0.55; y = 3.62 + Math.floor(i / 4) * 0.5; }   // sous le mot « DÉPART »
-    else { const c = plateau.cases.get(places[i]), d = (beaucoup ? CASES8 : CASES4)[i % 8]; x = c.x + d[0]; y = c.y + d[1]; }
-    el.style.left = `${(x / COL) * 100}%`; el.style.top = `${(y / LIG) * 100}%`;
-    el.classList.toggle('a-toi', i === qui);
+  // Le pion « mobile » avance ('saut' ou 'vol') ; les autres se poussent un peu si la case se remplit.
+  function placer(mobile = -1, genre = 'saut') {
+    elPions.forEach((el, i) => {
+      const ici = joueurs.map((_, k) => k).filter(k => places[k] === places[i]), rang = ici.indexOf(i);
+      let taille, x, y;
+      if (places[i] === CENTRE) {   // sous le mot « DÉPART », par rangées de quatre
+        const ligne = Math.floor(rang / 4), nb = Math.min(4, ici.length - ligne * 4);
+        taille = 0.4; x = 5.5 + (rang % 4 - (nb - 1) / 2) * 0.43 - taille / 2; y = 3.62 + ligne * 0.41;
+      } else {
+        const c = plateau.cases.get(places[i]), d = ici.length === 1 ? [0.18, 0.18] : (ici.length > 4 ? CASES8 : CASES4)[rang % 8];
+        taille = ici.length === 1 ? 0.64 : ici.length > 4 ? 0.34 : 0.44; x = c.x + d[0]; y = c.y + d[1];
+      }
+      bouger(el, () => Object.assign(el.style, { width: `${(taille / COL) * 100}%`, left: `${(x / COL) * 100}%`, top: `${(y / LIG) * 100}%` }), i === mobile ? genre : 'glisse');
+      el.classList.toggle('a-toi', i === qui);
+    });
   }
   async function sauter(i) {
-    placer(i); son('pas');
-    if (modeCalme()) { await attendreMs(60); return; }
-    const el = elPions[i]; el.classList.remove('saute'); void el.offsetWidth; el.classList.add('saute');
-    await attendreMs(330);
+    placer(i, 'saut');
+    if (!doux()) { son('pas'); await attendreMs(60); return; }
+    await attendreMs(DUREES.pose); son('pas');   // le son au moment où le pion se pose
+    await attendreMs(DUREES.saut - DUREES.pose);
   }
   async function teleporter(i, vers) {
-    const el = elPions[i];
-    el.classList.add('teleporte'); await attendreMs(modeCalme() ? 50 : 380);
-    places[i] = vers; venants[i] = null; placer(i);
-    await attendreMs(modeCalme() ? 50 : 250); el.classList.remove('teleporte'); await attendreMs(modeCalme() ? 50 : 380);
+    sonHjp('raccourci');
+    places[i] = vers; venants[i] = null; placer(i, 'vol');
+    await attendreMs(doux() ? DUREES.vol + 100 : 150);
   }
   // Avancer de v cases, une à une ; à chaque carrefour, le joueur choisit sa direction (pas de demi-tour).
   async function deplacer(i, v) {
@@ -263,6 +287,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
   }
   async function choisirDirection(i, options, reste) {
     const moi = table.peutJouer(i);
+    sonHjp('carrefour');
     dire(moi ? `🔀 Carrefour : choisis ta direction (encore ${reste} case${reste > 1 ? 's' : ''}). Clique sur une case qui brille.` : `🔀 ${joueurs[i]} choisit sa direction…`);
     const fleches = options.map(o => {
       const c = plateau.cases.get(o);
@@ -290,6 +315,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     const q = prochaine(t), moi = table.peutJouer(qui);
     posees++; if (moi) questionsIci++;
     phase('question');
+    if (rapide !== true) son('carte');   // la carte s'ouvre (au rattrapage, l'annonce et le changement de joueur sonnent déjà)
     let ordre = q.choix ? table.melanger(q.choix.map((texte, i) => ({ texte, i, bonne: i === q.bonne }))) : null;
     // Niveau Facile : la bonne réponse et une seule fausse.
     if (ordre && niveaux[qui] === 'facile' && ordre.length > 2) { const fausse = ordre.find(o => !o.bonne); ordre = ordre.filter(o => o.bonne || o === fausse); }
@@ -328,31 +354,33 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
         if (!depasse) {
           zoneReponse.append(h('p', { class: 'doux petit' }, joueurs.length > 1 ? 'Le groupe décide : la réponse était-elle juste ?' : 'Sois honnête : ta réponse était-elle juste ?'),
             h('div', { class: 'actions-village' },
-              h('button', { type: 'button', class: 'bouton principal', onclick: () => jouerCoup('valide', { juste: true }) }, '✓ C’était juste'),
-              h('button', { type: 'button', class: 'bouton secondaire', onclick: () => jouerCoup('valide', { juste: false }) }, '✗ Pas tout à fait')));
+              h('button', { type: 'button', class: 'bouton principal', 'data-sans-clic': '', onclick: () => jouerCoup('valide', { juste: true }) }, '✓ C’était juste'),
+              h('button', { type: 'button', class: 'bouton secondaire', 'data-sans-clic': '', onclick: () => jouerCoup('valide', { juste: false }) }, '✗ Pas tout à fait')));
           juste = !!(await attendre(['valide'])).juste;
         }
       }
     } finally { clearInterval(horloge); }
     if (depasse && moi) depassesIci++;
-    son(juste ? 'juste' : 'faux');
+    if (depasse) sonHjp('temps'); else son(juste ? 'juste' : 'faux');
     if (q.choix) resultats.push({ qui, q, juste });
     return { juste, depasse, q, retour, choisi };
   }
   // Le retour sous la question, puis le bouton pour continuer.
   // r : la réponse (question, choix fait) : explication, pourquoi c'est faux, « Revoir le passage » (idée 240).
   async function continuer(retour, texte, bouton, r) {
+    const resultat = bouton === 'Voir le résultat';   // le son de la fin suit tout de suite
     vider(retour, h('p', { class: 'retour-question' }, texte, ...apresReponse(r.q, { choisi: r.choisi ?? null })),
-      h('div', { class: 'actions-village' }, h('button', { type: 'button', class: 'bouton principal', disabled: !table.peutJouer(qui), onclick: () => jouerCoup('suite') }, bouton)));
+      h('div', { class: 'actions-village' }, h('button', { type: 'button', class: 'bouton principal', 'data-sans-clic': resultat ? '' : null, disabled: !table.peutJouer(qui), onclick: () => jouerCoup('suite') }, bouton)));
     retour.querySelector('.principal')?.focus();
     await attendre(['suite']);
   }
-  // Un morceau gagné : la case du chapitre (sous le titre) grandit puis reprend sa taille.
+  // Un morceau gagné : une lanterne du chapitre s'allume sur la guirlande de l'en-tête.
   function gagner(i, t) {
     const cam = camembertDe(i), avant = cam[t.id] ?? 0;
     if (avant >= PARTS) return false;
     cam[t.id] = avant + 1;
-    majChips(t.id); majPanneau();
+    majChips(t.id); majPanneau({ i, id: t.id });
+    sonHjp(plein(i) ? 'rosace' : 'lampion');
     return true;
   }
 
@@ -361,7 +389,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
 
   // ——— 4. Un tour de jeu ———
   async function unTour() {
-    phase('tableau'); fermerCarte(); majChips(); majPanneau(); elPions.forEach((_, i) => placer(i));
+    phase('tableau'); fermerCarte(); majChips(); majPanneau(); placer();
     reperer();
     const moi = table.peutJouer(qui);
     aQui.textContent = joueurs.length > 1 ? (table.enLigne && !moi ? `${joueurs[qui]} lance le dé…` : `À ${table.enLigne ? 'toi' : joueurs[qui]} de jouer${coop ? ' (pour l’équipe)' : ''}`) : 'À toi de jouer';
@@ -376,7 +404,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     } else {
       phase('plateau'); dire(`${joueurs.length > 1 ? `${joueurs[qui]} avance` : 'Tu avances'} de ${c.valeur} case${c.valeur > 1 ? 's' : ''}…`);
       const arrivee = plateau.cases.get(await deplacer(qui, c.valeur));
-      if (arrivee.genre === 'relance') { dire('🎲 Case Relance : relance le dé !'); await attendreMs(1300); return; }
+      if (arrivee.genre === 'relance') { sonHjp('relance'); dire('🎲 Case Relance : relance le dé !'); await attendreMs(1300); return; }
       if (arrivee.genre === 'raccourci') {
         dire('✦ Raccourci : tu traverses le plateau !'); await attendreMs(700);
         await teleporter(qui, plateau.enFace(arrivee.id));
@@ -384,7 +412,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
       } else if (arrivee.genre === 'centre' && finale && plein(qui)) {
         await questionFinale(); return;
       } else if (arrivee.genre === 'centre') {
-        dire('⛳ Le Départ, c’est le joker !'); await attendreMs(600);
+        sonHjp('joker'); dire('⛳ Le Départ, c’est le joker !'); await attendreMs(600);
         t = await choisirChapitre('⛳ Joker : choisis ton chapitre');
       } else { t = themes[arrivee.chap]; dire(`Question : ${t.nom}`); await attendreMs(modeCalme() ? 100 : 700); }
     }
@@ -413,7 +441,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
   // La question finale (règle 2) : un adversaire choisit le chapitre (seul : au hasard). Juste = victoire ; sinon, on
   // ressort du Départ et on y revient à un prochain tour.
   async function questionFinale() {
-    dire('⛳ Question finale !'); await attendreMs(modeCalme() ? 200 : 900);
+    sonHjp('joker'); dire('⛳ Question finale !'); await attendreMs(modeCalme() ? 200 : 900);
     const choisit = joueurs.length > 1 ? (qui + 1) % joueurs.length : null;
     const t = choisit === null ? table.melanger([...themes])[0] : await choisirChapitre(`⛳ Question finale de ${joueurs[qui]}`, choisit);
     const r = await question(t, { rapide: 'finale' });
@@ -429,7 +457,7 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
     majPanneau(); phase('question');
     vider(carte, h('div', { class: 'hjp-carte-dedans hjp-annonce' }, h('p', { class: 'hjp-eclair-titre' }, '⚡ Manche de rattrapage'),
       h('p', {}, `Une question rapide pour chacun (${TEMPS_RAPIDE} secondes), dans le chapitre où il a le moins de morceaux. Bonne réponse : un morceau tout de suite !`)));
-    dire('⚡ Manche de rattrapage !');
+    sonHjp('rattrapage'); dire('⚡ Manche de rattrapage !');
     await attendreMs(modeCalme() ? 800 : 2600);
     for (let i = 0; i < joueurs.length && !termine; i++) {
       qui = i; majChips(); majPanneau(); reperer();
@@ -463,5 +491,6 @@ export async function jouer(zone, { joueurs, fin, coop = false, chapitres = [], 
   } catch (e) { if (e?.message !== 'fin') throw e; }
 }
 
-const themeChoisi = () => (localStorage.getItem(CLE_THEME) === 'or' ? 'or' : 'ivoire');
+// « or » : l'ancien choix sombre (avant le 01/01/2027) donne maintenant « toute la nuit ».
+const themeChoisi = () => (['nuit', 'or'].includes(localStorage.getItem(CLE_THEME)) ? 'nuit' : 'jour');
 const echapper = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

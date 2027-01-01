@@ -40,6 +40,7 @@ import { lireTexte, arreterLecture, voixDisponible } from '../cours/voix.js';
 const MAX_JOUEURS = 8;
 // Les jeux qui commencent tout de suite : la petite page « Lancement de la partie » s'affiche devant (idée 335). Le Memory
 // l'affiche lui-même, une fois ses cartes prêtes ; les autres commencent par un choix (nombre de manches, pions…).
+// Duel : pendant le choix du temps, il pose un « p.carte » qui fait attendre ; il affiche ensuite lui-même la page (idée 336).
 const LANCEMENT_DIRECT = ['duel', 'pendu', 'course', 'haie'];
 
 const VISITE_JEUX = [
@@ -55,7 +56,21 @@ const VISITE_JEUX = [
 // niveau : objectif des jeux « Ensemble » (facile | moyen | difficile, idée 190).
 let memo = { action: null, module: null, listeOuverte: false, categorie: 'RV', choixClassement: null, chapitres: [], jeu: 'memory', mode: null, ou: null, niveau: 'moyen', autres: [], niveauxCartes: {} };
 
+// Un petit son à chaque clic et à chaque choix sur les pages du terrain de pétanque (Anthony, 01/01/2027). Pendant une
+// partie (.zone-jeu), c'est le jeu qui s'en occupe. data-sans-clic : le bouton a déjà son propre son.
+const avecClics = new WeakSet();
+function sonsDesPages(main) {
+  if (avecClics.has(main)) return;
+  avecClics.add(main);
+  main.addEventListener('click', e => {
+    const b = e.target.closest?.('button, .case-chapitre input');
+    if (!b || !location.hash.startsWith('#/petanque') || b.closest('.zone-jeu, [data-sans-clic]')) return;
+    son(b.matches('[role="radio"], input') ? 'choix' : 'clic');
+  }, true);
+}
+
 export async function afficher(main, params = []) {
+  sonsDesPages(main);
   const moi = D.codeConnecte();
   await chargerPseudos();   // les camarades se voient par leur pseudo, jamais par leur prénom (09/12/2026)
   const noms = liste => liste.map(nomAffiche).join(', ');
@@ -97,7 +112,9 @@ export async function afficher(main, params = []) {
   async function filtrerAssez(liste, compter) {
     if (JEUX[memo.jeu].sansChapitre) return liste;
     const oui = await Promise.all(liste.map(async c => {
-      const cle = `${memo.jeu === 'memory' ? 'memory' : 'q'}|${c.id}`;
+      // L'Horti'Jardi ne compte que les questions : son compte reste à part, sinon le pendu et le mot juste ouverts après
+      // lui ne trouvent plus aucune paire (panne corrigée le 01/01/2027).
+      const cle = `${memo.jeu === 'memory' || JEUX[memo.jeu].chapitres ? memo.jeu : 'q'}|${c.id}`;
       if (!comptes.has(cle)) comptes.set(cle, await compter(c).catch(() => ({})));
       return assezPour(memo.jeu, comptes.get(cle));
     }));
@@ -438,7 +455,7 @@ export async function afficher(main, params = []) {
           : memo.mode === 'coop' ? 'Tu joues seul contre le jeu : atteins l’objectif !' : 'Tu joues seul : c’est un entraînement, il ne compte pas pour le classement.'),
         h('div', { class: 'actions-village' },
           voixDisponible() ? h('button', { type: 'button', class: 'bouton secondaire', onclick: () => lireTexte(texteOral) }, '🔊 Écouter les règles') : null,
-          h('button', { type: 'button', class: 'bouton principal', onclick: lancer }, '▶️ C’est parti !'))));
+          h('button', { type: 'button', class: 'bouton principal', 'data-sans-clic': '', onclick: lancer }, '▶️ C’est parti !'))));
     main.querySelector('.regles-jeu .principal')?.focus();
   }
   function explicationEnLigne(s) {
@@ -477,7 +494,7 @@ export async function afficher(main, params = []) {
   const noter = (action, joueurs, id) => D.noterAction(id ? { ...action, id } : action, { codes: id ? [moi] : joueurs });
   const boutonsFin = r => h('div', { class: 'actions-village' },
     r.revision ? (questionsARevoir(moi).length ? h('button', { type: 'button', class: 'bouton principal', onclick: () => revoir() }, '🔁 Revoir les questions qui restent') : null)
-      : r.code ? null : h('button', { type: 'button', class: 'bouton principal', onclick: async () => { son('lancement'); partie({ ...r, graine: Math.floor(Math.random() * 2 ** 31) }); } }, '🔁 Rejouer'),
+      : r.code ? null : h('button', { type: 'button', class: 'bouton principal', 'data-sans-clic': '', onclick: async () => { son('lancement'); partie({ ...r, graine: Math.floor(Math.random() * 2 ** 31) }); } }, '🔁 Rejouer'),
     r.code && r.hote === moi ? h('button', { type: 'button', class: 'bouton principal', onclick: () => salon.rejouer(r.code).catch(() => null) }, '🔁 Rejouer (même partie en ligne)') : null,
     r.code && r.hote !== moi ? h('p', { class: 'doux petit' }, `Pour rejouer, ${nomAffiche(r.hote)} relance la partie.`) : null,
     h('button', { type: 'button', class: 'bouton secondaire', onclick: () => { salon.arreterAttente(); accueil(); } }, 'Choisir un autre jeu'),

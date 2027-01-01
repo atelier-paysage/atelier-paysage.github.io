@@ -1,0 +1,137 @@
+/* « Le mot juste » : La nuit des lucioles, en aplats du site (idée 337, choix d'Anthony du 01/01/2027).
+   Une luciole dans le bocal = un point ; un lampion allumé = une manche gagnée (--c : la couleur du joueur).
+   Les dessins sont dans js/jeux/mot-juste-decor.js. La taille du texte et la police suivent les réglages de l'élève. */
+.mj { container-type: inline-size; }
+.mj-ecran { position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; min-height: clamp(560px, calc(100dvh - 210px), 720px); padding: 14px; border-radius: 14px; overflow: hidden; background: #1d3a66; color: #fff8e4; }
+.mj-fond { position: absolute; inset: 0; z-index: -1; }
+.mj-fond svg { display: block; width: 100%; height: 100%; }
+.mj svg { display: block; width: 100%; }
+
+.mj-barre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; min-height: 48px; }
+.mj-compte { order: 1; padding: 8px 16px; border-radius: 99px; background: #fff; color: #1d3a66; font-weight: 700; }
+.mj-barre .badge-tour { order: 2; margin: 0 auto; }
+.mj-outils { order: 3; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.mj .mj-bouton { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 10px; background: #fff; color: #1d3a66; font: inherit; font-weight: 700; cursor: pointer; }
+.mj .mj-bouton:hover:not(:disabled) { background: #e3eefb; }
+.mj .mj-valider, .mj .mj-valider:hover:not(:disabled) { background: #ffd34d; padding-right: 24px; box-shadow: inset -8px 0 0 #e6ae2a; }
+.mj .mj-bouton:disabled { opacity: .55; cursor: not-allowed; }
+.mj .mj-bouton:focus-visible, .mj .mj-champ:focus-visible { outline: 3px solid #ff9d2e; outline-offset: 2px; }
+
+/* La guirlande : le fil fait un creux, chaque lampion descend avec lui (--y de 0 à 1). */
+.mj-guirlande { position: relative; height: 84px; margin: 4px -14px 0; }
+.mj-fil { position: absolute; inset: 0 0 auto; }
+.mj-fil svg { height: 34px; }
+.mj-lampions { position: relative; display: flex; justify-content: space-between; padding: 3px 4%; }
+.mj-lampions i { display: block; width: min(38px, calc(92% / var(--n, 10))); margin-top: calc(var(--y, 0) * 30px); }
+.mj-lampions svg { overflow: visible; }
+.mj-lampions svg { transform-origin: 50% 4%; }
+.mj-lampions i:not(.allume) .mj-lueur { display: none; }
+.mj-lampions .allume .mj-halo { fill: var(--c); opacity: .35; }
+.mj-lampions .allume .mj-lueur .mj-clair { fill: color-mix(in srgb, var(--c) 72%, #fff); }
+.mj-lampions .allume .mj-lueur .mj-fonce { fill: var(--c); }
+.mj-lampions .ici .mj-clair { fill: #16305a; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 4 3; }
+.mj-lampions .ici .mj-fonce { fill: none; }
+
+/* Le milieu : la définition et la réponse. */
+.mj-panneau { width: min(100%, 620px); margin: 0 auto; text-align: center; }
+.mj-panneau p { margin: 0; }
+.mj .mj-qui { color: #bcd6ff; font-weight: 700; }
+.mj-chance { width: fit-content; margin: 0 auto 6px !important; padding: 3px 14px; border-radius: 99px; background: #ffd34d; color: #1d3a66; font-weight: 700; }
+.mj .mj-panneau h2, .mj .mj-panneau h3 { margin: 4px 0 14px; color: #fff8e4; font-size: 1.4em; line-height: 1.32; text-wrap: balance; }
+.mj-ligne { position: relative; display: flex; gap: 12px; }
+.mj .mj-champ { flex: 1; min-width: 0; box-sizing: border-box; min-height: 54px; padding: 4px 14px; border: 4px solid #fff; border-radius: 10px; background: #fff; color: #1d3a66; font: inherit; font-size: 1.45em; font-weight: 700; text-align: center; opacity: 1; -webkit-text-fill-color: #1d3a66; }
+.mj .mj-champ:disabled:not(.juste, .faux) { background: #c9d8ea; border-color: #c9d8ea; }
+.mj .mj-champ.juste { border-color: #4f9a3c; background: #e6f4e7; }
+.mj .mj-champ.faux { border-color: #d2452c; background: #fdeaea; }
+.mj .mj-retour { box-sizing: border-box; width: fit-content; margin: 0 auto; border-radius: 16px; font-weight: 700; }
+.mj .mj-retour:not(:empty) { margin-top: 12px; padding: 4px 16px; background: #10264a; }
+.mj-suite { min-height: 44px; margin-top: 12px; }
+.mj-choix { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+.mj .mj-choix .mj-bouton { min-width: 130px; min-height: 56px; }
+
+/* Les bocaux, en bas : aux deux coins pour un ou deux joueurs, côte à côte au-delà. Le jardinier est à côté du bocal et du
+   pseudo ; quand la place manque (téléphone, 3 joueurs et plus), on ne voit que son visage, dans un rond. */
+.mj-bocaux { display: flex; flex: 1; justify-content: space-between; align-items: flex-end; gap: 6px; padding-top: 14px; }
+.mj-joueur { display: grid; grid-template: 'bocal perso' 1fr 'nom perso' auto / minmax(0, 1fr) 42%; align-items: end; column-gap: 4px; width: min(32%, 262px); text-align: center; }
+.mj-bocaux:not(.nombreux) .mj-joueur:nth-child(2) { grid-template: 'perso bocal' 1fr 'perso nom' auto / 42% minmax(0, 1fr); }
+.mj-bocal { grid-area: bocal; }
+.mj-perso { grid-area: perso; }
+.mj-perso img { display: block; width: 100%; }
+.mj-perso > * { transform-origin: 50% 100%; }
+.mj-bocaux.nombreux .mj-joueur { grid-template: 'bocal' auto 'perso' auto 'nom' auto / minmax(0, 1fr); }
+.mj-bocaux.nombreux .mj-perso { position: relative; justify-self: center; width: 46px; height: 46px; margin-top: -24px; box-sizing: border-box; border: 3px solid var(--c); border-radius: 50%; overflow: hidden; background: #e0eff6; }
+.mj-bocaux.nombreux .mj-perso :is(svg, img) { width: 150%; margin: -4% 0 0 -25%; }
+.mj-bocaux.nombreux .mj-joueur { width: min(calc(100% / var(--n) - 6px), 140px); }
+.mj-nom { grid-area: nom; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 5px auto 0 !important; padding: 2px 12px; border: 3px solid var(--c); border-radius: 16px; background: #fff; color: #1d3a66; font-weight: 700; overflow-wrap: anywhere; line-height: 1.25; }
+.mj-nom i { font-style: normal; }
+.mj-bocaux.nombreux .mj-nom { padding: 2px 6px; }   /* de 3 à 8 joueurs : le nom, et les points dessous */
+.mj-bocaux.nombreux .mj-nom span { display: block; font-size: .85em; }
+.mj-bocaux.nombreux .mj-nom i { display: none; }
+.mj-joueur.tour .mj-nom { background: color-mix(in srgb, var(--c) 30%, #fff); box-shadow: 0 0 0 3px #fff; }
+.mj-joueur .mj-clair { fill: color-mix(in srgb, var(--c) 72%, #fff); }
+.mj-joueur .mj-fonce { fill: var(--c); }
+.mj-luciole { transform: scale(0); opacity: 0; transition: opacity .2s; }
+.mj-luciole.la { transform: scale(1); opacity: 1; }
+
+@container (max-width: 640px) {
+  .mj-ecran { min-height: 0; padding: 10px; }
+  .mj-barre .badge-tour { order: 0; margin: 0 auto; flex: 0 0 auto; }
+  .mj-barre:has(.badge-tour)::before { content: ''; order: 0; flex: 1 0 100%; height: 0; margin-bottom: -6px; }
+  .mj-barre:has(.badge-tour)::after { content: ''; order: 0; flex: 1 0 100%; height: 0; margin-top: -6px; }
+  .mj-compte, .mj .mj-barre .mj-bouton { padding: 8px 10px; }
+  .mj-guirlande { height: 72px; margin: 6px -10px 0; }
+  .mj-lampions i { width: min(28px, calc(92% / var(--n, 10))); }
+  .mj .mj-panneau h2, .mj .mj-panneau h3 { font-size: 1.2em; }
+  .mj-ligne { flex-direction: column; }
+  .mj .mj-champ { flex: none; width: 100%; }
+  .mj-bocaux { flex-wrap: wrap; padding-top: 70px; }
+  .mj-joueur, .mj-bocaux:not(.nombreux) .mj-joueur:nth-child(2) { grid-template: 'bocal bocal' auto 'perso nom' auto / auto 1fr; column-gap: 2px; width: min(158px, calc(50% - 5px)); }
+  .mj-bocaux:not(.nombreux) .mj-bocal { width: 116px; margin: 0 auto; }
+  .mj-bocaux:not(.nombreux) .mj-perso { width: 42px; height: 42px; margin-top: -8px; box-sizing: border-box; border: 3px solid var(--c); border-radius: 50%; overflow: hidden; background: #e0eff6; }
+  .mj-bocaux:not(.nombreux) .mj-perso :is(svg, img) { width: 150%; margin: -4% 0 0 -25%; }
+  .mj-bocaux.nombreux { justify-content: center; }
+  .mj-bocaux.nombreux .mj-joueur { width: min(calc(25% - 6px), 110px); }
+  .mj-nom { padding: 2px 5px; }
+  .mj-bocaux.nombreux .mj-perso { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mj-vole { animation: mj-vole 6s ease-in-out infinite alternate; }
+  .mj-nuage { animation: mj-nuage 16s ease-in-out infinite alternate; }
+  /* Les jardiniers respirent, chacun à son rythme, et se penchent vers celui qui joue (--vers : -1, 0 ou 1). */
+  .mj-perso > * { animation: mj-respire 2.6s ease-in-out infinite alternate; rotate: calc(var(--vers, 0) * 5deg); translate: calc(var(--vers, 0) * 3px) 0; transition: rotate .7s cubic-bezier(.45, .05, .35, 1), translate .7s cubic-bezier(.45, .05, .35, 1); }
+  .mj-joueur:nth-child(2n) .mj-perso > * { animation-duration: 3.1s; animation-delay: -1.4s; }
+  .mj-joueur:nth-child(3n) .mj-perso > * { animation-duration: 2.9s; animation-delay: -.7s; }
+}
+@keyframes mj-respire { to { scale: 1 1.02; } }
+@keyframes mj-vole { 0% { translate: -5px 4px; } 50% { opacity: .7; } 100% { translate: 6px -6px; } }
+@keyframes mj-nuage { to { translate: 34px 0; } }
+@media (prefers-reduced-motion: reduce) { .mj-luciole { transition: none; } }
+html[data-calme="oui"] :is(.mj-vole, .mj-nuage, .mj-luciole, .mj-perso > *) { animation: none; transition: none; rotate: none; translate: none; }
+
+/* Les animations douces (js/jeux/mot-juste-anime.js, idée 341). */
+.mj-couvercle { transform-box: fill-box; transform-origin: 100% 100%; }
+.mj-envol { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; will-change: transform; }
+.mj-fond-passe { pointer-events: none; }
+.mj .mj-champ.se-pose { -webkit-text-fill-color: transparent; }
+.mj-lettres { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; overflow: hidden; pointer-events: none; white-space: pre; font-size: 1.45em; font-weight: 700; color: #1d3a66; }
+.jour .mj-lettres { color: #1f3b2a; }
+
+/* ——— Le jour : la guinguette (bouton « Apparence ») ——— */
+.mj-ecran:not(.jour) .mj-de-jour, .mj-ecran.jour .mj-de-nuit { display: none; }
+.mj-ecran.jour { background: #cfeaf6; color: #1f3b2a; }
+.mj .jour .mj-panneau h2, .mj .jour .mj-panneau h3 { color: #1f3b2a; }
+.mj .jour .mj-qui { color: #1d4a78; }
+.mj .jour .mj-bouton:not(.mj-valider), .mj .jour .mj-compte { color: #1f3b2a; box-shadow: 0 2px 0 #9fc4d6; }
+.mj .jour .mj-champ { border-color: #1f3b2a; color: #1f3b2a; -webkit-text-fill-color: #1f3b2a; }
+.mj .jour .mj-champ.juste { border-color: #3f7a3c; }
+.mj .jour .mj-champ.faux { border-color: #d2452c; }
+.mj .jour .mj-retour:not(:empty) { background: #fff; }
+.jour .mj-verre { fill: #e6f5fb; }
+.jour .mj-fil path { stroke: #7a5a36; }
+.jour .mj-lampions i:not(.ici) > svg > .mj-clair { fill: #fff8ee; }
+.jour .mj-lampions i:not(.ici) > svg > .mj-fonce { fill: #e3dccb; }
+.jour .mj-lampions .ici .mj-clair { fill: #cfeaf6; stroke: #1f3b2a; }
+.jour .mj-nom { color: #1f3b2a; }
+/* L’enseigne : retirée là où les bocaux la cacheraient (dès 3 joueurs, et sur téléphone). */
+.mj-ecran:has(.nombreux) .mj-enseigne { display: none; }
+@container (max-width: 640px) { .mj-enseigne { display: none; } }
