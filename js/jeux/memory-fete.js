@@ -40,16 +40,17 @@ const trier = lignes => [...lignes].sort((a, b) => b.score - a.score || a.nom.lo
 
 // avant / apres : lignesScores() avant et après la réponse ; cle : la ligne qui a marqué (null = tableau fixe).
 // moi : le nom du joueur de cet ordinateur (sa ligne en gras).
-export function tableauScores(avant, apres, cle = null, moi = null) {
+// perso(n°) : le petit personnage du joueur ; surPoint(+1 ou −1) : à chaque point qui défile (pour son bruit).
+export function tableauScores(avant, apres, cle = null, moi = null, { perso = null, surPoint = null } = {}) {
   const n = apres.length;
   const hauteur = Math.max(30, Math.min(48, Math.floor(260 / Math.max(1, n))));
   const valeurs = new Map(avant.map(l => [l.cle, l.score]));
   const fin = new Map(apres.map(l => [l.cle, l]));
   const boite = h('div', { class: 'mem-tableau', style: `height:${n * hauteur}px;--h:${hauteur}px` });
   const elts = new Map();
-  for (const l of apres) {
+  for (const [i, l] of apres.entries()) {
     const rang = h('span', { class: 'rang' }), score = h('span', { class: 'pts' });
-    const ligne = h('div', { class: ['mem-ligne', l.cle === cle && 'marque', l.nom === moi && 'moi'] }, rang, h('span', { class: 'nom' }, l.nom), score);
+    const ligne = h('div', { class: ['mem-ligne', l.cle === cle && 'marque', l.nom === moi && 'moi'] }, rang, perso?.(i) ?? null, h('span', { class: 'nom' }, l.nom), score);
     elts.set(l.cle, { ligne, rang, score });
     boite.append(ligne);
   }
@@ -72,7 +73,7 @@ export function tableauScores(avant, apres, cle = null, moi = null) {
   let v = depart;
   setTimeout(function suivant() {
     if (!boite.isConnected) return;
-    v += pas; valeurs.set(cle, v); placer();
+    v += pas; valeurs.set(cle, v); placer(); surPoint?.(pas);
     const e = elts.get(cle).score; e.classList.remove('saut'); void e.offsetWidth; e.classList.add('saut');
     if (v !== arrivee) setTimeout(suivant, 380);
   }, 600);

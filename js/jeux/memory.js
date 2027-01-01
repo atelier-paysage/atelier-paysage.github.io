@@ -28,6 +28,8 @@ import { construireCartes, photosVegetaux, titresZones } from './memory-cartes.j
 import { dosDuModule } from './memory-dos.js';
 import { confettis, feuArtifice, lignesScores, tableauScores, top3 } from './memory-fete.js';
 import { son } from './sons-jeux.js';
+import { bruit } from './memory-sons.js';
+import { personnages } from './personnages.js';
 import { annoncerLancement } from './lancement.js';
 import { nomAffiche } from '../pseudo.js';
 import { niveauCartes, texteCarte } from './niveaux-cartes.js';
@@ -44,6 +46,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   let dernier = null;   // { avant, cle } : le dernier score qui a changé (pour animer le tableau des scores)
   table.surCoup(c => (pret ? appliquer(c) : enAttente.push(c)));   // les coups arrivés pendant le chargement des photos
 
+  const jardinier = personnages(joueurs.length, table.graine, table.avatars);   // le petit personnage de chaque joueur (idée 340)
   const moiNom = table.moi ? nomAffiche(table.moi) : null;   // les joueurs arrivent avec leur pseudo (petanque.js)
   const qui = () => auTourDe(partie);
   const indexDe = q => q.eleve?.id ?? 0;
@@ -64,7 +67,8 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   const effacer = () => { son('disparait'); cacher(); };   // l'élève ferme l'annonce : petit son (idée 335)
 
   // Le tableau des scores, comme dans l'Atelier : celui qui vient de marquer voit ses points monter et sa ligne remonter.
-  const scores = () => { const d = dernier; dernier = null; const apres = lignesScores(partie.joueurs); return tableauScores(d?.avant ?? apres, apres, d?.cle ?? null, moiNom); };
+  const scores = () => { const d = dernier; dernier = null; const apres = lignesScores(partie.joueurs); return tableauScores(d?.avant ?? apres, apres, d?.cle ?? null, moiNom, { perso: jardinier, surPoint: pas => bruit(pas > 0 ? 'plus' : 'moins') }); };
+  conteneur.addEventListener('fullscreenchange', () => { if (!finie) bruit(document.fullscreenElement ? 'grandir' : 'reduire'); });
   const pleinEcran = () => (document.fullscreenElement ? document.exitFullscreen() : conteneur.requestFullscreen?.())?.catch?.(() => {});
   // Idée 202 (11/12/2026, demande d'Anthony) : à plusieurs, chaque joueur a SA couleur ; celui dont c'est le tour a une
   // pastille qui brille et bouge (« 🎯 À toi de jouer ! ») et tout le tour de la fenêtre de jeu prend sa couleur.
@@ -74,8 +78,27 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   const pastille = (j, i) => {
     const actif = i === indexDe(qui()), toi = table.enLigne && j.nom === moiNom;
     return h('span', { class: ['mem-joueur', actif && 'actif', actif && 'mem-tour'], style: `--couleur-joueur:${couleurDe(i)}` },
-      h('i', { class: 'mem-point', 'aria-hidden': 'true' }), `${j.nom}${toi ? ' (toi)' : ''} : ${j.score}`);
+      jardinier(i), `${j.nom}${toi ? ' (toi)' : ''} : ${j.score}`);
   };
+  // AU TÉLÉPHONE (Anthony, 01/01/2027) : deux grands noms sur la même ligne, celui qui joue, puis l'élève du téléphone
+  // (ou le joueur suivant, quand c'est lui qui joue). Un appui les ouvre en très grand, avec tous les scores.
+  function duo() {
+    const tour = indexDe(qui()), proprietaire = indexMoi(), autre = tour === proprietaire ? (tour + 1) % joueurs.length : proprietaire;
+    const carteNom = (i, joue) => {
+      const j = partie.joueurs[i], toi = table.enLigne && i === proprietaire, etat = joue ? (toi ? '🎯 À toi !' : '🎯 joue') : toi ? 'toi' : tour === proprietaire ? 'ensuite' : '';
+      return h('button', { type: 'button', class: ['mem-nom', joue && 'joue'], style: `--couleur-joueur:${couleurDe(i)}`, 'aria-label': `${j.nom}, ${j.score} pt. Agrandir les noms et les scores`, onclick: agrandir },
+        jardinier(i), h('span', { class: 'sans-lignes' }, h('b', {}, j.nom), h('span', { class: 'etat' }, [etat, `${j.score} pt`].filter(Boolean).join(' · '))));
+    };
+    return h('div', { class: 'mem-duo' }, carteNom(tour, true), carteNom(autre, false));
+  }
+  function agrandir() {
+    if (!calque.hidden) return;
+    son('clic');
+    montrer(h('div', { class: 'mem-annonce mem-agrandi' }, h('div', { class: 'mem-au-tour' }, finie ? 'Les scores' : 'C’est le tour de'),
+      finie ? null : h('div', { class: 'mem-qui', style: `color:${couleurDe(indexDe(qui()))}` }, jardinier(indexDe(qui())), qui().titre),
+      scores(), h('button', { type: 'button', class: 'bouton principal', onclick: effacer }, 'Fermer')));
+    calque.querySelector('.principal')?.focus();
+  }
   // L'étiquette « 🎯 À toi de jouer ! » : au milieu du bandeau, entre les joueurs et le nombre de paires.
   const badgeTour = h('div', { class: 'mem-badge-tour', hidden: true });
   function dessinerBadgeTour() {
@@ -83,7 +106,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
     const i = indexDe(qui()), j = partie.joueurs[i], toi = !table.enLigne || j.nom === moiNom;
     badgeTour.style.setProperty('--couleur-joueur', couleurDe(i));
     const nv = niveaux ? niveauCartes(niveaux[i]) : null;
-    vider(badgeTour, toi ? h('b', {}, '🎯 À toi de jouer !') : h('b', {}, '⏳ Attends ton tour'),
+    vider(badgeTour, jardinier(i), toi ? h('b', {}, '🎯 À toi de jouer !') : h('b', {}, '⏳ Attends ton tour'),
       h('span', {}, `${toi && table.enLigne ? 'toi' : j.nom}${nv ? ` · ${nv.icone} ${nv.nom}` : ''}`));
     badgeTour.hidden = false;
   }
@@ -95,11 +118,13 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
       dessinerBadgeTour();
     }
     vider(bandeau,
-      seul ? [h('span', { class: 'mem-coups-seul', 'aria-label': `${coups} coups joués` }, '🎯 ', h('b', {}, coups), ` coup${coups > 1 ? 's' : ''}`), h('span', { class: 'mem-joueur actif' }, `${partie.joueurs[0].score} pt`)]
+      seul ? [h('span', { class: 'mem-coups-seul', 'aria-label': `${coups} coups joués` }, '🎯 ', h('b', {}, coups), ` coup${coups > 1 ? 's' : ''}`), h('span', { class: 'mem-joueur actif' }, jardinier(0), `${partie.joueurs[0].score} pt`)]
         : partie.joueurs.map(pastille),
+      seul ? null : duo(),
       !seul && partie.joueurs.length >= 3 ? top3(partie.joueurs) : null,
       seul ? null : badgeTour,
       h('span', { class: 'mem-compte' }, seul ? `${trouvees} / ${nb} paires` : `${trouvees} / ${nb} paires · ${coups} coup${coups > 1 ? 's' : ''}`),
+      seul ? null : h('button', { type: 'button', class: 'bouton secondaire petit mem-loupe', 'aria-label': 'Agrandir les noms et les scores', title: 'Agrandir les noms et les scores', onclick: agrandir }, '🔍'),
       h('button', { type: 'button', class: 'bouton secondaire petit', 'aria-label': 'Plein écran', title: 'Plein écran', onclick: pleinEcran }, '⛶', h('span', { class: 'mem-mot-plein' }, ' Plein écran')));
   }
 
@@ -129,7 +154,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
     montrer(h('div', { class: 'mem-annonce' },
       texteHaut ? h('div', { class: ['mem-resultat', classeHaut] }, texteHaut) : null,
       h('div', { class: 'mem-au-tour' }, toi ? 'À toi de jouer !' : 'Au tour de'),
-      toi ? null : h('div', { class: 'mem-qui', style: `color:${couleurDe(indexDe(qui()))}` }, qui().titre),
+      toi ? null : h('div', { class: 'mem-qui', style: `color:${couleurDe(indexDe(qui()))}` }, jardinier(indexDe(qui())), qui().titre),
       scores(),
       h('button', { type: 'button', class: 'bouton principal', onclick: effacer }, 'C’est parti !')));
     calque.querySelector('.principal')?.focus();
@@ -146,7 +171,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
     const c = cartes[k];
     if (c.trouvee || ouvertes.includes(k)) return;
     // Deuxième carte : forcément de l'autre côté (une identification + une photo ou une définition).
-    if (ouvertes.length === 1 && cartes[ouvertes[0]].genre === c.genre) { const el = elements[k]; el.classList.remove('refus'); void el.offsetWidth; el.classList.add('refus'); return; }
+    if (ouvertes.length === 1 && cartes[ouvertes[0]].genre === c.genre) { const el = elements[k]; el.classList.remove('refus'); void el.offsetWidth; el.classList.add('refus'); bruit('refus'); return; }
     table.coup({ type: 'carte', k, joueur: indexDe(qui()), etape });
   }
 
@@ -156,7 +181,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
       const carte = cartes[c.k];
       if (!carte || enQuestion || carte.trouvee || ouvertes.includes(c.k) || (ouvertes.length === 1 && cartes[ouvertes[0]].genre === carte.genre)) return;
       etape++;
-      son('carte');
+      bruit(carte.genre === 'id' ? 'gauche' : 'droite');
       elements[c.k].classList.add('ouverte'); elements[c.k].setAttribute('aria-label', carte.genre === 'id' ? (t => t.titre ?? t.latin)(texteCarte(carte, niveauVu() ?? 'facile')) : carte.texte ?? carte.alt);
       ouvertes.push(c.k);
       if (ouvertes.length === 2) { coups++; enQuestion = true; vider(bulle, h('div', { class: 'mem-consigne' }, 'Regarde bien les deux cartes…')); }
@@ -176,8 +201,9 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
         paire.forEach(j => { cartes[j].trouvee = true; elements[j].classList.remove('ouverte'); elements[j].classList.add('trouvee'); });
         trouvees++;
         sauter();
-        if (seul) arreterFeu = feuArtifice(conteneur, 2, { court: true }); else { confettis(conteneur); son('juste'); }
-        if (trouvees === nb) return terminer();
+        if (seul) arreterFeu = feuArtifice(conteneur, 2, { court: true }); else confettis(conteneur);
+        if (trouvees === nb) return terminer();   // la page du bilan a son propre son
+        bruit(seul ? 'bonds' : 'paire', 150);   // après le son du bouton « Oui »
         if (seul) { annonce(`🎆 Bravo, c'est la bonne paire ! +${r.points} points`); return; }
         dessinerBandeau(); dessinerMilieu();
         montrer(h('div', { class: 'mem-annonce' }, h('div', { class: 'mem-resultat juste bravo' }, `🎉 Paire juste : +${r.points} points !`),
@@ -185,7 +211,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
         calque.querySelector('.principal')?.focus();
       } else {
         paire.forEach(j => { elements[j].classList.remove('ouverte'); elements[j].setAttribute('aria-label', 'Carte cachée'); });
-        son(c.dit ? 'faux' : 'carte');
+        if (c.dit) setTimeout(() => son('faux'), 150); else bruit('referme', 150);
         // Seul, « Ce n'est pas ça » : la paire se referme SANS message (pas de correction, demande d'Anthony du 13/12/2026).
         annonce(c.dit ? `${seul ? 'Ce n’est pas la bonne paire' : 'Paire fausse'} : −1 point.` : null, 'faux');
       }
@@ -195,7 +221,8 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   // « La paire est-elle juste ? » : seul le joueur dont c'est le tour répond (les autres voient la question).
   function question() {
     if (!enQuestion) return;
-    const repondreCoup = dit => table.coup({ type: 'reponse', dit, joueur: indexDe(qui()), etape });
+    bruit('question');
+    const repondreCoup = dit => { bruit(dit ? 'oui' : 'non'); table.coup({ type: 'reponse', dit, joueur: indexDe(qui()), etape }); };
     vider(bulle, h('div', { class: 'mem-question' }, h('div', { class: 'mem-question-texte' }, seul ? 'C’est la bonne paire ?' : 'La paire est-elle juste ?'),
       aMoi() ? h('div', { class: 'mem-boutons' },
         h('button', { type: 'button', class: 'bouton principal', onclick: () => repondreCoup(true) }, seul ? '✅ C’est ça' : 'Oui'),
