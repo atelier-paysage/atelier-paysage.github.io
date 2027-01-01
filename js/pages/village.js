@@ -501,8 +501,9 @@ export async function afficher(main) {
       h('div', { class: 'orage-eclair e1', html: ECLAIR }), h('div', { class: 'orage-eclair e2', html: ECLAIR }),
       h('div', { class: 'orage-brume' }), h('div', { class: 'orage-flash' })) : null;
     // 🌙 Mode nuit : ciel étoilé, lune, lucioles (immobiles en mode calme).
+    // La lune et les étoiles sont DERRIÈRE le village, les lucioles devant (Anthony, 01/01/2027).
+    if (modeNuit()) scene.prepend(h('div', { class: 'nuit-ecran nuit-ciel', 'aria-hidden': 'true' }, h('div', { class: 'nuit-etoiles' }), h('div', { class: 'nuit-lune' })));
     const nuit = modeNuit() ? h('div', { class: 'nuit-ecran', 'aria-hidden': 'true' },
-      h('div', { class: 'nuit-etoiles' }), h('div', { class: 'nuit-lune' }),
       modeCalme() ? null : Array.from({ length: 14 }, (_, i) => h('span', { class: 'luciole', style: `--x:${(i * 37) % 100}%;--y:${35 + ((i * 53) % 60)}%;--d:${6 + (i % 5) * 2}s;--r:-${i * 1.3}s` }))) : null;
     // Les blocs du haut se suivent, l'un sous l'autre : aucun ne peut en recouvrir un autre (31/12/2026).
     const haut = h('div', { class: 'hud haut-village' }, hudHaut, alerteTempete, bandeau, alerteBilan);

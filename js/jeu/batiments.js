@@ -1,7 +1,6 @@
 // Les bâtiments du village, dessinés en isométrique. Chaque style occupe un carré de 3 × 3 cases à partir de (bx, by).
 // Chaque fonction rend { svg, hauteur } : hauteur sert à placer l'étiquette au-dessus du toit.
 import { boite, toit, surFaceGauche as G, surFaceDroite as Dr, point, poly, teinte } from './iso.js';
-import { dessinArbre } from './arbres.js';
 import { STYLES_ENTRETIEN } from './batiments-entretien.js';
 
 const VITRE = '#8fc1de', CADRE = '#ffffff';
@@ -94,7 +93,7 @@ function secretariat(bx, by) {
 }
 
 // Le terrain de pétanque (espace de jeu en commun) : terrain sablé bordé de bois, boules et cochonnet,
-// banc, grand platane qui fait de l'ombre, petit tableau des scores.
+// banc, petit tableau des scores. (Le chêne qui gênait derrière a été enlevé le 01/01/2027, demande d'Anthony.)
 function petanque(bx, by) {
   const x = bx + 0.2, y = by + 0.35, w = 2.6, d = 1.6;
   let s = poly([point(x, y), point(x + w, y), point(x + w, y + d), point(x, y + d)], '#e2cf9f', 'stroke="#c9b27c" stroke-width="1"');
@@ -119,9 +118,6 @@ function petanque(bx, by) {
   s += `<line x1="${tx - 9}" y1="${ty}" x2="${tx - 9}" y2="${ty - 36}" stroke="#7a4f33" stroke-width="2.5"/><line x1="${tx + 9}" y1="${ty}" x2="${tx + 9}" y2="${ty - 36}" stroke="#7a4f33" stroke-width="2.5"/>
     <rect x="${tx - 14}" y="${ty - 52}" width="28" height="20" rx="2" fill="#2f4a37" stroke="#7a4f33" stroke-width="2"/>
     <text x="${tx}" y="${ty - 38}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">13</text>`;
-  // Le chêne, un peu en arrière du terrain (demande d'Anthony, 31/12/2026).
-  const [ax, ay] = point(bx + 0.02, by - 0.65).split(',').map(Number);
-  s += `<g transform="translate(${ax},${ay})">${dessinArbre('chene', 2, 0, 3)}</g>`;
   return { svg: s, hauteur: 54 };
 }
 

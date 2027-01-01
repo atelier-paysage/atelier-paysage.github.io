@@ -3,8 +3,11 @@
 //  - Un morceau = 4 parties de 16 mesures (environ 3 min 30 avant de recommencer), toujours le même pour un thème ;
 //  - le thème change avec la saison et les fêtes : printemps, été, automne, hiver, Noël, Nouvel an, Saint-Valentin,
 //    Pâques, Fête de la musique, Halloween (tonalité, tempo, instruments, petits bruitages) ;
-//  - un bouton 🎵 (en haut à droite) : couper, remettre, régler le volume. Le choix est retenu dans ce navigateur.
+//  - un bouton 🎵 (dans ⚙️) : la musique et les sons des animations se cochent séparément, avec un volume commun (01/01/2027).
+//    Le choix est retenu dans ce navigateur.
 // Les navigateurs n'autorisent le son qu'après un premier geste de l'élève : la musique démarre au premier clic.
+
+import { barreSon } from './barre-son.js';
 
 // ——— Les thèmes ———
 const THEMES = {
@@ -55,11 +58,17 @@ export function themeDuJour(date = new Date()) {
 
 // ——— Les préférences de l'élève ———
 const CLE = 'site.musique';
-const lirePref = () => { try { return { active: true, volume: 0.35, ...JSON.parse(localStorage.getItem(CLE) ?? '{}') }; } catch { return { active: true, volume: 0.35 }; } };
+// active : la musique ; sons : les bruitages des animations et des jeux. Avant le 01/01/2027, un seul choix coupait tout :
+// qui avait tout coupé garde donc aussi les sons coupés.
+const lirePref = () => {
+  let p; try { p = JSON.parse(localStorage.getItem(CLE) ?? '{}') ?? {}; } catch { p = {}; }
+  return { active: true, volume: 0.35, sons: p.active !== false, ...p };
+};
 const ecrirePref = p => { try { localStorage.setItem(CLE, JSON.stringify(p)); } catch { /* rien */ } };
 
 // ——— Le moteur ———
 let ctx = null, maitre = null, filtre = null, bruitBuffer = null, minuteur = null, crepitement = null;
+const sonsEnCours = new Set();      // de quoi couper chaque bruitage en train de se jouer
 let pref = lirePref(), themeCle = themeDuJour(), pas = 0, tempsPas = 0;
 const mtof = n => 440 * 2 ** ((n - 69) / 12);
 function alea(graine) { let a = graine >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -67,7 +76,7 @@ function alea(graine) { let a = graine >>> 0; return () => { a = (a + 0x6D2B79F5
 function preparer() {
   if (ctx) return;
   ctx = new (window.AudioContext || window.webkitAudioContext)();
-  maitre = ctx.createGain(); maitre.gain.value = pref.volume;
+  maitre = ctx.createGain(); maitre.gain.value = 0.0001;      // muet tant que la musique n'est pas lancée
   const comp = ctx.createDynamicsCompressor();
   filtre = ctx.createBiquadFilter(); filtre.type = 'lowpass'; filtre.frequency.value = 3200; filtre.Q.value = 0.4;   // le son « lo-fi », un peu étouffé
   filtre.connect(comp); comp.connect(maitre); maitre.connect(ctx.destination);
@@ -195,25 +204,37 @@ function arreter() {
   if (!ctx) return;
   maitre.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.3);
   clearInterval(minuteur); minuteur = null;
-  setTimeout(() => { if (!minuteur) ctx.suspend(); }, 1200);
+  setTimeout(reposer, 1200);
 }
+// Plus rien à jouer : le moteur se repose.
+function reposer() { if (ctx && !minuteur && !sonsEnCours.size) ctx.suspend(); }
+const calme = () => document.documentElement.dataset.calme === 'oui';
 
-// Un son court du site (bâtiment acheté…), au volume choisi par l'élève ; la musique baisse pendant ce temps.
-// Rien si l'élève a coupé la musique, ou en mode calme. bruiter(ctx, sortie) → une fonction qui coupe le son.
+// Un son court du site (bâtiment acheté, jeu…), au volume choisi par l'élève ; la musique baisse pendant ce temps.
+// Rien si l'élève a décoché « Sons », ou en mode calme. bruiter(ctx, sortie) → fabrique le son.
+// Toute nouvelle animation sonore passe par ici : elle obéit alors à la case « Sons ».
 export function jouerSon(bruiter, duree) {
-  if (!pref.active || !(pref.volume > 0) || document.documentElement.dataset.calme === 'oui') return null;
+  if (!pref.sons || !(pref.volume > 0) || calme()) return null;
   try {
     preparer(); if (ctx.state === 'suspended') ctx.resume();
     const sortie = ctx.createGain(); sortie.gain.value = Math.min(1, pref.volume * 1.8); sortie.connect(ctx.destination);
     const musique = v => { if (minuteur) maitre.gain.setTargetAtTime(v, ctx.currentTime, 0.25); };
     musique(pref.volume * 0.35);
-    bruiter(ctx, sortie);
-    let fini = false;
-    const couper = () => { if (fini) return; fini = true; sortie.disconnect(); musique(pref.volume); };
+    const couper = () => { if (!sonsEnCours.delete(couper)) return; sortie.disconnect(); musique(pref.volume); setTimeout(reposer, 1200); };
+    couper.volume = () => sortie.gain.setTargetAtTime(Math.min(1, pref.volume * 1.8), ctx.currentTime, 0.05);
+    sonsEnCours.add(couper);
+    try { bruiter(ctx, sortie); } catch { couper(); return null; }
     setTimeout(couper, duree * 1000 + 300);
     return couper;
   } catch { return null; }
 }
+const couperSons = () => [...sonsEnCours].forEach(couper => couper());
+// Deux petites notes, pour entendre le volume choisi.
+const essai = (c, sortie) => [[659, 0], [988, .11]].forEach(([f, t]) => {
+  const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + .03 + t;
+  o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(.16, t0 + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + .32);
+  o.connect(g); g.connect(sortie); o.start(t0); o.stop(t0 + .34);
+});
 
 // ——— Le bouton 🎵 (sur toutes les pages des élèves) ———
 export function installerMusique() {
@@ -223,31 +244,51 @@ export function installerMusique() {
   bouton.type = 'button'; bouton.className = 'bouton-musique';
   const panneau = document.createElement('div');
   panneau.className = 'panneau-musique'; panneau.hidden = true;
-  const majBouton = () => { bouton.textContent = pref.active && pref.volume > 0 ? '🎵' : '🔇'; bouton.setAttribute('aria-label', pref.active ? 'Musique : réglages' : 'Musique coupée : réglages'); };
-  panneau.innerHTML = `<strong>${th().icone} Musique : ${th().nom}</strong>
-    <label class="ligne-son"><input type="checkbox" class="son-actif"> Musique</label>
-    <label class="ligne-son">🔈 <input type="range" class="son-volume" min="0" max="1" step="0.05" aria-label="Volume de la musique"> 🔊</label>
-    <span class="doux petit">Une ambiance calme qui change avec les saisons et les fêtes.</span>`;
-  const actif = panneau.querySelector('.son-actif'), volume = panneau.querySelector('.son-volume');
-  actif.checked = pref.active; volume.value = pref.volume;
-  actif.addEventListener('change', () => { pref.active = actif.checked; ecrirePref(pref); majBouton(); if (pref.active) demarrer(); else arreter(); });
-  volume.addEventListener('input', () => { pref.volume = Number(volume.value); ecrirePref(pref); majBouton(); if (maitre) maitre.gain.setTargetAtTime(pref.volume, ctx.currentTime, 0.1); if (pref.active && pref.volume > 0) demarrer(); });
-  // La molette de la souris sur le curseur : monte ou baisse le volume (demande d'Anthony, 26/11).
-  volume.addEventListener('wheel', e => {
-    e.preventDefault(); e.stopPropagation();
-    volume.value = Math.min(1, Math.max(0, Number(volume.value) + (e.deltaY < 0 ? 0.05 : -0.05))).toFixed(2);
-    volume.dispatchEvent(new Event('input'));
-  }, { passive: false });
+  const majBouton = () => {
+    const musique = pref.active && pref.volume > 0, sons = pref.sons && pref.volume > 0;
+    bouton.textContent = musique ? '🎵' : sons ? '🔊' : '🔇';
+    bouton.title = 'Musique et sons';
+    bouton.setAttribute('aria-label', `Réglages du son : musique ${musique ? 'allumée' : 'coupée'}, sons ${sons ? 'allumés' : 'coupés'}`);
+    panneau.querySelector('.son-calme').hidden = !calme();
+  };
+  const NOTE = '<path d="M9 17.500V6l10-2v11.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><ellipse cx="6.500" cy="17.500" rx="3" ry="2.400" fill="currentColor"/><ellipse cx="16.500" cy="15.500" rx="3" ry="2.400" fill="currentColor"/>';
+  const CLOCHETTE = '<path d="M12 4c-4 0-5.500 3-5.500 6.500 0 3-1 4.500-2 5.500h15c-1-1-2-2.500-2-5.500C17.500 7 16 4 12 4z" fill="currentColor"/><path d="M10 18.500a2.100 2.100 0 0 0 4 0M12 4V2.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+  const choix = (classe, dessin, nom, detail) => `<label class="choix-son"><svg viewBox="0 0 24 24" aria-hidden="true">${dessin}</svg>
+      <span><b>${nom}</b><small>${detail}</small></span><input type="checkbox" class="${classe}"></label>`;
+  panneau.innerHTML = `<strong>Musique et sons</strong>
+    ${choix('son-actif', NOTE, 'Musique', `Ambiance du moment : ${th().nom}`)}
+    ${choix('sons-actifs', CLOCHETTE, 'Sons', 'Animations et jeux')}
+    <p class="son-calme" hidden>Le mode calme est allumé : tout le son est coupé.</p>`;
+  const actif = panneau.querySelector('.son-actif'), sons = panneau.querySelector('.sons-actifs');
+  actif.checked = pref.active; sons.checked = pref.sons;
+  const garder = () => { ecrirePref(pref); majBouton(); };
+  actif.addEventListener('change', () => { pref.active = actif.checked; garder(); if (pref.active) demarrer(); else arreter(); });
+  sons.addEventListener('change', () => { pref.sons = sons.checked; garder(); if (pref.sons) jouerSon(essai, .5); else couperSons(); });
+  panneau.querySelector('.son-calme').before(barreSon({
+    depart: pref.volume,
+    quandBouge: v => {
+      pref.volume = v; garder();
+      if (minuteur) maitre.gain.setTargetAtTime(v, ctx.currentTime, 0.1);
+      else if (pref.active && v > 0) demarrer();
+      sonsEnCours.forEach(couper => couper.volume());
+    },
+    quandLache: () => { if (!sonsEnCours.size) jouerSon(essai, .5); },
+  }));
   bouton.addEventListener('click', e => { e.stopPropagation(); panneau.hidden = !panneau.hidden; });
   document.addEventListener('click', e => { if (!panneau.hidden && !panneau.contains(e.target)) panneau.hidden = true; });
   majBouton();
   (document.querySelector('.bande-reglages') ?? document.body).prepend(bouton);      // dans la bande des réglages (⚙️)
   document.body.append(panneau);
-  // Le son ne peut démarrer qu'après un premier geste : au premier clic ou à la première touche, si la musique est active.
-  const premierGeste = () => { if (pref.active && pref.volume > 0) demarrer(); };
+  addEventListener('site:affichage', majBouton);
+  // Le son ne peut démarrer qu'après un premier geste : au premier clic ou à la première touche.
+  // Sans la musique, on réveille seulement le moteur, pour que les sons des animations soient permis ensuite.
+  const premierGeste = () => {
+    if (!(pref.volume > 0) || calme()) return;
+    if (pref.active) demarrer(); else if (pref.sons) { preparer(); ctx.resume(); setTimeout(reposer, 1200); }
+  };
   addEventListener('pointerdown', premierGeste, { once: true });
   addEventListener('keydown', premierGeste, { once: true });
 }
 export const THEMES_MUSIQUE = THEMES;
 // Mode calme : la musique s'arrête ; elle reprend quand on le quitte (si elle était active).
-addEventListener('site:affichage', e => { if (e.detail?.calme) arreter(); else if (pref.active && pref.volume > 0 && ctx) demarrer(); });
+addEventListener('site:affichage', e => { if (e.detail?.calme) { couperSons(); arreter(); } else if (pref.active && pref.volume > 0 && ctx) demarrer(); });

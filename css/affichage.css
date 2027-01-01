@@ -66,6 +66,8 @@ body.mode-focus .boutons-affichage { top: 12px; }
 :root[data-nuit="oui"] .scene::before { opacity: .35; }
 :root[data-nuit="oui"] .village { filter: brightness(.6) saturate(.72) hue-rotate(12deg) contrast(1.05); }
 .nuit-ecran { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.nuit-ciel { z-index: 0; }
+:root[data-nuit="oui"] .scene > .village { position: relative; z-index: 0; }
 .nuit-etoiles { position: absolute; inset: 0 0 55% 0;
   background-image: radial-gradient(1.6px 1.6px at 12% 18%, #fff, transparent), radial-gradient(1.2px 1.2px at 28% 8%, #fff, transparent), radial-gradient(1.4px 1.4px at 41% 26%, #fffbe0, transparent),
     radial-gradient(1px 1px at 55% 12%, #fff, transparent), radial-gradient(1.8px 1.8px at 66% 30%, #fff, transparent), radial-gradient(1.2px 1.2px at 88% 22%, #fff, transparent),

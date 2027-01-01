@@ -63,18 +63,22 @@
 .panneau-lecture .entete-lecture { display: flex; justify-content: space-between; align-items: center; }
 .panneau-lecture .fermer-lecture { border: 0; background: none; font-size: 1.1rem; cursor: pointer; color: #555; }
 .panneau-lecture .titre-groupe { margin: 4px 0 0; font-weight: 800; font-size: .92rem; color: #3f6b35; }
-.tuiles-lecture { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
-.tuile-lecture { display: grid; gap: 6px; align-content: start; padding: 10px 8px; min-height: 82px; border-radius: 12px; border: 2px solid #d8d3c4; background: #fff; cursor: pointer; text-align: center; color: #1f2a1f; font: inherit; }
-.tuile-lecture .apercu { font: 700 1rem/1.5 Arial, sans-serif; color: #1f2a1f; }
-.tuile-lecture .nom-tuile { font-size: .8rem; color: #5a6253; }
+/* Deux cases égales par ligne ; « Sans couleur » sur toute la largeur. Le texte est centré et reste dans sa case (Anthony, 01/01/2027). */
+.tuiles-lecture { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tuile-lecture.apercu-non { grid-column: 1 / -1; min-height: 62px; }
+.tuile-lecture { position: relative; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 12px; min-height: 88px; border-radius: 12px; border: 2px solid #d8d3c4; background: #fff; cursor: pointer; text-align: center; color: #1f2a1f; font: inherit; }
+.tuile-lecture :is(.apercu, .nom-tuile) { max-width: 100%; overflow-wrap: break-word; letter-spacing: normal; word-spacing: normal; }
+.tuile-lecture .apercu { font: 700 1rem/1.45 Arial, sans-serif; color: #1f2a1f; }
+.tuile-lecture .nom-tuile { font-size: .8rem; line-height: 1.25; color: #5a6253; }
 .tuile-lecture:hover { border-color: #8ab17a; }
 .tuile-lecture[aria-checked="true"], .tuile-lecture[aria-pressed="true"] { border-color: #3f6b35; background: #e3eedb; box-shadow: 0 0 0 2px #b9d29a; }
-.tuile-lecture[aria-checked="true"] .nom-tuile::before, .tuile-lecture[aria-pressed="true"] .nom-tuile::before { content: '✓ '; color: #3f6b35; font-weight: 800; }
-.pastilles-lignes { display: flex; gap: 10px; flex-wrap: wrap; }
-.pastille-ligne { width: 44px; height: 44px; border-radius: 10px; border: 2px solid #c9c5b8; cursor: pointer; font-size: 1.1rem; color: #777;
+/* La coche est dans le coin de la case : elle ne pousse plus le texte. */
+.tuile-lecture:is([aria-checked="true"], [aria-pressed="true"])::after { content: '✓'; position: absolute; top: -7px; right: -5px; width: 20px; height: 20px; border-radius: 50%; background: #3f6b35; color: #fff; font: 800 13px/20px Arial, sans-serif; }
+.pastilles-lignes { display: flex; gap: 8px; }
+.pastille-ligne { box-sizing: border-box; flex: 1 1 0; min-width: 0; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 10px; border: 2px solid #c9c5b8; cursor: pointer; font-size: 1.1rem; line-height: 1; color: #777;
   background: repeating-linear-gradient(to bottom, var(--c) 0 9px, #fff 9px 18px); }
 .pastille-ligne[aria-checked="true"] { border-color: #3f6b35; box-shadow: 0 0 0 3px #b9d29a; }
 .panneau-lecture .lien { justify-self: start; background: none; border: 0; padding: 0; color: #3f6b35; text-decoration: underline; cursor: pointer; font: inherit; }
-.legende-sons { padding: 8px; border-radius: 10px; background: #f3f1ea; font-size: 1.05rem; }
+.legende-sons { padding: 8px 10px; border-radius: 10px; background: #f3f1ea; font-size: 1.05rem; text-align: center; }
 .legende-sons[hidden] { display: none; }
 @media (max-width: 600px) { .panneau-lecture { right: 52px; top: 100px; } }

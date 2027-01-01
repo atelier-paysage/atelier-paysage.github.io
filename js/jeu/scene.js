@@ -149,7 +149,7 @@ export function dessinerVillage({ batiments, arbres, allees = [], fatigue = 0, m
   for (const d of DECOR) { const k = N / N_BASE; if (!dansForet(d[1] * k, d[2] * k)) objets.push({ profondeur: (d[1] + d[2]) * k, svg: decor(d) }); }
   // Les arbres du contour : ils se décalent quand la forêt grandit, et ne gênent jamais le doigt.
   const chemins = batiments.flatMap(b => { const p = PLACES[b.id]; return p ? [[...p.depart, ...p.vers(F0, F1)]] : []; });
-  for (const t of arbresDuContour({ N, F0, F1, places: batiments.flatMap(b => PLACES[b.id] ?? []), chemins, mare: { x: mareX, y: mareY, r: MARE_R } })) {
+  for (const t of arbresDuContour({ N, F0, F1, places: batiments.flatMap(b => PLACES[b.id] ?? []), chemins, mare: { x: mareX, y: mareY, r: MARE_R }, degager: PLACES[batiments.find(b => b.style === 'petanque')?.id] })) {
     const [sx, sy] = ecran(t.x, t.y);
     objets.push({ profondeur: t.x + t.y, svg: `<g class="arbre-decor" pointer-events="none" transform="translate(${sx.toFixed(1)},${sy.toFixed(1)})"><g class="pousse">${vegetal.poser(dessinArbre(t.espece, t.stade, 0, 0))}</g></g>` });
   }

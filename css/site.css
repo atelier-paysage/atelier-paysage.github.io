@@ -241,10 +241,37 @@ textarea { width: 100%; font: 15px/1.5 ui-monospace, Consolas, monospace; resize
 /* ——— Bouton et réglages de la musique ——— */
 .bouton-musique { position: fixed; z-index: 30; top: 64px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,253,246,.92); box-shadow: 0 3px 10px rgba(0,0,0,.15); font-size: 1.2rem; cursor: pointer; }
 .bouton-musique:hover { transform: scale(1.06); }
-.panneau-musique { position: fixed; z-index: 31; top: 110px; right: 12px; width: 240px; display: grid; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #fffdf6; color: #1f2a1f; border: 2px solid #4f8a3a; box-shadow: 0 10px 28px rgba(0,0,0,.25); }
+.panneau-musique { position: fixed; z-index: 31; top: 110px; right: 12px; width: 290px; box-sizing: border-box; display: grid; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #fffdf6; color: #1f2a1f; border: 2px solid #4f8a3a; box-shadow: 0 10px 28px rgba(0,0,0,.25); }
 .panneau-musique[hidden] { display: none; }
-.ligne-son { display: flex; align-items: center; gap: 8px; }
-.ligne-son input[type="range"] { flex: 1; }
+.choix-son { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; box-sizing: border-box; border: 2px solid #d9d4c4; border-radius: 12px; background: #fff; color: #6b7266; cursor: pointer; }
+.choix-son:has(input:checked) { border-color: #7fae62; background: #eef4e6; color: #2e4a1e; }
+.choix-son:has(input:focus-visible) { outline: 3px solid #e8742c; outline-offset: 2px; }
+.choix-son svg { flex: none; width: 26px; height: 26px; }
+.choix-son span { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.choix-son small { font-size: .8rem; }
+.choix-son input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #3f6b35; color-scheme: light; cursor: pointer; }
+/* La barre de son : l'herbe pousse avec le volume (js/barre-son.js) */
+.barre-titre { display: flex; justify-content: space-between; font-weight: 700; }
+.barre-pourcent { color: #3f6b35; font-variant-numeric: tabular-nums; }
+.barre-ligne { display: flex; align-items: flex-end; gap: 6px; color: #3f6b35; }
+.barre-ligne .haut-parleur { flex: none; width: 22px; height: 22px; margin-bottom: 3px; }
+.barre-herbe { position: relative; flex: 1; min-width: 0; height: 66px; }
+.herbe { position: absolute; left: 10px; width: calc(100% - 20px); top: 2px; height: 48px; }
+.brin { fill: #dcd9c9; transform: scaleY(.82); transform-origin: 0 46px; transition: fill .2s, transform .25s; }
+.brin.pousse-son { fill: #5d9a45; transform: none; }
+.brin.pousse-son:nth-child(3n) { fill: #7cb65c; }
+.brin.pousse-son:nth-child(4n) { fill: #47803a; }
+.terre { position: absolute; left: 6px; right: 6px; top: 49px; height: 7px; border-radius: 4px; background: linear-gradient(90deg, #8a6242 calc(8px + var(--v) * (100% - 16px)), #d9cdb8 0); }
+.poignee { position: absolute; top: 38px; left: calc(var(--v) * (100% - 28px)); width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+.barre-herbe input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; touch-action: none; }
+.barre-herbe input, .barre-herbe input::-webkit-slider-runnable-track, .barre-herbe input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; }
+.barre-herbe input::-webkit-slider-runnable-track { height: 66px; }
+.barre-herbe input::-webkit-slider-thumb { width: 28px; height: 66px; }
+.barre-herbe input::-moz-range-thumb { width: 28px; height: 66px; border: 0; }
+.barre-herbe:has(input:focus-visible) .poignee { outline: 3px solid #e8742c; outline-offset: 1px; border-radius: 50%; }
+.son-calme { margin: 0; padding: 6px 10px; border-radius: 8px; background: #f8eed7; font-size: .88rem; }
+.son-calme[hidden] { display: none; }
+:root[data-calme="oui"] .brin { transition: none; }
 
 /* Connexion : le mot de passe et son œil */
 .ligne-mdp { display: flex; gap: 6px; align-items: stretch; }

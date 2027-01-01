@@ -14,14 +14,16 @@ function distanceAuChemin(x, y, [ax, ay, bx, by]) {
 }
 
 // N : taille de l'île ; F0, F1 : début et fin de la forêt ; places : coins hauts des bâtiments (3 × 3) ;
-// chemins : [x1, y1, x2, y2] ; mare : { x, y, r }. Rend [{ cle, espece, stade, x, y }], toujours les mêmes.
-export function arbresDuContour({ N, F0, F1, places, chemins, mare }) {
+// chemins : [x1, y1, x2, y2] ; mare : { x, y, r } ; degager : la place du terrain de pétanque, sans arbre derrière ni
+// autour (demande d'Anthony, 01/01/2027 : c'était brouillon). Rend [{ cle, espece, stade, x, y }], toujours les mêmes.
+export function arbresDuContour({ N, F0, F1, places, chemins, mare, degager = null }) {
   const poses = [], M = N / 2, bande = Math.max(0, F0 - PRES_FORET - BORD);
   const libre = (x, y, grand) => x >= BORD && y >= BORD && x <= N - BORD && y <= N - BORD
     && !(x > F0 - PRES_FORET && x < F1 + PRES_FORET && y > F0 - PRES_FORET && y < F1 + PRES_FORET)
     && chemins.every(c => distanceAuChemin(x, y, c) > 0.95)
     && Math.hypot((x - mare.x) / 1.2, (y - mare.y) / 0.8) > mare.r + 0.55
     && !(x + y > mare.x + mare.y && x + y < mare.x + mare.y + (grand ? 5 : 3) && Math.abs((x - y) - (mare.x - mare.y)) < 2.4)      // la mare reste visible
+    && !(degager && x + y < degager.x + degager.y + 4 && Math.abs((x - y) - (degager.x - degager.y)) < 4.2)
     && places.every(p => {
       if (x > p.x - 0.55 && x < p.x + 3.55 && y > p.y - 0.55 && y < p.y + 3.55) return false;
       // Jamais devant une façade : un bâtiment reste toujours visible et touchable.

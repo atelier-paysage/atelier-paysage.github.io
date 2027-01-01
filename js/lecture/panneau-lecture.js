@@ -7,7 +7,7 @@ import { lireAffichage, changerAffichage } from '../affichage.js';
 import { syllabes, sons, muettes, morceaux, estMot } from './syllabes.js';
 
 export const COULEURS_LECTURE = [
-  ['non', 'Sans couleur'], ['syl2', 'Syllabes · 2 couleurs'], ['syl3', 'Syllabes · 3 couleurs'], ['mots', 'Un mot sur deux'], ['sons', 'Les sons'],
+  ['non', 'Sans couleur'], ['syl2', 'Syllabes en 2&nbsp;couleurs'], ['syl3', 'Syllabes en 3&nbsp;couleurs'], ['mots', 'Un mot sur deux'], ['sons', 'Les sons'],
 ];
 export const SURLIGNAGES = [['non', 'Aucune', 'transparent'], ['vert', 'Vert', '#dff3d2'], ['jaune', 'Jaune', '#fbf3bd'], ['bleu', 'Bleu', '#d9ebfb'], ['rose', 'Rose', '#fadfe9'], ['lavande', 'Lavande', '#e8e0f8']];
 const EXEMPLE = 'Le jardinier plante un arbuste.';
@@ -42,14 +42,14 @@ export function installerLecture(boite) {
   panneau.innerHTML = `<div class="entete-lecture"><strong>📖 Aides à la lecture</strong><button type="button" class="fermer-lecture" aria-label="Fermer">✕</button></div>
     <p class="titre-groupe">🎨 Couleurs</p>
     <div class="tuiles-lecture" role="radiogroup" aria-label="Couleurs du texte">
-      ${COULEURS_LECTURE.map(([k, nom]) => `<button type="button" role="radio" class="tuile-lecture apercu-${k}" data-lc="${k}"><span class="apercu">${k === 'non' ? EXEMPLE : apercu(EXEMPLE)}</span><span class="nom-tuile">${nom}</span></button>`).join('')}
+      ${COULEURS_LECTURE.map(([k, nom]) => `<button type="button" role="radio" class="tuile-lecture apercu-${k}" data-lc="${k}"><span class="apercu">${k === 'non' ? EXEMPLE : apercu(EXEMPLE)}</span><span class="nom-tuile sans-lignes">${nom}</span></button>`).join('')}
     </div>
     <p class="titre-groupe">➕ En plus</p>
     <div class="tuiles-lecture">
-      <button type="button" class="tuile-lecture apercu-arcs" data-bascule="arcs" aria-pressed="false"><span class="apercu">${apercu('jardinier')}</span><span class="nom-tuile">Souligner les syllabes</span></button>
-      <button type="button" class="tuile-lecture apercu-muettes" data-bascule="muettes" aria-pressed="false"><span class="apercu">${apercu('les arbres')}</span><span class="nom-tuile">Lettres muettes en gris</span></button>
-      <button type="button" class="tuile-lecture apercu-bdpq" data-bascule="bdpq" aria-pressed="false"><span class="apercu">${apercu('bdpq')}</span><span class="nom-tuile">b d p q en couleur</span></button>
-      <button type="button" class="tuile-lecture" data-bascule="gras" aria-pressed="false"><span class="apercu" style="font-weight:800">Texte</span><span class="nom-tuile">Texte en gras</span></button>
+      <button type="button" class="tuile-lecture apercu-arcs" data-bascule="arcs" aria-pressed="false"><span class="apercu">${apercu('jardinier')}</span><span class="nom-tuile sans-lignes">Souligner les syllabes</span></button>
+      <button type="button" class="tuile-lecture apercu-muettes" data-bascule="muettes" aria-pressed="false"><span class="apercu">${apercu('les arbres')}</span><span class="nom-tuile sans-lignes">Lettres muettes en gris</span></button>
+      <button type="button" class="tuile-lecture apercu-bdpq" data-bascule="bdpq" aria-pressed="false"><span class="apercu">${apercu('bdpq')}</span><span class="nom-tuile sans-lignes">b&nbsp;d&nbsp;p&nbsp;q en couleur</span></button>
+      <button type="button" class="tuile-lecture" data-bascule="gras" aria-pressed="false"><span class="apercu" style="font-weight:800">Texte</span><span class="nom-tuile sans-lignes">Texte en gras</span></button>
     </div>
     <p class="titre-groupe">🖍 Une ligne sur deux surlignée</p>
     <div class="pastilles-lignes" role="radiogroup" aria-label="Couleur des lignes surlignées">
