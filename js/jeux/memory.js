@@ -227,7 +227,7 @@ export function jouer(zone, { paquet, joueurs, nbPaires = 6, fin, categorie = nu
   const face = (c, grand = false) => {
     if (c.image) return h('span', { class: 'mem-face photo' }, h('img', { src: c.image, alt: grand ? 'Photo à reconnaître' : '' }));
     if (c.genre !== 'id') return h('span', { class: 'mem-face definition', style: `--t-def:${tailleDefinition(c.texte)}` }, h('span', {}, c.texte));
-    const el = h('span', { class: 'mem-face identification' }); remplirNom(el, c); if (!grand) facesNom.push([el, c]); return el;
+    const el = h('span', { class: 'mem-face identification sans-lignes' }); remplirNom(el, c); if (!grand) facesNom.push([el, c]); return el;
   };
 
   async function construire() {

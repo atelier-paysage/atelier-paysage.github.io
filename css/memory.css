@@ -53,9 +53,13 @@ html[data-nuit="oui"] .mem-jeu { filter: brightness(.82) saturate(.9); }
 .mem-carte.trouvee .mem-dos { transform: rotateY(180deg); }
 .mem-carte.trouvee > .mem-face { transform: none; border-color: #2f8a3c; }
 .mem-carte.trouvee { cursor: default; }
-.mem-face.identification b { font-size: calc(var(--l) * var(--t-nom, .15)); line-height: 1.1; }
-.mem-face.identification i { margin-top: .3em; font-size: calc(var(--l) * var(--t-latin, .12)); line-height: 1.2; }
-.mem-face.identification .latin-seul { font-style: italic; font-size: calc(var(--l) * var(--t-latin, .12) * 1.2); }
+/* --ech : plus petit avec les polices larges d'aide à la lecture ; un mot trop long passe à la ligne, il n'est jamais coupé. */
+.mem-face.identification { --ech: 1; hyphens: auto; overflow-wrap: anywhere; }
+html:is([data-police="verdana"], [data-police="luciole"], [data-police="comic"]) .mem-face.identification { --ech: .83; }
+.mem-face.identification :is(b, i) { max-width: 100%; }
+.mem-face.identification b { font-size: calc(var(--l) * var(--t-nom, .15) * var(--ech)); line-height: 1.1; }
+.mem-face.identification i { margin-top: .3em; font-size: calc(var(--l) * var(--t-latin, .12) * var(--ech)); line-height: 1.15; }
+.mem-face.identification .latin-seul { font-style: italic; font-size: calc(var(--l) * var(--t-latin, .12) * 1.2 * var(--ech)); }
 .mem-face.definition { font-size: max(9px, calc(var(--l) * var(--t-def, .1))); line-height: 1.2; }
 .mem-carte > .mem-face.definition span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; }
 .mem-petites .mem-carte > .mem-face.definition span { -webkit-line-clamp: 3; }
@@ -126,7 +130,11 @@ html[data-nuit="oui"] .mem-jeu { filter: brightness(.82) saturate(.9); }
 .mem-debout .mem-annonce { padding: 16px; }
 .mem-debout .mem-top3 { display: none; }   /* les scores sont déjà à côté des prénoms */
 .mem-petites .mem-carte .mem-face i { display: none; }   /* nom latin trop petit ici : il se lit sur la grande carte */
-.mem-petites .mem-carte .mem-face.identification b { font-size: max(8px, calc(var(--l) * var(--t-nom, .15))); }
+.mem-petites .mem-carte .mem-face.identification b { font-size: clamp(7.5px, calc(var(--l) * var(--t-nom, .15) * var(--ech)), 9px); line-height: 1.02; }
+.mem-petites .mem-carte .mem-face.identification { padding: 1px; }
+.mem-debout .mem-grande .mem-face.identification { padding: 26px 4% 4px; }
+.mem-debout .mem-grande .mem-face.identification b { font-size: calc(var(--l) * var(--t-nom, .15) * var(--ech) * .84); line-height: 1.05; }
+.mem-debout .mem-grande .mem-face.identification i { margin-top: .2em; font-size: calc(var(--l) * var(--t-latin, .12) * var(--ech) * .84); }
 
 /* Mode calme : aucun mouvement. */
 html[data-calme="oui"] .mem-jeu :is(.mem-badge-tour, .mem-grande, .mem-carte, .mem-personnage svg) { animation: none; }
