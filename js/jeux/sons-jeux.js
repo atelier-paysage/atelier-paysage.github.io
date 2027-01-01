@@ -43,6 +43,9 @@ export const RECETTES = {
   lancement: [0.75, o => { o.souffle(0, 0.4, 0.05, 500, { f2: 2200, attaque: 0.2 }); [392, 523, 659].forEach((f, i) => o.note(0.05 + i * 0.1, f, 0.42, 0.11, { forme: 'triangle' })); }],
   // L'annonce s'efface : un souffle qui s'en va, une petite note.
   disparait: [0.35, o => { o.souffle(0, 0.28, 0.07, 1800, { f2: 450, attaque: 0.04 }); o.note(0.02, 660, 0.2, 0.05, { f2: 880 }); }],
+  // Un clic sur un bouton, et un choix qu'on fait (les mêmes dans tous les jeux, demande d'Anthony du 01/01/2027).
+  clic: [0.1, o => { o.souffle(0, 0.03, 0.05, 2400, { attaque: 0.002, q: 2 }); o.note(0, 620, 0.06, 0.05, { f2: 470, attaque: 0.003 }); }],
+  choix: [0.22, o => { o.note(0, 523, 0.1, 0.06, { forme: 'triangle', attaque: 0.004 }); o.note(0.06, 698, 0.14, 0.06, { forme: 'triangle', attaque: 0.004 }); }],
   // Une carte qu'on retourne : un froissement et un petit claquement de carton.
   carte: [0.2, o => { o.souffle(0, 0.11, 0.16, 1300, { f2: 3200, attaque: 0.03 }); o.note(0.08, 240, 0.06, 0.1, { f2: 150, attaque: 0.003 }); }],
   juste: [0.55, o => { o.note(0, 659, 0.3, 0.09, { forme: 'triangle' }); o.note(0.1, 880, 0.42, 0.09, { forme: 'triangle' }); }],
@@ -66,6 +69,8 @@ export function recetteFeu(eclats, montee) {
 }
 
 const jouer = (duree, recette) => { try { return jouerSon?.((ctx, sortie) => recette(outils(ctx, sortie)), duree, { baisserMusique: false }) ?? null; } catch { return null; } };
+// jouerRecette([durée, recette]) : pour les sons propres à un jeu, rangés dans son fichier « <jeu>-sons.js ».
+export const jouerRecette = ([duree, recette]) => jouer(duree, recette);
 // son('carte') : joue le petit son ; un nom inconnu ne fait rien.
 export function son(nom) { const r = RECETTES[nom]; return r ? jouer(...r) : null; }
 // Les éclats du feu d'artifice, aux moments où ils se voient (en ms). Renvoie de quoi les couper, ou null.

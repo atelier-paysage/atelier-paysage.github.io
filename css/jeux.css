@@ -1,3 +1,4 @@
+@import url("duel.css");   /* le duel de questions « Le grand décor » (idées 336 et 337) */
 @import url("memory.css");   /* l’écran de jeu du Memory (idée 337) */
 /* Le terrain de pétanque : choix du jeu, classement, memory, duel de questions. */
 .onglets-categories, .modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }

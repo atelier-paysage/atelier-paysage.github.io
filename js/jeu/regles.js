@@ -18,6 +18,7 @@
 import * as D from '../donnees.js';
 import { OEUVRES } from './oeuvres.js';
 import { feuillesApparences } from './apparences.js';
+import { feuillesDuel } from '../jeux/duel-tenues.js';
 import { ajouterNouvelles } from './especes-nouvelles.js';
 
 // Les végétaux de la pépinière. forme = dessin (voir arbres.js) ; fleurs = couleur des fleurs, s'il y en a.
@@ -198,7 +199,8 @@ export const agrandissementsAchetes = code => D.actionsDe(code).filter(a => a.ty
 export function feuillesDepensees(code) {
   const { elements, allees, perdues } = etatForet(code);
   return perdues + elements.reduce((s, e) => s + (e.cout ?? 0), 0) + allees.reduce((s, a) => s + a.cout, 0)
-    + agrandissementsAchetes(code).reduce((s, a) => s + (a.cout ?? 0), 0) + feuillesApparences(code);
+    + agrandissementsAchetes(code).reduce((s, a) => s + (a.cout ?? 0), 0) + feuillesApparences(code)
+    + feuillesDuel(code);      // couleurs et habits des animaux du duel de questions
 }
 // Le compte de test du professeur a des feuilles illimitées (Infinity, affiché « ∞ »).
 export const solde = code => (D.estCompteTest(code) ? Infinity : feuillesGagnees(code) - feuillesDepensees(code));

@@ -32,6 +32,7 @@ import { rangApresPartie, texteRang } from '../jeux/rang-memory.js';
 import { feuArtifice } from '../jeux/memory-fete.js';
 import { son } from '../jeux/sons-jeux.js';
 import { annoncerLancement } from '../jeux/lancement.js';
+import { boutonGardeRobe } from '../jeux/duel-garde-robe.js';
 import { avecNiveauxCartes, choixNiveauCartes, niveauCartes, NIVEAU_CARTES_DEFAUT } from '../jeux/niveaux-cartes.js';
 import { lancerVisite, visiteSiPremiereFois } from '../visite.js';
 import { lireTexte, arreterLecture, voixDisponible } from '../cours/voix.js';
@@ -237,7 +238,9 @@ export async function afficher(main, params = []) {
     const etapes = [etape('action', 'Que veux-tu faire ?', ligne('Que veux-tu faire ?',
       gros(memo.action === 'creer', '🎲', 'Créer une partie', 'Tu choisis comment jouer et quoi réviser.', () => changer('action', 'creer')),
       gros(memo.action === 'rejoindre', '🔑', 'Rejoindre une partie', 'Un camarade t’a donné 4 lettres.', () => changer('action', 'rejoindre'),
-        !jeu.enLigne || !enLigneOk, !enLigneOk ? 'Rejoindre demande Internet.' : '')))];
+        !jeu.enLigne || !enLigneOk, !enLigneOk ? 'Rejoindre demande Internet.' : '')),
+      // Duel seulement : habiller ses animaux, sur la ligne en dessous (Anthony, 01/01/2027).
+      memo.jeu === 'duel' ? boutonGardeRobe(main, () => reglerJeu()) : null)];
     if (memo.action === 'creer') {
       etapes.push(etape('mode', 'Comment jouez-vous ?', ligne('Comment jouez-vous ?',
         jeu.sansCoop ? null : gros(memo.mode === 'coop', '🤝', 'Ensemble', 'Toute l’équipe contre le jeu. Ne compte pas pour le classement.', () => changer('mode', 'coop')),
