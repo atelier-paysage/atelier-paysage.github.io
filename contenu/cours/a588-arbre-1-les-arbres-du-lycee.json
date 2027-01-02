@@ -81,15 +81,15 @@
   {
    "type": "titre",
    "niveau": "2",
-   "texte": "5. Caltapa commun"
+   "texte": "5. Catalpa commun"
   },
   {
    "type": "image_texte",
    "cote": "gauche",
    "largeur": 42,
    "image": "contenu/images/a588-arbre-1-les-arbres-du-lycee/1920.jpeg",
-   "alt": "Caltapa commun",
-   "html": "<p><b>Nom latin :</b> <i>Catalpa bignonioides</i></p><p><b>Famille :</b> BIGNONIACEAE</p><p><b>Dimension :</b> 10 à 15 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Est de l'Amérique du Nord</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2733.jpg\" alt=\"Caltapa commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2731.jpg\" alt=\"Caltapa commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/1917.jpeg\" alt=\"Caltapa commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
+   "alt": "Catalpa commun",
+   "html": "<p><b>Nom latin :</b> <i>Catalpa bignonioides</i></p><p><b>Famille :</b> BIGNONIACEAE</p><p><b>Dimension :</b> 10 à 15 m</p><p><b>Feuillage :</b> caduc</p><p><b>Origine :</b> Est de l'Amérique du Nord</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin-top:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2733.jpg\" alt=\"Catalpa commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/2731.jpg\" alt=\"Catalpa commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"><img src=\"contenu/images/a588-arbre-1-les-arbres-du-lycee/1917.jpeg\" alt=\"Catalpa commun : port\" style=\"width:31%;max-width:180px;aspect-ratio:4/3;object-fit:cover;border-radius:8px\"></div>"
   },
   {
    "type": "titre",
